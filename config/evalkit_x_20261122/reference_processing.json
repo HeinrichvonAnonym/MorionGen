@@ -1,0 +1,13 @@
+{
+  "version": "x-reference-processing-v1",
+  "registered_time": "2026-11-22T11:50:59.478771+08:00",
+  "filter": "Butterworth SOS forward/backward, odd boundary extension",
+  "cutoff_hz": 30.0,
+  "order": 2,
+  "rule": "Han provided pre-dynamics LOW_PASS_FILTER headers for all 259 segments declare 30 Hz order 2; same cutoff/order used for new fixed-model reference, before any real X score. Exact implementation declared separately, not a claim of bit-identical upstream filtering.",
+  "window": "full original record; no residual-based crop; no filter across source-file boundaries",
+  "angular_branches": "reject unverified >pi coordinate steps; no blind wrap or force-based selection",
+  "couplers": "filter independent unlocked coordinates only; dependent coordinates recomputed from fixed model functions",
+  "no_load_or_residual_based_choice": true,
+  "common_score_bandwidth": "separate operator, remains to be source-audited and frozen; this reference cutoff cannot be tuned to pass X accuracy"
+}

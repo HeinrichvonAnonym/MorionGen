@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X 独立链路诊断 · __TITLE__</title>
+<style>
+body{margin:0;background:#f3f5f8;color:#233043;font:15px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:28px auto;padding:0 20px}h1{font-size:25px;margin-bottom:8px}h2{font-size:18px}p{margin:8px 0}.tag{display:inline-block;background:#fff1cf;color:#805a00;padding:3px 12px;border-radius:18px;font-weight:600}.card{background:white;border:1px solid #dce2ea;border-radius:12px;padding:20px;margin:18px 0}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}button{background:#304c8b;color:white;border:0;border-radius:6px;padding:8px 18px;cursor:pointer}input[type=range]{flex:1;min-width:200px}canvas{width:100%;height:520px;border-radius:8px;touch-action:none;background:#fafcfe}small,.muted{color:#647185}img{width:100%;height:auto}code{word-break:break-all}.green{color:#168064}.blue{color:#4663d6}.orange{color:#d98222}#status{font-weight:600}a{color:#304c8b}
+</style><main>
+<span class="tag">诊断案例 · 尚未取得正式验收资格</span><h1>R + 上游测力分配链路：__TITLE__</h1>
+<p>固定配套参考运动和惯性模型，检查运动回读、外力导出、物理时间与 ID。当前外力是上游根据传感器数据分配的每脚输出，不能直接当作独立每脚 GT；原始力板分配尚待认证。此页不能证明外力估计准确或阶段通过。</p>
+<section class="card"><h2>运动、力与 COP</h2><p><span class="blue">蓝：模型骨段原点与所需合力</span>；<span class="green">绿：测得的每脚力</span>；橙圈：有效承重 COP。箭长 0.8 m 对应 1 BW，线段仅示意骨段连接。</p>
+<canvas id="scene" aria-label="交互式三维参考运动与测得外力"></canvas>
+<div class="controls"><button id="play">播放</button><input id="frame" aria-label="时间帧" type="range" min="0" value="0"><span id="time"></span><label><input id="follow" type="checkbox" checked>跟随骨盆</label></div>
+<p id="candidate-control" hidden><label>登记候选 <select id="candidate" aria-label="登记候选"></select></label></p>
+<p id="status"></p><p class="muted">拖动旋转视角，滚轮缩放。接触状态与允许受力区域尚未认证，不能从此图中的脚高或力箭头直接认定合格接触。<span id="predstatus"></span></p></section>
+<section class="card"><h2>同步曲线与闭合偏差</h2><p>灰色区间为源文件标记的测力不完整阶段；仍完整保留，不按残余大小删去。源处理、质量与时钟差异分别审计，低闭合残余不替代每脚准确性。</p><img src="synchronization.png" alt="全身所需力、实测每脚力与闭合偏差同步曲线"><a href="synchronization.svg">下载矢量图</a></section>
+<section class="card"><h2>当前资格限制</h2><ul>__BLOCKERS__</ul><p>数值与视觉验收状态：待完成。所有适用指标及各组 95% 原记录通过线保持不变。</p><details><summary>追溯信息</summary><p><code>__SOURCE__</code></p><p><a href="review_receipt.json">案例回执与数值诊断</a>；原生信号与完整 ID 保存在外部数据盘的案例目录。</p></details></section>
+</main><script>
+const D=__DATA__;
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),slider=document.querySelector('#frame');
+if(D.candidates){document.querySelector('#candidate-control').hidden=false;const s=document.querySelector('#candidate');D.candidates.forEach((c,i)=>{const option=document.createElement('option');option.value=i;option.textContent=c.id;s.append(option);});s.onchange=()=>{const c=D.candidates[+s.value];D.predicted_force=c.force;D.predicted_point=c.point;D.predicted_cop=c.cop;D.predicted_cop_valid=c.cop_valid;document.querySelector('img').src=c.image;const vector=document.querySelector('#case-vector');if(vector)vector.href=c.vector;render();};document.querySelector('img').src=D.candidates[0].image;}
+slider.max=D.times.length-1;let yaw=-.65,pitch=.15,zoom=D.reference_reconstruction?260/(D.height_m||1.8):205,playing=false,last=0,frame=0,drag=null;
+const add=(a,b)=>a.map((x,i)=>x+b[i]),scale=(a,s)=>a.map(x=>x*s);
+function render(){
+ const width=canvas.clientWidth,height=canvas.clientHeight,ratio=devicePixelRatio||1;canvas.width=width*ratio;canvas.height=height*ratio;ctx.scale(ratio,ratio);ctx.clearRect(0,0,width,height);
+ const root=D.origins[frame][0],follow=document.querySelector('#follow').checked,cy=D.reference_reconstruction ? .6*(D.height_m||1.8) : .85,center=follow?[root[0],cy,root[2]]:[0,cy,1.3];
+ const project=p=>{const x=p[0]-center[0],y=p[1]-center[1],z=p[2]-center[2],a=Math.cos(yaw)*x+Math.sin(yaw)*z,b=-Math.sin(yaw)*x+Math.cos(yaw)*z;return [width/2+zoom*a,height/2-zoom*(Math.cos(pitch)*y-Math.sin(pitch)*b)];};
+ function line(a,b,color,lw=2){if(!a||!b||a.some(x=>x===null)||b.some(x=>x===null))return;const p=project(a),q=project(b);ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.stroke();}
+ function dot(p,color,r=4){if(!p||p.some(x=>x===null))return;const q=project(p);ctx.beginPath();ctx.arc(...q,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
+ function arrow(p,f,color){if(!p||!f||p.some(x=>x===null)||f.some(x=>x===null))return;const end=add(p,scale(f,.8/D.bw));line(p,end,color,3);const a=project(p),b=project(end),v=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(b[0]-10*Math.cos(v-.4),b[1]-10*Math.sin(v-.4));ctx.moveTo(...b);ctx.lineTo(b[0]-10*Math.cos(v+.4),b[1]-10*Math.sin(v+.4));ctx.strokeStyle=color;ctx.stroke();}
+ const cx=Math.floor(root[0]),cz=Math.floor(root[2]);for(let i=-5;i<=5;i++){line([cx+i/2,0,cz-2.5],[cx+i/2,0,cz+2.5],'#e1e7ef',1);line([cx-2.5,0,cz+i/2],[cx+2.5,0,cz+i/2],'#e1e7ef',1);}
+ D.edges.forEach(([a,b])=>line(D.origins[frame][a],D.origins[frame][b],'#4663d6',3));D.origins[frame].forEach(p=>dot(p,'#4663d6',3));
+ if(D.previous&&D.previous[frame])D.edges.forEach(([a,b])=>line(D.previous[frame][a],D.previous[frame][b],'#a1a9b4',2));
+ if(D.optical)D.optical[frame].forEach(p=>dot(p,'#d98222',2));
+ if(D.marker_prediction)D.marker_prediction[frame].forEach(p=>dot(p,'#4663d6',2));
+ if(D.plate_corners)D.plate_corners.forEach(c=>c.forEach((p,i)=>line(p,c[(i+1)%c.length],'#719b87',2)));
+ if(D.contact_regions)D.contact_regions[frame].forEach(c=>c.forEach((p,i)=>line(p,c[(i+1)%c.length],'#168064',2)));
+ if(D.head){dot(D.head[frame],'#4663d6',7);const torso=D.body_names.indexOf('torso');if(torso>=0)line(D.origins[frame][torso],D.head[frame],'#4663d6',3);}
+ dot(D.com[frame],'#7e53ac',5);arrow(D.com[frame],D.required[frame],'#7e8ee5');
+ D.force[frame].forEach((f,c)=>{if(Math.hypot(...f)>20)arrow(D.point[frame][c],f,'#168064');if(D.cop_valid[frame][c])dot(D.cop[frame][c],D.pilot_reference?'#168064':'#d98222',5);});
+ if(D.predicted_force)D.predicted_force[frame].forEach((f,c)=>arrow(D.predicted_point[frame][c],f,'#d98222'));
+ if(D.predicted_cop)D.predicted_cop[frame].forEach((p,c)=>{if(D.predicted_cop_valid[frame][c])dot(p,'#d98222',5);});
+ document.querySelector('#time').textContent=`${D.times[frame].toFixed(3)} s · ${frame+1}/${D.times.length}`;
+ const status=document.querySelector('#status');status.textContent=D.pilot_reference?'Han 条件外力诊断 · 给定接触／区域 · 完整事件与原记录验收待完成':D.reference_reconstruction?'独立光学 IK 参考 · 原生传感器通道可用 · 接触分配／覆盖仍待认证':D.complete[frame]?'源标注：该帧测力完整（尚非独立认证）':`源标注：测力不完整 · ${D.missing[frame]}`;status.style.color=D.reference_reconstruction?'#805a00':D.complete[frame]?'#168064':'#a74736';
+ document.querySelector('#predstatus').textContent=D.predicted_force?'橙箭：预测外力。':'X 预测尚未运行，此处没有预测结果。';
+}
+slider.oninput=()=>{frame=+slider.value;render();};document.querySelector('#follow').onchange=render;
+document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停':'播放';};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];render();};canvas.onpointerup=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(60,Math.min(650,zoom*Math.exp(-e.deltaY*.001)));render();},{passive:false});
+function tick(now){if(playing&&now-last>32){let next=D.times[frame]+(now-last)/1000;while(frame<D.times.length-1&&D.times[frame]<next)frame++;if(frame===D.times.length-1)frame=0;slider.value=frame;render();last=now;}if(!playing)last=now;requestAnimationFrame(tick);}window.onresize=render;render();requestAnimationFrame(tick);
+</script></html>

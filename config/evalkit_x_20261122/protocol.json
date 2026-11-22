@@ -1,0 +1,222 @@
+{
+  "protocol": "evalkit-x-v1-20261122",
+  "status": "Han_development_feedback_recorded_external_predictions_locked",
+  "timezone": "Asia/Shanghai",
+  "objective": "Conditional external-load estimation from fixed reference kinematics, inertial model and supplied contact; independent of K.",
+  "datasets": {
+    "han": {
+      "role": "development",
+      "history": "all seven subjects previously exposed; preserve original-record grouping"
+    },
+    "opencap": {
+      "role": "confirmation",
+      "history": "all ten subjects overlap previous Uhlrich2023 AddBiomechanics experiments; not an unseen-subject blind test"
+    },
+    "grouvel": {
+      "role": "external_validation_candidate",
+      "landing": "https://yareta.unige.ch/archives/e72b9ec2-d097-45ac-8126-d04035407f51",
+      "doi": "10.26037/yareta:xkxgaw6ewjdhfntdhtj7upepxy"
+    },
+    "laas": {
+      "role": "external_validation_candidate",
+      "landing": "https://gepettoweb.laas.fr/parkour/"
+    }
+  },
+  "inputs": [
+    "reference motion with physical timestamps",
+    "fixed audited inertial model",
+    "supplied contacting body and support object per frame",
+    "contact type and allowed support region in a declared frame"
+  ],
+  "outputs": [
+    "per-contact force",
+    "moment at a declared reference point",
+    "COP and free moment where physically defined",
+    "independent physics-only balance diagnostic",
+    "prediction residual"
+  ],
+  "not_estimated": [
+    "contact state",
+    "reference kinematics",
+    "inertial parameters"
+  ],
+  "non_goals": [
+    "K fitting or selection",
+    "muscle optimization",
+    "internal joint loads"
+  ],
+  "data_rules": {
+    "eligibility": "segment by observable contacts and GT evidence, never prediction error or closure residual; unknown support is not no-contact",
+    "measurement": "raw plate channels, assignment evidence and processed per-body estimates are distinct layers; unresolved two-feet-one-plate cannot certify per-foot GT",
+    "reference": "prefer matched source kinematic model and motion before force optimization; optimized versions are reproduction controls; independent full-marker reference construction is allowed without K or evaluation-force fitting",
+    "clock": "preserve native clocks, source offsets and sync evidence; zero B3D provenance fields cannot establish original offsets; no residual-minimizing delay search",
+    "bandwidth": "freeze a source/motion-supported common bandwidth before prediction scoring; identical load operators on prediction and measurement; retain native-waveform sensitivity; no filtering across missing measurements",
+    "denominator": "original records are units, grouped by dataset/action/condition; aliases and source splits do not add independent records; reference, export and solver failures remain pipeline failures",
+    "external_lock": "prediction on non-development data requires a verified immutable freeze manifest; subsequent changes require a new version and disclose test feedback",
+    "known_no_contact": "User approved raw-optical and independent geometry-confirmed no-contact physical zeros, explicitly distinct from measured sensor wrenches and missing values; optical_no_contact_v1.json. Unknown remains unknown; all active sensors still accounted for; no force/prediction-error based air threshold or time search."
+  },
+  "acceptance": {
+    "foot_force_vector_rmse_bw": 0.1,
+    "foot_cop_planar_rmse_m": 0.02,
+    "foot_free_moment_vector_rmse_bwh": 0.002,
+    "hand_force_vector_rmse_bw": 0.1,
+    "hand_reference_moment_vector_rmse_bwh": 0.01,
+    "foot_vertical_peak_error_bw": 0.15,
+    "foot_impulse_error_per_bw_duration": 0.05,
+    "record_pass_fraction_per_group": 0.95,
+    "record_pass": "all applicable contacts, metrics, full-window/contact force tests and complete events pass together",
+    "event_policy": "walking stance, full squat repetitions, evidence-confirmed post-seat-off rising, full landing phase; report censored events without exempting other evaluable metrics",
+    "id": "interface correctness is mandatory; hip/knee/ankle prediction-induced moment differences are diagnostic",
+    "visual": "required user review of deterministic stratified pass/failure-or-boundary 3D examples; visual review cannot override numerical failure",
+    "meaning": "user-agreed engineering targets, not clinical standards or achieved results"
+  },
+  "method": {
+    "physics": "contact-constrained minimum normalized balance error without behavioral prior, separate from the predictor",
+    "candidates": [
+      "legacy",
+      "minimum_contact_wrench",
+      "minimum_contact_wrench_temporal",
+      "minimum_joint_moment",
+      "minimum_joint_moment_temporal"
+    ],
+    "prior_weight_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "normalization": "forces/BW, moments/(BW*height); temporal costs use physical time and do not scale with frame count",
+    "selection": "subject-grouped Han development CV; minimize worst action-group failure, then normalized error; choose simplest qualifying candidate; no per-frame or per-record GT oracle",
+    "failure": "attribute implementation, reference, contact and identifiability failures before changing method route; never relax targets or relabel data to pass",
+    "joint_moment_definition": "three_dimensional_net_joint_moment_child_subtree",
+    "joint_definition_status": "User confirmed three-dimensional net joint moment norm; no coordinate generalized-force penalty",
+    "joint_moment_convention": {
+      "point": "child joint socket frame origin",
+      "axes": "world; proper rotation-invariant squared 3D norm",
+      "sign": "proximal resultant on distal body subtree",
+      "joints": "all declared non-ground model-tree joints including constrained/welded joints; ground attachment is a residual, excluded from effort",
+      "normalization": "each Cartesian moment/(BW*height); sum squared components over joints, duration-normalized time integral",
+      "interpretation": "fixed model-tree resultant prior; no muscle effort or constraint-force/contact-load decomposition"
+    },
+    "structural_simplicity_order": [
+      "legacy",
+      "minimum_contact_wrench",
+      "minimum_contact_wrench_temporal",
+      "minimum_joint_moment",
+      "minimum_joint_moment_temporal"
+    ],
+    "structural_simplicity_basis": "Preserved registration list order: original NNLS, physical contact norm, contact norm with time continuity, subtree joint norm, subtree joint norm with time continuity. Engineering tie-break convention, not a physiology claim; weights within a family share structural rank.",
+    "configuration_count": 13,
+    "additional_user_authorized_control": "learned_prior_v1.json; separate 12-configuration Han-only control; original 13 retained"
+  },
+  "engineering_defaults": {
+    "gravity_m_s2": 9.80665,
+    "contact_force_threshold_N": 20.0,
+    "cop_min_normal_force_bw": 0.05,
+    "friction_if_unmeasured": 0.8,
+    "friction_sensitivity": [
+      0.5,
+      1.2
+    ],
+    "status": "unmeasured contact/friction and numerical defaults are explicit engineering assumptions; audit sensitivity before freeze; not physiological facts",
+    "disk_reserve_gib": 80,
+    "max_cpu_workers": 6,
+    "timing_pilot_cases": 2,
+    "temporal_prior_time_scale_s": 1.0,
+    "conic_solver_tolerance": 1e-10,
+    "differentiation": "five_point_polynomial: five-point physical-time polynomial first/second derivatives, fourth-order interior accuracy for uniform clocks; two one-sided edge samples retained and identified; no new filter"
+  },
+  "downloads": {
+    "destinations": "external data volume datasets/<source>; large derived artifacts outputs/evalkit_x_20261122",
+    "auth": "generate and open actionable HTML with official links when authentication or license confirmation is required; continue independent work",
+    "sources": [
+      {
+        "dataset": "laas",
+        "name": "c3d.tar.gz",
+        "url": "https://gepettoweb.laas.fr/parkour/c3d.tar.gz",
+        "bytes": 99471876
+      },
+      {
+        "dataset": "laas",
+        "name": "videos.tar.gz",
+        "url": "https://gepettoweb.laas.fr/parkour/videos.tar.gz",
+        "bytes": 29504025
+      }
+    ]
+  },
+  "normalization": {
+    "BW": "independently recorded subject mass times registered gravity; no evaluation-force fitting",
+    "height": "recorded source stature",
+    "model_mass": "separately audited, not silently substituted for measured subject mass",
+    "diagnostic_exception": "unqualified closure reports may explicitly use the fixed model weight"
+  },
+  "registration_history": [
+    {
+      "initial_protocol_sha256": "2992f5a2fdf3e1936327b8882694e6d79c4968d818349dd98d13b6b046fddd2b",
+      "initial_protocol": "config/evalkit_x_20261122/registrations/initial_20261122.json",
+      "amendment_time": "2026-11-22T04:21:12.490427+08:00",
+      "basis": "Clarify independent BW normalization, 1 s temporal normalization convention and pending joint definition; no prediction scoring or external feedback used; thresholds unchanged"
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/pre_joint_confirmation_20261122.json",
+      "previous_protocol_sha256": "801f3488323ba177891f558b7559884ef9a5ad4c885160339db83c1d27064616",
+      "amendment_time": "2026-11-22T10:11:27.854412+08:00",
+      "basis": "Explicit user choice: 三维净关节力矩范数（推荐）; no prediction scoring or external feedback used; numerical targets unchanged"
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/joint_confirmed_before_derivative_update_20261122.json",
+      "previous_protocol_sha256": "5b56c53e252b30a4f6c320428f03a026fe473270b548c6fe461422f7b518173e",
+      "amendment_time": "2026-11-22T10:26:26.107556+08:00",
+      "basis": "Improve a convergent finite-difference discretization with an explicit higher-order polynomial operator, verified analytically on irregular clocks and by frequency-convergence tests. Source-only ID diagnostics exposed discretization sensitivity; no X prediction scores used, no bandwidth/clock/model/GT changes. Legacy gradient2 remains available to reproduce early baseline receipts."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_explicit_grid_order_20261122.json",
+      "previous_protocol_sha256": "ad68bf61f43aa435e281634fae7ddc42d6e88de92259623f3d2a4327152bb5d8",
+      "amendment_time": "2026-11-22T10:31:27.977800+08:00",
+      "basis": "Make structural simplicity and the full 13-configuration grid explicit before any real X prediction score; reject caller-supplied complexity overrides and omitted failed candidates; no change to accuracy thresholds."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_fixed_model_reference_ik_20261122.json",
+      "previous_protocol_sha256": "5df98679fdb357b91a1c99b0b47c5466e415c7a3d030e93ab2bcf155c264b581",
+      "amendment_time": "2026-11-22T11:36:26.211873+08:00",
+      "basis": "User explicitly chose provided mechanical model with full static marker placement and IK; head-in-torso approximation disclosed. Raw source midpoint identities distinguish 5 primary optical head markers from 3 derived points. No real X score used."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_quiet_static_approval_20261122.json",
+      "previous_protocol_sha256": "6b76947589faa6695547a82e4a4cc9acb2dd4bad80958414d52221c4cc264947",
+      "amendment_time": "2026-11-22T15:10:24.456189+08:00",
+      "basis": "Explicit user approval of optical-only quiet idling calibration for two missing/incomplete static captures; no change to model, fitting weights or X accuracy targets."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_optical_root_mesh_landing_choices_20261122.json",
+      "previous_protocol_sha256": "fb43c1a4b03a33900eea8e49880092934e5162bfa04719dc40641c7d519a9c28",
+      "amendment_time": "2026-11-22T17:03:34.406767+08:00",
+      "basis": "Explicit user choices for independent geometric approximation, landing absorption endpoint and optical-pelvis reference. 78 Han development candidate runs already recorded under old free-root reference / two geometry conditions; no method/weight/accuracy/cutoff change, no selection and no external prediction. Root change follows independent optical discontinuity evidence, not load residual minimization."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_user_learned_prior_v69.json",
+      "previous_protocol_sha256": "1a53e08cd012188f0104530edf52d69b698b45eeea7ae681f39986c3b8b70f3d",
+      "amendment_time": "2026-11-22T23:10:24.783854+08:00",
+      "basis": "Explicit user approval: 新增学习先验对照（推荐）. Previous 13-config diagnostic failures preserved; full Han CV incomplete; thresholds, denominator, R/model and external lock unchanged."
+    },
+    {
+      "previous_protocol": "config/evalkit_x_20261122/registrations/before_squat_event_and_optical_air_choices_v87.json",
+      "previous_protocol_sha256": "4b9e4e15bb66ce0376837fd63f204a58243e08b57e6c08a242039bd9a66f9a49",
+      "amendment_time": "2026-11-23T00:34:07.640449+08:00",
+      "basis": "Explicit user choices: squat onset to upright and optical-confirmed no-contact zeros. Seven-subject continuous diagnostic feedback already existed; source-motion events were fixed before first peak/impulse score. Original13, learned grids, model/R, acceptance limits and external prediction lock unchanged."
+    }
+  ],
+  "reference_reconstruction": {
+    "user_choice": "retain provided bone/inertial model; static optical marker placement and IK; report head aggregated into torso explicitly",
+    "no_force_or_K_fit": true,
+    "mechanics": "body dimensions, mass, COM, inertia, joints, ranges and constraints unchanged",
+    "head": "five primary optical head markers attached to torso; three numerically verified midpoint auxiliaries are retained but not given duplicate fitting weight",
+    "processing": "raw IK audit first; no bandwidth choice by X score",
+    "quiet_static_fallback": "User approved optically verified 1 s idling segments for s004/s006; source hashes and explicit frames in quiet_calibration_inputs; disclose approximation/spread, no force fit",
+    "root_pose": "User confirmed optical pelvis-cluster root + remaining-joint full-marker IK; cluster nonrigidity reported, original free-root mechanics retained; reference_optical_root.json",
+    "sole_geometry": "User accepted independent static optical / corresponding referenced display-mesh planar sole envelope; report approximation and source incompatibilities, no GT/error-based expansion; sole_geometry.json"
+  },
+  "event_definition_user_choices": {
+    "landing": "First measured foot contact to first reliable fixed-reference whole-body COM minimum; rebound separate, no prediction-based boundaries; landing_event.json",
+    "squat": "User confirmed descent onset to return to upright; long pre/post standing separate. squat_events_v1.json; source-only reviewed boundaries frozen before peak/impulse scoring."
+  }
+}

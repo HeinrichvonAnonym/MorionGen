@@ -1,0 +1,11 @@
+{
+  "version": "landing-absorption-event-v1",
+  "user_choice": "接触→质心最低点，验落地缓冲阶段",
+  "start": "first native measured foot contact after source-confirmed flight; supplied contact annotation, never predicted contact",
+  "end": "first reliable minimum of whole-body COM height in the independently processed fixed reference after touchdown; descent ends",
+  "rebound": "subsequent rebound/propulsion and renewed flight are separate phases",
+  "censoring": "record or qualified-source-window truncation before either endpoint is a censored event with explicit reason; all remaining applicable full-window/contact/COP/free-moment metrics remain scored",
+  "scoring_mask": "same event endpoints for every candidate; no prediction missingness, residual or error based boundary selection",
+  "minimum_reliability": "motion-supported derivative sign change and optical evidence; the numerical noise/reliability convention still needs source-only audit and registration before formal event scoring",
+  "numerical_event_scores_started": false
+}

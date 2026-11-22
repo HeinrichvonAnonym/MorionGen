@@ -1,0 +1,317 @@
+{
+  "schema": "x-source-capability-and-history-v1",
+  "audit_date": "2026-11-22",
+  "meaning": "Channel and source audit, not a prediction accuracy result or a frozen eligibility list.",
+  "han": {
+    "role": "development",
+    "history": "All seven subjects have prior development exposure.",
+    "identity": "GroundLink / Han2023 original C3D, separately linked to AddBiomechanics v4 exports by original names and optical measurements.",
+    "candidates": {
+      "subjects": 7,
+      "b3d_files": 33,
+      "nonempty_b3d_files": 28,
+      "segments": 259,
+      "source_original_names": 185,
+      "b3d_original_records": 178,
+      "native_c3d_files": 415,
+      "conservative_original_records": 388,
+      "missing_provided_reference_original_records": 210
+    },
+    "aliases": "All 27 raw full/base pairs have exactly matching finite valid optical values at the same acquisition frames; preserve 415 files and source histories, group as 388 capture families. han_original_aliases_v2.json and inventory_han_raw_v2.json supersede the 7-pair/408 count for future formal denominators.",
+    "native": {
+      "markers_hz": 250,
+      "force_hz": 2000,
+      "sensors": 5,
+      "six_axis_channels": true
+    },
+    "reference": "Provided KINEMATICS and pre-dynamics LOW_PASS_FILTER model/motion pairs. All 259 lowpass headers declare 30 Hz, order 2. DYNAMICS is not a primary reference.",
+    "warnings": [
+      "B3D rawForcePlateForces can already contain upstream zeroing; do not call this native sensor data",
+      "Zero B3D original-time fields are placeholders",
+      "Nimble omits the source XML patella bodies; retain and audit the XML masses/couplers explicitly",
+      "Unused filter fields on other passes can be uninitialized or nonfinite",
+      "The 178-record B3D cohort is a subset of 388 original raw candidates. Source-qualified records lacking a prebuilt reference cannot be removed from a formal denominator for that reason.",
+      "s005 static_1 has both feet projected within plate 2; total native wrench is not independent per-foot GT. Static marker calibration usefulness does not imply force-accuracy qualification."
+    ],
+    "qualification": "Per-interval raw assignment, contact coverage, preprocessing, source clock, events and allowed support regions still need certification.",
+    "official": "https://csr.bu.edu/groundlink/",
+    "publisher_force_layer": {
+      "downloaded_subjects": 7,
+      "source_files": 361,
+      "unique_filename_stems": 346,
+      "same_named_crop_full_variant_groups": 15,
+      "raw_files_with_exact_name_publisher": 333,
+      "raw_files_with_a_same_count_variant": 318,
+      "modalities": [
+        "filtered GRF",
+        "filtered COP"
+      ],
+      "free_moment_available": false,
+      "filter": "20 Hz Butterworth order 6, forward/backward per axis; released export invocation and offset unverified",
+      "walking_warning": "publisher source switches first/third force plate at half-record; not certified support timing",
+      "history": "publisher_force_v1 flat export had filename collisions and is quarantined; v2 preserves relative source paths and all 361 distinct files; no prediction or formal result affected"
+    },
+    "reference_construction_blocker": "Two optical-root-trajectory original-record controls and all-marker joint refits completed; independent source/contact/event/reference qualification remains pending. Original model, raw optics, mass, clock and score bandwidth retained. Old v12 remains stopped; no source-qualified denominator exclusion for reference/tool failure.",
+    "anthropometry": "Independent published subject masses and heights audited from original GroundLink Table 2; han_anthropometry.json, no force-derived normalizers.",
+    "head_markers": "Five primary optical markers plus three source-verified midpoint auxiliaries; fit the five optical markers on the retained torso and separately report error, without duplicate weighting.",
+    "reference_reconstruction_progress": {
+      "as_of": "2026-11-22T20:40:19.049993+08:00",
+      "source_candidate_originals": 388,
+      "provided_reference_originals": 178,
+      "missing_provided_reference_originals": 210,
+      "new_optical_root_pilots_complete": 2,
+      "new_workflow_cases": 232,
+      "new_workflow_workers": 0,
+      "workflow": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_optical_root_batch_v12/index.json",
+      "old_free_IK_history_preserved": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_missing_v7",
+      "new_policy": "reference_optical_root.json",
+      "formal_reference_qualification": false,
+      "workflow_completed": 86,
+      "workflow_reference_failures": 10,
+      "original_method_callback_failures": 1,
+      "legacy_workflow_identity_warning": "Legacy 232 export tasks predate 20 additional alias collapses; task count is not an original-record denominator",
+      "legacy_workflow_running": false,
+      "legacy_workflow_durable_completed_export_tasks": 86,
+      "legacy_reference_failures_retained": 10,
+      "legacy_interruption": "No prior workers remained when the data volume was found unmounted; original UUID remounted without changing data paths. Old receipts retained.",
+      "temporal_full_worklist": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_full_v29_manifest.json",
+      "temporal_full_originals": 2,
+      "temporal_full_variants": 6,
+      "temporal_full_workers": 2,
+      "workflow_running": false,
+      "legacy_registered_workers": 4,
+      "temporal_full_completed_variants": 6,
+      "temporal_full_running": false,
+      "temporal_full_selected_originals": 2,
+      "temporal_selected_stop": "relative actual optical-objective tolerance, not global optimum or anatomical accuracy"
+    },
+    "method_development_feedback": {
+      "as_of": "2026-11-22T22:09:11.045615+08:00",
+      "unique_originals_in_completed_controls": 5,
+      "completed_free_reference_candidate_runs": 78,
+      "conditions": "two independently declared foot-region variants; no method selection",
+      "corrected_scores": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_method_scores_v3",
+      "mesh_controls": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_method_mesh_v4",
+      "new_root_workflow": "Three registered originals automatically rerun the full 13-configuration grid after new reference construction; live feedback retained under workflow case directories",
+      "formal_groups_passed": 0,
+      "method_selected": false,
+      "external_prediction_count": 0,
+      "completed_optical_root_candidate_runs": 39,
+      "optical_root_unique_originals": 3,
+      "optical_root_continuous_metric_passes": 0,
+      "original_jump_replay_candidate_failures": 3,
+      "active_variable_replay_candidate_failures": 0,
+      "recovery_receipts": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/root_jump_method_recovery_v14",
+      "event_candidate_audit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/landing_source_audit_v15/landing_audit.json",
+      "force_compatibility_audit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/force_compatibility_v16",
+      "report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_root_validation_v68/index.html",
+      "temporal_reference_new_originals": 2,
+      "temporal_reference_region_control_configurations": 52,
+      "temporal_reference_scored_configurations": 52,
+      "temporal_reference_continuous_simultaneous_passes": 0,
+      "region_controls": "Original IK-attached planar mesh proxy and original unexpanded raw eight-marker hull; all 13 candidates in each, no score-based region selection",
+      "root_trajectory_additional_originals": 0,
+      "root_trajectory_matched_originals": 2,
+      "root_trajectory_X_configurations": 26,
+      "root_trajectory_X_scored": 26,
+      "root_trajectory_continuous_simultaneous_passes": 0,
+      "root_trajectory_reference_controls": "Fixed optical root, optical root trajectory only, optical root trajectory plus joint refit; all prior receipts retained"
+    },
+    "measurement_geometry_audit": {
+      "source_files": 415,
+      "read": 415,
+      "failures": 0,
+      "canonical_originals": 388,
+      "automatic_qualification": false,
+      "index": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_measurement_v1/index.json",
+      "identity_corrected_inventory": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/inventory_han_raw_v2.json",
+      "original_progress_ledger": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_original_progress_ledger_v38.json"
+    },
+    "measurement_warnings": {
+      "native_COP_representation": "Canonical COP matches ezc3d direct COP field at native source indices; this checks conversion, not independent sensor calibration",
+      "low_load_COP": "Some source samples around 5-6% BW are outside both independent declared geometric approximations; unresolved measurement/geometry/reference attribution, no mask or border adjustment",
+      "source_originals_never_dropped_for_reference_or_tool_failure": true
+    },
+    "reference_quality_warning": "Optical root trajectories reduced native closure RMS on the two controls, but optical held-marker improvement was only about 3 and 6 micrometres. Coherent marker/soft-tissue error remains unidentifiable. Neither optical CV nor solver stopping certifies anatomical acceleration; X grids still failed the continuous thresholds.",
+    "reference_quality_evidence": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_reference_branch_v17/index.html",
+    "temporal_reference_development": {
+      "as_of": "2026-11-22T22:09:11.045615+08:00",
+      "user_choice": "时序 IK，连续性仅按光学确定",
+      "rules": "reference_temporal_v2.json; raw optical/model discrepancy and increment statistics from complete original source before windows, unit regularization weight is an engineering convention; no force/X error used",
+      "numerical_solver": "reference_temporal_v2_direct.json; same physical objective and source constraints",
+      "tests_passed": 107,
+      "window_report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_temporal_v28/index.html",
+      "whole_record_selection": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_selected_ballethighleg_v35.json",
+      "reference_only_snapshot": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_reference_only_snapshot_v34.json",
+      "first_new_measured_baselines": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_native_baseline_v34",
+      "no_new_X_prediction": false,
+      "formal_reference_qualification": false,
+      "tests_known_warnings": 1,
+      "whole_record_selections": [
+        "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_selected_ballethighleg_v35.json",
+        "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_temporal_selected_jumpingjack_v39.json"
+      ],
+      "full_record_report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_temporal_full_v41/index.html",
+      "new_Han_X_originals": 2,
+      "external_X_predictions": 0,
+      "root_trajectory_assumption": "Implemented as a matched control; no force-based selection of tau or promotion to anatomical gold",
+      "root_trajectory_user_choice": "接受光学不确定性约束的根轨迹对照",
+      "root_trajectory_control_complete": true,
+      "root_trajectory_processing_config": "reference_root_trajectory.json",
+      "root_trajectory_optical_CV": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_root_optical_v56",
+      "root_trajectory_optical_report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_root_optical_v65/index.html",
+      "root_control_report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_root_validation_v68/index.html"
+    },
+    "contact_region_attribution": {
+      "as_of": "2026-11-22T20:40:19.049993+08:00",
+      "provided_mesh_planar_proxy": "Local flattening before dynamic rotation is not equivalent to projecting full 3D geometry after rotation; discrepancy quantified from source geometry only, no region expansion implemented",
+      "controls": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_contact_controls_v51",
+      "optical_tracking": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_optical_sole_v50",
+      "report": "/home/heinrich/MorionGen/develop_logs/notes/20261122_x_geometry_v54",
+      "qualification": false,
+      "no_GT_based_expansion": true
+    },
+    "root_control_numerics": {
+      "fixed_physical_objective": true,
+      "ballethighleg_nfev": 46,
+      "jumpingjack_initial_budget_exhausted_nfev": 200,
+      "jumpingjack_continuation_nfev": 105,
+      "stopping": "relative actual optical objective tolerance; projected gradient not at declared gradient tolerance; not a global optimum claim",
+      "legacy_failures_preserved": true
+    },
+    "learned_control": {
+      "authorization": "user approved",
+      "config": "config/evalkit_x_20261122/learned_prior_v1.json",
+      "implementation": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/learned_v88_implementation",
+      "cohort": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/learned_cohort_v69.json",
+      "pilot_originals": 7,
+      "expanded_originals": 33,
+      "absent_source_slots": [
+        "s007/idling",
+        "s007/walk"
+      ],
+      "training_reference_policy": "same fixed-optical-root temporal IK for all subjects",
+      "external_prediction": false,
+      "formal_groups_passed": 0,
+      "seven_subject_diagnostic": "complete:7 originals,105 learned/raw plus91 paired original13 outputs,0 simultaneous all-metric passes",
+      "full_Han_CV": false,
+      "nested_selection_complete": false,
+      "report": "/home/heinrich/MorionGen/develop_logs/notes/20261123_x_paired_learning_v88/index.html",
+      "event_definition": "user confirmed onset to upright;21 repetitions42 foot events, source reviewed before event scores",
+      "expanded_reference_batch": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/learned_expanded_reference_v85",
+      "optical_no_contact": "user accepted provenance-separated physical zeros;6 walk source-only geometry candidate sets awaiting review/GT bridge",
+      "tests_passed": 123,
+      "source_head_identity": "s002 idling_1 left anterior/posterior swap supported by independent static5-point RMS67.4mm→0.815mm and virtual midpoint identity; user alignment pending"
+    }
+  },
+  "opencap": {
+    "role": "confirmation_after_freeze",
+    "history": "All ten subjects overlap old Uhlrich2023 experiments; 38 prior selected records. Confirmation, not an unseen-subject blind test.",
+    "candidates": {
+      "subjects": 10,
+      "original_force_records": 170,
+      "dynamic_records_with_source_ik_and_load_xml": 160,
+      "static_records_without_paired_ik": 10
+    },
+    "native_source": "Provided lab ForceData and Mocap model/IK/setup files; source external-load XML declares world frame and applied bodies",
+    "conditions": {
+      "walkingTS": "trunk_sway",
+      "STSweakLegs": "increased_trunk_flexion",
+      "Asym": "reduced_left_loading"
+    },
+    "warnings": [
+      "Third force-channel fields were zero in all 20 STS files; their presence does not prove measured chair support",
+      "Use evidence-confirmed post-seat-off windows; preserve censored events and all other scorable metrics",
+      "Static reference construction failures cannot shrink the source-qualified denominator"
+    ],
+    "official_protocol": "https://doi.org/10.1371/journal.pcbi.1011462"
+  },
+  "grouvel": {
+    "role": "independent_external_candidate_after_freeze",
+    "history": "No matched source-specific DOI/archive URL was found in pre-existing repository experiment records during the initial audit.",
+    "archive_id": "e72b9ec2-d097-45ac-8126-d04035407f51",
+    "candidates": {
+      "subjects": 10,
+      "original_c3d_records": 337
+    },
+    "native": {
+      "markers_hz": 100,
+      "analog_hz": 1000,
+      "records_with_three_force_platforms": 327,
+      "records_with_no_force_platforms": 10
+    },
+    "anthropometry": "Pilot C3D SUBJECTS includes independent measured height, weight and lower-limb dimensions",
+    "reference": "No ready matched OpenSim pair established; independent full-marker/static/anthropometric reference remains to be built and audited",
+    "warnings": [
+      "Force channels do not prove complete foot coverage; use primary Table 3 and original optical/contact evidence",
+      "The squat calibration pilot predominantly loads one plate; check possible two-feet-one-plate support before claiming per-foot GT",
+      "Keep all actions and certify intervals; do not remove action classes by name"
+    ],
+    "official": "https://yareta.unige.ch/archives/e72b9ec2-d097-45ac-8126-d04035407f51",
+    "paper": "https://doi.org/10.1038/s41597-023-02077-3"
+  },
+  "laas": {
+    "role": "independent_external_candidate_after_freeze",
+    "history": "Use original 65 MoCap records, not just the 28 derived CVPR clips. No matched prior source-specific repository receipt found in the initial audit.",
+    "candidates": {
+      "subjects": 5,
+      "original_c3d_records": 65
+    },
+    "native": {
+      "markers_hz": 400,
+      "force_hz": 2000,
+      "floor_sensors": 2,
+      "grasp_sensors": 2,
+      "sensor_local_six_axis_channels": true
+    },
+    "conventions": "laas_sensor_conventions.json; hand force axes follow the author conversion, not generic C3D force-platform corner axes",
+    "warnings": [
+      "Hand sensor-local moments are retained, but world sensor origin positions are not certified; canonical hand moments/reference points remain missing, not zero",
+      "Do not use generic hand COP or interpret derived finger-point moments as independently verified fixed-reference GT",
+      "Individual measured subject mass metadata was not found in raw C3D; the associated thesis reports aggregate anthropometry only",
+      "Independent reference, sensor geometry, hand/foot assignment and full contact coverage need auditing"
+    ],
+    "official": "https://gepettoweb.laas.fr/parkour/",
+    "author_conversion": "https://github.com/zongmianli/Parkour-dataset/blob/public/lib/data_extractor.py",
+    "thesis": "https://laas.hal.science/tel-02014771/document"
+  },
+  "acceptance": "No dataset/group is formally accepted. Eligibility, processing and numerical plus user visual review must be completed before any such claim.",
+  "snapshot_history": [
+    {
+      "time": "2026-11-22T16:03:28.355490+08:00",
+      "previous": "config/evalkit_x_20261122/registrations/source_capabilities_before_method_v3_20261122.json",
+      "sha256": "92a1ad74416d48ccc7740ee46ea7f059f49164333ae5ab2cd35c29bfbda9cf77",
+      "reason": "User-approved idling calibration, complete source geometry read and real Han development feedback; no external prediction or formal qualification"
+    },
+    {
+      "time": "2026-11-22T17:22:14.097547+08:00",
+      "previous": "config/evalkit_x_20261122/registrations/source_capabilities_before_optical_root_batch_20261122.json",
+      "sha256": "6f29b991ca3e0be47ee1ab8148c33eda686f407beca9f0258a9c4fa43533cd22",
+      "reason": "Explicit root/sole/landing user choices, full-record optical-root pilot evidence and new guarded workflow; old histories retained"
+    },
+    {
+      "time": "2026-11-22T20:40:19.049993+08:00",
+      "previous": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/registrations/source_capabilities_before_full_temporal_status_v55.json",
+      "sha256": "42ef507bd7dc32a1bc8bf06fb591ab614f763e6008f0bcc7b0d1c53802f82430",
+      "reason": "Completed full temporal references, exact numerical replays and both original geometry controls; retain failure and feedback histories, no external prediction or formal qualification"
+    },
+    {
+      "time": "2026-11-22T22:09:11.045615+08:00",
+      "previous": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/registrations/source_capabilities_before_root_control_v68.json",
+      "sha256": "69b368f1090c7442f246191137620e51ab3443dc80f63115d3574c62e2f1ae42",
+      "reason": "Accepted optical uncertainty root control completed with measured-load and unchanged X comparisons; no external prediction, formal acceptance or method selection"
+    },
+    {
+      "time": "2026-11-22T23:30:05.528367+08:00",
+      "previous": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/registrations/source_capabilities_before_learning_v76.json",
+      "sha256": "6fe29c7fcc5f2b889abc6add5889f3d91c3b959e0a72565ea692f25fdd590796",
+      "reason": "User approved learned Han prior control; original13 and full denominator retained, no external prediction"
+    },
+    {
+      "time": "2026-11-23T00:40:16.427562+08:00",
+      "previous": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/registrations/source_capabilities_before_paired_learning_v88.json",
+      "sha256": "9c79d3a2baf053fc74a27676768b3554e43587440a74958f22fa00a3942a4db8",
+      "reason": "Completed7-subject learned and original13 paired diagnostic with source-reviewed events; old feedback retained; no qualification or external prediction"
+    }
+  ]
+}

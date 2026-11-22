@@ -1,0 +1,83 @@
+{
+  "time": "2026-11-22T05:02:15.362705+08:00",
+  "role": "pipeline/source audit only; not a scientific acceptance cohort",
+  "inventory_sha256": "c0c0b7f2f3d3a09009191235e2308a4cc9578e35f89d7755017f81a0d8821aff",
+  "selection": "minimum SHA256(segment_id) within each predeclared action; no force, residual or prediction score used",
+  "cases": [
+    {
+      "segment_id": "s005:20220610_static_1_segment_0",
+      "original_id": "s005:20220610_static_1",
+      "source_original_id": "s005:20220610_static_1",
+      "dataset": "han",
+      "subject": "s005",
+      "action": "static",
+      "condition": "source_condition_pending_audit",
+      "file": "train/With_Arm/Han2023_Formatted_With_Arm/s005_split2/s005_split2.b3d",
+      "trial": 7,
+      "frames": 750,
+      "supplied_dt": 0.003994666666666666,
+      "eligibility": "pending_source_audit",
+      "reason": "clock, per-body assignment and contact coverage not certified"
+    },
+    {
+      "segment_id": "s002:20220520_walk_3_segment_0",
+      "original_id": "s002:20220520_walk_3",
+      "source_original_id": "s002:20220520_walk_3",
+      "dataset": "han",
+      "subject": "s002",
+      "action": "walk",
+      "condition": "source_condition_pending_audit",
+      "file": "train/With_Arm/Han2023_Formatted_With_Arm/s002_split3/s002_split3.b3d",
+      "trial": 2,
+      "frames": 765,
+      "supplied_dt": 0.003994771241830066,
+      "eligibility": "pending_source_audit",
+      "reason": "clock, per-body assignment and contact coverage not certified"
+    },
+    {
+      "segment_id": "s002:20220520_squat_4_segment_1",
+      "original_id": "s002:20220520_squat_4",
+      "source_original_id": "s002:20220520_squat_4",
+      "dataset": "han",
+      "subject": "s002",
+      "action": "squat",
+      "condition": "source_condition_pending_audit",
+      "file": "train/With_Arm/Han2023_Formatted_With_Arm/s002_split2/s002_split2.b3d",
+      "trial": 12,
+      "frames": 399,
+      "supplied_dt": 0.003998332638599417,
+      "eligibility": "pending_source_audit",
+      "reason": "clock, per-body assignment and contact coverage not certified"
+    },
+    {
+      "segment_id": "s003:20220523_balletsmalljump_4_segment_0",
+      "original_id": "s003:20220523_balletsmalljump_4",
+      "source_original_id": "s003:20220523_balletsmalljump_4",
+      "dataset": "han",
+      "subject": "s003",
+      "action": "balletsmalljump",
+      "condition": "source_condition_pending_audit",
+      "file": "test/With_Arm/Han2023_Formatted_With_Arm/s003_split1/s003_split1.b3d",
+      "trial": 0,
+      "frames": 2000,
+      "supplied_dt": 0.0039983673469387755,
+      "eligibility": "pending_source_audit",
+      "reason": "clock, per-body assignment and contact coverage not certified"
+    },
+    {
+      "segment_id": "s002:20220520_treearms_3_segment_2",
+      "original_id": "s002:20220520_treearms_3",
+      "source_original_id": "s002:20220520_treearms_3",
+      "dataset": "han",
+      "subject": "s002",
+      "action": "treearms",
+      "condition": "source_condition_pending_audit",
+      "file": "train/With_Arm/Han2023_Formatted_With_Arm/s002_split2/s002_split2.b3d",
+      "trial": 23,
+      "frames": 1341,
+      "supplied_dt": 0.003999251076577419,
+      "eligibility": "pending_source_audit",
+      "reason": "clock, per-body assignment and contact coverage not certified"
+    }
+  ]
+}

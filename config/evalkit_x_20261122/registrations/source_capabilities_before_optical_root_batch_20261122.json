@@ -1,0 +1,169 @@
+{
+  "schema": "x-source-capability-and-history-v1",
+  "audit_date": "2026-11-22",
+  "meaning": "Channel and source audit, not a prediction accuracy result or a frozen eligibility list.",
+  "han": {
+    "role": "development",
+    "history": "All seven subjects have prior development exposure.",
+    "identity": "GroundLink / Han2023 original C3D, separately linked to AddBiomechanics v4 exports by original names and optical measurements.",
+    "candidates": {
+      "subjects": 7,
+      "b3d_files": 33,
+      "nonempty_b3d_files": 28,
+      "segments": 259,
+      "source_original_names": 185,
+      "b3d_original_records": 178,
+      "native_c3d_files": 415,
+      "conservative_original_records": 408,
+      "missing_provided_reference_original_records": 230
+    },
+    "aliases": "Seven _full variants have exactly matching optical values on overlapping acquisition-frame counters; original files and cropped/full histories retained.",
+    "native": {
+      "markers_hz": 250,
+      "force_hz": 2000,
+      "sensors": 5,
+      "six_axis_channels": true
+    },
+    "reference": "Provided KINEMATICS and pre-dynamics LOW_PASS_FILTER model/motion pairs. All 259 lowpass headers declare 30 Hz, order 2. DYNAMICS is not a primary reference.",
+    "warnings": [
+      "B3D rawForcePlateForces can already contain upstream zeroing; do not call this native sensor data",
+      "Zero B3D original-time fields are placeholders",
+      "Nimble omits the source XML patella bodies; retain and audit the XML masses/couplers explicitly",
+      "Unused filter fields on other passes can be uninitialized or nonfinite",
+      "The 178-record B3D cohort is a subset of 408 original raw candidates. Source-qualified records lacking a prebuilt reference cannot be removed from a formal denominator for that reason.",
+      "s005 static_1 has both feet projected within plate 2; total native wrench is not independent per-foot GT. Static marker calibration usefulness does not imply force-accuracy qualification."
+    ],
+    "qualification": "Per-interval raw assignment, contact coverage, preprocessing, source clock, events and allowed support regions still need certification.",
+    "official": "https://csr.bu.edu/groundlink/",
+    "publisher_force_layer": {
+      "downloaded_subjects": 7,
+      "source_files": 361,
+      "unique_filename_stems": 346,
+      "same_named_crop_full_variant_groups": 15,
+      "raw_files_with_exact_name_publisher": 333,
+      "raw_files_with_a_same_count_variant": 318,
+      "modalities": [
+        "filtered GRF",
+        "filtered COP"
+      ],
+      "free_moment_available": false,
+      "filter": "20 Hz Butterworth order 6, forward/backward per axis; released export invocation and offset unverified",
+      "walking_warning": "publisher source switches first/third force plate at half-record; not certified support timing",
+      "history": "publisher_force_v1 flat export had filename collisions and is quarantined; v2 preserves relative source paths and all 361 distinct files; no prediction or formal result affected"
+    },
+    "reference_construction_blocker": "Quiet idling fallback explicitly approved by user for s004/s006; all seven subjects now have full-marker static calibration bindings, with the two idling approximations separately disclosed. Full cohort reference/contact/event qualification remains pending.",
+    "anthropometry": "Independent published subject masses and heights audited from original GroundLink Table 2; han_anthropometry.json, no force-derived normalizers.",
+    "head_markers": "Five primary optical markers plus three source-verified midpoint auxiliaries; fit the five optical markers on the retained torso and separately report error, without duplicate weighting.",
+    "reference_reconstruction_progress": {
+      "completed_independent_reference_pilots": 8,
+      "missing_provided_reference_originals": 230,
+      "reused_missing_originals": 2,
+      "missing_reference_batch_queued": 228,
+      "workers": 4,
+      "manifest": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_missing_v7_manifest.json"
+    },
+    "method_development_feedback": {
+      "time": "2026-11-22T16:03:28.355460+08:00",
+      "source_originals": [
+        "s002:20220520_treearms_3",
+        "s002:20220520_squat_4",
+        "s003:20220523_balletsmalljump_4"
+      ],
+      "configurations_per_original": 13,
+      "actual_X_candidate_solves": 39,
+      "windows": "diagnostic source-only timing intervals, not formal cohort acceptance",
+      "scores": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_method_scores_v3",
+      "mask_bugfix": "reference-only 5% BW loading mask; old scores/predictions retained; no bandwidth/threshold change",
+      "method_selected": false,
+      "external_prediction_count": 0
+    },
+    "measurement_geometry_audit": {
+      "source_files": 415,
+      "read": 415,
+      "failures": 0,
+      "canonical_originals": 408,
+      "automatic_qualification": false,
+      "index": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/han_measurement_v1/index.json"
+    }
+  },
+  "opencap": {
+    "role": "confirmation_after_freeze",
+    "history": "All ten subjects overlap old Uhlrich2023 experiments; 38 prior selected records. Confirmation, not an unseen-subject blind test.",
+    "candidates": {
+      "subjects": 10,
+      "original_force_records": 170,
+      "dynamic_records_with_source_ik_and_load_xml": 160,
+      "static_records_without_paired_ik": 10
+    },
+    "native_source": "Provided lab ForceData and Mocap model/IK/setup files; source external-load XML declares world frame and applied bodies",
+    "conditions": {
+      "walkingTS": "trunk_sway",
+      "STSweakLegs": "increased_trunk_flexion",
+      "Asym": "reduced_left_loading"
+    },
+    "warnings": [
+      "Third force-channel fields were zero in all 20 STS files; their presence does not prove measured chair support",
+      "Use evidence-confirmed post-seat-off windows; preserve censored events and all other scorable metrics",
+      "Static reference construction failures cannot shrink the source-qualified denominator"
+    ],
+    "official_protocol": "https://doi.org/10.1371/journal.pcbi.1011462"
+  },
+  "grouvel": {
+    "role": "independent_external_candidate_after_freeze",
+    "history": "No matched source-specific DOI/archive URL was found in pre-existing repository experiment records during the initial audit.",
+    "archive_id": "e72b9ec2-d097-45ac-8126-d04035407f51",
+    "candidates": {
+      "subjects": 10,
+      "original_c3d_records": 337
+    },
+    "native": {
+      "markers_hz": 100,
+      "analog_hz": 1000,
+      "records_with_three_force_platforms": 327,
+      "records_with_no_force_platforms": 10
+    },
+    "anthropometry": "Pilot C3D SUBJECTS includes independent measured height, weight and lower-limb dimensions",
+    "reference": "No ready matched OpenSim pair established; independent full-marker/static/anthropometric reference remains to be built and audited",
+    "warnings": [
+      "Force channels do not prove complete foot coverage; use primary Table 3 and original optical/contact evidence",
+      "The squat calibration pilot predominantly loads one plate; check possible two-feet-one-plate support before claiming per-foot GT",
+      "Keep all actions and certify intervals; do not remove action classes by name"
+    ],
+    "official": "https://yareta.unige.ch/archives/e72b9ec2-d097-45ac-8126-d04035407f51",
+    "paper": "https://doi.org/10.1038/s41597-023-02077-3"
+  },
+  "laas": {
+    "role": "independent_external_candidate_after_freeze",
+    "history": "Use original 65 MoCap records, not just the 28 derived CVPR clips. No matched prior source-specific repository receipt found in the initial audit.",
+    "candidates": {
+      "subjects": 5,
+      "original_c3d_records": 65
+    },
+    "native": {
+      "markers_hz": 400,
+      "force_hz": 2000,
+      "floor_sensors": 2,
+      "grasp_sensors": 2,
+      "sensor_local_six_axis_channels": true
+    },
+    "conventions": "laas_sensor_conventions.json; hand force axes follow the author conversion, not generic C3D force-platform corner axes",
+    "warnings": [
+      "Hand sensor-local moments are retained, but world sensor origin positions are not certified; canonical hand moments/reference points remain missing, not zero",
+      "Do not use generic hand COP or interpret derived finger-point moments as independently verified fixed-reference GT",
+      "Individual measured subject mass metadata was not found in raw C3D; the associated thesis reports aggregate anthropometry only",
+      "Independent reference, sensor geometry, hand/foot assignment and full contact coverage need auditing"
+    ],
+    "official": "https://gepettoweb.laas.fr/parkour/",
+    "author_conversion": "https://github.com/zongmianli/Parkour-dataset/blob/public/lib/data_extractor.py",
+    "thesis": "https://laas.hal.science/tel-02014771/document"
+  },
+  "acceptance": "No dataset/group is formally accepted. Eligibility, processing and numerical plus user visual review must be completed before any such claim.",
+  "snapshot_history": [
+    {
+      "time": "2026-11-22T16:03:28.355490+08:00",
+      "previous": "config/evalkit_x_20261122/registrations/source_capabilities_before_method_v3_20261122.json",
+      "sha256": "92a1ad74416d48ccc7740ee46ea7f059f49164333ae5ab2cd35c29bfbda9cf77",
+      "reason": "User-approved idling calibration, complete source geometry read and real Han development feedback; no external prediction or formal qualification"
+    }
+  ]
+}

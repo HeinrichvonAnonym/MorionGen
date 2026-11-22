@@ -1,0 +1,18 @@
+{
+  "version": "source-optical-confirmed-no-contact-v1",
+  "user_choice": "接受光学确认的无接触零值，单列来源",
+  "role": "Conservative source-only candidates for manual no-contact review, not automatic force GT or contact estimation by X",
+  "observations": "All eight original foot markers; static calibration and corresponding supplied scaled calcn/toes display meshes. No whole-body R fit, measured load, COP, residual or prediction score enters this construction.",
+  "geometry": "Use full 3D convex hull of supplied mesh vertices in the static calcaneus frame. Anchor its static minimum to the independently declared ground plane with one geometry-only local translation; preserve model, marker fits and inertial parameters. Track with raw eight-marker proper rigid alignment; take minimum world height before any projection.",
+  "geometry_floor_margin_m": 0.02,
+  "marker_residual_multiplier": 3.0,
+  "clearance_margin": "0.02 m + 3 * max(static rigid-cluster RMS, per-frame rigid-cluster RMS). The 2 cm component is a conservative engineering generic-mesh allowance, not a verified individual sole error bound or physiological standard.",
+  "minimum_candidate_duration_s": 0.03,
+  "cluster_second_singular_relative_minimum": 0.001,
+  "required_marker_count": 8,
+  "label_policy": "Only source-motion-reviewed candidates can become known_no_contact. Unknown remains unknown; no closing or extension into uncertain transition frames. Review foot mesh, raw optical points and source ground geometry. Keep original raw sensor channels and source contradictions.",
+  "GT_policy": "Retain independently associated measured plate wrenches whenever available. Use a physically known zero only for an approved no-contact foot lacking an independent plate association; store a per-sample provenance code distinct from measured or missing. All active plate channels must still be accounted for. Never split two contacting feet sharing a plate.",
+  "native_clock": "No-contact zeros may cover only interiors between consecutive accepted optical samples; source physical timestamps and sampling rates retained. No load-based delay search.",
+  "formal_contact_qualification": false,
+  "prediction_error_based_threshold_selection": false
+}

@@ -1,0 +1,13 @@
+{
+  "version": "static-optical-and-full-mesh-no-contact-v2",
+  "parent": "optical_no_contact_v1.json",
+  "amendment_basis": "V1 generic display-mesh clearance has source crossmodal contact disagreements and is quarantined before any X training or accuracy scoring. A display mesh alone is not a plantar support bound. Add the independently observed static optical support envelope, without changing source forces, clocks, R, margin or prediction parameters.",
+  "construction": "Convex hull of the full 3D floor-anchored generic mesh AND ground projections of all eight static optical foot markers expressed in the same material frame. This is a conservative contact-capable geometric envelope; it is not a measured sole outline. Transform full 3D vertices with raw foot optics before taking minimum height. No COP/force-based expansion or size search.",
+  "geometry_floor_margin_m": 0.02,
+  "marker_residual_multiplier": 3.0,
+  "minimum_candidate_duration_s": 0.03,
+  "cluster_second_singular_relative_minimum": 0.001,
+  "label_policy": "V2 candidates must be a subset of V1 under the unchanged margin and raw optical pose. Review source geometry before native-force consistency audit. Keep source contradictions and unknown gaps; no time shift, zero-offset subtraction or X-error tuning.",
+  "individual_sole_error_bound_verified": false,
+  "formal_qualification": false
+}

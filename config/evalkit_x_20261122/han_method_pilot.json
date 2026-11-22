@@ -1,0 +1,28 @@
+{
+  "version": "han-method-pilot-v1",
+  "role": "Han development timing and attribution diagnostic; no parameter selection or formal acceptance",
+  "source_original_id": "s002:20220520_treearms_3",
+  "window_selection": "chronologically first source-only distinct-foot projection interval lasting at least one second, chosen before X scores",
+  "timing_window_min_s": 1.0,
+  "plate_assignment_1based": {"left": 1, "right": 2},
+  "contact_threshold_N": 20.0,
+  "contact_evidence": "publisher left/right plate annotation plus all eight optical foot markers projected within distinct boards; operational binary contact supplied from measured normal force, not estimated",
+  "support_region": "unexpanded world-ground projections of all eight optical foot markers; declared approximation, no GT COP fitting",
+  "friction": 0.8,
+  "friction_evidence": "preserved existing estimator engineering convention; not a measured shoe-floor coefficient",
+  "bandwidth_rule": {
+    "id": "han-source-20Hz-order6-common-v1",
+    "cutoff_hz": 20.0,
+    "order": 6,
+    "analysis_rate_hz": 2000.0,
+    "evidence": "GroundLink publisher process_force.py and data_processing_utility.py use 20 Hz order-6 forward/backward Butterworth on force and COP; this common operator instead acts on force and origin moment before deriving COP/free moment. SOS, odd edge extension, no cutoff search. Native waveforms remain separately preserved.",
+    "registered_before_scores": true,
+    "resampling_window": ["kaiser", 5.0],
+    "resampling_padtype": "line",
+    "cop_min_normal_force_bw": 0.05
+  },
+  "event_policy": "No complete functional event certified for this timing interval. Report continuous metrics and missing-event status, never a formal record pass.",
+  "grid": "complete existing registry: legacy and four physical-prior families at 0.01, 0.1, 1",
+  "method_selection_performed": false,
+  "external_predictions_permitted": false
+}

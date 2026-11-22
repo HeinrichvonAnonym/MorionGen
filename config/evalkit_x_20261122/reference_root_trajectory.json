@@ -1,0 +1,22 @@
+{
+  "version": "optical-uncertainty-root-trajectory-v1",
+  "user_choice": "接受光学不确定性约束的根轨迹对照",
+  "registration_status": "Before new root-trajectory optical CV, measured-closure or X results; prior fixed-root Han feedback disclosed",
+  "inputs": "Complete original primary pelvis-marker trajectories, independent static calibration, unchanged paired mechanical/inertial model; no forces, X errors or frozen K fitting",
+  "root_construction": "Apply one scalar natural cubic smoothing-spline operator to every pelvis marker world component, then equal-weight proper rigid registration to the static marker template at every source frame. Do not smooth Euler angles. Refit remaining joints separately with the existing full-marker temporal IK.",
+  "spline_objective": "sum_i quadrature_i * ||smoothed_marker_i - observed_marker_i||^2 + tau_s^4 * integral ||d2(smoothed_marker)/dt2||^2 dt; common tau for all markers/components preserves rigid world-frame equivariance",
+  "static_correlation_rule": "Rigid-motion-removed static pelvis residuals; pooled centered vector autocorrelation. First lag with correlation <= exp(-1), search at most floor(N_static/4). If not observed, stop for unresolved optical uncertainty rather than inventing a time scale.",
+  "tau_correlation_multipliers": [0.0, 0.0625, 0.125, 0.25, 0.5, 1.0, 2.0],
+  "grid_basis": "Engineering grid spanning interpolation through two measured static correlation times; not a physiological cutoff or optimized using loads",
+  "uncertainty_budget": "For every training-marker fold, RMS coordinate change of the fitted rigid-marker positions relative to the instantaneous training rigid fit must not exceed the pooled static-plus-dynamic rigid-cluster residual RMS per coordinate. No iid division by sqrt(marker count). Unit multiplier is an engineering discrepancy convention, not a confidence bound.",
+  "uncertainty_budget_multiplier": 1.0,
+  "cross_validation": "Leave one entire dynamic pelvis marker out, fit using only other markers across the complete original sequence, and predict the held-out marker at every source timestamp using its independent static template location. Dynamic held-out observations enter scoring only. All markers return for the final fit.",
+  "cv_time_aggregation": "Contiguous blocks of ceil(static correlation time / dynamic dt) samples; report block errors descriptively, not as independent trials or confidence intervals. No temporal holdout gap that could mistake genuine rapid motion for noise.",
+  "selection": "Require the uncertainty budget in every marker-training fold; minimize complete-original held-marker duration-weighted squared error among eligible taus. Exact ties choose smaller tau. Tau zero is an explicit interpolation/instantaneous rigid-fit control. A selected endpoint is reported, never automatically expanded using force feedback.",
+  "missingness": "Initial two-record control requires all pelvis markers observed, positive static variation, at least four markers and noncollinear training geometry at every frame. Missing evidence is an explicit construction failure, not zeros or an implicit interpolation across missing samples.",
+  "cluster_second_singular_relative_minimum": 1e-6,
+  "remaining_joint_refit": "Keep all valid primary markers, old temporal optical uncertainty rule, original mechanics/couplers/bounds, and preserve root-only attribution before remaining-joint refitting",
+  "reference_processing": "Existing 30 Hz/order-2 coordinate processing remains unchanged; common 20 Hz force scoring remains unchanged. No mass, inertia, clock or force-based reference fit.",
+  "limitations": "Spatial marker holdout cannot identify coherent soft-tissue/camera motion shared by all markers. Static-template uncertainty, natural spline boundary behavior and anatomy/model mismatch remain. Optical CV success does not qualify anatomical gold or X accuracy.",
+  "history": "Added after two fixed-root temporal original-record controls and Han X feedback; selected optical rules and tau must be recorded before any new load diagnostics. All previous references and receipts remain available."
+}

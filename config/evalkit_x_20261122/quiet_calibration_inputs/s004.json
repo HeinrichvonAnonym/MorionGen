@@ -1,0 +1,18 @@
+{
+  "subject": "s004",
+  "source": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/groundlink_v1/raw/s004/s004_20220524/s004_20220524_idling_2.c3d",
+  "source_sha256": "a48ec36869795d4744dc532451a9123e7868f883c49aff49be9bf609ad0632dc",
+  "optical_markers": 96,
+  "start_frame_index": 6100,
+  "end_frame_index": 6349,
+  "time_start_s": 28.408,
+  "time_end_s": 29.404,
+  "p95_marker_spread_m": 0.0019001967246755134,
+  "max_marker_spread_m": 0.00678290493485999,
+  "status": "user_approved_optical_quiet_static",
+  "approval_time": "2026-11-22T15:10:24.455606+08:00",
+  "user_choice": "接受光学确认的 idling 静止段，并明确标定近似",
+  "no_force_or_prediction_based_selection": true,
+  "frame_index_convention": "zero-based source-file sample indices, inclusive",
+  "selection_protocol": "minimum 95th percentile of per-marker spatial RMS over 1 s idling windows, every 25 samples; no force or reference residual used"
+}

@@ -1,0 +1,36 @@
+{
+  "source": "https://arxiv.org/html/2310.03930v1#S3.T2",
+  "source_title": "GroundLink Table 2, v1 (2023)",
+  "verified_time": "2026-11-22T11:49:10.301228+08:00",
+  "role": "independently published mass and height; do not estimate from evaluation forces",
+  "subjects": {
+    "s001": {
+      "mass_kg": 69.86,
+      "height_m": 1.68
+    },
+    "s002": {
+      "mass_kg": 66.68,
+      "height_m": 1.7
+    },
+    "s003": {
+      "mass_kg": 53.07,
+      "height_m": 1.59
+    },
+    "s004": {
+      "mass_kg": 71.67,
+      "height_m": 1.82
+    },
+    "s005": {
+      "mass_kg": 90.7,
+      "height_m": 1.95
+    },
+    "s006": {
+      "mass_kg": 48.99,
+      "height_m": 1.53
+    },
+    "s007": {
+      "mass_kg": 63.96,
+      "height_m": 1.75
+    }
+  }
+}

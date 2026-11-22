@@ -1,0 +1,22 @@
+{
+  "version": "squat-onset-to-upright-v1",
+  "user_choice": "采用下蹲开始→重新站直，前后长时间静站另列",
+  "role": "Source-only proposed complete-repetition boundaries; source curves and endpoint poses must be reviewed before first event error is scored",
+  "reference": "Unchanged full-original fixed R; whole-body COM and mean left/right knee flexion coordinate; no measured or predicted load is read",
+  "min_COM_prominence_per_height": 0.05,
+  "min_repetition_separation_s": 0.5,
+  "boundary_signal": "An event-only Gaussian smooth of mean knee flexion, sigma=median time between COM minima / 50; for a single repetition use twice its COM prominence width / 50; sigma at least two source samples. This does not modify R, its derivatives, loads or scoring bandwidth.",
+  "cadence_to_sigma_divisor": 50.0,
+  "minimum_sigma_samples": 2.0,
+  "velocity_threshold": "max(5 deg/s, 4 * robust MAD sigma of knee velocity in the lowest flexion quartile), computed on the full original without loads",
+  "minimum_velocity_deg_s": 5.0,
+  "noise_sigma_multiplier": 4.0,
+  "join_velocity_run_gap_sigma": 2.0,
+  "boundaries": "Within consecutive COM-minimum midpoints, dominant positive knee-velocity run before maximal flexion to dominant negative run after maximal flexion. Endpoints are where velocity crosses the registered source-only threshold; record 2*sigma temporal uncertainty, and require a return to upright plus COM consistency.",
+  "minimum_main_run_angle_fraction": 0.5,
+  "maximum_mean_upright_flexion_deg": 15.0,
+  "minimum_endpoint_COM_recovery_fraction": 0.9,
+  "censoring": "Retain source/window-truncated or motion-ambiguous repetitions explicitly; never extend standing to improve impulse error",
+  "conventions": "Cadence factor, noise multiplier, angular/height cutoffs and uncertainty width are engineering annotation conventions, not physiological standards. They are registered before the first peak/impulse feedback for this cohort.",
+  "manual_review": "Review source-only full trajectories plus start/bottom/end skeleton and optical poses. Any correction must cite source motion evidence and be frozen before event scoring; no event-error-based boundary search. User visual acceptance remains separate."
+}

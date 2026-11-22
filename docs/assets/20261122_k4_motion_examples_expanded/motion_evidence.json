@@ -1,0 +1,205 @@
+{
+  "schema": "k4-motion-animation-v2",
+  "cases": [
+    {
+      "key": "pass_000_ardy",
+      "dataset": "development",
+      "window": "000",
+      "method": "ardy",
+      "status": "通过",
+      "scene": "开发集工业动作",
+      "summary": "典型开发路线，冻结 D-only 最大归一化 P95 为 0.464。",
+      "candidate": "pelvis_continuity",
+      "route_id": "dev:000:ardy",
+      "highlight_edge": null,
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/degradation_20261117/source_v4/references/000.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/degradation_20261117/source_v4/inputs/000/ardy/candidate",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/development/000_ardy/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "pass_T010_motionlcm",
+      "dataset": "tv",
+      "window": "T010",
+      "method": "motionlcm",
+      "status": "通过",
+      "scene": "电视包装",
+      "summary": "包装动作，MotionLCM 输入，全部冻结门槛通过。",
+      "candidate": "pelvis_continuity",
+      "route_id": "tv:T010:motionlcm",
+      "highlight_edge": null,
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T010/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T010/motionlcm",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T010_motionlcm/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "pass_T053_chois",
+      "dataset": "tv",
+      "window": "T053",
+      "method": "chois",
+      "status": "通过",
+      "scene": "主板连接",
+      "summary": "主板连接动作，CHOIS 输入，全部冻结门槛通过。",
+      "candidate": "pelvis_continuity",
+      "route_id": "tv:T053:chois",
+      "highlight_edge": null,
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T053/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T053/chois",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T053_chois/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "pass_T319_primal",
+      "dataset": "tv",
+      "window": "T319",
+      "method": "primal",
+      "status": "通过",
+      "scene": "钻孔",
+      "summary": "钻孔动作，PRIMAL 输入，全部冻结门槛通过。",
+      "candidate": "pelvis_continuity",
+      "route_id": "tv:T319:primal",
+      "highlight_edge": null,
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T319/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T319/primal",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T319_primal/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "fail_077_ardy",
+      "dataset": "development",
+      "window": "077",
+      "method": "ardy",
+      "status": "不通过",
+      "scene": "开发集边界动作",
+      "summary": "姿态接近，但骨盆线方向变化率刚刚越过门槛。",
+      "failure_metric": "pelvis_line/direction_rate_vector_error_deg_s",
+      "failure_label": "骨盆线方向变化率",
+      "highlight": [
+        "left_hip",
+        "right_hip"
+      ],
+      "candidate": "rig_reverse_rate_leg_path__coordinated",
+      "route_id": "dev:077:ardy",
+      "failure": {
+        "metric": "pelvis_line/direction_rate_vector_error_deg_s",
+        "label": "骨盆线方向变化率",
+        "value": 10.065547006196748,
+        "threshold": 10.0,
+        "unit": "°/s"
+      },
+      "highlight_edge": [
+        7,
+        0
+      ],
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/degradation_20261117/source_v4/references/077.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/degradation_20261117/source_v4/inputs/077/ardy/candidate",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/development/077_ardy/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "fail_T002_ardy",
+      "dataset": "tv",
+      "window": "T002",
+      "method": "ardy",
+      "status": "不通过",
+      "scene": "电视包装",
+      "summary": "左腿方向与连续性同时失真。",
+      "failure_metric": "left_thigh/direction_rate_vector_error_deg_s",
+      "failure_label": "左大腿方向变化率",
+      "highlight": [
+        "left_hip",
+        "left_knee"
+      ],
+      "candidate": "rig_reverse_rate_leg_path__coordinated",
+      "route_id": "tv:T002:ardy",
+      "failure": {
+        "metric": "left_thigh/direction_rate_vector_error_deg_s",
+        "label": "左大腿方向变化率",
+        "value": 33.65732221811721,
+        "threshold": 10.0,
+        "unit": "°/s"
+      },
+      "highlight_edge": [
+        7,
+        8
+      ],
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T002/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T002/ardy",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T002_ardy/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "fail_T008_ardy",
+      "dataset": "tv",
+      "window": "T008",
+      "method": "ardy",
+      "status": "不通过",
+      "scene": "电视包装",
+      "summary": "肩带与右上臂的连续性越过门槛。",
+      "failure_metric": "right_upper_arm/direction_rate_vector_error_deg_s",
+      "failure_label": "右上臂方向变化率",
+      "highlight": [
+        "right_shoulder",
+        "right_elbow"
+      ],
+      "candidate": "rig_arm_domain_centres__coordinated",
+      "route_id": "tv:T008:ardy",
+      "failure": {
+        "metric": "right_upper_arm/direction_rate_vector_error_deg_s",
+        "label": "右上臂方向变化率",
+        "value": 11.930788835437129,
+        "threshold": 10.0,
+        "unit": "°/s"
+      },
+      "highlight_edge": [
+        4,
+        5
+      ],
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T008/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T008/ardy",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T008_ardy/d_only/fit/fit.npz"
+      }
+    },
+    {
+      "key": "fail_T075_ardy",
+      "dataset": "tv",
+      "window": "T075",
+      "method": "ardy",
+      "status": "不通过",
+      "scene": "主板连接",
+      "summary": "右前臂出现明显的方向变化率和肘角失真。",
+      "failure_metric": "right_forearm/direction_rate_vector_error_deg_s",
+      "failure_label": "右前臂方向变化率",
+      "highlight": [
+        "right_elbow",
+        "right_wrist"
+      ],
+      "candidate": "pelvis_continuity__coordinated",
+      "route_id": "tv:T075:ardy",
+      "failure": {
+        "metric": "right_forearm/direction_rate_vector_error_deg_s",
+        "label": "右前臂方向变化率",
+        "value": 154.2214094978105,
+        "threshold": 10.0,
+        "unit": "°/s"
+      },
+      "highlight_edge": [
+        5,
+        6
+      ],
+      "evidence": {
+        "reference": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/prepared/T075/reference.npz",
+        "degraded": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/test_budget_20261120_v1/runtime_inputs/T075/ardy",
+        "fit": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_frozen_20261121/routes/tv/T075_ardy/d_only/fit/fit.npz"
+      }
+    }
+  ]
+}

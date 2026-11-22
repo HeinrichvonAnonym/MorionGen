@@ -1,0 +1,59 @@
+{
+  "version": "x-reference-static-ik-v1",
+  "registered_time": "2026-11-22T11:36:26.212329+08:00",
+  "role": "independent source optical reference, not K or external-force fitting",
+  "lab_to_model_rotation": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "source_marker_aliases": {
+    "l_acro": "trunk_l_acro",
+    "r_acro": "trunk_r_acro",
+    "SACR": "pelvis_sac",
+    "l_farm_pos": "l_farm_post",
+    "r_farm_pos": "r_farm_post",
+    "l_thigh_post": "l_thigh_pos",
+    "r_thigh_post": "r_thigh_pos"
+  },
+  "head_optical_markers": [
+    "head_top",
+    "head_l_ant",
+    "head_r_ant",
+    "head_r_post",
+    "head_l_post"
+  ],
+  "derived_midpoint_markers": {
+    "head_l": [
+      "head_l_ant",
+      "head_l_post"
+    ],
+    "head_r": [
+      "head_r_ant",
+      "head_r_post"
+    ],
+    "head_front": [
+      "head_l_ant",
+      "head_r_ant"
+    ]
+  },
+  "midpoint_identity_tolerance_m": 1e-06,
+  "static_window_s": 1.0,
+  "static_selection": "middle 1 s of source-labelled static; no load or residual selection",
+  "ik_accuracy": 1e-06,
+  "marker_weight": 1.0,
+  "head_torso_approximation": "full five optical head markers attached to torso at static calibration; their tracking error separately reported",
+  "parameter_status": "1 s window and solver tolerance are declared engineering conventions, not physiological standards; unchanged mechanics and no GT force fitting"
+}

@@ -1,0 +1,17 @@
+{
+  "version": "han-method-source-cases-v2",
+  "time": "2026-11-22T15:49:58.675647+08:00",
+  "base_config_sha256": "c8b82e9114b60e20b64f9cf012908b125c2a66b721b40d465449a060a8b2fc27",
+  "source_only_case_selection": true,
+  "selection": "Previously registered action pilots from action_pilots.json; remaining walk/squat/jump, without replacing failures or selecting by X error",
+  "selection_registration_sha256": "caae71c855e4ce7e866272fb65db940c867a400cd74d1e60002d91a3e51b4d9e",
+  "allowed_source_original_ids": [
+    "s002:20220520_walk_3",
+    "s002:20220520_squat_4",
+    "s003:20220523_balletsmalljump_4"
+  ],
+  "feedback_history": "After all 13 configurations were scored on the first treearms timing interval. No family, weight, cutoff, support-region rule or threshold changed.",
+  "source_ineligible_policy": "Retain original in source-audit worklist; no prediction if the source-only association window is shorter than the already registered timing minimum. Not an exclusion from future complete-event qualification.",
+  "method_selection_performed": false,
+  "external_prediction": false
+}

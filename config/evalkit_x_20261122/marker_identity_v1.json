@@ -1,0 +1,13 @@
+{
+  "version": "static-optical-head-identity-v1",
+  "user_choice": "接受独立光学身份纠正；保留原始失败与映射记录",
+  "role": "Whole-record source point identity only; no dynamic per-frame remapping or load-based reference correction",
+  "fixed_head_marker": "head_top",
+  "permutable_markers": ["head_l_ant", "head_r_ant", "head_r_post", "head_l_post"],
+  "minimum_complete_head_frames": 250,
+  "minimum_complete_head_fraction": 0.8,
+  "maximum_best_rigid_rms_m": 0.005,
+  "minimum_second_to_best_ratio": 3.0,
+  "evidence": "All complete five-marker frames, one constant permutation and per-frame proper rigid pose; compare all 24 permutations to independently acquired static optical geometry. Verify every declared virtual head midpoint after correction across all jointly valid frames at the original 1 micrometre arithmetic tolerance.",
+  "conventions": "Frame coverage, 5 mm RMS and uniqueness ratio are conservative engineering identity-audit gates, not physiological or probabilistic standards. Ambiguity remains unresolved; no force/residual/estimation-error selection."
+}
