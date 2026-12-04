@@ -1,0 +1,785 @@
+{
+ "schema": "k5-model-contract-v1",
+ "name": "rajagopal_base",
+ "provenance": {
+  "model": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+  "file": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/RajagopalLaiUhlrich2023.osim",
+  "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec",
+  "decision": "per_dataset: BVH and Andy use the Rajagopal base contract; subtalar/MTP locked; no high-flexion coupling extension (user, 2026-11-22)"
+ },
+ "root_policy": {
+  "policy": "world_free",
+  "coordinates": [
+   "pelvis_tx",
+   "pelvis_ty",
+   "pelvis_tz",
+   "pelvis_rotation"
+  ],
+  "range": [
+   -1000.0,
+   1000.0
+  ],
+  "scope": "Global position and heading of pelvis; inherited from the K4 build convention"
+ },
+ "coordinates": {
+  "pelvis_tilt": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "pelvis_list": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "pelvis_rotation": {
+   "motion_type": "rotational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -1.57079633,
+    1.57079633
+   ]
+  },
+  "pelvis_tx": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -5.0,
+    5.0
+   ]
+  },
+  "pelvis_ty": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.94,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -1.0,
+    2.0
+   ]
+  },
+  "pelvis_tz": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -3.0,
+    3.0
+   ]
+  },
+  "hip_flexion_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.52359878,
+    2.0943951
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -30.0000002521989,
+    119.99999986287999
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "hip_adduction_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.87266463,
+    0.52359878
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.00000022934557,
+    30.0000002521989
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "hip_rotation_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.6981317,
+    0.6981317
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -39.99999995429334,
+    39.99999995429334
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "knee_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.44346095279206
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    139.99999999999991
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared",
+    "note": "Base knee range and polynomial coupling; no high-flexion extension (K4 knee_auxiliary_hermite_v2 is not applied)."
+   }
+  },
+  "knee_angle_r_beta": {
+   "motion_type": "rotational",
+   "range": [
+    -99999.9,
+    99999.9
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -5729572.221730281,
+    5729572.221730281
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared",
+    "note": "Base knee range and polynomial coupling; no high-flexion extension (K4 knee_auxiliary_hermite_v2 is not applied)."
+   }
+  },
+  "ankle_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "subtalar_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.610865238198015,
+    0.610865238198015
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -34.99999999999998,
+    34.99999999999998
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared_locked",
+    "note": "Locked in the base model; user decision keeps subtalar and MTP locked for BVH and Andy."
+   }
+  },
+  "mtp_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.7853981633974483,
+    0.52359878
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -45.0,
+    30.0000002521989
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared_locked",
+    "note": "Locked in the base model; user decision keeps subtalar and MTP locked for BVH and Andy."
+   }
+  },
+  "hip_flexion_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.52359878,
+    2.0943951
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -30.0000002521989,
+    119.99999986287999
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "hip_adduction_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.87266463,
+    0.52359878
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.00000022934557,
+    30.0000002521989
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "hip_rotation_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.6981317,
+    0.6981317
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -39.99999995429334,
+    39.99999995429334
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "knee_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.44346095279206
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    139.99999999999991
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared",
+    "note": "Base knee range and polynomial coupling; no high-flexion extension (K4 knee_auxiliary_hermite_v2 is not applied)."
+   }
+  },
+  "knee_angle_l_beta": {
+   "motion_type": "rotational",
+   "range": [
+    -99999.9,
+    99999.9
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -5729572.221730281,
+    5729572.221730281
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared",
+    "note": "Base knee range and polynomial coupling; no high-flexion extension (K4 knee_auxiliary_hermite_v2 is not applied)."
+   }
+  },
+  "ankle_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "subtalar_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.610865238198015,
+    0.610865238198015
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -34.99999999999998,
+    34.99999999999998
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared_locked",
+    "note": "Locked in the base model; user decision keeps subtalar and MTP locked for BVH and Andy."
+   }
+  },
+  "mtp_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.7853981633974483,
+    0.52359878
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -45.0,
+    30.0000002521989
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)",
+   "flag": {
+    "class": "base_declared_locked",
+    "note": "Locked in the base model; user decision keeps subtalar and MTP locked for BVH and Andy."
+   }
+  },
+  "lumbar_extension": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "lumbar_bending": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "lumbar_rotation": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_add_r": {
+   "motion_type": "rotational",
+   "range": [
+    -2.0943951,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -119.99999986287999,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_rot_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "elbow_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.618
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    150.00035076524952
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "pro_sup_r": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.09
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    119.74817918234204
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "wrist_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.22173048,
+    1.22173048
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.00000020649223,
+    70.00000020649223
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "wrist_dev_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.43633231,
+    0.61086524
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -24.999999828193886,
+    35.000000103246116
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_add_l": {
+   "motion_type": "rotational",
+   "range": [
+    -2.0943951,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -119.99999986287999,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "arm_rot_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "elbow_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.618
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    150.00035076524952
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "pro_sup_l": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.09
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    119.74817918234204
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "wrist_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.22173048,
+    1.22173048
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.00000020649223,
+    70.00000020649223
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  },
+  "wrist_dev_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.43633231,
+    0.61086524
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -24.999999828193886,
+    35.000000103246116
+   ],
+   "role": "joint",
+   "source": "RajagopalLaiUhlrich2023 (K biomech.MODEL)"
+  }
+ },
+ "couplers": {
+  "patellofemoral_knee_angle_r_con": {
+   "type": "CoordinateCouplerConstraint",
+   "enforced": true,
+   "independent": [
+    "knee_angle_r"
+   ],
+   "dependent": "knee_angle_r_beta",
+   "function": {
+    "type": "LinearFunction",
+    "coefficients": [
+     1.0,
+     0.0
+    ]
+   },
+   "scale_factor": 1.0
+  },
+  "patellofemoral_knee_angle_l_con": {
+   "type": "CoordinateCouplerConstraint",
+   "enforced": true,
+   "independent": [
+    "knee_angle_l"
+   ],
+   "dependent": "knee_angle_l_beta",
+   "function": {
+    "type": "LinearFunction",
+    "coefficients": [
+     1.0,
+     0.0
+    ]
+   },
+   "scale_factor": 1.0
+  }
+ },
+ "joint_structure": {
+  "ground_pelvis": "8d500bd52da02639af1c86871910ae2e116514e5dd4ca2a8aed343fa8b473583",
+  "hip_r": "c0e4f37da13f285efedff7877465406ea29516af6c6bb2ea32dc2aaafa8bf022",
+  "walker_knee_r": "1a0c397a79aae5763e29c491381fe0ae691c50cb39038c00cca560f4a672b065",
+  "patellofemoral_r": "49cea83bba62187f41f8cb0013d52dd32bb28570b7aecb91d166501f498a89e7",
+  "ankle_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "subtalar_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "mtp_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "hip_l": "7cc3bb20c84639b5f160e651ad4aed5ef29113bea4105e684b9ff55767ea92eb",
+  "walker_knee_l": "94689d354ba4579d154e21deaebaea1538ad86d8324b101da5f9f2dc27da4395",
+  "patellofemoral_l": "d43e4eb2bdca750cb1f6ce55cc551a5c5b8d07055c3cf3cd065793b4b6c7e3a9",
+  "ankle_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "subtalar_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "mtp_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "back": "7b6bd7184cd099a594cbb895b8a955af50e9e4679b59776d7a08f53122a92be3",
+  "acromial_r": "a2febc538aeb8f590ffd55b82e573937f520dfe677fa7fb95dd72c04415401db",
+  "elbow_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radioulnar_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radius_hand_r": "878242ece02f66cce840fecb35aed8be8bf991d180f08f888ff624602f6e9393",
+  "acromial_l": "5a1221a51c056b97465e9f4341a09d9fa489a364a8dc5396eee7d17c86497b6c",
+  "elbow_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radioulnar_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radius_hand_l": "878242ece02f66cce840fecb35aed8be8bf991d180f08f888ff624602f6e9393"
+ },
+ "tolerance": {
+  "rotational_deg": 1e-06,
+  "translational_m": 1e-06
+ },
+ "solver_rule": "Read-only; no fit or candidate may change any field",
+ "contract_sha256": "e481f70d20382c5c4050e2ae0e84e44f2ef1937f0bd989d488eaa7b46c0c26ca"
+}

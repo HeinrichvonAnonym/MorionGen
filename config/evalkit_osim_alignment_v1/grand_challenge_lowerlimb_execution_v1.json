@@ -1,0 +1,39 @@
+{
+  "schema": "grand-challenge-lowerlimb-execution-v1",
+  "baseline": "cbec4fe5a4cdef043c951ed85eaf2161c71c80c0",
+  "source_protocol": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_protocol_v1.json",
+    "sha256": "b6dd59d8f78f39066b9b31f2ad45f11f3353071c4eae2308f8de05abe4fdf581"
+  },
+  "calibration_max_iterations": 200,
+  "geometry_stop_m": 0.0001,
+  "calibration_interval_s": 0.5,
+  "calibration_objective": {
+    "marker_scale_m": 0.01,
+    "offset_prior_m": 0.02,
+    "local_attachment_prior_m": 0.03
+  },
+  "calibration_action_weighting": "four equal actions, equal time-grid weights within action; all original frames later solved/scored",
+  "numerical_provenance": "Existing core.fixed_tree_solver.calibrate pose/linear geometry loop, generalized only from two to four actions; original 20/30mm regularizers, 500ms quadrature. User-fixed 200 geometry / 120 IK caps, 0.1mm stop. Not uncertainty or acceptance thresholds.",
+  "seed": "Source native pelvis/limb/foot surface gauges; existing equal-action functional_frame_anchor for all six connections. Child templates translated to fitted child pivots before zero-child-offset tree; no virtual or empirical hip centre input.",
+  "ik": {
+    "max_iterations": 120,
+    "gradient_tolerance": 1e-06,
+    "relative_cost_tolerance": 1e-06,
+    "step_tolerance": 1e-06,
+    "initial_damping": 0.001,
+    "maximum_rotation_step_rad": 0.35,
+    "chunk_frames": 256
+  },
+  "history_max_age_s": 0.1,
+  "causal_block_frames": 8,
+  "workers": 4,
+  "free_prior_bodies": [],
+  "no_retry_selection": true,
+  "no_source_scope_change": true,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

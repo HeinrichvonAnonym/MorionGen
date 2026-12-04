@@ -1,0 +1,180 @@
+{
+ "schema": "rom-mocap-split-v1",
+ "seed": "k5-rom-mocap-split-v1",
+ "rule": "groups sorted by sha256(seed:group); first ceil(n/2) fit, rest check; per dataset",
+ "sources": {
+  "bvh_windows": "config/k_degradation_20261117/windows.json",
+  "bvh_windows_sha256": "e81b479d9f641e620ada2774fa1ada50d808b70cd649dfb0c55bf85e62bab41a",
+  "han_prepared": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/kx_han_k4_smoke_20261122/prepared",
+  "han_partition": "config/kx_han_k4_smoke_20261122/split_manifest.json (development subjects)"
+ },
+ "excluded": "KX-test subjects, TV holdout and Andy final_holdout are not read",
+ "bvh": {
+  "fit": [
+   "collaborate/LAB/S7",
+   "collaborate/MasticCultivation/S01",
+   "collaborate/LAB/S3",
+   "collaborate/LAB/S8",
+   "collaborate/Glassblowing_Process/S01",
+   "collaborate/LAB/S9",
+   "collaborate/LAB/S1",
+   "collaborate/LAB/S5"
+  ],
+  "check": [
+   "collaborate/LAB/S6",
+   "collaborate/LAB/S2",
+   "collaborate/LAB/S4",
+   "collaborate/AirplaneRiveting/S01",
+   "collaborate/LAB/S10",
+   "collaborate/SlikWeaving/S01",
+   "collaborate/AirplaneRiveting/S02",
+   "collaborate/MasticCultivation/S02"
+  ],
+  "windows": {
+   "collaborate/LAB/S7": [
+    "053",
+    "054",
+    "055",
+    "056",
+    "057",
+    "058"
+   ],
+   "collaborate/MasticCultivation/S01": [
+    "071",
+    "072",
+    "074",
+    "075"
+   ],
+   "collaborate/LAB/S3": [
+    "030",
+    "031",
+    "032",
+    "033",
+    "034"
+   ],
+   "collaborate/LAB/S8": [
+    "059",
+    "060",
+    "061",
+    "062",
+    "063",
+    "064"
+   ],
+   "collaborate/Glassblowing_Process/S01": [
+    "008",
+    "009",
+    "010",
+    "011",
+    "012"
+   ],
+   "collaborate/LAB/S9": [
+    "065",
+    "066",
+    "067",
+    "068",
+    "069"
+   ],
+   "collaborate/LAB/S1": [
+    "013",
+    "014",
+    "015",
+    "016",
+    "017"
+   ],
+   "collaborate/LAB/S5": [
+    "041",
+    "042",
+    "043",
+    "044",
+    "045",
+    "046"
+   ],
+   "collaborate/LAB/S6": [
+    "047",
+    "048",
+    "049",
+    "050",
+    "051",
+    "052"
+   ],
+   "collaborate/LAB/S2": [
+    "024",
+    "025",
+    "026",
+    "027",
+    "028",
+    "029"
+   ],
+   "collaborate/LAB/S4": [
+    "035",
+    "036",
+    "037",
+    "038",
+    "039",
+    "040"
+   ],
+   "collaborate/AirplaneRiveting/S01": [
+    "000",
+    "001",
+    "002",
+    "003"
+   ],
+   "collaborate/LAB/S10": [
+    "018",
+    "019",
+    "020",
+    "021",
+    "022",
+    "023"
+   ],
+   "collaborate/SlikWeaving/S01": [
+    "078",
+    "079",
+    "080",
+    "081"
+   ],
+   "collaborate/AirplaneRiveting/S02": [
+    "004",
+    "005",
+    "006",
+    "007"
+   ],
+   "collaborate/MasticCultivation/S02": [
+    "070",
+    "073",
+    "076",
+    "077"
+   ]
+  }
+ },
+ "han": {
+  "fit": [
+   "s004",
+   "s002"
+  ],
+  "check": [
+   "s001",
+   "s006"
+  ],
+  "trials": {
+   "s004": [
+    "H00"
+   ],
+   "s001": [
+    "H01",
+    "H02",
+    "H03",
+    "H07"
+   ],
+   "s002": [
+    "H04",
+    "H05",
+    "H06",
+    "H09"
+   ],
+   "s006": [
+    "H08"
+   ]
+  }
+ }
+}

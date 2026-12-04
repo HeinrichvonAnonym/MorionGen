@@ -1,0 +1,40 @@
+{
+  "schema": "kx2b-window-exception-authorization-v1",
+  "approved": true,
+  "authorized_track": "B",
+  "authorized_at_utc": "2026-11-30T12:08:14.230764+00:00",
+  "user_decision": "保留两窗失败分母，运行其余窗；不换窗，不使用校准动作补齐",
+  "original_signed_hashes": {
+    "kx1_full_chain_freeze_manifest_v1.json": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617",
+    "kx2_blind_unsealing_protocol_v1.json": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565"
+  },
+  "track_B_authorization_sha256": "e027749332d0ad0f8082709b59f9c8b5fe2256e7ff86773c833848d839533580",
+  "selection": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx2b_han_kxtest_blind/selected_panel.json",
+    "sha256": "2178cd505c6d75b6ba8e46476a05c708fb8ed21da97f47ae46f5d79bcda07285"
+  },
+  "missing_windows": [
+    {
+      "window_id": "h008",
+      "actor_id": "han/s007",
+      "family": "low_dynamic",
+      "status": "no_frozen_validation_window",
+      "reason": "No noncalibration action satisfies frozen label and source-clock rules"
+    },
+    {
+      "window_id": "h009",
+      "actor_id": "han/s007",
+      "family": "walk",
+      "status": "no_frozen_validation_window",
+      "reason": "No noncalibration action satisfies frozen label and source-clock rules"
+    }
+  ],
+  "planned_exports": 96,
+  "planned_B_C_routes": 192,
+  "unattempted_exports": 16,
+  "unattempted_B_C_routes": 32,
+  "authorized_exports": 80,
+  "authorized_B_C_routes": 160,
+  "frozen_code_or_parameters_changed": false,
+  "window_replacements": 0
+}

@@ -1,0 +1,15 @@
+{
+  "gold": "config/evalkit_rom_v1/gold.json",
+  "signoff": "config/evalkit_rom_v1/signoff.json",
+  "models": ["rajagopal2023"],
+  "sides": ["r", "l"],
+  "features": ["knee", "ankle", "subtalar", "mtp"],
+  "seed": 2026112521,
+  "random_states": 1024,
+  "response_states": 64,
+  "response_step_rad": 0.0001,
+  "boundary_step_rad": 0.00001,
+  "knee_probe_coordinate_bracket_rad": [-0.5, 3.0],
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 10.0},
+  "scope": "Independent prescribed-state native OpenSim checks of original scalar ROM expressions, including fixed frame rotations, nonlinear knee functions, anatomical sign, known perturbations and approved boundaries. Native physiological limits are not estimated from motions or widened. Formal operation precision and actor-to-feature alignment remain separate mandatory checks."
+}

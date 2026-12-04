@@ -1,0 +1,26 @@
+{
+  "task": "native_anatomical_frames",
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_andy_c3d_frames/common_models_v1/index.json",
+  "native_admission": "develop_logs/test_runs/20261125_osim_andy_mvnx_admission/admission_v1.json",
+  "source_manual": "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf",
+  "workers": 4,
+  "scope": "Original 13 actors /195 records retained in accounting. Read all original frames of 12 native-retained actors /180 records. Excluded native 909 is not re-admitted and provides no model or mapping. No new small development window.",
+  "basis": "R_tpose^T R_tpose-isb is frozen from the already registered calibration headers; both calibration declarations and all development declarations must match. Apply the documented common forward/left/up to forward/up/right joint axis convention. Do not select another axis convention by validation error. Bind resulting local frames to the existing common actor model without altering any body, local point or joint.",
+  "angles": "Recover canonical right-handed intrinsic ZXY/XZY rotations after the frozen clinical polarity conversion. The first literal extrinsic/all-positive interpretation failed and is retained. Original exported xyz fields and degree units are unchanged.",
+  "manufacturer_sequence_reference": "https://movella.my.site.com/XsensKnowledgebase/s/article/Euler-sequences-in-joint-angles-Gimbal-lock?language=en_US",
+  "precision_basis": "Require literal six-decimal exports. A full last-place quantum 1e-6 per quaternion component gives Euclidean radius 2e-6, orientation radius 2 asin(2e-6 / norm(q)). Sum two normal and four header quaternion radii plus three degree-angle quanta. Add fixed binary64 arithmetic propagation allowance 128 gamma_256 on quaternion norm domain [0.5,2]; no observed residual determines this bound. Do not represent model or sensor disagreement as serialization error.",
+  "independence": "Source joint angles are independent exported channels, not K/IK or generated from our mapped frames. This checks exporter/mapping consistency only; shared upstream Xsens processing does not establish measurement accuracy or physical anatomical truth.",
+  "exposure": "Previously exposed full development corpus. Original angle fields decoded and frozen by v1. v2 uses only each actor's original two calibration actions to identify polarity, then checks every original retained action. No unseen acceptance claim.",
+  "ROM": "No approved ROM changes. Source joint-frame consistency is one prerequisite, not a MoBLARMS/Rajagopal or neck range qualification. Report every shoulder, head-neck and lower-limb joint separately.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "reuse_joint_field_index": "develop_logs/test_runs/20261126_osim_andy_anatomical/validation_v1/index.json",
+  "clinical_sign_calibration": {
+    "parameter": "One fixed polarity (+1/-1) per joint xyz channel; both Euler streams must identify the same polarity. No rotation offsets, units, time shifts, amplitudes, model geometry or per-action values fitted.",
+    "actions": "Exactly the original two registered calibration actions for each actor; equal action means. No validation residual chooses the convention.",
+    "method": "Analytic intrinsic Cardan sine terms: ZXY (R21,-R20,-R01), XZY (R21,R02,-R01). Correlate with sine of original clinical angles. Input-derived interval error must exclude zero; insufficient excitation is unidentifiable, not guessed.",
+    "branch": "Require original middle-angle branch within +/-90 degrees plus its original last-place quantum.",
+    "provenance": "Calibrated format convention, not an independently documented anatomical or physical ROM sign table."
+  }
+}

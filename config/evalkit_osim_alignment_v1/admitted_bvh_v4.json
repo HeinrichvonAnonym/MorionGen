@@ -1,0 +1,16 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_source_admission/admission_v2.json",
+  "numerical_budget": {"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "workers": 2,
+  "frames_per_recording": 64,
+  "known_states_seed": 20261125,
+  "known_random_states": 16,
+  "perturbation_rad": 0.017453292519943295,
+  "perturbation_m": 0.001,
+  "calibration": "Exactly the v3 admission and source split. Fixed native geometry; no validation-driven parameter tuning.",
+  "validation": "Exactly the v3 all-frame geometry, 64-frame-per-recording native FK, known-state and each-DOF response checks; no dropped nodes or enlarged bounds.",
+  "coordinate_map": "Right-handed native Y-up to OSIM Y-up, identity world basis, cm to m, explicit negative-Y gravity. Intrinsic Euler coordinate re-expression preserves the original rotation.",
+  "iteration_change": "Separate raw BVH decode/FK from legacy K Motion construction. A now receives original source positions directly, without K's implicit 1e-4 coordinate-precision missingness policy. Admission retains its independently frozen 100 m arithmetic-domain rejection. Legacy K reader behavior and historical outputs remain intact.",
+  "scope": "Source-declared fixed geometry and native-frame mapping only; no complete anatomical/ROM/A claim and no k2_0.",
+  "k2_0_allowed": false
+}

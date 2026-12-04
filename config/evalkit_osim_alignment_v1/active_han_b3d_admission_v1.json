@@ -1,0 +1,14 @@
+{
+  "schema": "active-declared-geometry-admission-v1",
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_han_b3d_admission/admission_v2.json",
+    "sha256": "37724ba9633cd69aca83a7a050941e0dab011d1889bf5ef991e4e87394fbe513"
+  },
+  "registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_han_b3d_admission/registration_v2.json",
+    "sha256": "72cee06389e171bba8f0b51145b2af37f7ecacef15f9cb2c93e504fc4f883138"
+  },
+  "scope": "Han B3D source only; optical source is independently assessed. No natural-person blacklist. No original asset deletion.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

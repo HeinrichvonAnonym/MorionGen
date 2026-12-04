@@ -1,0 +1,35 @@
+{
+  "task": "native_actor_feature_binding",
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/current_views_v2/candidates/index.json",
+  "native_admission": "develop_logs/test_runs/20261125_osim_andy_mvnx_admission/admission_v1.json",
+  "source_manual": "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf",
+  "reuse_joint_field_index": "develop_logs/test_runs/20261126_osim_andy_anatomical/validation_v1/index.json",
+  "anatomical_index": "develop_logs/test_runs/20261126_osim_andy_anatomical/validation_v2/index.json",
+  "approved_gold": "config/evalkit_rom_v1/gold.json",
+  "approved_signoff": "config/evalkit_rom_v1/signoff.json",
+  "workers": 4,
+  "seed": 2026112617,
+  "known_states": 64,
+  "perturbation_rad": 0.0001,
+  "perturbation_coordinates": ["Neck_r0", "Head_r1", "RightShoulder_r2", "RightUpperArm_r0", "LeftShoulder_r2", "LeftUpperArm_r0", "RightUpperLeg_r0", "LeftUpperLeg_r0"],
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100},
+  "numerical_basis": "Pre-frozen binary64 propagation for at most 23 composed frames, joint-frame transforms and local vector arithmetic. Coordinates and prescribed scene probe lie inside 100 m; 4096 elementary operations is a conservative per-path arithmetic count. No source residual or biological uncertainty is added.",
+  "ball_features": {
+    "shoulder_r": {"feature": "shoulder", "side": "r", "proximal": "T8", "joint_centres": ["joint_RightUpperArm", "joint_RightForeArm", "joint_RightHand"]},
+    "shoulder_l": {"feature": "shoulder", "side": "l", "proximal": "T8", "joint_centres": ["joint_LeftUpperArm", "joint_LeftForeArm", "joint_LeftHand"]},
+    "hip_r": {"feature": "hip", "side": "r", "proximal": "Pelvis", "joint_centres": ["joint_RightUpperLeg", "joint_RightLowerLeg", "joint_RightFoot"]},
+    "hip_l": {"feature": "hip", "side": "l", "proximal": "Pelvis", "joint_centres": ["joint_LeftUpperLeg", "joint_LeftLowerLeg", "joint_LeftFoot"]}
+  },
+  "rotation_chains": {
+    "head_neck": {"bodies": ["T8", "Neck", "Head"], "joints": ["jT1C7", "jC1Head"]},
+    "shoulder_r": {"bodies": ["T8", "RightShoulder", "RightUpperArm"], "joints": ["jRightT4Shoulder", "jRightShoulder"]},
+    "shoulder_l": {"bodies": ["T8", "LeftShoulder", "LeftUpperArm"], "joints": ["jLeftT4Shoulder", "jLeftShoulder"]}
+  },
+  "scope": "All 12 native-retained actors /180 complete records; original 13/195 retained in accounting. No motion selection or resampling. 64 prescribed known OSIM states plus 8 fixed coordinate microperturbations on 8 states validate implementation, not an additional development motion window.",
+  "observation_state": "Source body frames transported to the frozen model; not a realized q and not proof of fixed articulation closure. Frame origins are not assumed joint centres; the exact OSIM child-frame definitions specify local model observation sites.",
+  "rotation_reference": "Original independently exported ZXY and XZY Euler channels, with the already frozen calibration polarity. Their products check complete head-neck and shoulder-girdle chains; shared source processing does not prove physical accuracy. Bounds sum the pre-existing input-serialization radii, never fitted residuals.",
+  "qualification": "This freezes an executable feature convention and complete rotation-chain checks. Neither physical anatomical mapping nor ROM admissibility is awarded. Existing 20 degree distal-hinge twist observability is preserved. Missing distal observations cannot remove observable segment direction. Scalar ROM and physical joint-axis identification remain mandatory separate items.",
+  "A_qualified": false,
+  "K_allowed": false
+}

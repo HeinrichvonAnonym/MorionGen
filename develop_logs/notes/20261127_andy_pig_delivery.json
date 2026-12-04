@@ -1,0 +1,49 @@
+{
+  "schema": "andy-PiG-reviewed-stage-delivery-v1",
+  "report": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_pig_2274_results.md",
+    "sha256": "ea9813a0fadf25dce758d6acdd9ce607ef01d65bfd668bc4238fe209bd947cd7"
+  },
+  "implementation_run": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/index.json",
+    "sha256": "e8dc48241229738c93a2d573552c5c0a0537fb364c748c4a3372789f87fdec13"
+  },
+  "configuration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/andy_optical_pig_v3.json",
+    "sha256": "74baa0264369fec2513949fe3ba7ce02c89eafd51fa30be3cb9b8c55cffcb65b"
+  },
+  "model": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/andy_2274/calibration/actor.osim",
+    "sha256": "7642a667d127690a31fc429bcb3b1e8f04df1a5d4786851f49fabd1c2df9f439"
+  },
+  "mapping": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/published_2274_v3/andy_2274/mapping.json",
+    "sha256": "b9ebf941d64abd1197d07a936ad9bc0893bbbe7508cb65c80c866dfe7eeb9599"
+  },
+  "publication": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/published_2274_v3/index.json",
+    "sha256": "ce0528554c631781ddeee35961b54711c0e945cd876fff894e337d2c144b40d8"
+  },
+  "current_requirements": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/objects_v2/requirements.json",
+    "sha256": "fdafe4f5e0c27be1a6769f183861372872c7f3eca65fdcfcd15c28c41805ec1b"
+  },
+  "historical_freeze": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/frozen_previous.json",
+    "sha256": "d201583f8ba06399353aaf7d916c34596d9b11c5fdc7c70fac1feb001318de1e"
+  },
+  "historical_verification": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/delivery_verification.json",
+    "sha256": "a51c928b67f9d8178d4ff53ab93b3698aba4a6215da1d3a2625c6843d0be8703"
+  },
+  "tests": {
+    "targeted_python": 29,
+    "page_navigation_refresh": 9
+  },
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "engineering_thresholds_user_confirmed": false,
+  "actor_scope": [
+    "andy/2274"
+  ]
+}

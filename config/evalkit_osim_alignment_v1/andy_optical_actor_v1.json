@@ -1,0 +1,245 @@
+{
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v3/index.json",
+  "workers": 4,
+  "world_up": "Z",
+  "position_p95_m": 0.005,
+  "rotation_p95_deg": 1.0,
+  "probe_seed": 4921,
+  "numerical_budget": {
+    "dtype": "float64",
+    "operations": 4096,
+    "coordinate_scale_m": 100.0
+  },
+  "parents": {
+    "Pelvis": null,
+    "Lumbar": "Pelvis",
+    "Thorax": "Lumbar",
+    "Neck": "Thorax",
+    "Head": "Neck",
+    "LeftShoulder": "Thorax",
+    "LeftUpperArm": "LeftShoulder",
+    "LeftForeArm": "LeftUpperArm",
+    "LeftHand": "LeftForeArm",
+    "RightShoulder": "Thorax",
+    "RightUpperArm": "RightShoulder",
+    "RightForeArm": "RightUpperArm",
+    "RightHand": "RightForeArm",
+    "LeftUpperLeg": "Pelvis",
+    "LeftLowerLeg": "LeftUpperLeg",
+    "LeftFoot": "LeftLowerLeg",
+    "RightUpperLeg": "Pelvis",
+    "RightLowerLeg": "RightUpperLeg",
+    "RightFoot": "RightLowerLeg"
+  },
+  "groups": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD",
+      "RBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI",
+      "RPSI"
+    ],
+    "Thorax": [
+      "C7",
+      "CLAV",
+      "T10",
+      "STRN"
+    ],
+    "LeftShoulder": [
+      "LSHO"
+    ],
+    "RightShoulder": [
+      "RBAK",
+      "RSHO"
+    ],
+    "LeftUpperArm": [
+      "LUPA",
+      "LELB"
+    ],
+    "RightUpperArm": [
+      "RUPA",
+      "RELB"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftHand": [
+      "LFIN"
+    ],
+    "RightHand": [
+      "RFIN"
+    ],
+    "LeftUpperLeg": [
+      "LTHI",
+      "LKNE"
+    ],
+    "RightUpperLeg": [
+      "RTHI",
+      "RKNE"
+    ],
+    "LeftLowerLeg": [
+      "LTIB",
+      "LANK"
+    ],
+    "RightLowerLeg": [
+      "RTIB",
+      "RANK"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB",
+      "LTOE"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB",
+      "RTOE"
+    ]
+  },
+  "frame_supports": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI"
+    ],
+    "Thorax": [
+      "C7",
+      "CLAV",
+      "T10"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB"
+    ]
+  },
+  "auxiliary_calibration_frames": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI"
+    ],
+    "Thorax": [
+      "C7",
+      "CLAV",
+      "T10"
+    ],
+    "LeftShoulder": [
+      "CLAV",
+      "LSHO",
+      "C7"
+    ],
+    "RightShoulder": [
+      "CLAV",
+      "RSHO",
+      "RBAK"
+    ],
+    "LeftUpperArm": [
+      "LSHO",
+      "LELB",
+      "LUPA"
+    ],
+    "RightUpperArm": [
+      "RSHO",
+      "RELB",
+      "RUPA"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftHand": [
+      "LWRA",
+      "LFIN",
+      "LWRB"
+    ],
+    "RightHand": [
+      "RWRA",
+      "RFIN",
+      "RWRB"
+    ],
+    "LeftUpperLeg": [
+      "LASI",
+      "LKNE",
+      "LTHI"
+    ],
+    "RightUpperLeg": [
+      "RASI",
+      "RKNE",
+      "RTHI"
+    ],
+    "LeftLowerLeg": [
+      "LKNE",
+      "LANK",
+      "LTIB"
+    ],
+    "RightLowerLeg": [
+      "RKNE",
+      "RANK",
+      "RTIB"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB"
+    ]
+  },
+  "unobserved_frame_gauges": {
+    "Lumbar": "Pelvis",
+    "Neck": "Thorax"
+  },
+  "structural_prior": "Source-semantic full-body connectivity, with separate shoulder girdles, lumbar and neck bodies. Lumbar and neck have no independent optical frames: parent-frame calibration gauges are explicit unidentifiable priors. Auxiliary limb frames use named raw neighbouring markers for calibration only, not measured joint centres or validation reference. Functional connections use equal-action least-norm solutions with rank/nullspace retained. No source point is asserted to equal a joint centre. No IMU geometry, state or clock enters.",
+  "acceptance": "Each noncalibration record, part and observed preregistered calibration-tilt group is assessed separately. Empty pose groups and unavailable independent points remain visible. Complementary-triad checks share two support points but add a withheld original point; they do not certify anatomy or sensor accuracy. Partial observations without independent validation remain unqualified. All original 43 fields and 195 motions remain required, no validation-selected support or candidate ranking.",
+  "limits": "Approved ROM remains unchanged. This candidate does not yet bind or qualify physical ROM coordinates and cannot be used by K. Numerical coordinate charts are not physical limits.",
+  "data_use": "All original recordings have historical exposure; fixed maps use only the registered optical calibration actions. No repaired sample, IMU pose, K solution or validation parameter update is permitted."
+}

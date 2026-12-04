@@ -1,0 +1,15 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_source_admission/admission_v1.json",
+  "numerical_budget": {"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "workers": 2,
+  "frames_per_recording": 64,
+  "known_states_seed": 20261125,
+  "known_random_states": 16,
+  "perturbation_rad": 0.017453292519943295,
+  "perturbation_m": 0.001,
+  "calibration": "First admitted recording in each of the first two lexical source action labels. Where only one activity exists, use its first two distinct recordings and explicitly restrict the observed action domain. Equal-recording shared fixed geometry, with every native non-scene node retained.",
+  "validation": "Every other admitted recording: check local geometry at every original frame, and native/OpenSim absolute and joint-relative frames at 64 evenly spaced original frame indices. No interpolation or time clipping. Keep every failed recording.",
+  "known_state_validation": "16 prescribed multi-axis poses plus each coordinate perturbed independently from the first pose. Compare native recurrence and native OpenSim, including relative transforms and perturbation response.",
+  "scope": "Source-declared articulated actors and fixed representation maps. Native charts are not physiological ROM. Source exposures remain development; no new anatomical or blind-acceptance claim.",
+  "k2_0_allowed": false
+}

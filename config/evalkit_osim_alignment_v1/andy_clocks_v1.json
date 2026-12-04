@@ -1,0 +1,14 @@
+{
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "optical_archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_csv.zip",
+  "workers": 4,
+  "scope": "All 13 original actors and all 195 records. Preserve original source admissions and every absolute/relative native clock attribute. No motion matching, time-shift search, or per-motion fitted synchronization.",
+  "reference": "Original acquisition filename, exporter, start/end fields, original frame index, declared rate and literal timestamps; original point trajectories are not consulted for clock decisions.",
+  "clock_precision": "Two integer-millisecond timestamp serializations permit less than 2 ms difference plus floating arithmetic. This is not physical sensor synchronization accuracy. C3D has no independent absolute timestamp in this source.",
+  "source_semantics": "MVN User Manual 2018, sections 14.2 and 14.4, pages 82-93. index is the original frame number; time is relative milliseconds; tc and ms retain absolute clock information. No timecode-to-epoch conversion is invented.",
+  "source_manual": "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf",
+  "primary_reference": "https://base.xsens.com/s/article/MVNX-Version-4-File-Structure?language=en_US",
+  "A_qualified": false,
+  "K_allowed": false
+}

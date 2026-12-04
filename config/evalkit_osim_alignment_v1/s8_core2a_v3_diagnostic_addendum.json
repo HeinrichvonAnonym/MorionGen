@@ -1,0 +1,22 @@
+{
+  "schema": "s8-core2a-v3-diagnostic-addendum",
+  "official_protocol": "s8_core2a_v3_protocol.json",
+  "authorization": "User explicitly chose to preserve all physical/scoring rules. If official CV has no finite winner: no candidate, no winner sensitivity, no propagation. Additionally authorized a read-only positive-demand diagnostic.",
+  "conflict": "eligible AND required_lp10_y<=0 AND gold_foot_Fn>0.05*BW; report unique time frames and foot frames separately by actor/trial/family",
+  "diagnostic_mask": "eligible AND required_lp10_y>0",
+  "excluded": "ALL eligible nonpositive-demand frames, not only loaded-reference conflicts; preserve all 27 original records",
+  "modes": [
+    "Apply the official fold-selected weights and score positive-demand subset",
+    "Separately train-three/select weight on positive-demand subset with unchanged rank_records, score the held-out actor, then compare family OOF means"
+  ],
+  "ranking": "Unchanged alias-group aggregation, worst action-family failure, normalized error, structural order; no held-out actor enters fold weight selection",
+  "prediction_recomputation": false,
+  "scoring_function_modified": false,
+  "official_scores_modified": false,
+  "diagnostic_rank_is_official_winner": false,
+  "diagnostic_rank_may_authorize_downstream": false,
+  "external_lock": true,
+  "force_eligible": false,
+  "X_qualified": false,
+  "filter_and_temporal_history": "Unchanged full-support predictions; subset only masks scoring, no refilter, no solver state reset"
+}

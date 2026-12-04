@@ -1,0 +1,11 @@
+{
+  "schema": "osim-modality-object-registry-config-v3",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+  "policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+  "previous_requirements": "develop_logs/test_runs/20261125_osim_current_requirements/objects_v11/requirements.json",
+  "original_optical_inventory": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+  "optical_candidate_indexes": [],
+  "scope": "Preserve complete original roster and cleaning. Stop isolated cluster actor placement; new articulated models require explicit priors, joint calibration, native global IK and user-confirmed thresholds. Other sources and deterministic numerical bounds unchanged.",
+  "preserve_deterministic_precision": true,
+  "optical_workflow_policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v1.json"
+}

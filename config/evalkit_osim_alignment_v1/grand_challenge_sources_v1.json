@@ -1,0 +1,8 @@
+{
+  "source_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/grand_challenge_kneeloads_v1",
+  "archives": ["1.DataforFirstCompetition-latest.zip", "2.DataforSecondCompetition-latest.zip", "3.DataforThirdCompetition-latest.zip", "4.DataforFourthCompetition-latest.zip", "5.DataforFifthCompetition-latest.zip", "6.Synchronized_Motion_Data.zip"],
+  "scope": "All supplied raw TRC and synchronized trajectory CSV members in every motion-data container, with provided OpenSim/source definitions. Preserve archive identities and duplicate representations; identical copies are not independent capture trials. A competition index or filename prefix is not automatically a distinct natural actor. Sixth competition supplies synchronized motion only. Source decoding, same-actor binding, calibration, and independent geometry checks follow this immutable preparation.",
+  "source_repair": false,
+  "A_passed": false,
+  "k2_0_allowed": false
+}

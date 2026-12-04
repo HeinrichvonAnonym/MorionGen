@@ -127,7 +127,7 @@ def run(model_path,trc,points,names,times,weights,work,settings):
     for name in order:
         if name not in seeds:
             candidates[name]={'status':'unavailable','reason':definition['unavailable']};continue
-        folder=work/name;folder.mkdir();(folder/'ik').mkdir()
+        folder=work/name;folder.mkdir(parents=True,exist_ok=True);(folder/'ik').mkdir(parents=True,exist_ok=True)
         probe=osim.Model(str(model_path))
         for coordinate,value in seeds[name].items():probe.updCoordinateSet().get(coordinate).setDefaultValue(np.deg2rad(value))
         path=folder/'model.osim';probe.printToXML(str(path))

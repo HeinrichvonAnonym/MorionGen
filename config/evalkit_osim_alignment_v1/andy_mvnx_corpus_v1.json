@@ -1,0 +1,10 @@
+{
+  "asset_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/asset_registration_v3.json",
+  "verified_archive_receipt": "develop_logs/test_runs/20261125_osim_andy_mvnx/asset_verified_v3.json",
+  "original_c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "participant_archive_directory": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/mvnx_participants_v1",
+  "maximum_source_wait_s": 14400,
+  "source_scope": "All 13 original Xsens actors and 195 original motions. Optical exclusions and earlier C3D cluster admission do not alter this original native definition census.",
+  "data_use": "Source adapter development and fixed-geometry evidence. Preserve original reference-pose declarations; no fitted pose, body dimension, marker repair or K result enters decoding.",
+  "qualification": "Participant and inner ZIP CRC plus per-file SHA are checked as source chunks arrive. No final archive evidence until publisher full-file MD5 verification. No A certificate or k2_0 permission."
+}

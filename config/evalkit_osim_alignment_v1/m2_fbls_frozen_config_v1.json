@@ -1,0 +1,85 @@
+{
+  "schema": "m2-fbls-frozen-config-v1",
+  "stage": "M2_FBLS2016_Lumbar324_Han_Frozen_Before_Heldout",
+  "honest_scope_label": "Within-Authorized-Cohort Subject Held-out for M2 (Dev: Han KX-dev 4 actors [s001, s002, s004, s006]; Held-out: Han KX2-B [s005, s007 primary clean + s003 separately tabulated]; kinematics and GRF previously seen in KX2-B confirmation; NOT cross-lab blind; NO direct in-vivo lumbar intradiscal pressure gold standard)",
+  "parent_manifests": {
+    "kx1_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "han_stress_panel": {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+    },
+    "han_xpred_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v2.json",
+      "sha256": "a7646803941c0ce957ca3f9c39597e44f43adfe67bc102e2be58a27854429abb"
+    },
+    "m2_subject_split_v1": {
+      "path": "config/evalkit_osim_alignment_v1/m2_han_subject_split_v1.json",
+      "sha256": "e091b1a3dcbd9d686962e871762c50e2fc684b06fd1ac0b1bc9c55c09c76298d"
+    }
+  },
+  "base_model": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/fbls/FBLSmodel.osim",
+    "sha256": "d9b00516805c9221663c4e971fe7ec53d537293f39f02fbab7c6f324283a1ce4"
+  },
+  "pinned_solver_code": {
+    "solver": {
+      "path": "utils/motiogen/evalkit/alignment/m2_fbls_solver.py",
+      "sha256": "c4eea0c63a6b6c3a22d3fe4fc3f012a89ce61e29d72912eff37a9107ab61820c"
+    },
+    "metrics": {
+      "path": "utils/motiogen/evalkit/alignment/m2_fbls_metrics.py",
+      "sha256": "3ff10b36f3ae15e5d042a53305715f72b5f084fae28d1513eeb28cd11804328c"
+    }
+  },
+  "frozen_solver_parameters": {
+    "applicable_baselines_all_8": [
+      "ardy",
+      "chois",
+      "closd",
+      "dart",
+      "kimodo",
+      "primal",
+      "motionlcm",
+      "omnicontrol"
+    ],
+    "primary_solver_mode": "SO-PhysON",
+    "use_muscle_physiology": true,
+    "activation_exponent": 2,
+    "thelen2003_muscle_properties": "native_fbls_preserved (ignore_tendon_compliance = false)",
+    "ik_virtual_markers": 24,
+    "ik_grid_hz": 50.0,
+    "so_evaluation_grid_hz": 10.0,
+    "coordinates_step_interval_from_50hz": 5,
+    "coord_lowpass_hz": 10.0,
+    "coord_filter_order": 4,
+    "coupler_projection": "exact_19_coupler_function_projection_post_filter",
+    "analyzetool_cutoff_frequency": -1.0,
+    "external_loads_filtering": "none (250 Hz boundary-hold-filled world-origin foot wrenches on calcn_l/r)",
+    "pelvis_mode": "uniform_1000",
+    "lumbar_3dof_reserve_optimal_force_nm": 1.0,
+    "lower_10dof_reserve_optimal_force_nm": 1.0,
+    "arm_10dof_torque_optimal_force_nm": 200.0,
+    "actuator_control_bounds": [
+      -10000.0,
+      10000.0
+    ],
+    "primary_external_load_kernel": "J (minimum_joint_moment_temporal_0.0001_lp10)",
+    "heldout_exp1_load_chains": [
+      "X_gold",
+      "J",
+      "L",
+      "ZeroFoot"
+    ]
+  },
+  "m2_valid_gate": {
+    "ik_marker_rms_mean_m_max": 0.025,
+    "so_failure_fraction_max": 0.05,
+    "lumbar_3dof_reserve_to_id_ratio_max": 0.05,
+    "lumbar_limit_tolerance_deg": 0.5,
+    "reporting_rule": "Mandatory dual reporting of ALL eligible trials/windows alongside M2-Valid gate-passing subset; zero silent censoring",
+    "support_stratification_rule": "Mandatory separation of force-supported trials/windows from unmeasured external support (e.g. chair) windows; non-jump vs jump reported separately in Exp1; han/s003 tabulated separately alongside primary clean [han/s005, han/s007]"
+  }
+}

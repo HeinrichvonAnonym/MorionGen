@@ -1,0 +1,16 @@
+{
+  "asset_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/asset_registration_v4.json",
+  "verified_archive_receipt": "develop_logs/test_runs/20261125_osim_andy_mvnx/asset_verified_v4.json",
+  "original_c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "participant_archive_directory": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/mvnx_participants_v1",
+  "maximum_source_wait_s": 14400,
+  "reuse_corpus_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_registration_v2.json",
+  "reuse_decoded_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v2",
+  "source_subject_labels": {"andy/909": ["909", "Adrien"]},
+  "subject_label_evidence": ["develop_logs/test_runs/20261125_osim_andy_length_scope/registration_v1.json", "develop_logs/test_runs/20261125_osim_andy_length_scope/result_v1.json"],
+  "source_scope": "All 13 original Xsens actors and 195 original motions. Source eligibility is unchanged. No optical exclusion is inherited.",
+  "actor_identity_rule": "Frozen original dataset roster, participant archive/member and original acquisition path must agree. Preserve explicitly registered subject display labels. Conflicting numeric actor identities remain errors.",
+  "data_use": "Resume the identical 150 fully decoded original records by frozen hashes; preserve old receipts and arrays unchanged. Decode all remaining 45 complete payloads without fitting, resampling or geometry repair.",
+  "qualification": "Publisher full-file MD5 plus participant/member identities and full XML/CRC checks. Display-label identity is not an anatomical mapping certificate. No A qualification or k2_0 permission.",
+  "iteration": "v2 failed on the unregistered assumption that the subject display label must be a numeric actor ID. Keep v2 and its failure log; register v3 and its reused inputs before execution. No thresholds changed."
+}

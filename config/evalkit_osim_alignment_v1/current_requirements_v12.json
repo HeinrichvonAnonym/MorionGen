@@ -1,0 +1,9 @@
+{
+  "schema": "osim-modality-object-registry-config-v3",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v5.json",
+  "policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+  "previous_requirements": "develop_logs/test_runs/20261125_osim_current_requirements/objects_v11/requirements.json",
+  "original_optical_inventory": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+  "optical_candidate_indexes": [],
+  "scope": "Reassess all original 13 optical actors /195 motions. Historical exclusion decisions are evidence only, not the new active roster. Create optical model identities separately from supplementary IMU models. Cross-modal agreement and absolute anatomical truth do not gate representation alignment; unchanged historical receipts remain historical."
+}

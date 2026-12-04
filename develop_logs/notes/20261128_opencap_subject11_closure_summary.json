@@ -1,0 +1,425 @@
+{
+  "actor_id": "opencap/subject11",
+  "result": {
+    "evaluation": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evaluation.json",
+      "sha256": "398649bccb0adeb94bc1532c74d7d162ac15b57a2a03a72bbb639486bc2a8def"
+    },
+    "gate": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/gate.json",
+      "sha256": "fe8d3b38c0e84d404fd7f471f688ea6bd0552182270bab847c3302ee32fb72eb"
+    },
+    "certificate": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/certificate.json",
+      "sha256": "ef00a53ed633a66e866757de22324d4658dbb590cc8dd1fdbe5cce4dfeedbd60"
+    },
+    "passed": true
+  },
+  "failures": [],
+  "scopes": {
+    "retained_all": {
+      "motions": 16,
+      "motion_names": [
+        "squats1",
+        "walking2",
+        "DJ1",
+        "DJ4",
+        "DJ5",
+        "DJAsym3",
+        "DJAsym4",
+        "DJAsym5",
+        "STS1",
+        "STSweakLegs1",
+        "static1",
+        "walking3",
+        "walking4",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "frames": 7688,
+      "converged_frames": 7687,
+      "converged_fraction": 0.9998699271592092,
+      "fit_errors_m": {
+        "n": 361122,
+        "rms": 0.008746102460812274,
+        "p50": 0.004792984656832845,
+        "p90": 0.012678903864068908,
+        "p95": 0.016983124633217137,
+        "p99": 0.031572675883495854,
+        "max": 0.0709076371463315
+      },
+      "numerical_budget_failure_frames": 1,
+      "no_observation_frames": 0,
+      "counts": {
+        "modeled_slots": 361336,
+        "original_reliable": 361122,
+        "repaired_used": 0
+      },
+      "regions_m": {
+        "Pelvis": {
+          "n": 30547,
+          "rms": 0.01785765041308614,
+          "p50": 0.010507424182248596,
+          "p90": 0.030065499696806955,
+          "p95": 0.03872435357311825,
+          "p99": 0.05161107931324567,
+          "max": 0.0709076371463315
+        },
+        "Thorax": {
+          "n": 23064,
+          "rms": 0.014561877705093929,
+          "p50": 0.009139183528675529,
+          "p90": 0.024846681908606727,
+          "p95": 0.028781622268318506,
+          "p99": 0.03715724578204319,
+          "max": 0.04813807895390659
+        },
+        "LShoulderGirdle": {
+          "n": 7688,
+          "rms": 0.012343589201569324,
+          "p50": 0.009070565590290158,
+          "p90": 0.01873833134812371,
+          "p95": 0.0223131903178486,
+          "p99": 0.03476439593047812,
+          "max": 0.058211576607974415
+        },
+        "LUpperArm": {
+          "n": 23064,
+          "rms": 0.007069774604622313,
+          "p50": 0.004514794237283261,
+          "p90": 0.010329464952637915,
+          "p95": 0.013844578605124155,
+          "p99": 0.023647216213893762,
+          "max": 0.035966238997352296
+        },
+        "LForearm": {
+          "n": 23057,
+          "rms": 0.003310142383281826,
+          "p50": 0.002741860869803699,
+          "p90": 0.004759529983607533,
+          "p95": 0.005749668543217684,
+          "p99": 0.0074530321845270265,
+          "max": 0.023738101333758074
+        },
+        "RShoulderGirdle": {
+          "n": 7688,
+          "rms": 0.007736230606033233,
+          "p50": 0.006224560103131489,
+          "p90": 0.010055590157640772,
+          "p95": 0.012315485676956454,
+          "p99": 0.024480171137961096,
+          "max": 0.036542645142851694
+        },
+        "RUpperArm": {
+          "n": 23064,
+          "rms": 0.006973492635116481,
+          "p50": 0.004211233095295948,
+          "p90": 0.010371925789618548,
+          "p95": 0.013942100523083515,
+          "p99": 0.021623335728865673,
+          "max": 0.043812703966145256
+        },
+        "RForearm": {
+          "n": 23064,
+          "rms": 0.0036470116464298826,
+          "p50": 0.0028377582130765114,
+          "p90": 0.005443575305569076,
+          "p95": 0.0066994017076719686,
+          "p99": 0.009919635819271274,
+          "max": 0.020825198758000915
+        },
+        "LThigh": {
+          "n": 38438,
+          "rms": 0.008208881960928137,
+          "p50": 0.006317990159140454,
+          "p90": 0.012773092747396119,
+          "p95": 0.015046141526461304,
+          "p99": 0.019407580333169725,
+          "max": 0.03541913748078088
+        },
+        "LShank": {
+          "n": 30752,
+          "rms": 0.006538672668846366,
+          "p50": 0.005000339016075663,
+          "p90": 0.009559590827743679,
+          "p95": 0.011400791375448213,
+          "p99": 0.017898936227468798,
+          "max": 0.03145241198568102
+        },
+        "LFoot": {
+          "n": 23064,
+          "rms": 0.0042240064718242825,
+          "p50": 0.0030378961638119917,
+          "p90": 0.006211978891984355,
+          "p95": 0.007702723791824264,
+          "p99": 0.01251448387593517,
+          "max": 0.019492649890584638
+        },
+        "RThigh": {
+          "n": 46128,
+          "rms": 0.006660694837188057,
+          "p50": 0.004842267317147335,
+          "p90": 0.01075904076731494,
+          "p95": 0.013681653462017461,
+          "p99": 0.017581580997725457,
+          "max": 0.026869524508275705
+        },
+        "RShank": {
+          "n": 38440,
+          "rms": 0.00630872961628304,
+          "p50": 0.004658886284875104,
+          "p90": 0.01000751886391076,
+          "p95": 0.01158807226127114,
+          "p99": 0.015083688590738756,
+          "max": 0.019275844099815066
+        },
+        "RFoot": {
+          "n": 23064,
+          "rms": 0.005241629748810229,
+          "p50": 0.0032268892754355426,
+          "p90": 0.008430578969041504,
+          "p95": 0.010148316697483816,
+          "p99": 0.01435399163536171,
+          "max": 0.024960892954844563
+        }
+      },
+      "repaired_samples_used": 0
+    },
+    "retained_noncalibration": {
+      "motions": 14,
+      "motion_names": [
+        "DJ1",
+        "DJ4",
+        "DJ5",
+        "DJAsym3",
+        "DJAsym4",
+        "DJAsym5",
+        "STS1",
+        "STSweakLegs1",
+        "static1",
+        "walking3",
+        "walking4",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "frames": 6203,
+      "converged_frames": 6202,
+      "converged_fraction": 0.999838787683379,
+      "fit_errors_m": {
+        "n": 291421,
+        "rms": 0.008899928329255919,
+        "p50": 0.004903316821173061,
+        "p90": 0.012862050136809976,
+        "p95": 0.01737295982494935,
+        "p99": 0.032314532340225056,
+        "max": 0.0709076371463315
+      },
+      "numerical_budget_failure_frames": 1,
+      "no_observation_frames": 0,
+      "counts": {
+        "modeled_slots": 291541,
+        "original_reliable": 291421,
+        "repaired_used": 0
+      },
+      "regions_m": {
+        "Pelvis": {
+          "n": 24701,
+          "rms": 0.017942362364651278,
+          "p50": 0.010915985037674533,
+          "p90": 0.030033314450702554,
+          "p95": 0.039618849718179236,
+          "p99": 0.05213990341886523,
+          "max": 0.0709076371463315
+        },
+        "Thorax": {
+          "n": 18609,
+          "rms": 0.015157334583204925,
+          "p50": 0.009568065116495023,
+          "p90": 0.025847174682516363,
+          "p95": 0.029785760781210976,
+          "p99": 0.038326102989837144,
+          "max": 0.04813807895390659
+        },
+        "LShoulderGirdle": {
+          "n": 6203,
+          "rms": 0.012490434812467857,
+          "p50": 0.009071457047202776,
+          "p90": 0.018977680988191713,
+          "p95": 0.023549869777047056,
+          "p99": 0.036592413668847565,
+          "max": 0.058211576607974415
+        },
+        "LUpperArm": {
+          "n": 18609,
+          "rms": 0.007592175873314707,
+          "p50": 0.00504840932016076,
+          "p90": 0.011093429875421112,
+          "p95": 0.015106458180781863,
+          "p99": 0.02466719360661174,
+          "max": 0.035966238997352296
+        },
+        "LForearm": {
+          "n": 18602,
+          "rms": 0.003343987678156012,
+          "p50": 0.0026650128892936114,
+          "p90": 0.005106319656897507,
+          "p95": 0.005782564974586463,
+          "p99": 0.007761889743252083,
+          "max": 0.023738101333758074
+        },
+        "RShoulderGirdle": {
+          "n": 6203,
+          "rms": 0.007743378533970447,
+          "p50": 0.00605359843183996,
+          "p90": 0.009543344928888708,
+          "p95": 0.012980595572115127,
+          "p99": 0.02572829479819104,
+          "max": 0.036542645142851694
+        },
+        "RUpperArm": {
+          "n": 18609,
+          "rms": 0.007443739863431262,
+          "p50": 0.004396338621596826,
+          "p90": 0.011383831353451385,
+          "p95": 0.014983748473921346,
+          "p99": 0.02240810137770394,
+          "max": 0.043812703966145256
+        },
+        "RForearm": {
+          "n": 18609,
+          "rms": 0.003773137569722967,
+          "p50": 0.0028769853886102107,
+          "p90": 0.005506453129298629,
+          "p95": 0.006943432644077029,
+          "p99": 0.010676295541495138,
+          "max": 0.020825198758000915
+        },
+        "LThigh": {
+          "n": 31013,
+          "rms": 0.008230233668977306,
+          "p50": 0.006292499919814199,
+          "p90": 0.012730543376312747,
+          "p95": 0.014971892341465181,
+          "p99": 0.019940960849456686,
+          "max": 0.03541913748078088
+        },
+        "LShank": {
+          "n": 24812,
+          "rms": 0.0066340305256954125,
+          "p50": 0.005046958628679856,
+          "p90": 0.009570263785811784,
+          "p95": 0.011457567540054567,
+          "p99": 0.019162292530020518,
+          "max": 0.03145241198568102
+        },
+        "LFoot": {
+          "n": 18609,
+          "rms": 0.0042392440165680495,
+          "p50": 0.0030196080918890086,
+          "p90": 0.006164248798060127,
+          "p95": 0.007802675638151321,
+          "p99": 0.01313807916506644,
+          "max": 0.019492649890584638
+        },
+        "RThigh": {
+          "n": 37218,
+          "rms": 0.006628248153623061,
+          "p50": 0.004899783850965468,
+          "p90": 0.010572864692351285,
+          "p95": 0.013617571377902933,
+          "p99": 0.017561876836488917,
+          "max": 0.026869524508275705
+        },
+        "RShank": {
+          "n": 31015,
+          "rms": 0.006315200871007945,
+          "p50": 0.004800731946274504,
+          "p90": 0.009938838407543414,
+          "p95": 0.011389665378884991,
+          "p99": 0.014773606964551893,
+          "max": 0.016960730971237258
+        },
+        "RFoot": {
+          "n": 18609,
+          "rms": 0.005388165094426199,
+          "p50": 0.0033111392181711095,
+          "p90": 0.008601399870887315,
+          "p95": 0.010360650747537004,
+          "p99": 0.01509740475698058,
+          "max": 0.024960892954844563
+        }
+      },
+      "repaired_samples_used": 0
+    }
+  },
+  "numerical": {
+    "native_FK_max_m": 9.602145582400674e-15,
+    "native_matrix_max": 1.3322676295501878e-15,
+    "all_frame_native_FK_count": 7688
+  },
+  "formula_error_deg": 1.1368683772161603e-13,
+  "disclosure_count": 2,
+  "source_disposition": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+    "sha256": "afd9198e3b3b18213a71f0a737e78e9f98f707fb8ac6ad59440d25d04dcf6dfe"
+  },
+  "other_actor_gates_unchanged": [
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject10/gate.json",
+      "sha256": "e6fdc1baceecd88edca06ba1eea6d0012879844b83655425e7410fe903462689"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject2/gate.json",
+      "sha256": "9afe6be4a92fa22da879b1d01821024498d63796e5fdd9f87724668ba28f902d"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject3/gate.json",
+      "sha256": "e9cd6388e2b752b2b6d5732bc961089d1d8108e25e6bf33301604cc31e0c6986"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject4/gate.json",
+      "sha256": "7ac0192301757ffec41900ac72ab7a6155fa05bf0f103b5995454375ea28d78b"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject5/gate.json",
+      "sha256": "83317ab1e599cc157b78adebc741313691387fbcbb8e96dc89289d2487e7cc87"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject9/gate.json",
+      "sha256": "1368182c887d2d5a7eb4e061c06c2219ac34bdd42d67801d2908917bb4c806b5"
+    }
+  ],
+  "retained_actor_PASS": 6,
+  "retained_actor_FAIL": 1,
+  "original_records": 170,
+  "original_frames": 86582,
+  "overall_retained_records": 117,
+  "overall_retained_frames": 57125,
+  "IK_runs": 0,
+  "calibration_runs": 0,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false,
+  "certificate_copy": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261128_opencap_subject11_certificate_v2.json",
+    "sha256": "ef00a53ed633a66e866757de22324d4658dbb590cc8dd1fdbe5cce4dfeedbd60"
+  },
+  "external_manifest": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/delivery_manifest.json",
+    "sha256": "636d4cce899f4fdb4988f58718ec4187ad2189608e09f02198059b9653abcee6"
+  },
+  "independent_audit": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/closure_audit.json",
+    "sha256": "d80f11b96c8844e37959a8281ce451d6ec1a8496e82333504b6dcabcf4c28241"
+  },
+  "preservation_report": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/protection_after_opencap.json",
+  "preservation": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/protection_after_opencap.json",
+    "sha256": "14d3ac71c969dcf3c9460bb995c2b878b4e47e914779c45b84ebbed5a1447de9"
+  },
+  "concurrent_main_inventory_note": "One new roadmap HTML outside task writes; every pre-existing main file and master/plans unchanged; no restoration attempted."
+}

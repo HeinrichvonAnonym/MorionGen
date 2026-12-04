@@ -1,0 +1,16 @@
+{
+  "schema": "osim-articulated-source-geometry-v1",
+  "existing_bvh_inventory": "develop_logs/test_runs/20261122_actor_prior/s0/bvh_skeleton_audit.json",
+  "archive_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/collaborate_mingei_mocap_v1/files",
+  "hypothesis": "A common articulated actor must preserve raw source FK across held-out action types; per-rig fixed frame changes may explain coordinate conventions but cannot change inter-centre distances.",
+  "actor_policy": "One natural package/subject identity; all known declaration families remain in the denominator.",
+  "selection": "disjoint_action_types",
+  "calibration": "First segment from each of the first two action types per declared rig. If fewer exist, record that limitation explicitly.",
+  "validation": "First segment from each of the next two action types; if only one uncalibrated action remains, use two distinct segments of that action. No segment is an independent capture claim.",
+  "recording_family_correction": "Published source protocol describes continuous task captures later segmented by gestures. Different R files do not establish independent capture sessions. V1 geometric checks remain valid, but cannot establish this independence.",
+  "source_protocol": "https://arxiv.org/html/2304.03771v1#S3",
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "physiological_ROM": "Pending approved ROM and coupling mapping; native coordinate chart is not physiological ROM.",
+  "independent_acceptance": "Development only, given previous S0 exposure. Calibration and validation action types are checked explicitly; no blind claim.",
+  "k2_0_allowed": false
+}

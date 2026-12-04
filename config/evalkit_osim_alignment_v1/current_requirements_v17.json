@@ -1,0 +1,11 @@
+{
+  "schema": "osim-modality-object-registry-config-v3",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+  "policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+  "previous_requirements": "develop_logs/test_runs/20261127_optical_articulated_reset/objects_v2/requirements.json",
+  "original_optical_inventory": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+  "optical_candidate_indexes": [],
+  "scope": "Approved PiG tracking model replaces the stopped composite model; optical roster remains 13/195. No actor bound until new calibration is frozen; no A or K grant.",
+  "preserve_deterministic_precision": true,
+  "optical_workflow_policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v2.json"
+}

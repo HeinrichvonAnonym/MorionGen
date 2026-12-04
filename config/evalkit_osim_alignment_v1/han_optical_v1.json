@@ -1,0 +1,24 @@
+{
+  "raw_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/groundlink_v1/raw",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "actors": ["s001", "s002", "s003", "s004", "s005", "s006", "s007"],
+  "calibration_priority": ["static", "jumpingjack", "walk", "squat"],
+  "validation_priority": ["sidestretch", "dog", "taichi", "tree"],
+  "selection": "First recording of two distinct calibration actions; first recordings of two other action types for validation. Missing preferred actions use lexical remaining actions, before looking at residuals. Keep every actor and failure.",
+  "clusters": {
+    "head": {"markers": ["head_l_ant", "head_r_ant", "head_l_post", "head_r_post", "head_top"], "support": [0,1,2]},
+    "thorax_surface": {"markers": ["trunk_c7", "trunk_manu", "trunk_t12", "trunk_xyph", "trunk_t8"], "support": [0,1,2]},
+    "upper_arm_left": {"markers": ["l_sho_ant", "l_sho_post", "l_bicep", "l_tricep"], "support": [0,1,2]},
+    "upper_arm_right": {"markers": ["r_sho_ant", "r_sho_post", "r_bicep", "r_tricep"], "support": [0,1,2]},
+    "forearm_left": {"markers": ["l_farm_ant", "l_farm_post", "l_wri_lat", "l_wri_med"], "support": [0,1,2]},
+    "forearm_right": {"markers": ["r_farm_ant", "r_farm_post", "r_wri_lat", "r_wri_med"], "support": [0,1,2]}
+  },
+  "joint_hypotheses": {
+    "head_to_thorax_single_pivot": ["thorax_surface", "head"],
+    "left_shoulder_fixed_to_thorax": ["thorax_surface", "upper_arm_left"],
+    "right_shoulder_fixed_to_thorax": ["thorax_surface", "upper_arm_right"],
+    "left_elbow": ["upper_arm_left", "forearm_left"],
+    "right_elbow": ["upper_arm_right", "forearm_right"]
+  },
+  "scope": "Test shared surface templates and single-pivot assumptions, not anatomical identity. Shoulder surface clusters do not independently identify scapula or clavicle frames. No measurement uncertainty bound is invented; no K threshold is used."
+}

@@ -1,0 +1,7 @@
+{
+  "source_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/orthoload_v1",
+  "expected_records": 1221,
+  "scope": "Every locally registered original spinal load record and its two official videos. Verify content identity and actual channel semantics; do not mistake a scalar Marker flag or implant load reporting coordinates for mocap. Video filename pairing is trial identity, not calibrated camera/marker geometry or exact synchronization. No video pose estimator, fitted K output or load curve supplies its own independent K reference.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

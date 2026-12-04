@@ -1,0 +1,98 @@
+{
+  "schema": "andy_pig_decoupled_engineering_delivery_v1",
+  "scope": "2274 only; two independent controls on frozen PiG v3 model",
+  "report": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_pig_decoupled_engineering_results.md",
+    "sha256": "1ffaa7c7216cf573597dfdb18c9b59b0ec64f8f7b51ca02900139661b08db49b"
+  },
+  "artifacts": {
+    "step1_solver": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/index.json",
+      "sha256": "16d51e54271f58575af07c1b9f5eb7ea60b973ab993d52040595580923b7742e"
+    },
+    "step2_source_mask": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step2_source_mask_v1/index.json",
+      "sha256": "e07f61fc7b57724046fdc4a9ead82f63a120a2d67093b602bf6132f524abe857"
+    },
+    "step2_mask_fit": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step2_mask_fit_v1/index.json",
+      "sha256": "82a36073634e80b40c2bc25627b43f83596b1ea477d4e5f1583b118b526af45d"
+    },
+    "comparison": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/paired_comparison_v1/comparison.json",
+      "sha256": "b015951befeb5adcb01ede04600eac6ef2997e3523669c700ba91ae8821ccf5e"
+    },
+    "case_traces": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/paired_comparison_v1/case_traces.json",
+      "sha256": "1a311986455355c61f24e6255d62e7aecdb87001a6a5ccdc4e128dada91e8847"
+    },
+    "source_case_supplement": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/paired_comparison_v1/source_case_supplement.json",
+      "sha256": "5919e463e36c32124158ad62fd5b55bd17aa6cc523fb9c621eb54ebc58e925ac"
+    },
+    "failure_transitions": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/paired_comparison_v1/failure_transitions.json",
+      "sha256": "0339391993292184f235cd0b953593cc6804019e5574b38846f8059b4af500e1"
+    },
+    "figure": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/paired_comparison_v1/decoupled_controls.png",
+      "sha256": "d80bc1f7f436d4a223f53a7dd624966bbf8aecfbae9e101ac678653572a19342"
+    },
+    "preservation": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/delivery_preservation.json",
+      "sha256": "b9b88569554bb8e9885fbe66edcadae3ab0d938a4a77a595b8e47d7e3ac83be1"
+    },
+    "historical_reference_audit": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/historical_reference_audit.json",
+      "sha256": "efed7c2dd100773374a4fcad0edadb0d3674b446ae6b6b048e1f8c724b4b5cfe"
+    }
+  },
+  "frozen_model": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/andy_2274/calibration/actor.osim",
+    "sha256": "7642a667d127690a31fc429bcb3b1e8f04df1a5d4786851f49fabd1c2df9f439"
+  },
+  "frozen_mapping": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/published_2274_v3/andy_2274/mapping.json",
+    "sha256": "b9ebf941d64abd1197d07a936ad9bc0893bbbe7508cb65c80c866dfe7eeb9599"
+  },
+  "old_quality_index": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+    "sha256": "869e16519bd8b3492481fa188f12ef13337f157f7f9b0ae6be166697cf0492bf"
+  },
+  "stage_commits": [
+    "929a491becb163e59ccf221f4c841ac84906dcbe",
+    "52650381dbe2cc905b283d95bc52fcf704dbd4cb",
+    "934f53d324264eb94871d1a9debdc34be328415d",
+    "99c2680551db011030945b4268e65111f0f12597"
+  ],
+  "registered_python": "/home/heinrich/.local/share/opensim-api/bin/python",
+  "tests": {
+    "new_targeted_passed": 12,
+    "existing_optical_quality_passed": 7,
+    "total_unique_passed": 19
+  },
+  "step1_common_denominator": {
+    "frames": 171630,
+    "observations": 6815578
+  },
+  "step2_denominators": {
+    "frames": 171630,
+    "raw_42_observations": 7208460,
+    "old_reliable": 6815578,
+    "new_retained": 6813865,
+    "newly_flagged": 1713
+  },
+  "combined_solver_and_new_mask_run": false,
+  "model_changed": false,
+  "old_mask_overwritten": false,
+  "old_results_overwritten": false,
+  "plans_or_main_X_modified": false,
+  "dashboard_modified": false,
+  "other_actors_run": false,
+  "engineering_acceptance_threshold_set": false,
+  "full_ROM_qualified": false,
+  "A_qualified": false,
+  "K_allowed": false,
+  "historical_dependency_audit_complete": false,
+  "next_action_requires_user_confirmation": true
+}

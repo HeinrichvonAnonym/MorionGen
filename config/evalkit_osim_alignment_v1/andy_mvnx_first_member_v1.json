@@ -1,0 +1,10 @@
+{
+  "actor_id": "andy/2193",
+  "definition_receipt": "develop_logs/test_runs/20261125_osim_andy_mvnx/first_member_diagnostic_v1.json",
+  "states": "develop_logs/test_runs/20261125_osim_andy_mvnx/first_member_states_v1.npz",
+  "original_c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "extracted_originals": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/extracted",
+  "scope": "Full first original motion for reader/OSIM adapter development while official archive download continues. No common-actor, sensor, anatomical, precision or complete A qualification; no K.",
+  "data_use": "Original MVNX literal definition; all 28,947 motion frames retained. C3D previously exposed to A development. Multiple owners of a landmark are reported separately and their unweighted mean is a declared diagnostic hypothesis, not a selected fitted mapping.",
+  "world_up": "Z"
+}

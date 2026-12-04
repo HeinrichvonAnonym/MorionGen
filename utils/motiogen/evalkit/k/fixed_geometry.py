@@ -28,6 +28,48 @@ def scale_bodies(model, factors, mass):
     state=model.initSystem();model.scale(state,scales,True,mass)
 
 
+def add_joint_markers(model,marker_registration):
+    import opensim as osim
+    import biomech
+    if marker_registration not in ('legacy','owned_joint_frame'):
+        raise ValueError('Unsupported marker registration policy')
+    for name,(joint,body,_) in biomech.MARKERS.items():
+        if marker_registration=='owned_joint_frame':
+            transform=model.getJointSet().get(joint).getChildFrame().findTransformInBaseFrame()
+            location=osim.Vec3(*[transform.p().get(j) for j in range(3)])
+        else:
+            # Audited frozen common baseline: all 9,184 limb-marker offsets
+            # across 656 saved models are zero. Reproduce that control
+            # deterministically without retaining a borrowed temporary Vec3.
+            location=osim.Vec3(0,0,0)
+        model.addMarker(osim.Marker(name,model.getBodySet().get(body),location))
+
+
+def axial_markers(model,rig):
+    """Axial marker body-local positions from the declared rest rig on the model's neutral pose."""
+    import biomech
+    state=model.initSystem()
+    rest=np.asarray(rig['neutral_joints']);idx={n:i for i,n in enumerate(rig['names'])}
+    hip=(rest[idx['left_hip']]+rest[idx['right_hip']])/2
+    # Rest-rig to model-neutral orientation uses only the declared geometry.
+    left=rest[idx['left_hip']]-rest[idx['right_hip']];left/=np.linalg.norm(left)
+    up=np.array([0.,1,0]);up-=left*np.dot(up,left);up/=np.linalg.norm(up)
+    source_basis=np.stack([left,up,np.cross(left,up)],1)
+    target_basis=np.array([[0.,0,1],[0,1,0],[-1,0,0]])
+    transform=target_basis@source_basis.T
+    center=(biomech._child_origin(model,state,'hip_l')+biomech._child_origin(model,state,'hip_r'))/2
+    axial=[]
+    for name,(body,node) in biomech.AXIAL.items():
+        source=node if node in idx else {'Spine':'spine1','Spine3':'spine3'}.get(node,node)
+        if source not in idx:continue
+        world=center+transform@(rest[idx[source]]-hip)
+        frame=model.getBodySet().get(body).getTransformInGround(state)
+        rot=np.array([[frame.R().get(i,j) for j in range(3)]for i in range(3)])
+        origin=np.array([frame.p().get(i) for i in range(3)])
+        axial.append((name,body,rot.T@(world-origin)))
+    return axial
+
+
 def build(motion,out,mass,independent_geometry=False,marker_registration='legacy',joint_centres='scaled_asset',shoulder_width_source='declared_or_observed',position_trunk_strategy='model_prior',foot_geometry='scaled_asset'):
     import opensim as osim
     import biomech
@@ -97,41 +139,10 @@ def build(motion,out,mass,independent_geometry=False,marker_registration='legacy
     for name in ('pelvis_tx','pelvis_ty','pelvis_tz','pelvis_rotation'):
         coordinate=model.updCoordinateSet().get(name);coordinate.setRangeMin(-1e3);coordinate.setRangeMax(1e3);coordinate.setDefaultClamped(False)
     state=model.initSystem()
-    if marker_registration not in ('legacy','owned_joint_frame'):
-        raise ValueError('Unsupported marker registration policy')
-    for name,(joint,body,_) in biomech.MARKERS.items():
-        if marker_registration=='owned_joint_frame':
-            transform=model.getJointSet().get(joint).getChildFrame().findTransformInBaseFrame()
-            location=osim.Vec3(*[transform.p().get(j) for j in range(3)])
-        else:
-            # Audited frozen common baseline: all 9,184 limb-marker offsets
-            # across 656 saved models are zero. Reproduce that control
-            # deterministically without retaining a borrowed temporary Vec3.
-            location=osim.Vec3(0,0,0)
-        model.addMarker(osim.Marker(name,model.getBodySet().get(body),location))
+    add_joint_markers(model,marker_registration)
     rig=motion.provenance.get('input_rig')
-    registered=[];axial=[]
-    if rig:
-        state=model.initSystem()
-        rest=np.asarray(rig['neutral_joints']);idx={n:i for i,n in enumerate(rig['names'])}
-        hip=(rest[idx['left_hip']]+rest[idx['right_hip']])/2
-        # Rest-rig to model-neutral orientation uses only the declared geometry.
-        left=rest[idx['left_hip']]-rest[idx['right_hip']];left/=np.linalg.norm(left)
-        up=np.array([0.,1,0]);up-=left*np.dot(up,left);up/=np.linalg.norm(up)
-        source_basis=np.stack([left,up,np.cross(left,up)],1)
-        target_basis=np.array([[0.,0,1],[0,1,0],[-1,0,0]])
-        transform=target_basis@source_basis.T
-        center=(biomech._child_origin(model,state,'hip_l')+biomech._child_origin(model,state,'hip_r'))/2
-        for name,(body,node) in biomech.AXIAL.items():
-            source=node if node in idx else {'Spine':'spine1','Spine3':'spine3'}.get(node,node)
-            if source not in idx:continue
-            world=center+transform@(rest[idx[source]]-hip)
-            frame=model.getBodySet().get(body).getTransformInGround(state)
-            rot=np.array([[frame.R().get(i,j) for j in range(3)]for i in range(3)])
-            origin=np.array([frame.p().get(i) for i in range(3)])
-            local=rot.T@(world-origin)
-            axial.append((name,body,local))
-            registered.append(name)
+    axial=axial_markers(model,rig) if rig else []
+    registered=[name for name,_,_ in axial]
     for name,body,local in axial:
         model.addMarker(osim.Marker(name,model.getBodySet().get(body),osim.Vec3(*local)))
     model.finalizeConnections();state=model.initSystem();final=measure(model,state);model.printToXML(str(out))

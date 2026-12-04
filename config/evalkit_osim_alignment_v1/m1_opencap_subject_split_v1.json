@@ -1,0 +1,74 @@
+{
+  "schema": "m1-opencap-subject-split-v1",
+  "stage": "M1_Rajagopal2023_LowerLimb80_OpenCap",
+  "honest_scope_label": "Within-OpenCap Subject Held-out for M1/EMG (kinematics and GRF previously seen in X4.2 confirmation; NOT cross-lab blind)",
+  "parent_disposition": {
+    "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+    "sha256": "afd9198e3b3b18213a71f0a737e78e9f98f707fb8ac6ad59440d25d04dcf6dfe"
+  },
+  "parent_xpred_manifest": {
+    "path": "config/evalkit_osim_alignment_v1/s8_core2b_xpred_frozen_manifest_v1.json",
+    "sha256": "1db509aa873b1d6d54b86b868842f30ddf080614db98023873b3550df99b8ab8"
+  },
+  "split_rationale": {
+    "selection_basis": "Pure metadata only (sex, height, mass, BMI, unscaled Fmax/BW ratio, trial counts, paired asymmetric contrast completeness); zero SO execution and zero EMG numerical payload reads prior to freeze",
+    "trial_balance": "47 Dev dynamic trials vs 47 Internal Held-out dynamic trials (94 total)",
+    "sex_balance": "Dev 2F/1M vs Held-out 1F/2M",
+    "mass_mean_kg": {
+      "dev": 72.13333333333334,
+      "heldout": 72.56666666666666,
+      "abs_diff_kg": 0.4333333333333229
+    },
+    "paired_contrasts_count": {
+      "dev": 11,
+      "heldout": 11
+    }
+  },
+  "dev_subjects": [
+    "subject3",
+    "subject10",
+    "subject11"
+  ],
+  "internal_heldout_subjects": [
+    "subject4",
+    "subject5",
+    "subject9"
+  ],
+  "excluded_or_unauthorized_subjects": [
+    "subject2",
+    "subject6",
+    "subject7",
+    "subject8"
+  ],
+  "quarantined_trials": [
+    {
+      "subject": "subject4",
+      "motion": "STSweakLegs1",
+      "cohort": "internal_heldout"
+    },
+    {
+      "subject": "subject11",
+      "motion": "squatsAsym1",
+      "cohort": "dev"
+    }
+  ],
+  "emg_bilateral_symmetric_channels_7": [
+    "soleus",
+    "gasmed",
+    "vasmed",
+    "vaslat",
+    "semiten",
+    "bflh",
+    "glmed1"
+  ],
+  "emg_left_only_channels_2": [
+    "tibant_l",
+    "recfem_l"
+  ],
+  "common_evaluation_grid_hz": 50,
+  "coordinates_step_interval_from_100hz": 2,
+  "fixed_emd_lags_ms": [
+    0,
+    40
+  ]
+}

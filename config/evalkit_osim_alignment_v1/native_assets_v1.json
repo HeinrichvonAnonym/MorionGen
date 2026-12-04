@@ -1,0 +1,122 @@
+{
+  "data_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen",
+  "methods": {
+    "ardy": {
+      "repository": "baselines/ardy",
+      "environment": "motiogen-ardy",
+      "skeleton_class": "CoreSkeleton27",
+      "actor_key": "cskel27",
+      "asset_directory": "baselines/ardy/ardy/assets/skeletons/cskel27"
+    },
+    "kimodo": {
+      "repository": "baselines/kimodo",
+      "environment": "motiogen-kimodo",
+      "skeleton_class": "SOMASkeleton77",
+      "actor_key": "somaskel77",
+      "asset_directory": "baselines/kimodo/kimodo/assets/skeletons/somaskel77"
+    },
+    "chois": {
+      "repository": "baselines/chois_release",
+      "environment": "motiogen-chois",
+      "actor_key": "sub16_clothesstand_000",
+      "asset": "outputs/assets/chois/processed_data/smpl_all_models/smplx/SMPLX_MALE.npz",
+      "expected_sha256": "ab318e3f37d2bfaae26abf4e6fab445c2a610e1d63714794d60379cc263bc2a5",
+      "shape": [
+        0.8881507515907288,
+        0.06342907249927521,
+        0.7364382743835449,
+        -2.156771421432495,
+        -1.0417587757110596,
+        -0.5664846301078796,
+        4.172722816467285,
+        1.4159995317459106,
+        2.1836061477661133,
+        2.5980496406555176,
+        -2.3135738372802734,
+        -0.6962414383888245,
+        1.7862708568572998,
+        0.0176074281334877,
+        0.7098187804222107,
+        1.5601855516433716
+      ],
+      "gender": "male",
+      "python_paths": [
+        "/home/heinrich/MorionGen-k5-actor-prior/python/third_party/human_body_prior/src"
+      ]
+    },
+    "dart": {
+      "repository": "baselines/DART",
+      "environment": "motiogen-dart",
+      "actor_key": "lockedhead_male_beta0",
+      "asset": "outputs/assets/smplx-locked-head-compatible/SMPLX_MALE.npz",
+      "expected_sha256": "86d345a3c9a322d9c185fed038e727cc5d5f12ac1ecf847322a2a6eee904b3bf",
+      "shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gender": "male"
+    },
+    "primal": {
+      "repository": "baselines/PRIMAL",
+      "environment": "motiogen-dart",
+      "actor_key": "smplx_neutral_beta0",
+      "asset": "/home/heinrich/TactileLab/data/GRAB/smplx/models/smplx/SMPLX_NEUTRAL.npz",
+      "expected_sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+      "shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gender": "neutral"
+    },
+    "closd": {
+      "repository": "baselines/CLoSD",
+      "environment": "motiogen-closd",
+      "actor_key": "native_mjcf",
+      "asset": "baselines/CLoSD/closd/data/assets/mjcf/smpl_humanoid.xml",
+      "expected_sha256": "146754a010462bc8a0f24ef23b0db01dda6a89179778556b7b4d85e58050aa82"
+    }
+  },
+  "protocol": {
+    "probes": {
+      "seed": 20261125,
+      "mixed_frames": 32,
+      "perturbation_rad": 0.001
+    },
+    "precision": {
+      "float32": {
+        "dtype": "float32",
+        "operations": 512,
+        "coordinate_scale_m": 10.0
+      },
+      "float64": {
+        "dtype": "float64",
+        "operations": 4096,
+        "coordinate_scale_m": 10.0
+      }
+    },
+    "precision_basis": "Conservative preregistered engineering gamma_n diagnostic. A source-operation audit is still mandatory before final precision qualification. Never derived from observed residuals.",
+    "scope": "All registered native skeleton/body assets; HumanML position decoders and actual recording readers are separate experiments. No physiological ROM or natural-actor certificate granted."
+  }
+}

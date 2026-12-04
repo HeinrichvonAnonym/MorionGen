@@ -18,7 +18,22 @@ def bounded_jacobian(function,x,lower,upper,step):
     return np.stack(columns,axis=1)
 
 
-def refine(model_path, labels, coordinates, points, names, settings, orientation_targets=None,times=None,fixed_frames=None):
+def grouped_pseudo_huber(r):
+    """Rescale each target row so its squared norm becomes 2(sqrt(1+|r|^2)-1).
+
+    Rows are in tolerance units, so the transition sits at one 5deg/5cm
+    tolerance: quadratic inside, bounded influence outside. Choosing the
+    acceptance tolerance as the transition is a convention, not a derivation.
+    """
+    r=np.asarray(r,dtype=float);rows=r.reshape(len(r),-1)
+    norm=np.linalg.norm(rows,axis=-1,keepdims=True)
+    scale=np.where(norm>1e-12,np.sqrt(2*(np.sqrt(1+norm**2)-1))/np.maximum(norm,1e-12),1.)
+    return (rows*scale).reshape(r.shape)
+
+
+def refine(model_path, labels, coordinates, points, names, settings, orientation_targets=None,times=None,fixed_frames=None,rom=None):
+    """``rom``: optional ``RomConstraint`` of the fixed model's contract; its set distance is a residual
+    group of every frame's objective (K5 contract v2)."""
     if fixed_frames is None:fixed_frames=np.zeros(len(coordinates),dtype=bool)
     fixed_frames=np.asarray(fixed_frames)
     if fixed_frames.dtype!=np.bool_ or fixed_frames.shape!=(len(coordinates),):
@@ -34,7 +49,7 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
         reversed_targets={body:value[::-1] for body,value in (orientation_targets or {}).items()}
         reversed_times=None if times is None else -np.asarray(times)[::-1]
         result,receipt=refine(model_path,labels,np.asarray(coordinates)[::-1],
-                              np.asarray(points)[::-1],names,inner,reversed_targets,reversed_times,fixed_frames[::-1])
+                              np.asarray(points)[::-1],names,inner,reversed_targets,reversed_times,fixed_frames[::-1],rom)
         receipt['frames']=receipt['frames'][::-1]
         receipt['settings']=dict(settings)
         receipt['traversal']={'direction':'reverse','output_order':'original input order',
@@ -113,6 +128,24 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
         times=np.asarray(times)
         if times.shape!=(len(coordinates),) or not np.isfinite(times).all() or np.any(np.diff(times)<=0) or rate_scale<=0:
             raise ValueError('Physical input clock required for direction continuity')
+    target_loss=settings.get('target_loss','quadratic')
+    if target_loss not in ('quadratic','grouped_pseudo_huber'):raise ValueError('Unknown refinement target loss')
+    robust=target_loss=='grouped_pseudo_huber'
+    # Secondary points (e.g. feet under a locked-subtalar contract) may be
+    # unreachable; they keep a bounded-influence term, never drive the target
+    # excess hinge, and add a start solved on the primary targets only.
+    secondary=list(settings.get('secondary_targets',[]))
+    if len(set(secondary))!=len(secondary) or not set(secondary)<=set(model_names):
+        raise ValueError('Secondary targets must be distinct body points')
+    extra_rows=2+int(bool(settings.get('include_pelvis_line',False)))
+    secondary_point=np.array([n in secondary for n in model_names])
+    secondary_edge=np.array([model_names[b] in secondary for _,b in edges]+[False]*extra_rows)
+    secondary_angle=np.array([any(model_names[k] in secondary for k in t) for t in triples])
+    rom_terms=[]
+    if rom is not None:
+        from ..rom.constraint import SDF_MARGIN_DEG,SDF_SCALE_DEG,SDF_WEIGHT
+        for name,entry in rom.features.items():
+            rom_terms.append((name,[(active.index(d) if d in active else None,label_index[d]) for d in entry['drivers']]))
     pelvis_weight=float(settings.get('pelvis_line_weight',1.))
     native_weight=float(settings.get('native_frame_weight',0.))
     orientation_targets=orientation_targets or {}
@@ -151,24 +184,31 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
             for h,v in zip(handles,x):h.setValue(state,float(v),False)
             synchronize(state,bindings);model.realizePosition(state)
             return np.array([[joint.getPositionInGround(state).get(k) for k in range(3)] for joint in joints])
-        def residual(x,continuity=True):
+        def residual(x,continuity=True,primary_only=False):
             p=evaluate(x);u=unit(vectors(p));local=p-p[hip].mean(0)
             directional=(u-gu)/direction_scale;positional=(local-gp)/position_scale
             if partial:
                 directional=np.where(direction_valid[:,None],directional,0.)
                 positional=np.where(position_valid[:,None],positional,0.)
+            if primary_only:
+                directional=np.where(secondary_edge[:,None],0.,directional)
+                positional=np.where(secondary_point[:,None],0.,positional)
             weighted=directional.copy()
             if settings.get('include_pelvis_line',False):weighted[-1]*=pelvis_weight
-            terms=[weighted.ravel(),(pw*positional).ravel()]
+            def loss_rows(rows,mask):
+                if robust:return grouped_pseudo_huber(rows)
+                return np.where(mask[:,None],grouped_pseudo_huber(rows),rows) if secondary else rows
+            terms=[loss_rows(weighted,secondary_edge).ravel(),loss_rows(pw*positional,secondary_point).ravel()]
             if jw:
                 angular=(joint_angles(p)-ga)/np.deg2rad(float(settings.get('direction_scale_deg',5)))
                 if partial:angular=np.where(angle_valid,angular,0.)
-                terms.append(jw*angular)
+                if primary_only:angular=np.where(secondary_angle,0.,angular)
+                terms.append(loss_rows((jw*angular)[:,None],secondary_angle).ravel())
             if vw:
                 # Emphasize each declared input target; score/reference never enter.
-                violation=[np.maximum(np.linalg.norm(directional,axis=-1)-margin,0),
-                           np.maximum(np.linalg.norm(positional,axis=-1)-margin,0)]
-                if jw:violation.append(np.maximum(abs(angular)-margin,0))
+                violation=[np.where(secondary_edge,0.,np.maximum(np.linalg.norm(directional,axis=-1)-margin,0)),
+                           np.where(secondary_point,0.,np.maximum(np.linalg.norm(positional,axis=-1)-margin,0))]
+                if jw:violation.append(np.where(secondary_angle,0.,np.maximum(abs(angular)-margin,0)))
                 terms.append(vw*np.concatenate(violation))
             if native_weight:
                 for body,rotations in orientation_targets.items():
@@ -192,6 +232,10 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
                 if rate_weight:
                     error_rate=direction_error_rate(u-gu,previous_direction_error,times[frame]-times[frame-1])
                     terms.append(rate_excess_residual(error_rate,rate_scale,rate_margin,rate_weight))
+            for set_name,index in rom_terms:
+                q=np.array([np.rad2deg(x[a]) if a is not None else row[l] for a,l in index])
+                distance=rom.distance(set_name,q)[0][0]
+                terms.append([SDF_WEIGHT*max(SDF_MARGIN_DEG-distance,0.)/SDF_SCALE_DEG])
             return np.concatenate(terms)
         if fixed_frames[frame]:
             chosen=np.deg2rad(row[cols])
@@ -224,12 +268,18 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
                              'input_loss':loss})
             if np.isfinite(loss):candidates.append((name,opt.x,loss,selection_loss(opt.x,loss)))
         for name,start in starts:attempt(name,start)
+        if secondary:
+            primary=least_squares(lambda x:residual(x,False,True),x0,bounds=(lo,hi),max_nfev=settings.get('max_nfev',12),
+                                  ftol=1e-5,xtol=1e-5,gtol=1e-5,diff_step=1e-4)
+            attempt('primary_targets_start',np.clip(primary.x,lo+1e-9,hi-1e-9))
         restart_triggered=False
         if extra_start=='neutral_knee_if_target_failed':
             best=min(candidates,key=lambda c:c[3]);p=evaluate(best[1])
             direction_error=np.linalg.norm(unit(vectors(p))-gu,axis=-1)/direction_scale
             position_error=np.linalg.norm((p-p[hip].mean(0))-gp,axis=-1)/position_scale
             angle_error=abs(joint_angles(p)-ga)/np.deg2rad(float(settings.get('direction_scale_deg',5)))
+            direction_error=np.where(secondary_edge,0.,direction_error);position_error=np.where(secondary_point,0.,position_error)
+            angle_error=np.where(secondary_angle,0.,angle_error)
             restart_triggered=bool(max(direction_error.max(),position_error.max(),angle_error.max())>1.)
             if restart_triggered:
                 start=neutral.copy()
@@ -263,5 +313,7 @@ def refine(model_path, labels, coordinates, points, names, settings, orientation
                          'extra_start_triggered':restart_triggered})
     return result,{'frames':receipts,'active_coordinates':active,'settings':settings,
                    'neutral_restart_knee_mapping':knee_seed_tables,
+                   'rom_constraint':None if rom is None else {'features':[n for n,_ in rom_terms],'margin_deg':SDF_MARGIN_DEG,
+                                                              'weight':SDF_WEIGHT,'scale_deg':SDF_SCALE_DEG},
                    'native_target_bodies':list(orientation_targets),'scope':'experimental local direction/position refinement; full-window regression gates required',
                    'candidate_selection':('input pose plus physical direction-error continuity/target excess; nominal retained' if temporal_active else 'input-only objective; nominal retained as a per-frame candidate')}

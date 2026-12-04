@@ -1,0 +1,903 @@
+{
+ "version": "k5-candidate-pool-1",
+ "selection_thresholds": {
+  "angle_deg": 5.0,
+  "position_cm": 5.0,
+  "direction_rate_deg_s": 10.0,
+  "added_step_deg": 5.0
+ },
+ "selection_include_export_path": true,
+ "selection_policy": "observed_then_path_v1",
+ "coordinated_export_variants": {
+  "version": "fixed_native_anchors_v1",
+  "refinement": {
+   "position_weight": 1.0,
+   "position_scale_m": 0.05,
+   "direction_scale_deg": 5.0,
+   "include_pelvis_line": true,
+   "joint_angle_weight": 1.0,
+   "target_violation_weight": 4.0,
+   "target_margin_fraction": 0.8,
+   "continuity_weight": 0.0,
+   "max_nfev": 60,
+   "secondary_targets": [
+    "left_foot",
+    "right_foot"
+   ]
+  }
+ },
+ "candidate_budget": {
+  "version": "first_input_margin_v1",
+  "margin": 0.8
+ },
+ "status": "K5 same-model candidate bank derived from frozen K4 pool; development only",
+ "candidates": {
+  "pelvis_continuity": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Registered v6 controls: pose residuals5deg/5cm; added-direction velocity scale10deg/s with weight0.25; pelvis-line weight2 is a separate engineering hypothesis. No R or per-window selector.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "pelvis_line_weight": 2.0,
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "balanced_targets": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "rig_reverse_leg_path": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "traversal": "reverse",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "coordinated_path": {
+    "version": "fixed_native_anchors_v1",
+    "refinement": {
+     "active_coordinates": [
+      "hip_flexion_l",
+      "hip_adduction_l",
+      "hip_rotation_l",
+      "knee_angle_l",
+      "ankle_angle_l",
+      "hip_flexion_r",
+      "hip_adduction_r",
+      "hip_rotation_r",
+      "knee_angle_r",
+      "ankle_angle_r"
+     ],
+     "position_weight": 1.0,
+     "position_scale_m": 0.05,
+     "direction_scale_deg": 5.0,
+     "include_pelvis_line": true,
+     "joint_angle_weight": 1.0,
+     "target_violation_weight": 4.0,
+     "target_margin_fraction": 0.8,
+     "continuity_weight": 0.0,
+     "max_nfev": 60,
+     "secondary_targets": [
+      "left_foot",
+      "right_foot"
+     ]
+    }
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "rig_reverse_rate_leg_path": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "direction_rate_violation_weight": 1.0,
+    "direction_rate_margin_fraction": 0.8,
+    "traversal": "reverse",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "coordinated_path": {
+    "version": "fixed_native_anchors_v1",
+    "refinement": {
+     "active_coordinates": [
+      "hip_flexion_l",
+      "hip_adduction_l",
+      "hip_rotation_l",
+      "knee_angle_l",
+      "ankle_angle_l",
+      "hip_flexion_r",
+      "hip_adduction_r",
+      "hip_rotation_r",
+      "knee_angle_r",
+      "ankle_angle_r"
+     ],
+     "position_weight": 1.0,
+     "position_scale_m": 0.05,
+     "direction_scale_deg": 5.0,
+     "include_pelvis_line": true,
+     "joint_angle_weight": 1.0,
+     "target_violation_weight": 4.0,
+     "target_margin_fraction": 0.8,
+     "continuity_weight": 0.0,
+     "max_nfev": 60,
+     "secondary_targets": [
+      "left_foot",
+      "right_foot"
+     ]
+    }
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "reverse_full_path": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "traversal": "reverse",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "coordinated_path": {
+    "version": "fixed_native_anchors_v1",
+    "refinement": {
+     "position_weight": 1.0,
+     "position_scale_m": 0.05,
+     "direction_scale_deg": 5.0,
+     "include_pelvis_line": true,
+     "joint_angle_weight": 1.0,
+     "target_violation_weight": 4.0,
+     "target_margin_fraction": 0.8,
+     "continuity_weight": 0.0,
+     "max_nfev": 60,
+     "secondary_targets": [
+      "left_foot",
+      "right_foot"
+     ]
+    }
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "position_trajectory": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "traversal": "forward",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "trajectory_refinement": {
+    "version": "joint_trajectory_v1",
+    "position_scale_m": 0.05,
+    "angle_scale_deg": 5.0,
+    "direction_rate_scale_deg_s": 10.0,
+    "direction_rate_weight": 1.0,
+    "max_nfev": 20,
+    "solver": "bounded_gauss_newton",
+    "linear_max_iter": 50,
+    "linear_lsmr_maxiter": 500,
+    "projected_gradient_fallback": true,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "position_trajectory_chart": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "traversal": "forward",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "trajectory_refinement": {
+    "version": "joint_trajectory_v1",
+    "position_scale_m": 0.05,
+    "angle_scale_deg": 5.0,
+    "direction_rate_scale_deg_s": 10.0,
+    "direction_rate_weight": 1.0,
+    "max_nfev": 20,
+    "solver": "bounded_gauss_newton",
+    "linear_max_iter": 50,
+    "linear_lsmr_maxiter": 500,
+    "projected_gradient_fallback": true,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "equivalent_seed_chart": "max_margin_v1",
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  },
+  "forward_full_path": {
+   "version": "k5-fit-1",
+   "solver": "direction_position_refinement",
+   "constraint_policy": "direct_couplers",
+   "postprocess": "native_preserving",
+   "root_policy": "input_hip_midpoint",
+   "refinement": {
+    "position_scale_m": 0.05,
+    "direction_scale_deg": 5,
+    "position_weight": 1.0,
+    "continuity_weight": 0.02,
+    "max_nfev": 100,
+    "parameter_source": "Reuse registered v4 input-target engineering weights after shoulder-width correction; uniform normalized 5deg/5cm targets plus 20% margin. No window-specific runtime branch, no R.",
+    "include_pelvis_line": true,
+    "extra_start": "neutral_knee_if_target_failed",
+    "direction_continuity_weight": 0.25,
+    "direction_rate_scale_deg_s": 10.0,
+    "joint_angle_weight": 1.0,
+    "target_violation_weight": 4.0,
+    "target_margin_fraction": 0.8,
+    "secondary_targets": [
+     "left_foot",
+     "right_foot"
+    ]
+   },
+   "force_eligible": false,
+   "initialization": {
+    "strategy": "input_multistart",
+    "seeds": [
+     "nominal",
+     "knee",
+     "heading",
+     "heading_knee"
+    ],
+    "selection": "full_window_weighted_markers",
+    "parameter_source": "022 same-model D-only initialization controls; clip-level selection, fixed original IK weights",
+    "search_ranges_deg": {
+     "hip_flexion_l": [
+      -30,
+      175
+     ],
+     "hip_adduction_l": [
+      -50,
+      30
+     ],
+     "hip_rotation_l": [
+      -40,
+      40
+     ],
+     "hip_flexion_r": [
+      -30,
+      175
+     ],
+     "hip_adduction_r": [
+      -50,
+      30
+     ],
+     "hip_rotation_r": [
+      -40,
+      40
+     ]
+    }
+   },
+   "marker_registration": "owned_joint_frame",
+   "head_neck": "attached_head_neck_v1",
+   "head_neck_attachment": "input_fixed_offset",
+   "rotation_resampling": "whole_body_so3",
+   "export_clock": "native_multiple",
+   "resample_min_rate_hz": 100.0,
+   "coordinated_path": {
+    "version": "fixed_native_anchors_v1",
+    "refinement": {
+     "position_weight": 1.0,
+     "position_scale_m": 0.05,
+     "direction_scale_deg": 5.0,
+     "include_pelvis_line": true,
+     "joint_angle_weight": 1.0,
+     "target_violation_weight": 4.0,
+     "target_margin_fraction": 0.8,
+     "continuity_weight": 0.0,
+     "max_nfev": 60,
+     "secondary_targets": [
+      "left_foot",
+      "right_foot"
+     ]
+    }
+   },
+   "scope": "Same frozen actor model for every candidate; solver settings copied from K4",
+   "rotation_fallback": "geodesic_projection"
+  }
+ },
+ "candidate_requirements": {
+  "rig_reverse_leg_path": {
+   "input_rig": "required"
+  },
+  "rig_reverse_rate_leg_path": {
+   "input_rig": "required"
+  },
+  "position_trajectory": {
+   "input_rig": "absent"
+  },
+  "position_trajectory_chart": {
+   "input_rig": "absent"
+  }
+ },
+ "derivation": {
+  "source": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_k4_20261117/closure_budget_v3_checkout/config/evalkit_k4_20261118/closure_budget_v1/pool.json",
+  "source_sha256": "7e48648207d68460281cc45eaf989cdce6c92216cedd8f2e9e4bb048da7774db",
+  "removed_model_fields": [
+   "independent_geometry",
+   "joint_centres",
+   "shoulder_width_source",
+   "position_trunk_strategy",
+   "foot_geometry",
+   "diagnostic_domain",
+   "kinematic_domain",
+   "kinematic_coupling",
+   "position_foot_geometry",
+   "trajectory_kinematic_domain",
+   "joint_domain"
+  ],
+  "merges": {
+   "pelvis_continuity": {
+    "k4_members": [
+     "pelvis_continuity"
+    ],
+    "eligibility": "all formats",
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "balanced_targets": {
+    "k4_members": [
+     "balanced_targets",
+     "rig_centres",
+     "rig_arm_domain_centres",
+     "position_chain",
+     "position_fixed_foot_chain"
+    ],
+    "eligibility": "all formats",
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "rig_reverse_leg_path": {
+    "k4_members": [
+     "rig_reverse_leg_path"
+    ],
+    "eligibility": {
+     "input_rig": "required"
+    },
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "rig_reverse_rate_leg_path": {
+    "k4_members": [
+     "rig_reverse_rate_leg_path"
+    ],
+    "eligibility": {
+     "input_rig": "required"
+    },
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "reverse_full_path": {
+    "k4_members": [
+     "reverse_full_path"
+    ],
+    "eligibility": "all formats",
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "position_trajectory": {
+    "k4_members": [
+     "position_trajectory"
+    ],
+    "eligibility": {
+     "input_rig": "absent"
+    },
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "position_trajectory_chart": {
+    "k4_members": [
+     "position_trajectory_chart",
+     "position_total_proxy"
+    ],
+    "eligibility": {
+     "input_rig": "absent"
+    },
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   },
+   "forward_full_path": {
+    "k4_members": [
+     "forward_full_path"
+    ],
+    "eligibility": "all formats",
+    "eligibility_rule": "kept only if every merged K4 member had the same input_rig rule"
+   }
+  },
+  "contract_locked_coordinates": [
+   "mtp_angle_l",
+   "mtp_angle_r",
+   "subtalar_angle_l",
+   "subtalar_angle_r",
+   "wrist_dev_l",
+   "wrist_dev_r",
+   "wrist_flex_l",
+   "wrist_flex_r"
+  ],
+  "contract_locked_refinement_coordinates_removed": {
+   "/candidates/rig_reverse_leg_path/coordinated_path/refinement/active_coordinates": [
+    "subtalar_angle_l",
+    "subtalar_angle_r"
+   ],
+   "/candidates/rig_reverse_rate_leg_path/coordinated_path/refinement/active_coordinates": [
+    "subtalar_angle_l",
+    "subtalar_angle_r"
+   ]
+  },
+  "contracts": {
+   "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/han_native.json": "0c43927af0a5c2783bb155bfd4147d9356c741851ff1053d47534ea0846cf2b4",
+   "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+  },
+  "generator_sha256": "1f580ff3a009f1d91f0f5b2681e9d83f3863bb562d66aa8b00a895a935116b27",
+  "unchanged": [
+   "selection_thresholds",
+   "selection_policy",
+   "selection_include_export_path",
+   "coordinated_export_variants",
+   "candidate_budget",
+   "candidate order"
+  ],
+  "revision_2": {
+   "secondary_targets": "contract-derived: subtalar locked in every contract, so the ankle-to-foot direction has one DOF relative to the shank and BVH/Han 3-DOF ankle input is not generally reachable (window 000 probe: >=51deg p95 irreducible with exact proximal chain)",
+   "rotation_fallback": "geodesic_projection: SO(3) fallback intervals use the in-domain rotation nearest the geodesic instead of linear Euler coordinates (S3 acromial_l worst case 32.6deg -> 18.6deg)",
+   "secondary_points": [
+    "left_foot",
+    "right_foot"
+   ],
+   "unchanged": "all K4 weights, budgets, selection and candidate order"
+  },
+  "revision_3": {
+   "solver_defaults": {
+    "refinement.traversal": "forward",
+    "trajectory_refinement.traversal": "forward"
+   },
+   "reason": "revision 2 kept rig_arm_domain_centres, which differs from balanced_targets only by an explicit default traversal; gold smoke 20261124: identical selection metrics in 15/15 full-pool routes (base and coordinated), 10.1 of 80.3 route-hours",
+   "unchanged": "revision 2 settings of every kept candidate, budgets, selection and relative candidate order"
+  }
+ },
+ "revision": 3
+}

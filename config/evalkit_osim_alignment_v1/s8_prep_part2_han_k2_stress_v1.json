@@ -1,0 +1,53 @@
+{
+  "schema": "s8-prep-part2-han-stress-v1",
+  "baseline": "26fd9873067302108f7b9735a6b6c613a4385a8a",
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_part2_han_k2_stress",
+  "actors": [
+    "han/s001",
+    "han/s002",
+    "han/s004",
+    "han/s006"
+  ],
+  "original_panel": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+    "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+  },
+  "original_registry": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/han_kxdev_k_actor_registry_v1.json",
+    "sha256": "b946d3884bcfd76bf7f57a9e73484634c22a5442f72aff75a5671e12becee398"
+  },
+  "source_runtime_panel": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/stress_panel.json",
+    "sha256": "0125a9fa57492175e1913de23c8fb0c486637dd5da0c778696efb75ec8451301"
+  },
+  "source_runtime_protocol": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/stress_protocol.json",
+    "sha256": "ba88794dbd0bfd1cd77f158ef1ade86f3dffebf00c4b3317f6a57a26656a3911"
+  },
+  "alias_config": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/han17_auxiliary_nodes_v1.json",
+    "sha256": "eaec69f398b5bde47a6dd8e4550cc55dacbd1e3030b38338c163801da76fa755"
+  },
+  "allowed_change": "Han auxiliary collar names only",
+  "windows": 16,
+  "routes": 128,
+  "fit_routes": 256,
+  "total_window_support_s": 75.236,
+  "expected_D_frames": 15901,
+  "gate": {
+    "D_minus_R_A_RMS_mm": 20,
+    "native_FK_m": 1e-10,
+    "formula_deg": 1e-08
+  },
+  "workers": 4,
+  "audit_workers": 2,
+  "model_calibrations": 0,
+  "Part1_projection_frames_rerun": 0,
+  "default_mode": "legacy_k4",
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false,
+  "dynamics_model_derived": false
+}

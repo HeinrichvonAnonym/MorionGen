@@ -1,0 +1,76 @@
+{
+  "schema": "han-representative-fixed-anchor-ablation-v2",
+  "approval": "User confirmed A removes only three offset priors; B adds approved 89/6 roles",
+  "baseline_commit": "09e80ded16b6f3b306fdd6e1adea58a5c49d7b37",
+  "start_commit": "87ad256f897d0a250dd4eb774fb930fe84574bb7",
+  "actors": [
+    "han/s001",
+    "han/s006"
+  ],
+  "record_counts": {
+    "han/s001": 66,
+    "han/s006": 69
+  },
+  "source_disposition": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/han_optical_disposition_v1.json",
+    "sha256": "93e5b567a47e5477860d45c938f24e620cd02479ce4d45a797001224896c03cc"
+  },
+  "acceptance_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/optical_public_binding_acceptance_v1.json",
+    "sha256": "c459951942cad0469aa0bcee32500e23ba31fe8ae0fedae1900a8f654270176a"
+  },
+  "A": {
+    "primary_markers": 95,
+    "free_offset_bodies": [
+      "LThigh",
+      "RThigh",
+      "Thorax"
+    ],
+    "change": "Remove only these three 20 mm offset priors; zero child frame, other offset/site priors and geometry iteration policy unchanged"
+  },
+  "B": {
+    "primary_markers": 89,
+    "monitor_markers": [
+      "l_hip_grtr",
+      "r_hip_grtr",
+      "l_sho_ant",
+      "l_sho_post",
+      "r_sho_ant",
+      "r_sho_post"
+    ],
+    "free_offset_bodies": [
+      "LThigh",
+      "RThigh",
+      "Thorax"
+    ],
+    "change": "Same A calibration with six points removed from primary residual objective, surface-fit objective and gate; retained as one-way fixed attachment monitors"
+  },
+  "shared_initialization": "Exact original measurement seed, analytic calibration frames, priors for all other parameters, 0.5 s equal-action grid. Legacy source fallback/gauge is retained, so no claim of statistical independence from monitoring observations.",
+  "monitor_attachment_policy": "After primary geometry freezes, estimate six conditional local means from original calibration quadrature and final primary pose iterate; no feedback to primary geometry or pose. Project every original frame and disclose separately.",
+  "unchanged": [
+    "original 2 calibration records per actor",
+    "source-validity masks",
+    "17-body topology",
+    "ZXY orders",
+    "zero couplers",
+    "child_frame_offset zero",
+    "120 IK steps",
+    "100 ms bounded causal history",
+    "geometry stop 0.1 mm",
+    "maximum 100 geometry iterations",
+    "existing 20 mm nonselected-offset and 30 mm site priors"
+  ],
+  "paired_reporting": [
+    "primary gate scope",
+    "common 89 points in baseline/A/B",
+    "all 95 points diagnostic",
+    "six monitors per marker and region"
+  ],
+  "no_Han_certificates": true,
+  "other_five_Han_actors_run": false,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

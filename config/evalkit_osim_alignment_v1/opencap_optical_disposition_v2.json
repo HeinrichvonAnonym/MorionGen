@@ -1,0 +1,1817 @@
+{
+  "schema": "optical-source-disposition-v2",
+  "source": "OpenCap optical",
+  "approval": "Explicit user approval after b14d30e9 forensics; one source quarantine only",
+  "parent_disposition": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/opencap_optical_disposition_v1.json",
+    "sha256": "f2b9bb1aea41b8877cec0e7f33d0f3657c61dcc8a47e347af9f9ebdf2cdf74f7"
+  },
+  "inheritance": "All original source metadata and historical decisions are inherited by content hash; records below retain the complete 170-record denominator",
+  "baseline_commit": "b14d30e929a569e8ad0a2cdb015391542a7f2fba",
+  "evidence": [
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261128_han_opencap_fail_forensics_summary.json",
+      "sha256": "892dc42ab63e574b0304275854d8c7d75efe8555ac733602d9ac89ee15e46194"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/opencap/subject11/permutations/squatsAsym1.json.gz",
+      "sha256": "b619be4ee97c7de84589a23181627feadac168b7803ce6252989c4b61ed6894d"
+    }
+  ],
+  "original_records": 170,
+  "original_frames": 86582,
+  "original_actors": 10,
+  "retained_actors": 7,
+  "excluded_actors": [
+    "opencap/subject6",
+    "opencap/subject7",
+    "opencap/subject8"
+  ],
+  "excluded_actor_records": 51,
+  "retained_dynamic_records": 117,
+  "retained_frames": 57125,
+  "single_quarantines": 2,
+  "original_layout_counts": {
+    "51_fields": 160,
+    "55_fields_static": 10
+  },
+  "records": [
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1288,
+      "decision": "retained",
+      "original_source_sha256": "b6691928e1d1ae71fe8a517a35584bf63461301cd80ac38c56f2637b256f9a1f"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 125,
+      "decision": "retained",
+      "original_source_sha256": "09ca2904f3b18db6334d34a43ddfa02627920909e4fa36eaf4424c002d881b2b"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 249,
+      "decision": "retained",
+      "original_source_sha256": "c9431bf40c5ec584c04553932590b943c40b14cde375c441374a906806aaf2e5"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 253,
+      "decision": "retained",
+      "original_source_sha256": "b588c2ab34a777e046f67f0cf14e23e705f18dc076a9f48a3aef337f9c312460"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 231,
+      "decision": "retained",
+      "original_source_sha256": "ad81d11c141735f93625e268a08c96bf15ac807c199a0005e87aefda557466ec"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 221,
+      "decision": "retained",
+      "original_source_sha256": "c98196dfd41f91a78b136ae2e9ac2b0972f10952c14514f390d0e337e0573c86"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 216,
+      "decision": "retained",
+      "original_source_sha256": "2d815e4c42e7661aeaa895d582ae6467a2a5970fc05dbb4ea05f8538c1e564a8"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 237,
+      "decision": "retained",
+      "original_source_sha256": "339957fbcaf6d7750e13228995bfd577efd28f3cf15cfdf039950fc3370c5969"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1411,
+      "decision": "retained",
+      "original_source_sha256": "80563a988027303b35348a4ca01928e996140ecaad2c86654245b9fe262374c1"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1383,
+      "decision": "retained",
+      "original_source_sha256": "0e924076e54032edfa1b5649c716a0558582305e46fb2923fcf86dee34c15e41"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1257,
+      "decision": "retained",
+      "original_source_sha256": "b27b93f6f408f23627b2076225662f623c4185e1bb3a2cb711f8f746c78854a5"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 781,
+      "decision": "retained",
+      "original_source_sha256": "7fe50e7ebac7c849b1946ca75d733a0a5a18f7b0ed9da2c336ad58a63e110f40"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 121,
+      "decision": "retained",
+      "original_source_sha256": "48389abd12a2c0b13b64f01e3e15ee7567839da57c00db46ef0bb5186c05ea9f"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 130,
+      "decision": "retained",
+      "original_source_sha256": "13f9d09500f06d17791afdac46f92861592f47f8a8d38f356b2b4a8580dd70a2"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 147,
+      "decision": "retained",
+      "original_source_sha256": "2bb9c85d15fdd2b84829f304beea9b6a80f4d292f4e2d2f8ebe454c0b303139b"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 150,
+      "decision": "retained",
+      "original_source_sha256": "f170b3f8aec4dbbcb14150fedbbd768f1ff24d5b0d4b97b3d51aa49c8e5e0e2e"
+    },
+    {
+      "actor_id": "opencap/subject10",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 142,
+      "decision": "retained",
+      "original_source_sha256": "d8049dd4cf0e6036ab8226affbc80fc50b6150dc797fc823eb32f13777f0792d"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1349,
+      "decision": "retained",
+      "original_source_sha256": "db6df141e4612f5e4a8341ee6e068e7a7a0eafa9449ad795ccec4374d96ebf58"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walking2",
+      "role": "calibration",
+      "frames": 136,
+      "decision": "retained",
+      "original_source_sha256": "1378f30a9d7966455da18bad73ff1f8ce2a4642094f98004e30f9fb840aa165e"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 245,
+      "decision": "retained",
+      "original_source_sha256": "ccd3915998e9d03220634706b5b4faa0b5a9498403dd0ed273ca487b8ba992c1"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJ4",
+      "role": "validation",
+      "frames": 265,
+      "decision": "retained",
+      "original_source_sha256": "ddad1aa96cc3afc1d4f9dfb6493ff137b086e21b1ff7be622ff348a0a28787ff"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJ5",
+      "role": "validation",
+      "frames": 248,
+      "decision": "retained",
+      "original_source_sha256": "abca1755bc3e10abda3d02dc961bf1e91caf8c8b8eb43b3b41f584674dd24267"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 295,
+      "decision": "retained",
+      "original_source_sha256": "b8c5a982174b53b487ef52bc6fa8d36562f1e30a1a9cf5664983ba74f6cec9f0"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJAsym4",
+      "role": "validation",
+      "frames": 280,
+      "decision": "retained",
+      "original_source_sha256": "8de7ec8f53a02761759b1abf456d297114e5218fbba4b48e48295b31059975c7"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "DJAsym5",
+      "role": "validation",
+      "frames": 259,
+      "decision": "retained",
+      "original_source_sha256": "7e0c85785adbbceab88456cfc67cb272e061d4a64e2ea008bbd090209745ca07"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1328,
+      "decision": "retained",
+      "original_source_sha256": "b963d3bd71877c30b35026acc2a99fff98fdbe02c6984506f97b7e84b2eac3f8"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1747,
+      "decision": "retained",
+      "original_source_sha256": "4398e217ab28c5fe189646875c6f44194ee7161f83c2ae75a72a422dc09d684d"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1414,
+      "decision": "single_motion_quarantine",
+      "original_source_sha256": "dde79ca49ac4e335ad5e1976f208b7331eaf0247bad5c99e18b453afeba6f31f"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 781,
+      "decision": "retained",
+      "original_source_sha256": "ce4609302ab046896e49e369a0980c7f11672d93300fbf390d4ae414dc502567"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 136,
+      "decision": "retained",
+      "original_source_sha256": "2c1f9c00ac1e79066ab16ddf2b504ea05d4a1b1e5793cdc5a690304e1e821a3a"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walking4",
+      "role": "validation",
+      "frames": 138,
+      "decision": "retained",
+      "original_source_sha256": "1461cfbdc26691e0f7a7c2b959df81fd9ee21175a411720d9a6f2aeea4f03f39"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 163,
+      "decision": "retained",
+      "original_source_sha256": "939af00fb666c28500d56283220119d7bbe82d95510d76de82c3cc1c11b0eca1"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 158,
+      "decision": "retained",
+      "original_source_sha256": "4b7021ba1396a080f5995b185086288beb508c0559a2f1feff9e3f744c45b246"
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 160,
+      "decision": "retained",
+      "original_source_sha256": "2c96b9603555041d82e709b7daaf2aeed38d19416931954cf03531c293c2e939"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 801,
+      "decision": "retained",
+      "original_source_sha256": "40bf9f550ab4ddb569ac41b48f81e1e7d3136f2a5ab70b9e3e79d009b9227802"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 158,
+      "decision": "retained",
+      "original_source_sha256": "6228ca169907d7b5df0d4a008251660abc9993c08e61884cf98799c1da45255d"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 284,
+      "decision": "retained",
+      "original_source_sha256": "d3dbd8b23b0a39c72d87e9e4f777033301fa40b8e14dc435fb97ae1d8c6804c3"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 247,
+      "decision": "retained",
+      "original_source_sha256": "f9aaeac632840631ff3c8a84406db818bc8b2f3226546fb57cbb5a5f10158ed8"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 257,
+      "decision": "retained",
+      "original_source_sha256": "8efe6ce7301e6b9f6335f1b698a26db2ce3e000be2c80dafd5e09b27acdb434e"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 286,
+      "decision": "retained",
+      "original_source_sha256": "9461c22b3760242febd8b99897a518ff021d96e06f429fc970acda99eb61760a"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJAsym4",
+      "role": "validation",
+      "frames": 256,
+      "decision": "retained",
+      "original_source_sha256": "06e86e50f56c8fdde124081ca98177cefd08bf909f5b7e29f89abd9a9605eb22"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "DJAsym5",
+      "role": "validation",
+      "frames": 256,
+      "decision": "retained",
+      "original_source_sha256": "d46edfbfc3abdc1931b94f6744b38df996baaa769b88f87d73cbee82ff4a93ab"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 861,
+      "decision": "retained",
+      "original_source_sha256": "13237bfd062f4efa65486d9510f29ac30d520772ebc348750618ff61c0351d1e"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1139,
+      "decision": "retained",
+      "original_source_sha256": "0fa26a001f2d45c2d9b3389f7be0952d221221302686439b2f0ec5d27320c478"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 901,
+      "decision": "retained",
+      "original_source_sha256": "d5de07fb88bcb70717b3a9dbb18752b000813b4830c0da13e38f685e3a5e19ff"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 800,
+      "decision": "retained",
+      "original_source_sha256": "432b721e3d1b371e28478e384e47ed4e32181769ee78a06587f1c616e4827c1d"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 151,
+      "decision": "retained",
+      "original_source_sha256": "620628f91f07b9b3524ff187c4669d84684f314ea4e96ca4e2f55bff0703d103"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 153,
+      "decision": "retained",
+      "original_source_sha256": "d4cd04ded46efafd62b7f9ba405753d76ba9dbd90bd063c1ea35934749a3629c"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 184,
+      "decision": "retained",
+      "original_source_sha256": "94ebe89f84769b45f4278d94dfbf2e3160084026df18149a5bb81b343e9da7e9"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 171,
+      "decision": "retained",
+      "original_source_sha256": "7a516fef9e76cd282940059f6ac0d9319d1d198624b124cfc6c5d6602edc3f7b"
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "motion": "walkingTS4",
+      "role": "validation",
+      "frames": 184,
+      "decision": "retained",
+      "original_source_sha256": "41dd08501385748e9ca463359ffc007b13d1915fdd40f28f4bd302355bda706f"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1184,
+      "decision": "retained",
+      "original_source_sha256": "9c5b1d2221d794dd9c655fb0da8c97a8b0933063c82e2f6afc8850d177f63682"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 132,
+      "decision": "retained",
+      "original_source_sha256": "012e740ea4b0f02f6f709afe13c46f1712108d75da24a445b0c3a8bdb0628aa3"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 275,
+      "decision": "retained",
+      "original_source_sha256": "409db73d478651241f8e01140ed60e4170aaf266c5461ab10e8839e9c0ba17c1"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 371,
+      "decision": "retained",
+      "original_source_sha256": "5090d1e584cb55016d7aaa5dc9c5c5e3cc798183c2dc19338dab2899a8b705f5"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJ4",
+      "role": "validation",
+      "frames": 294,
+      "decision": "retained",
+      "original_source_sha256": "3465bb43e25a9a16e02cbd59ed60498c881790fcad610a749536d01c9f1736bc"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 299,
+      "decision": "retained",
+      "original_source_sha256": "5efac9d867c471925d7f052b7561a0b9bcbac9d8a44cd1257b94dbd05605231a"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 278,
+      "decision": "retained",
+      "original_source_sha256": "40a68eaa5b899b13d02d83204aacf0a2544432e1e6ba3dd1c2e12eb7c12b3a35"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "DJAsym4",
+      "role": "validation",
+      "frames": 306,
+      "decision": "retained",
+      "original_source_sha256": "58a466044e412e3c850626a1096f8aac8e6e1826a95761cbd14928527e7aca7e"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1137,
+      "decision": "retained",
+      "original_source_sha256": "c68392060465add519322e944cfa5b00c75d2218fb2a9168009f2f09ac21ef1b"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 2288,
+      "decision": "retained",
+      "original_source_sha256": "64f0087f98009b80f6e7c463ff760a72e9d9cd140ffebfb557ee7ef8a6b788ef"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1280,
+      "decision": "retained",
+      "original_source_sha256": "9c866727218421c8ea0576363e213e65df9fb3482dfa604ee64cba4213141fd6"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 679,
+      "decision": "retained",
+      "original_source_sha256": "816a0080ebefc10dae7207faa46db7cd1d6cd37cc1d387c97babc07e6f834a36"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 136,
+      "decision": "retained",
+      "original_source_sha256": "b563a9d4a0261c294f0427168af7774d91cdb6cdb1e87c9436f2e34657931ab4"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 138,
+      "decision": "retained",
+      "original_source_sha256": "8be7cef7d67d67b347cad2107d920c6e799c1b15e4a1843654a7cb0ad00ce94e"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 181,
+      "decision": "retained",
+      "original_source_sha256": "9d0dfbd85521795b3a3495c169601326f5b1266bfe5f055a9642b9f2906236a5"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 170,
+      "decision": "retained",
+      "original_source_sha256": "5ec7b44ab045543714dc6817c8691eeb2cb839972f04f96cc8583947e7fff27e"
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "motion": "walkingTS4",
+      "role": "validation",
+      "frames": 156,
+      "decision": "retained",
+      "original_source_sha256": "34737e6419edd17399aab81785cfa1037be47e7f7c736343b57a9b5b8b337adc"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1346,
+      "decision": "retained",
+      "original_source_sha256": "fdc7eac6ccb0b23e8413bf64541200552cb4c15fcf7356dd0d742ba8d02902e8"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 131,
+      "decision": "retained",
+      "original_source_sha256": "254cf9747c85498877fc049953e5743a7d5803738db109bf19ccac37214763fd"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 269,
+      "decision": "retained",
+      "original_source_sha256": "545e3a3e95841b16167ff9ae7f832453ea224ec45dc21ffea440e9e936646194"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 271,
+      "decision": "retained",
+      "original_source_sha256": "ccf395c17a2b2151534bb95e051ab6ed872de5865d7f523909ab851e712393b8"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 256,
+      "decision": "retained",
+      "original_source_sha256": "999a122e702d15a0714d9f24c9e2496ca5275a3ae94a15cbcd5201dd9f328407"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 250,
+      "decision": "retained",
+      "original_source_sha256": "f9b09f5b9e9ccc6a9171ff27a29eb4896a7a15ce5ffae7ab9085414c38159604"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 242,
+      "decision": "retained",
+      "original_source_sha256": "6290b334031192806bac53301a3cc45bffa32493b2ce44155fdb82e8631327ce"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 260,
+      "decision": "retained",
+      "original_source_sha256": "ee843a945658743dfa5ebb1442f2ba89dada1dc781fa101085681fe230776829"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1399,
+      "decision": "retained",
+      "original_source_sha256": "72bed40d07dea1c225f8aa1a769d4e41204383bbc5535ce0ee7fe466e4bec7ca"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1774,
+      "decision": "single_motion_quarantine",
+      "original_source_sha256": "55785b16afb4ec464d8534a1516018672a67986c2f3401f127b36908f6c67723"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1338,
+      "decision": "retained",
+      "original_source_sha256": "91459fc3bed5ae0e73fcf4e38081fdb7819af82b9dfa7ad5b9eb13e6d3138f49"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 517,
+      "decision": "retained",
+      "original_source_sha256": "0d943428f71cbd22a70a80573c644a40e1b9dec0bf32f328d2df82f342e6ef92"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 132,
+      "decision": "retained",
+      "original_source_sha256": "201e6b35b332db58cc3d25b8c890c942b42f094f1eba558054c7fae393ed01fe"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walking4",
+      "role": "validation",
+      "frames": 139,
+      "decision": "retained",
+      "original_source_sha256": "352f031f08fec52cb6d9a6bc52178b0d27343e3bcda91b76e94f42081a3f457c"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 143,
+      "decision": "retained",
+      "original_source_sha256": "3bcd1e79c3f17c85f96781b7d2d5e60ecde5f4dc54f145392ee1dfcbd1e5ae0c"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 141,
+      "decision": "retained",
+      "original_source_sha256": "900dd97a7e5a00129002ff27c734ace01ce6bfda29f142f53f1cd18e6d7c6d3e"
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 141,
+      "decision": "retained",
+      "original_source_sha256": "2b3a9a14e3920dd4437edab1651afdc2b0496601328b7267160a46e029216095"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1623,
+      "decision": "retained",
+      "original_source_sha256": "98a2a4470379452c3cfb3a7b938004a35346802b186698c87e75df01599b59c0"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 139,
+      "decision": "retained",
+      "original_source_sha256": "51e36c1d19f6685ba4b2b4e7ef8f821ab2fd23150fb19a133bacec23e2fd3806"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 289,
+      "decision": "retained",
+      "original_source_sha256": "654950a84306dc80a360a2153e0769c8664afe07b49960bc5a2ab33a72fbb747"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 268,
+      "decision": "retained",
+      "original_source_sha256": "9102d2685f98ab83c16b85f82d381f0071e6d68b4bea7bf4605265db8e395646"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 270,
+      "decision": "retained",
+      "original_source_sha256": "ac7d675568fc6b9551e890e1c2319e5b5943522844f97581bc50e48d308bc1ca"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 271,
+      "decision": "retained",
+      "original_source_sha256": "5c3aadc93abe42bbc09764efa3955ba52f9da612ddea7e8c11b275eaa70294b4"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 279,
+      "decision": "retained",
+      "original_source_sha256": "ed6d66dd1acc3b073bef5fe669b7ee7dc19ec59ceeaad2a4c2c1b5b6acc1ca9a"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 263,
+      "decision": "retained",
+      "original_source_sha256": "02bbe09ec13e41bd1d97a133448bcd6807152d9d59de0358781940625b4201c2"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1336,
+      "decision": "retained",
+      "original_source_sha256": "28031687e78e810cdeb11a1091e8cc8fdab0c18671b84685930be6ee3e17e6bd"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1631,
+      "decision": "retained",
+      "original_source_sha256": "aac1f3c05dd456395b7680c0c8b214a30ebf114a8b0eb3e9bbdd725722dc2c25"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1312,
+      "decision": "retained",
+      "original_source_sha256": "f77e4c143038118a219b65078c97ea537f8bb57185cd33279e8e4692ae234a06"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 502,
+      "decision": "retained",
+      "original_source_sha256": "90b40749cb52f7dca78f3a77cad5d5b6e8e99321acc47a554efe84a33a0636a2"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 136,
+      "decision": "retained",
+      "original_source_sha256": "dc0f6b120cb03d8e88cf14b7d19ee20cfe7b72925d7095ced382de8309813187"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 141,
+      "decision": "retained",
+      "original_source_sha256": "664dab4318199c872fc74fed3b49b2cd29c2383f2084a49473e4e609a9cf4871"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 150,
+      "decision": "retained",
+      "original_source_sha256": "cf131c9ffa8dee31b72d6cdf104bb1162c3e32a8c38779bd91ae8d89955b84f1"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 146,
+      "decision": "retained",
+      "original_source_sha256": "508de7a8f2d72439ee86a85d6dbd00a1c9a2d21c7ee198577042825b4c25c8d4"
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 146,
+      "decision": "retained",
+      "original_source_sha256": "56618d9f0e1c403fe4790b289782e1dee5cb573ce59ffd07d95a031a26b47091"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1302,
+      "decision": "excluded_actor",
+      "original_source_sha256": "20f8bd913a5b26fd51d346bb722ae4b5399f5ce6840c459efcc11b788a35fc9d"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 143,
+      "decision": "excluded_actor",
+      "original_source_sha256": "27f0a3f7e12bf74313d41af285a6ab29dce5de8c0afd96ec65d879e29fb2fe18"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 240,
+      "decision": "excluded_actor",
+      "original_source_sha256": "7cfbe1e1281d30489fb53b2e05ef6408352be5e571e2e7b877fba59af1c2786f"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 234,
+      "decision": "excluded_actor",
+      "original_source_sha256": "385e280cfd857397c3e73af7418889195f278976ac54d05b1b2875deac118726"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 216,
+      "decision": "excluded_actor",
+      "original_source_sha256": "58713e45ebef47e27f95358e527fe46b1e127e9e032df0119a68f3724df2d3fe"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 197,
+      "decision": "excluded_actor",
+      "original_source_sha256": "e2a38826fd5a4442df1f88afc851c7832fc450874ca5de10e1ed34a713976368"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 232,
+      "decision": "excluded_actor",
+      "original_source_sha256": "a1ef99213b0e000e4aa19cc0442a15e787d87982d84402cdee3ed4fb29d0a5f0"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 223,
+      "decision": "excluded_actor",
+      "original_source_sha256": "ea6b6ef3b3bb5236062a8ab4f4d0f5f804d72297abdead63c16ea4d6171c4cf1"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1424,
+      "decision": "excluded_actor",
+      "original_source_sha256": "acbfb40320fe5145c66c8c04e840d4cc7bcc2d7cec01fe56718e0afb0bddf899"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1413,
+      "decision": "excluded_actor",
+      "original_source_sha256": "c7c777dc75f212fa3beccfe1ce3a60d5fab1af76abf4fc6ee2c2d962cb786662"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1318,
+      "decision": "excluded_actor",
+      "original_source_sha256": "10951c7e3df058fe15562370fc441b40dbcad4d0eef212def4e26cdddbbd6958"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 265,
+      "decision": "excluded_actor",
+      "original_source_sha256": "0565c85d75bcf759bac239160b66c4f39769320f0d81b3ce5e02204c6a2d83c0"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 138,
+      "decision": "excluded_actor",
+      "original_source_sha256": "68abb57de8f8d46ad497fc04e0c5a0081c6dae37d3b8e9f97c6729eb420788d4"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 145,
+      "decision": "excluded_actor",
+      "original_source_sha256": "77950bae381d9d27fb51309ad59c0f89e8f9dd4e9a613d863d9d5bf1499a4d51"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 142,
+      "decision": "excluded_actor",
+      "original_source_sha256": "bb4263c4fc3f78eca17b0b75373c2de9145a4fd1342fd9a97c567b0c25c59cbf"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 128,
+      "decision": "excluded_actor",
+      "original_source_sha256": "418f2f96f1328595ee408d38fd49413f109277102b1142128d40df8d82e7cb56"
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 135,
+      "decision": "excluded_actor",
+      "original_source_sha256": "96fd705f9e668a18ef186cafc9bf8dcf84cb48eac24d9ddda10d160f27e7b5f9"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1281,
+      "decision": "excluded_actor",
+      "original_source_sha256": "3a6bcae915e400701b2a5d671c972e087ffbd8e68ee0bfeb3234de7adf88905a"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 132,
+      "decision": "excluded_actor",
+      "original_source_sha256": "92bad7e69269e07e99a61c754e42fef05120f3a7d00fa3addef537d939680e0b"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 291,
+      "decision": "excluded_actor",
+      "original_source_sha256": "693d97e868796f5f283ffcfdf403cba1df740146f137864b4b4a84fb2a2a6dc6"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 271,
+      "decision": "excluded_actor",
+      "original_source_sha256": "2010f83e0b7e6fbb6fdf5ee772d910e026eb832cb843b0968c41c6c69eb8864e"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJ4",
+      "role": "validation",
+      "frames": 341,
+      "decision": "excluded_actor",
+      "original_source_sha256": "a3cbc701f1347da73a41e439778f2982c7637156680a5b47d7f3809e07c4365a"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 261,
+      "decision": "excluded_actor",
+      "original_source_sha256": "0e1fb9b9ea0f062b5246f8dc3efabd43ba37fe1d4d6629b424b52e5b9e3be2a8"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 231,
+      "decision": "excluded_actor",
+      "original_source_sha256": "60d8cc1b925b66aa36e399f1a8ca74ee537e36b704ec5bf162c6cecfa7e9eed9"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 301,
+      "decision": "excluded_actor",
+      "original_source_sha256": "2432cfc291b3efb14723b2fadd5cc5a0b1b508942ce5cb46390ffca14b82c52f"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1371,
+      "decision": "excluded_actor",
+      "original_source_sha256": "9fab863f5b7bb1f20fb317d21f9f3af073acfb7b018740ab54b203eea8cec128"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 2161,
+      "decision": "excluded_actor",
+      "original_source_sha256": "63fe1938c7f27e0f180b26cd204d746726c45be80c850200c417010a8bad4e56"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1341,
+      "decision": "excluded_actor",
+      "original_source_sha256": "472e3eee4b93a239b73b3f98be29cf94778d11c3943dbc6f0053edb7ffcbe705"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 704,
+      "decision": "excluded_actor",
+      "original_source_sha256": "18159a33923984b2b6977d682a398219ec39c2d47cd7cbd3e0f603cd462562b4"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 131,
+      "decision": "excluded_actor",
+      "original_source_sha256": "10489bd3a57786e343df108bf8760180aa6dc48b94f560c9edc62d5af187e547"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 133,
+      "decision": "excluded_actor",
+      "original_source_sha256": "b17ec922239cd290ae942bb87d6d34a3b8d50c9d32e1c3ac2da1b3e34cbe2577"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 150,
+      "decision": "excluded_actor",
+      "original_source_sha256": "52e0ab981ca8624b1d148a5272d08ac875a181f48ba74badb12bbfc2247842b3"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 157,
+      "decision": "excluded_actor",
+      "original_source_sha256": "8c74bad56fd85c639d83349df0d798e014d7919e4470750ba3b6d1f91c77c8b7"
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 170,
+      "decision": "excluded_actor",
+      "original_source_sha256": "af8dc33bdd73abbccd505a73d2b1d120119b1f28e814cc79194ab43b06cb39c6"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1321,
+      "decision": "excluded_actor",
+      "original_source_sha256": "7856db68622543cd145c0681de38b9d3f926a80fc67ad8585cce1b55a65496c3"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 129,
+      "decision": "excluded_actor",
+      "original_source_sha256": "2dd7d7c80a62e866b08eb60a7e455783ce5607675be59e5248acb5ab38322a04"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 271,
+      "decision": "excluded_actor",
+      "original_source_sha256": "b06546aed00c8e1e47c4535f6f0f14c0f03b2a932e2eb3fe6f16fa3f9ca5de5b"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 271,
+      "decision": "excluded_actor",
+      "original_source_sha256": "c4e50db9d570252f0a498cd0a3ef858602fe4d969305407aff23aab772eb31b5"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 271,
+      "decision": "excluded_actor",
+      "original_source_sha256": "42289f5589ddf27458728264652587216efd4c8f81e3258037eae23445cf44dc"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 291,
+      "decision": "excluded_actor",
+      "original_source_sha256": "1e1ec0e0a07f2b9832152f6f2898d1e2caff9ef93d4d1711e3f2964ef14f8764"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 311,
+      "decision": "excluded_actor",
+      "original_source_sha256": "4360ecc958b374cc2ee75d5acca460d352439d44f657fefd9e7d6353e1c279b1"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 311,
+      "decision": "excluded_actor",
+      "original_source_sha256": "3d9527502fd123c3dc22d039af8a7bb3667fee994418cfcc19f26ded53a165b1"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1321,
+      "decision": "excluded_actor",
+      "original_source_sha256": "55f81c44ed0e7a320d05de299ca498daaa9956cd8c187e3fc515d5ea2a10ebf8"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1861,
+      "decision": "excluded_actor",
+      "original_source_sha256": "e077167153a05f2d396095db189910a41f082e07709a0feb33607391e5b34196"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1321,
+      "decision": "excluded_actor",
+      "original_source_sha256": "cd0bee3c39a3a182fb53dd3a11d6c42d6f07d7a7dcaaee1246d5f9d5772edd78"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 501,
+      "decision": "excluded_actor",
+      "original_source_sha256": "6291331344fb77be4bc03e8500644e23a4401acc4c9437695b65baa450211a32"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 131,
+      "decision": "excluded_actor",
+      "original_source_sha256": "f9135a9c46ff67f989c5d24d56ecdbb0cd9b1e20d2a806dbabee272983e6f71e"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 136,
+      "decision": "excluded_actor",
+      "original_source_sha256": "ae3c1a7c3042d3d4261ce7367861ec81d2a9df10d9fa11664e57123f40126e41"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 197,
+      "decision": "excluded_actor",
+      "original_source_sha256": "1a1d593df07dc4812d3a0bbed9295770d6ccf42c930934541241ea13ca150752"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 149,
+      "decision": "excluded_actor",
+      "original_source_sha256": "617644913e2289ab447948beee38406fb87a9e2fb8413a7a348306b41934ca63"
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 154,
+      "decision": "excluded_actor",
+      "original_source_sha256": "5ce97ae0f005c884d0f0ca7894dea7a9e8b9ce501430ddb19794abc92816dc56"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "squats1",
+      "role": "calibration",
+      "frames": 1301,
+      "decision": "retained",
+      "original_source_sha256": "06c35fb81952eb0651056fbccfa12e757ed8558f30b156063f6180ea4f076c81"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walking1",
+      "role": "calibration",
+      "frames": 136,
+      "decision": "retained",
+      "original_source_sha256": "dab2caf4fd7807c86e71a64453da59524610281355f19ef33a7db5e39371c25b"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJ1",
+      "role": "validation",
+      "frames": 231,
+      "decision": "retained",
+      "original_source_sha256": "4cad44380467b23dc7fb4feac5ded0529ef934ec655f90e2cfe35ae11304ae2e"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJ2",
+      "role": "validation",
+      "frames": 231,
+      "decision": "retained",
+      "original_source_sha256": "44ebb32ffc448599ca2699d83fe8af3eb740ee939bbfd403614a6945486c16b6"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJ3",
+      "role": "validation",
+      "frames": 231,
+      "decision": "retained",
+      "original_source_sha256": "fcc8618c5606a64725ceee149786e24ea58b9eacde9e3b8b4929fa2b6ce7e98c"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJAsym1",
+      "role": "validation",
+      "frames": 261,
+      "decision": "retained",
+      "original_source_sha256": "370e534d2ad9706b4b54b60db51455e7947f2510451710b3e1d4bab4c28fb6d1"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJAsym2",
+      "role": "validation",
+      "frames": 261,
+      "decision": "retained",
+      "original_source_sha256": "08c16ee2b6edac29eda7f538a13717c4b5e64260bb1a749fb686938797d0690d"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "DJAsym3",
+      "role": "validation",
+      "frames": 261,
+      "decision": "retained",
+      "original_source_sha256": "f01ca2db1de040c92b769b8c168f41673cbcd627b99ac093689df6db8816a6dd"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "STS1",
+      "role": "validation",
+      "frames": 1441,
+      "decision": "retained",
+      "original_source_sha256": "7fd2f241dc23037a8a14af48603e51ccb5bad99f8a0662288953004f41e5ffa0"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "STSweakLegs1",
+      "role": "validation",
+      "frames": 1831,
+      "decision": "retained",
+      "original_source_sha256": "3e86d31fdac96f1ed522ceaf7604963c2a7b5c721f75b03c8ee2a436793c9bba"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "squatsAsym1",
+      "role": "validation",
+      "frames": 1351,
+      "decision": "retained",
+      "original_source_sha256": "18e2e0bd36055c231e188678bd40074074a8f15aa7f5b4ebc3c72bcb16ea03f0"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "static1",
+      "role": "validation",
+      "frames": 601,
+      "decision": "retained",
+      "original_source_sha256": "3c5adb1c507e2cb8e26374d999e85dea6baaaf78cb31cd768fde7b0ec68d0d7e"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walking2",
+      "role": "validation",
+      "frames": 130,
+      "decision": "retained",
+      "original_source_sha256": "54b045d5517af489154089b24371281a3585f855da10c7f5a395ca1288b2f541"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walking3",
+      "role": "validation",
+      "frames": 137,
+      "decision": "retained",
+      "original_source_sha256": "60a6c4ee392480cec4429efdc5fd50a963cda2ddd445853348aa32ec3eccdfb3"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walkingTS1",
+      "role": "validation",
+      "frames": 144,
+      "decision": "retained",
+      "original_source_sha256": "67c4fc742dd76baa8303e0ac6a9cb3affbbc3d7999e7e656d57dcb01422fa779"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walkingTS2",
+      "role": "validation",
+      "frames": 140,
+      "decision": "retained",
+      "original_source_sha256": "de130f850cb410b88b7eebdfbc5079dcf64cf88e367ededd682eae1a9496a589"
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "motion": "walkingTS3",
+      "role": "validation",
+      "frames": 137,
+      "decision": "retained",
+      "original_source_sha256": "7a920b71fc0d896a670241123515d6d3fd90235364f373d187ae66d7382138c8"
+    }
+  ],
+  "actors": [
+    {
+      "actor_id": "opencap/subject10",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 8342,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ3",
+        "DJAsym1",
+        "DJAsym2",
+        "DJAsym3",
+        "STS1",
+        "STSweakLegs1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking3",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject11",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 9102,
+      "retained_motions": [
+        "squats1",
+        "walking2",
+        "DJ1",
+        "DJ4",
+        "DJ5",
+        "DJAsym3",
+        "DJAsym4",
+        "DJAsym5",
+        "STS1",
+        "STSweakLegs1",
+        "static1",
+        "walking3",
+        "walking4",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking2"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking2"
+      ],
+      "quarantined_motions": [
+        "squatsAsym1"
+      ],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.058823529411764705,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal",
+        "User-approved squatsAsym1 source quarantine: simultaneous L_thigh1/3 and L_thigh2/4 correspondence, 1414/1414 frames; original walking2+squats1 calibration and all source labels unchanged"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject2",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 7089,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ3",
+        "DJAsym1",
+        "DJAsym4",
+        "DJAsym5",
+        "STS1",
+        "STSweakLegs1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking3",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS4"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject3",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 9304,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ4",
+        "DJAsym1",
+        "DJAsym2",
+        "DJAsym4",
+        "STS1",
+        "STSweakLegs1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking3",
+        "walkingTS2",
+        "walkingTS3",
+        "walkingTS4"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject4",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 8749,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ3",
+        "DJAsym1",
+        "DJAsym2",
+        "DJAsym3",
+        "STS1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking4",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [
+        "STSweakLegs1"
+      ],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.058823529411764705,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject5",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 8902,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ3",
+        "DJAsym1",
+        "DJAsym2",
+        "DJAsym3",
+        "STS1",
+        "STSweakLegs1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking3",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject6",
+      "excluded_actor": true,
+      "exclusion_reason": "DJ1/DJ2 right-thigh label interchange: 2/17 = 11.76% > 10%",
+      "original_count": 17,
+      "original_frames": 7895,
+      "retained_motions": [],
+      "calibration_motions": [],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject7",
+      "excluded_actor": true,
+      "exclusion_reason": "DJAsym2 pelvis posterior left/right reversal and STSweakLegs1 left-shank interchange: 2/17 = 11.76% > 10%",
+      "original_count": 17,
+      "original_frames": 9427,
+      "retained_motions": [],
+      "calibration_motions": [],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject8",
+      "excluded_actor": true,
+      "exclusion_reason": "Original squats1/walking1 calibration right-thigh correspondence conflict; 48.02 mm disjoint distance bands",
+      "original_count": 17,
+      "original_frames": 8947,
+      "retained_motions": [],
+      "calibration_motions": [],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal"
+      ]
+    },
+    {
+      "actor_id": "opencap/subject9",
+      "excluded_actor": false,
+      "exclusion_reason": null,
+      "original_count": 17,
+      "original_frames": 8825,
+      "retained_motions": [
+        "squats1",
+        "walking1",
+        "DJ1",
+        "DJ2",
+        "DJ3",
+        "DJAsym1",
+        "DJAsym2",
+        "DJAsym3",
+        "STS1",
+        "STSweakLegs1",
+        "squatsAsym1",
+        "static1",
+        "walking2",
+        "walking3",
+        "walkingTS1",
+        "walkingTS2",
+        "walkingTS3"
+      ],
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "original_calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "quarantined_motions": [],
+      "unscored_nonisomorphic_motions": [],
+      "single_quarantine_fraction_original": 0.0,
+      "mandatory_disclosures": [
+        "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+        "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+        "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+        "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+        "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+        "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+        "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal",
+        "DJAsym2 right-thigh interchange clue is retained under the explicit approved roster; no additional quarantine authorized"
+      ]
+    }
+  ],
+  "frozen_source_handoff": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_han_opencap_prescreen/handoff.json",
+    "sha256": "01fc8ba7a2544c2b7c8d3f1da98e45824470cab171a6f2784b2ed2dc070baf48"
+  },
+  "subject2_status": "FAIL retained; no new quarantine or actor exclusion",
+  "calibration_changed": false,
+  "source_labels_changed": false,
+  "residual_based_disposition": false,
+  "ten_percent_is_motion_fraction_not_distance_threshold": true,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

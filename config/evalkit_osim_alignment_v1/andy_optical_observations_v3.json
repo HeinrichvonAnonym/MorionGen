@@ -1,0 +1,53 @@
+{
+  "task": "optical_observation_transport",
+  "parent_registration": "develop_logs/test_runs/20261126_osim_andy_optical_shape/registration_v2.json",
+  "parent_results": "develop_logs/test_runs/20261126_osim_andy_optical_shape/validation_v1/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_andy_optical_shape/common_models_v1/index.json",
+  "workers": 4,
+  "supports": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI"
+    ],
+    "T8": [
+      "C7",
+      "CLAV",
+      "T10"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB"
+    ]
+  },
+  "support_basis": "Head, pelvis and thorax use the existing registered triads. Each forearm has exactly three assigned points. Feet use the heel and the two extra lateral points, withholding the original toe point. These are fixed semantic hypotheses chosen before this experiment; no residual-based owner, support or method selection.",
+  "mapping": "Frozen local triad defines T_body_surface. Original optical triad defines T_world_surface. Produce T_world_body = T_world_surface inverse(T_body_surface). Preserve all 43 source point observations, original clocks and missing masks. Never equate a source point with a joint centre.",
+  "model": "Same common actor mechanics, native sites and native local mapping. New optical local sites preserve the shape calibrated only from original optical points; fixed cluster attachment maps use the same two calibration actions. Optical 909 remains required with no candidate.",
+  "capabilities": "Seven potential full surface frames, seven two-point directions, three single-point body observations. RBAK and RSHO now supply only a right-shoulder direction, never a scapular frame. Six bodies remain without direct observations. Fixed-map and measurement qualifications remain independent.",
+  "validation": "Every retained original frame of the 158 records remains accounted for; 144 records have a current common model. Report support versus withheld point prediction separately, with no native trajectory, interpolation, lag search, pose fitting or K reference. No fresh development subset. All records were previously exposed.",
+  "acceptance": "No independent measurement bound exists yet; residuals do not define a tolerance or grant A. Source-local marker geometry and cross-source motion agreement are separate evidence. No candidate selection or automatic exclusions.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "iteration": "Evaluate every retained original optical frame after factoring cluster shape from auxiliary-pose attachment. Same marker/body assignments, support triads, clocks, masks, source admission and measured-accuracy contract. No method or support selection by validation residual."
+}

@@ -1,0 +1,637 @@
+{
+  "schema": "optical-articulated-run-v1",
+  "policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v1.json",
+  "template": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_optical_articulated_reset/composed_prior_v3/prior.osim",
+  "template_sha256": "a813ff2bbb13b6584ab67bf710f5001ae7fadb4bdd2d191d23b913ad12df28dc",
+  "template_prior_citation": "MASI native shoulder/cervical/trunk prior; registered Rajagopal 2023 native lower limbs/patellar coupling. Fixed MASI pelvis attachment retained; both sources and structural transport explicitly bound in declared_prior_composition.",
+  "semantics_reference": "https://help.vicon.com/download/attachments/11250652/Plug-in%20Gait%20Reference%20Guide.pdf",
+  "participant_table": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "source_to_OSIM_world": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "source_world_up": "Z",
+  "OSIM_world_up": "Y",
+  "root_coordinates": [
+    "gndpitch",
+    "gndroll",
+    "gndyaw",
+    "pelvis_tx",
+    "pelvis_ty",
+    "pelvis_tz"
+  ],
+  "coordinate_ranges_deg": {
+    "hip_flexion_l": [
+      -35.0,
+      125.0
+    ],
+    "hip_adduction_l": [
+      -55.0,
+      35.0
+    ],
+    "hip_rotation_l": [
+      -50.0,
+      50.0
+    ],
+    "ankle_angle_l": [
+      -50.0,
+      50.0
+    ],
+    "subtalar_angle_l": [
+      -15.0,
+      35.0
+    ],
+    "mtp_angle_l": [
+      -70.0,
+      45.0
+    ],
+    "knee_angle_l": [
+      -9.998549614011766,
+      139.99999999999991
+    ],
+    "hip_flexion_r": [
+      -35.0,
+      125.0
+    ],
+    "hip_adduction_r": [
+      -55.0,
+      35.0
+    ],
+    "hip_rotation_r": [
+      -50.0,
+      50.0
+    ],
+    "ankle_angle_r": [
+      -50.0,
+      50.0
+    ],
+    "subtalar_angle_r": [
+      -15.0,
+      35.0
+    ],
+    "mtp_angle_r": [
+      -70.0,
+      45.0
+    ],
+    "knee_angle_r": [
+      -9.998549614011766,
+      139.99999999999991
+    ],
+    "spine_tilt": [
+      -90.0000001836389,
+      90.0000001836389
+    ],
+    "spine_list": [
+      -90.0000001836389,
+      90.0000001836389
+    ],
+    "spine_rotation": [
+      -90.0000001836389,
+      90.0000001836389
+    ]
+  },
+  "range_provenance": {
+    "limbs": "Registered Rajagopal 2023 lower joint laws with approved scalar range bindings. No extrapolation of MASI 120-degree knee law and no ROM expansion.",
+    "trunk": "Existing registered lumbar prior; native coordinate axes and sign verified before run",
+    "head_shoulder_wrist": "Retain native MASI ranges and couplers; separate gold ROM binding remains required, not waived"
+  },
+  "markers": {
+    "LFHD": {
+      "body": "skull",
+      "region": "head",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        0.09,
+        0.12,
+        -0.085
+      ]
+    },
+    "RFHD": {
+      "body": "skull",
+      "region": "head",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        0.09,
+        0.12,
+        0.085
+      ]
+    },
+    "LBHD": {
+      "body": "skull",
+      "region": "head",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        -0.09,
+        0.12,
+        -0.085
+      ]
+    },
+    "RBHD": {
+      "body": "skull",
+      "region": "head",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        -0.09,
+        0.12,
+        0.085
+      ]
+    },
+    "C7": {
+      "body": "cerv7",
+      "region": "thorax_neck",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C7"
+    },
+    "CLAV": {
+      "body": "spine",
+      "region": "thorax_neck",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "SC_R"
+    },
+    "T10": {
+      "body": "spine",
+      "region": "thorax_neck",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "T8"
+    },
+    "STRN": {
+      "body": "spine",
+      "region": "thorax_neck",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        0.12,
+        0.3,
+        0.0
+      ]
+    },
+    "RBAK": {
+      "body": "spine",
+      "region": "thorax_neck",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "initial_local_m": [
+        -0.12,
+        0.31,
+        0.07
+      ]
+    },
+    "LASI": {
+      "body": "pelvis",
+      "region": "pelvis",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "ASIS_L"
+    },
+    "LPSI": {
+      "body": "pelvis",
+      "region": "pelvis",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "PSIS_L"
+    },
+    "LSHO": {
+      "body": "lclavicle",
+      "region": "L_shoulder",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "AC_L"
+    },
+    "LUPA": {
+      "body": "humerus_l",
+      "region": "L_upper_arm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "H1_L"
+    },
+    "LELB": {
+      "body": "humerus_l",
+      "region": "L_upper_arm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "EL_L"
+    },
+    "LFRA": {
+      "body": "radius_l",
+      "region": "L_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "FL_1"
+    },
+    "LWRA": {
+      "body": "radius_l",
+      "region": "L_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "WRL_L"
+    },
+    "LWRB": {
+      "body": "radius_l",
+      "region": "L_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "WRM_L"
+    },
+    "LFIN": {
+      "body": "hand_l",
+      "region": "L_hand",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "HAN_L"
+    },
+    "LTHI": {
+      "body": "femur_l",
+      "region": "L_thigh",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "TH1_L"
+    },
+    "LKNE": {
+      "body": "femur_l",
+      "region": "L_thigh",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "LC_L"
+    },
+    "LTIB": {
+      "body": "tibia_l",
+      "region": "L_shank",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "SK2_L"
+    },
+    "LANK": {
+      "body": "tibia_l",
+      "region": "L_shank",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "LM_L"
+    },
+    "LHEE": {
+      "body": "calcn_l",
+      "region": "L_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "HL_L"
+    },
+    "LTOA": {
+      "body": "calcn_l",
+      "region": "L_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C1M_L"
+    },
+    "LTOB": {
+      "body": "calcn_l",
+      "region": "L_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C5M_L"
+    },
+    "LTOE": {
+      "body": "toes_l",
+      "region": "L_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C1M_L"
+    },
+    "RASI": {
+      "body": "pelvis",
+      "region": "pelvis",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "ASIS_R"
+    },
+    "RPSI": {
+      "body": "pelvis",
+      "region": "pelvis",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "PSIS_R"
+    },
+    "RSHO": {
+      "body": "rclavicle",
+      "region": "R_shoulder",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "AC_R"
+    },
+    "RUPA": {
+      "body": "humerus_r",
+      "region": "R_upper_arm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "H1_R"
+    },
+    "RELB": {
+      "body": "humerus_r",
+      "region": "R_upper_arm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "EL_R"
+    },
+    "RFRA": {
+      "body": "radius_r",
+      "region": "R_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "FR_1"
+    },
+    "RWRA": {
+      "body": "radius_r",
+      "region": "R_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "WRL_R"
+    },
+    "RWRB": {
+      "body": "radius_r",
+      "region": "R_forearm",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "WRM_R"
+    },
+    "RFIN": {
+      "body": "hand_r",
+      "region": "R_hand",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "HAN_R"
+    },
+    "RTHI": {
+      "body": "femur_r",
+      "region": "R_thigh",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "TH1_R"
+    },
+    "RKNE": {
+      "body": "femur_r",
+      "region": "R_thigh",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "LC_R"
+    },
+    "RTIB": {
+      "body": "tibia_r",
+      "region": "R_shank",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "SK2_R"
+    },
+    "RANK": {
+      "body": "tibia_r",
+      "region": "R_shank",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "LM_R"
+    },
+    "RHEE": {
+      "body": "calcn_r",
+      "region": "R_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "HL_R"
+    },
+    "RTOA": {
+      "body": "calcn_r",
+      "region": "R_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C1M_R"
+    },
+    "RTOB": {
+      "body": "calcn_r",
+      "region": "R_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C5M_R"
+    },
+    "RTOE": {
+      "body": "toes_r",
+      "region": "R_foot",
+      "attachment_basis": "Explicit Plug-in Gait landmark/body attachment prior; calibration adjusts the fixed local point, not a bone-anatomical truth claim",
+      "native_marker": "C1M_R"
+    }
+  },
+  "scale_groups": {
+    "pelvis": [
+      "pelvis"
+    ],
+    "trunk": [
+      "spine",
+      "torso"
+    ],
+    "neck_head": [
+      "cerv1",
+      "cerv2",
+      "cerv3",
+      "cerv4",
+      "cerv5",
+      "cerv6",
+      "cerv7",
+      "skull",
+      "jaw"
+    ],
+    "shoulder_l": [
+      "lclavicle",
+      "lscapula"
+    ],
+    "upper_arm_l": [
+      "humerus_l"
+    ],
+    "forearm_l": [
+      "ulna_l",
+      "radius_l"
+    ],
+    "hand_l": [
+      "hand_l"
+    ],
+    "thigh_l": [
+      "femur_l",
+      "patella_l"
+    ],
+    "shank_l": [
+      "tibia_l"
+    ],
+    "foot_l": [
+      "talus_l",
+      "calcn_l",
+      "toes_l"
+    ],
+    "shoulder_r": [
+      "rclavicle",
+      "rscapula"
+    ],
+    "upper_arm_r": [
+      "humerus_r"
+    ],
+    "forearm_r": [
+      "ulna_r",
+      "radius_r"
+    ],
+    "hand_r": [
+      "hand_r"
+    ],
+    "thigh_r": [
+      "femur_r",
+      "patella_r"
+    ],
+    "shank_r": [
+      "tibia_r"
+    ],
+    "foot_r": [
+      "talus_r",
+      "calcn_r",
+      "toes_r"
+    ]
+  },
+  "relative_scale_bounds": [
+    0.8,
+    1.2
+  ],
+  "calibration_interval_s": 0.5,
+  "calibration_iterations": 6,
+  "scale_derivative_step": 0.001,
+  "calibration_objective": {
+    "marker_scale_m": 0.01,
+    "relative_scale_prior": 0.15,
+    "local_attachment_prior_m": 0.03,
+    "maximum_local_prior_offset_m": 0.12
+  },
+  "hyperparameter_basis": "Fixed development conventions for regularized alternating full-body IK and joint geometry/attachment estimation. Not sensor uncertainty, admission thresholds or proof of anatomical identifiability. No parameters chosen from validation residuals.",
+  "ik_accuracy": 1e-06,
+  "coordinate_numeric_tolerance": 2e-06,
+  "observability": "All 43 point trajectories enter IK. One point directly observes position; two points additionally observe their line, not twist; three or more non-collinear points can constrain a surface frame but STA prevents claiming bone rotation truth. Joint laws and coupling constrain remaining DOFs. No per-segment minimum-marker gate.",
+  "engineering_acceptance": null,
+  "scalar_ROM_binding": {
+    "contract": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+    "coordinates": {
+      "hip_flexion_l": {
+        "reference_coordinate": "hip_flexion_l",
+        "sign": 1
+      },
+      "hip_adduction_l": {
+        "reference_coordinate": "hip_adduction_l",
+        "sign": 1
+      },
+      "hip_rotation_l": {
+        "reference_coordinate": "hip_rotation_l",
+        "sign": 1
+      },
+      "ankle_angle_l": {
+        "reference_coordinate": "ankle_angle_l",
+        "sign": 1
+      },
+      "subtalar_angle_l": {
+        "reference_coordinate": "subtalar_angle_l",
+        "sign": 1
+      },
+      "mtp_angle_l": {
+        "reference_coordinate": "mtp_angle_l",
+        "sign": 1
+      },
+      "hip_flexion_r": {
+        "reference_coordinate": "hip_flexion_r",
+        "sign": 1
+      },
+      "hip_adduction_r": {
+        "reference_coordinate": "hip_adduction_r",
+        "sign": 1
+      },
+      "hip_rotation_r": {
+        "reference_coordinate": "hip_rotation_r",
+        "sign": 1
+      },
+      "ankle_angle_r": {
+        "reference_coordinate": "ankle_angle_r",
+        "sign": 1
+      },
+      "subtalar_angle_r": {
+        "reference_coordinate": "subtalar_angle_r",
+        "sign": 1
+      },
+      "mtp_angle_r": {
+        "reference_coordinate": "mtp_angle_r",
+        "sign": 1
+      },
+      "spine_tilt": {
+        "reference_coordinate": "lumbar_extension",
+        "sign": 1
+      },
+      "spine_list": {
+        "reference_coordinate": "lumbar_bending",
+        "sign": 1
+      },
+      "spine_rotation": {
+        "reference_coordinate": "lumbar_rotation",
+        "sign": 1
+      },
+      "knee_angle_l": {
+        "reference_coordinate": "knee_angle_l",
+        "sign": 1
+      },
+      "knee_angle_r": {
+        "reference_coordinate": "knee_angle_r",
+        "sign": 1
+      }
+    },
+    "maximum_axis_cosine_error": 1e-10
+  },
+  "validation_workers": 4,
+  "declared_prior_composition": {
+    "schema": "declared-optical-articulated-prior-composition-v1",
+    "model": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_optical_articulated_reset/composed_prior_v3/prior.osim",
+      "sha256": "a813ff2bbb13b6584ab67bf710f5001ae7fadb4bdd2d191d23b913ad12df28dc"
+    },
+    "upper_source": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/masi/MASI_HMaleMuscle_HMaleMassDistr.osim",
+      "sha256": "191d1bfdd328273d644f5822d85457e5e8fefd5037459c17d7f24b27d8b2681a"
+    },
+    "lower_source": {
+      "path": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/RajagopalLaiUhlrich2023.osim",
+      "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec"
+    },
+    "copied_bodies": [
+      "femur_l",
+      "tibia_l",
+      "talus_l",
+      "calcn_l",
+      "toes_l",
+      "femur_r",
+      "tibia_r",
+      "talus_r",
+      "calcn_r",
+      "toes_r",
+      "patella_l",
+      "patella_r"
+    ],
+    "copied_joints": [
+      "hip_l",
+      "walker_knee_l",
+      "patellofemoral_l",
+      "ankle_l",
+      "subtalar_l",
+      "mtp_l",
+      "hip_r",
+      "walker_knee_r",
+      "patellofemoral_r",
+      "ankle_r",
+      "subtalar_r",
+      "mtp_r"
+    ],
+    "copied_constraints": [
+      "patellofemoral_knee_angle_r_con",
+      "patellofemoral_knee_angle_l_con"
+    ],
+    "pelvis_connections": [
+      {
+        "hip": "hip_l",
+        "original_parent_origin_gap_m": 0.014424,
+        "parent_rotation_matrix_gap": 0.0,
+        "fixed_parent_location_m": [
+          -0.0707,
+          -0.0661,
+          -0.0835
+        ],
+        "policy": "retain MASI pelvis attachment; independent of all motion observations"
+      },
+      {
+        "hip": "hip_r",
+        "original_parent_origin_gap_m": 0.014424,
+        "parent_rotation_matrix_gap": 0.0,
+        "fixed_parent_location_m": [
+          -0.0707,
+          -0.0661,
+          0.0835
+        ],
+        "policy": "retain MASI pelvis attachment; independent of all motion observations"
+      }
+    ],
+    "new_independent_coordinates_added": false,
+    "scope": "Native MASI shoulder/cervical/trunk chain, native Rajagopal 2023 lower limbs and patellar couplers. Source MASI marker sites are initialization priors only, jointly recalibrated from optical data.",
+    "ROM_limits_changed": false,
+    "A_qualified": false,
+    "anatomical_truth_claim": false
+  }
+}

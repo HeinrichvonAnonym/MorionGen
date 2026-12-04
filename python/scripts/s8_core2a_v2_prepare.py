@@ -1,0 +1,56 @@
+"""Pin existing native demand receipts; no raw acquisition or ID is rerun."""
+import subprocess,sys
+import numpy as np
+import scipy
+from motiogen.evalkit.alignment.s8_core2a_v2_access import *
+
+
+def main():
+    install_guard();old=read(V1/'registration.json');plan=read(V1/'execution_plan.json')
+    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()=='ce86a76b266a9a92cc15f076c3131be48418b856'
+    protocol=asset(ROOT/'config/evalkit_osim_alignment_v1/s8_core2a_v2_protocol.json')
+    write(OUT/'protocol_freeze.json',dict(protocol=protocol,baseline='ce86a76b',external_lock=True,**FLAGS))
+    refs=[protocol,asset(V1/'registration.json'),asset(V1/'execution_plan.json'),
+          asset(V1/'20261129_s8_core2a_han_xpred_and_propagation.summary.json'),asset(V1/'rigid_shoe_attachments.json')]
+    records=[];eligible_count=0
+    for source in old['records']:
+        sid=require_actor(source['actor_id']);p=V1/('han__'+sid)/'native'/source['motion_id']/'result.json'
+        native=read(p);ref=asset(p);refs.append(ref)
+        row={**source,'native_receipt':ref,'native_arrays':native['arrays'],'native_scored_frames':native['scored_frames']}
+        if native['scored_frames']:
+            verify(native['arrays']);refs.append(native['arrays']);eligible_count+=1
+        if source['motion_id'] in plan['prediction_motions']:
+            previous=V1/('han__'+sid)/'scores'/(source['motion_id']+'.json');row['event_receipt']=asset(previous)
+            row['events']=read(previous)['events'];refs.append(row['event_receipt'])
+        records.append(row)
+    routes=[]
+    for actor in ACTORS:
+        require_actor(actor)
+        for ref in read(V1/actor.replace('/','__')/'propagation/index.json')['records']:
+            prior=read(ref);assert prior['actor_id']==actor
+            refs.extend([ref,prior['arrays']]);verify(prior['arrays'])
+            route={k:prior[k] for k in ('actor_id','window_id','motion_id','label','family','native_hz','source_eligible_frames','common_kinematic_frames')}
+            route.update(prior_receipt=ref,prior_arrays=prior['arrays'])
+            if prior['label']!='R_K':
+                p=Path(prior['arrays']['path']).parent/'native_receipt.json';native=read(p)
+                refs.extend([asset(p),native['arrays']]);verify(native['arrays']);route['native_receipt']=asset(p);route['native_arrays']=native['arrays']
+            routes.append(route)
+    assert len(records)==253 and eligible_count==209 and len(routes)==144
+    assert sum(r['label']!='R_K' for r in routes)==128 and len(plan['prediction_motions'])==27
+    for model in old['models']:
+        require_actor(model['actor_id']);refs.extend([model['parent'],model['model'],model['receipt']])
+    frozen=[]
+    for name in subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r','ce86a76b'],cwd=ROOT,text=True).splitlines():
+        if name=='config/evalkit_osim_alignment_v1/active_architecture_v1.json':continue
+        frozen.append(asset(ROOT/name))
+    refs.extend(frozen);refs=list({r['path']:r for r in refs}.values())
+    for ref in refs:verify(ref)
+    write(OUT/'registration.json',dict(schema='s8-core2a-v2-inputs',records=records,routes=routes,models=old['models'],
+        prediction_motions=plan['prediction_motions'],pilots=old['pilots'],inputs=refs,eligible_native_arrays=209,FK_native_arrays=128,
+        protocol=protocol,frozen_v1_files=frozen,old_plan=asset(V1/'execution_plan.json'),new_native_ID_calls=0,new_K2_calls=0,external_lock=True,**FLAGS))
+    write(OUT/'environment.json',dict(python=sys.version,executable=sys.executable,numpy=np.__version__,scipy=scipy.__version__,
+        opensim=read(X3/'environment.json')['opensim'],threads={k:os.environ[k] for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')}))
+    print('SHA-verified reuse: 209 source / 128 FK native arrays; 253 rows / 27 predictions / 16 windows retained',flush=True)
+
+
+if __name__=='__main__':main()

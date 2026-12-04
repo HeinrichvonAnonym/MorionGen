@@ -1,0 +1,73 @@
+{
+  "schema": "pilot-projection-forensics-summary-v1",
+  "baseline": "b003877d7a8cc170410eedf9d9f65ec21876f12c",
+  "external_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics",
+  "actors": [
+    "bvh/AirplaneRiveting/S01",
+    "andy/2274"
+  ],
+  "frames": {
+    "andy": 200540,
+    "bvh": 29429
+  },
+  "calibration_only_constant_offset_fit": true,
+  "pose_refit_frames": 200,
+  "multistart": false,
+  "model_or_registry_updates": 0,
+  "heldout_file_reads": 0,
+  "pytest_passed": 12,
+  "read_only_preservation": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/preservation.json",
+    "sha256": "6a2d3e59edfce181973c5bb5024d6c505b0a08c90a13758d3b88545859b3a6b6"
+  },
+  "tables": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/diagnostic_tables.md",
+    "sha256": "b978b975f9b6ab35d15e04523505c9af28784dd041433814d395ce991b8701fe"
+  },
+  "evidence": {
+    "bounds": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/bounds.json",
+      "sha256": "218e78c53df1fcbc307f44f9b4a2ac6faff48b6e56198be254e8ca3f6be9e8dd"
+    },
+    "andy_diagnostics": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/andy_diagnostics.json",
+      "sha256": "f4494c5255e3667d45419dbc7cd7620e41c86b04b3f4f1f70763dceb4f2e2c42"
+    },
+    "bvh_diagnostics": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/bvh_diagnostics.json",
+      "sha256": "91ef2a264986582966d195d1ec2265a8fdcf4eb1c411a8d2a741e7f367b29474"
+    },
+    "budget_result": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/budget_result.json",
+      "sha256": "38f580dec83a69c25de775a18ccabc51676fdc70616755d0d9314e41b24a6479"
+    },
+    "geometry_model": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/geometry_model.json",
+      "sha256": "fc72320545988da91c87ce83d611839aab97448f6893e978e351c8b67ae27d3f"
+    },
+    "ankle_axis_invariant": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_pilot_projection_forensics/ankle_axis_invariant.json",
+      "sha256": "fc55e1ffb02c9448893beb4982beda413bbd1650eb120d2af65b64bad630508a"
+    }
+  },
+  "findings": {
+    "andy_ankle_tail": "All validation ankle errors >=80 mm occur with the same-side knee at its 140 degree upper bound; source geometric bends about 157 degrees.",
+    "scaling": "Inherited knee translations are PolynomialFunction, unchanged. Hypothetical missing uniform scale has <0.32 mm direct displacement; standing shank error is dominated by lateral direction mismatch, not length/hip-anchor bias.",
+    "budget": "100/100 selected unresolved frames converge by 120 iterations; maximum ankle-position change <0.012 mm; not an estimate of population convergence.",
+    "masks": "Blanket proximal SO3 gate suppresses point-derived channels. Frozen signed charts and rotation-free geometric channels are separately reported; positions alone cannot certify the old signed sagittal chart.",
+    "bvh": "Calibration-only constant local chart offsets reduce, but do not eliminate, independent validation rotation and sole-proxy errors.",
+    "physical_limit": "Fixed-ROM deep-flexion incompatibility is supported. Remaining residuals are not a proven irreducible musculoskeletal-family limit; foot chart and coupled axes remain confounded."
+  },
+  "next_priority": [
+    "define per-feature observability and local chart semantics",
+    "validate calf/foot axis coupling and readout conventions before v2 calibration",
+    "make knee translation scaling explicit with a neutral-length regression",
+    "use 120 single-candidate iterations for convergence bookkeeping, not as geometric fix"
+  ],
+  "expand_remaining_14_dev": false,
+  "start_8_baseline_fits": false,
+  "implementation": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/osim_pilot_projection_forensics.py",
+    "sha256": "3f0a94d80d073ab4daeea8328fc5123351d714c5eb16085c1fd717007f5974be"
+  }
+}

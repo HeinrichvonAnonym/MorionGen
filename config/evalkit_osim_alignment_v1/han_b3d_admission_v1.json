@@ -1,0 +1,12 @@
+{
+  "inventory":"develop_logs/test_runs/20261125_osim_han_full/inventory_v2/index.json",
+  "fixed_geometry_difference_limit_m":0.005,
+  "maximum_tail_fraction":0.1,
+  "authorization":"User: original same-actor widespread, non-tail geometry error above 5 mm excludes the actor. User clarified: exclude B3D only; optical data is checked independently.",
+  "scope":"Han original B3D-provided fixed geometry only. Does not exclude groundlink/Han optical, any other source, or the natural person globally. Does not relax A numerical or measurement acceptance.",
+  "geometry_metric":"Maximum difference in corresponding same-body fixed joint-attachment distances. These lengths are invariant under arbitrary rigid body-frame changes; no moving cross-joint distances or K/optical fit residuals are inputs.",
+  "dominance_rule":"Exact largest mutually 5 mm-compatible set of original source declarations, maximizing original motion-family coverage. Every export/segment of a family must fit the same set. More than 10 percent outside this best possible core excludes the actor in this source.",
+  "tail_fraction_basis":"Retain the prior registered 10 percent operational tail rule. The new 5 mm geometric threshold is explicitly supplied by the user; neither number is an A accuracy allowance.",
+  "motion_family":"B3D trial original_name; remove a terminal _full to group full/trimmed exports of the same capture. Deduplicate segment indices and source-file copies. Empty source files retain an unknown motion denominator.",
+  "history":"All source models were exposed to A development before this updated user policy. This is uniform source admission, not a new blind acceptance set. No original files are modified or deleted."
+}

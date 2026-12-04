@@ -1,0 +1,98 @@
+{
+  "schema": "andy-pig-solver-step1-receipt-v1",
+  "index": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/index.json",
+    "sha256": "16d51e54271f58575af07c1b9f5eb7ea60b973ab993d52040595580923b7742e"
+  },
+  "preservation": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/preservation.json",
+    "sha256": "b5092401dcd0dd1411657598a573dab2c1804bac54bd2e3ccc35effe76737426"
+  },
+  "code_commit": "929a491",
+  "model": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/andy_2274/calibration/actor.osim",
+    "sha256": "7642a667d127690a31fc429bcb3b1e8f04df1a5d4786851f49fabd1c2df9f439"
+  },
+  "arms": [
+    {
+      "arm": "legacy_replay",
+      "summary": {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/legacy_replay/summary.json",
+        "sha256": "fa57541e76108281cd37a5ef57d942ce69025cb6bba0ad97948279929208fb53"
+      },
+      "frames": 171630,
+      "observations": 6815578,
+      "failed_frames": 1921,
+      "wall_elapsed_s": 138.09986432601,
+      "errors": {
+        "n": 6815578,
+        "rms_m": 0.008447134034855091,
+        "p50_m": 0.004671934617061108,
+        "p95_m": 0.016142309106987673,
+        "p99_m": 0.029653552787807513,
+        "max_m": 0.30741031784683187
+      }
+    },
+    {
+      "arm": "stop_fix",
+      "summary": {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/stop_fix/summary.json",
+        "sha256": "0d085ae9cbabbbe8d57d0ec8db87feece22257784a6dbba9784a5519e5ac4d28"
+      },
+      "frames": 171630,
+      "observations": 6815578,
+      "failed_frames": 1865,
+      "wall_elapsed_s": 134.58253074501408,
+      "errors": {
+        "n": 6815578,
+        "rms_m": 0.008447134034855091,
+        "p50_m": 0.004671934617061108,
+        "p95_m": 0.016142309106987673,
+        "p99_m": 0.029653552787807513,
+        "max_m": 0.30741031784683187
+      }
+    },
+    {
+      "arm": "causal_init",
+      "summary": {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/causal_init/summary.json",
+        "sha256": "3617d60fd372bdd4177c528712b2d903a19a4d157853a03a287223af3899161f"
+      },
+      "frames": 171630,
+      "observations": 6815578,
+      "failed_frames": 357,
+      "wall_elapsed_s": 112.89726826699916,
+      "errors": {
+        "n": 6815578,
+        "rms_m": 0.008445985825578766,
+        "p50_m": 0.0046917336298695055,
+        "p95_m": 0.016185740687123827,
+        "p99_m": 0.029570447314139842,
+        "max_m": 0.22124220814602882
+      }
+    },
+    {
+      "arm": "budget_120",
+      "summary": {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_engineering/step1_solver_v1/budget_120/summary.json",
+        "sha256": "d5ebb17b29675567302474acb5b6413eb192ee8d9ad3ce0eab3e0081ac8278b0"
+      },
+      "frames": 171630,
+      "observations": 6815578,
+      "failed_frames": 397,
+      "wall_elapsed_s": 138.30279419501312,
+      "errors": {
+        "n": 6815578,
+        "rms_m": 0.00842690484549414,
+        "p50_m": 0.00467101402370931,
+        "p95_m": 0.01612863089311496,
+        "p99_m": 0.029630267792366074,
+        "max_m": 0.22124245347607663
+      }
+    }
+  ],
+  "same_denominator": true,
+  "threshold_set": false,
+  "source_mask_changed": false,
+  "stage2_pending": true
+}

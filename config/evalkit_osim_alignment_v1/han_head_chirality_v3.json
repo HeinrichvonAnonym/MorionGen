@@ -1,0 +1,15 @@
+{
+  "schema": "raw-optical-chirality-diagnostic-v1",
+  "registration": "develop_logs/test_runs/20261125_osim_han_optical_full/registration_v2.json",
+  "decoded_receipt": "develop_logs/test_runs/20261125_osim_han_optical_full/decoded_v2/receipt.json",
+  "calibration_receipt": "develop_logs/test_runs/20261125_osim_han_optical_full/calibration_v2/receipt.json",
+  "cluster": "head",
+  "target": "head_top",
+  "label_hypotheses": true,
+  "coverage": "All 415 registered original records, every frame; unchanged original source denominator and frozen templates.",
+  "independent_reference": "Original point bytes and every pair distance; enumerate all 120 possible correspondences only to diagnose label inconsistency. No fitted pose, K state or corrected trajectory.",
+  "decision": "Do not repair labels or use the best hypothesis as an alignment output. All permutation costs and gaps are diagnostics, not measurement bounds or an automatic pass.",
+  "previous_iteration": "develop_logs/test_runs/20261125_osim_han_head_chirality/registration_v2.json",
+  "iteration_reason": "Only two of four head support planes reverse. Test whether a front/back support-label interchange explains the original discrepancy; do not assume the withheld head_top is faulty.",
+  "data_use": "Development-only, fully exposed original corpus. Same 14 calibration recordings, no acceptance-data relabeling."
+}

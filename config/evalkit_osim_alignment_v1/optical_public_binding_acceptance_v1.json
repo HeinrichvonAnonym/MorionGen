@@ -1,0 +1,132 @@
+{
+  "schema": "osim-alignment-acceptance-contract-v1",
+  "version": 1,
+  "applies_to": [
+    "Andy optical",
+    "Han optical",
+    "OpenCap optical",
+    "all subsequent optical sources"
+  ],
+  "object_scope": "one retained optical actor and explicitly enumerated retained recordings: fixed OSIM tracking representation, original-reliable-marker reconstruction and declared public feature/ROM bindings",
+  "engineering_threshold_status": "user_confirmed_2026-11-27_step_1b",
+  "grants": [
+    "retained_optical_to_fixed_OSIM_tracking_representation",
+    "retained_original_reliable_marker_IK_engineering_acceptance",
+    "declared_tracking_axes_and_public_features",
+    "approved_shoulder_hip_knee_compound_ankle_ROM_bindings"
+  ],
+  "required_binding_assets": [
+    "model",
+    "actor_receipt",
+    "source_mapping",
+    "source_validation",
+    "source_disposition",
+    "frozen_handoff",
+    "public_features",
+    "ROM_contract",
+    "ROM_sets",
+    "feature_policy",
+    "observability",
+    "implementation_registration"
+  ],
+  "checks": {
+    "frozen_model_and_source_scope": {
+      "reference_class": "deterministic",
+      "reference_origins": [
+        "frozen_content_identity"
+      ]
+    },
+    "native_FK_all_frames": {
+      "reference_class": "deterministic",
+      "reference_origins": [
+        "frozen_all_frame_native_OSIM_readback"
+      ]
+    },
+    "signed_axes_zero_known_states_and_perturbations": {
+      "reference_class": "deterministic",
+      "reference_origins": [
+        "prescribed_state_native_OSIM"
+      ]
+    },
+    "approved_ROM_asset_and_observability": {
+      "reference_class": "deterministic",
+      "reference_origins": [
+        "approved_ROM_signoff_and_source_observability"
+      ]
+    },
+    "optical_IK_retained_all": {
+      "reference_class": "engineering",
+      "reference_origins": [
+        "original_reliable_optical_reconstruction_including_calibration"
+      ]
+    },
+    "optical_IK_retained_noncalibration": {
+      "reference_class": "engineering",
+      "reference_origins": [
+        "original_reliable_optical_not_used_for_model_calibration"
+      ]
+    },
+    "tail_disclosures": {
+      "reference_class": "engineering",
+      "reference_origins": [
+        "read_only_attribution_and_original_source_evidence"
+      ]
+    }
+  },
+  "formula_precision_deg": 1e-08,
+  "native_FK_precision_m": 1e-10,
+  "native_matrix_precision": 1e-10,
+  "motion_ROM_policy": "A mapping formula is not invalidated by an out-of-set input pose. No actor, action, frame, or native part is removed by ROM diagnostics. Runtime legal-motion gating remains separate.",
+  "anatomical_convention_policy": "Frozen source-derived tracking axes and geometric zeros, not anatomical bone truth. Head/thorax and wrists are report-only; elbow has no newly approved bound. Single-foot ankle is explicitly compound. Native toe frames remain preserved without claiming first-MTP semantics.",
+  "required_false_flags": [
+    "inertia_verified",
+    "force_eligible",
+    "anatomical_bone_truth",
+    "k2_0_allowed"
+  ],
+  "not_granted": [
+    "all_motion_frames_within_ROM",
+    "independent_elbow_head_wrist_approved_bounds",
+    "independent_subtalar_or_first_MTP_observations",
+    "independent_anatomical_axes",
+    "inertia",
+    "force",
+    "K",
+    "X",
+    "KX",
+    "independent_optical_single_frame_1_degree_bone_rotation",
+    "blind_validation",
+    "quarantined_or_excluded_source_coverage"
+  ],
+  "optical_IK": {
+    "required_scopes": [
+      "retained_all",
+      "retained_noncalibration"
+    ],
+    "convergence_min": 0.995,
+    "P50_max_m": 0.006,
+    "RMS_max_m": 0.01,
+    "P95_max_m": 0.02,
+    "only_original_reliable_points": true,
+    "repaired_points_used": 0,
+    "convergence_denominator": "all frames in retained scope including missing observations and numerical failures",
+    "error_denominator": "all original reliable modeled-marker observations including solver-failed frames; no error-driven removal",
+    "percentiles": "pooled marker Euclidean residuals, numpy linear quantiles; not an average of per-motion quantiles"
+  },
+  "disclosure_triggers": {
+    "P99_strictly_greater_m": 0.04,
+    "region_P95_strictly_greater_m": 0.03,
+    "scopes": [
+      "retained_all",
+      "retained_noncalibration"
+    ],
+    "mandatory": "read-only attribution record and explicit certificate disclosure for every triggered actor/scope/region",
+    "single_frame_max_veto": false
+  },
+  "observability_policy": "Per-marker original reliability and explicit per-body position/direction/surface-frame capability; rank and missing observations limit frame claims; sparse axial rotations remain conventions, not bone truth.",
+  "guideline_provenance": {
+    "Hicks2015": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321112/",
+    "OpenSim_best_practices": "https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53090489/_Inverse%2BKinematics%2BBest%2BPractices",
+    "interpretation": "Guideline context only. The exact P50/RMS/P95/convergence and disclosure thresholds here are the user-approved engineering policy, not quoted thresholds from Hicks or OpenSim. OpenSim describes achievable RMS below 2 cm and typical max 2-4 cm, with model/motion dependence."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "osim-alignment-round-scope-v1",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v5.json",
+  "phase": "A",
+  "retain_full_program_denominator": true,
+  "deferred_gold_sources": {
+    "orthoload": {
+      "status": "deferred_not_qualified",
+      "authority": "explicit_user_instruction",
+      "instruction": "ortoload有动作提取的前置问题，先记录成todo,本轮先跳过",
+      "date": "2026-11-25",
+      "reason": "Original videos need a separately defined motion extraction and independent validation workflow before a motion-to-OSIM mapping can be accepted.",
+      "todo": "develop_logs/notes/20261125_A_OrthoLoad_deferred_TODO.md",
+      "evidence": "develop_logs/test_runs/20261125_osim_orthoload/audit_v1.json",
+      "A_qualified": false,
+      "K_reference_qualified": false,
+      "use_by_downstream_K_allowed": false
+    }
+  },
+  "other_gold_sources_remain_mandatory": true,
+  "all_eight_baselines_remain_mandatory": true,
+  "acceptance_threshold_changes": true,
+  "accepted_round_status_when_all_other_objects_pass": "passed_with_todo",
+  "conditional_pass_authority": "explicit_user_instruction",
+  "conditional_pass_instruction": "不算ortho可以记录为有todo的通过，前提是其余过线",
+  "scope_rule": "OrthoLoad remains the sole deferred TODO. Andy IMU objects are optional supplementary qualifications and do not block mandatory optical A. Optical modality and all other retained source/baseline obligations remain mandatory. New engineering mapping target is explicitly user approved, not a physical measurement bound.",
+  "approved_source_exclusions": {
+    "han_native_osim": {
+      "authority": "explicit_user_instruction",
+      "instruction": "按来源除名收口：筛选已完成、零映射资格、零下游覆盖；保留原分母，不新增 TODO，Han K 等待原始光学独立通过。",
+      "disposition": "excluded_all_actors",
+      "scope": "B3D_source_only",
+      "admission": {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_han_b3d_admission/admission_v2.json",
+        "sha256": "37724ba9633cd69aca83a7a050941e0dab011d1889bf5ef991e4e87394fbe513"
+      },
+      "actor_roster": [
+        "han/s001",
+        "han/s002",
+        "han/s003",
+        "han/s004",
+        "han/s005",
+        "han/s006",
+        "han/s007"
+      ],
+      "mapping_qualified": false,
+      "downstream_use_allowed": false,
+      "grants": [],
+      "is_todo": false
+    }
+  },
+  "modality_policy": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+    "sha256": "510928a44ede74c3ffd09d5e957c6986b1349cddec6a885c87941c8f3d494c84"
+  }
+}

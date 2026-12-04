@@ -1,0 +1,84 @@
+{
+  "schema": "andy-acquisition-protocol-v1",
+  "evidence": {
+    "historical_metadata": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_primary/zenodo_1471975.json",
+      "sha256": "dcdcc5c6bf04811dabe0af0b29ccec9b06068cc9c4131aaeec9d3ca45123b844"
+    },
+    "current_metadata": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_andy_mvnx/zenodo_record_v1.json",
+      "sha256": "05fc8d3836bc4136b4f5b326e0ca925d70241401599f5fdccb6e7467c63dfc91"
+    },
+    "documentation_archive": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_primary/original_doc_1471975.zip",
+      "sha256": "02334ea7b25552b5e1ca9e330e6695019b88f8496e72331fd40fd9c524386a32"
+    },
+    "documentation": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_primary/original_doc_1471975/doc/AndyData-lab-onePerson.pdf",
+      "sha256": "7185b5ff960ed936caf7cb5a2725cf615a0daa378facee6d2454f7e17df9095e"
+    },
+    "participant_archive": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_primary/participants_1471975.zip",
+      "sha256": "70f25bee2f782ae36546b499b7112de2fd71707ed4b6943826dac3174999a04b"
+    },
+    "current_participants": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+      "sha256": "18b1418c30e039d11ab711c6f053d9aeaeff3499155b4a9c59197c20f1fc1d2c"
+    },
+    "clock_index": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_andy_clocks/validation_v4/index.json",
+      "sha256": "4d344518c80c8ab95594ecd84356889abf7191843747613a8ecd9f9cf7f3f19d"
+    }
+  },
+  "primary_urls": [
+    "https://zenodo.org/records/1471975/files/doc.zip",
+    "https://zenodo.org/records/3254403"
+  ],
+  "document_member": "doc/AndyData-lab-onePerson.pdf",
+  "participant_member": "participants/participant_specifications.csv",
+  "published_protocol": {
+    "provenance": "Author acquisition documentation in version 1 of the same publisher dataset concept. Exact current participant geometry/trial fields are checked; metadata and text corrections are preserved. This is documentary protocol evidence, not byte equality of different archive versions.",
+    "clock": {
+      "optical_CSV": "Publisher converted machine-uptime Qualisys timestamps to Unix using a correspondence recorded at the start of each trial. CSV timestamps are declared comparable to Xsens timestamps.",
+      "optical_QTM_and_C3D": "Original Qualisys machine-specific clock; cannot be compared directly to Unix Xsens timestamps.",
+      "MVNX": "Original Xsens Unix absolute clock plus relative time and original index are retained.",
+      "declared_process_supported": true,
+      "numerical_synchronization_error_bound_s": null,
+      "per_trial_clock_correspondence_logs_located": false,
+      "residual_offset_search_allowed": false
+    },
+    "optical_points": {
+      "count": 43,
+      "diameter_mm": 12.5,
+      "standard_family": "39 Plug-In Gait markers; sacral marker not used",
+      "additional_points": {
+        "LTOEA": "left first metatarsal head, mid-foot side of equinus break",
+        "RTOEA": "right first metatarsal head, mid-foot side of equinus break",
+        "LTOEB": "left fifth metatarsal head, mid-foot side of equinus break",
+        "RTOEB": "right fifth metatarsal head, mid-foot side of equinus break"
+      },
+      "interpretation": "Four additional points are on the feet. The more general thesis description must not override this dataset-specific statement. The standard PIG definitions and physical surface-to-model attachment are separate evidence requirements."
+    },
+    "calibration": {
+      "qualisys": "At the beginning of each participant recording session; QTM 2.16 at 120 Hz.",
+      "xsens": "Measured body segment lengths supplied to MVN Analyze 2018.0.0; N-pose and walk calibration every five trials, recorded at 240 Hz.",
+      "world_frame": "Xsens world frame reset at each trial start to match Qualisys. No frame residual is fitted to determine this statement.",
+      "model_policy": "Recalibration of sensors is not permission to change frozen actor anatomy per trial or to fit per-trial hidden parameters."
+    }
+  },
+  "unresolved": {
+    "measurement_uncertainty": "No independent numerical measurement bound supplied by this document. Marker sphere diameter is not an error bound.",
+    "clock_uncertainty": "Documented clock conversion is not a measured synchronization accuracy certificate.",
+    "marker_aliases": {
+      "LTOEA": "LTOA",
+      "RTOEA": "RTOA",
+      "LTOEB": "LTOB",
+      "RTOEB": "RTOB"
+    },
+    "marker_alias_status": "Plausible documentation-to-CSV aliases, not verified renaming rules; preserve both names. Existing foot attachment remains a hypothesis.",
+    "anatomical_frames": "Sensor location on the scapula does not establish a MoBLARMS clavicle/scapula frame correspondence.",
+    "body_dimensions": "Published measurements do not by themselves identify all local points, joint centres, axes or ROM."
+  },
+  "A_qualified": false,
+  "K_allowed": false
+}

@@ -1,0 +1,18 @@
+{
+  "common_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_registration_v1.json",
+  "common_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v1",
+  "maximum_source_wait_s": 14400,
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 10.0},
+  "precision_scope": "Existing engineering diagnostic budget, not final A numerical qualification. Source translation discrepancies are never added to this tolerance.",
+  "scope": "All 13 actors / 195 original MVNX records, all frames, one common literal source geometry per actor. Replay the original per-body position and orientation without K or anatomical assumptions.",
+  "source_semantics": {
+    "manual": "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf",
+    "mirror_url": "https://aferro.dynu.net/blender_mvnx/MVNUserManual.1147412416.pdf",
+    "document": "Xsens MVN User Manual, MV0319P.U, MVN 2018",
+    "rule": "Original MVNX orientation and position are mandatory body-state fields. Preserve observed relative translations explicitly in a separate source replay; no physical translation bounds or target-actor freedom are inferred."
+  },
+  "source_replay_only": true,
+  "target_fixed_actor_modified": false,
+  "A_qualified": false,
+  "K_allowed": false
+}

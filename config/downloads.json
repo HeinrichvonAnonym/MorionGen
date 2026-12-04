@@ -1,6 +1,6 @@
 {
   "hf_mirror": "https://huggingface.co",
-  "asset_hosts": ["huggingface.co", "cdn-lfs.huggingface.co", "cdn-lfs-us-1.huggingface.co", "cas-bridge.xethub.hf.co", "drive.google.com", "docs.google.com", "drive.usercontent.google.com", "openaipublic.azureedge.net"],
+  "asset_hosts": ["huggingface.co", "cdn-lfs.huggingface.co", "cdn-lfs-us-1.huggingface.co", "cas-bridge.xethub.hf.co", "drive.google.com", "docs.google.com", "drive.usercontent.google.com", "openaipublic.azureedge.net", "zenodo.org"],
   "asset_host_suffixes": [".hf.co", ".huggingface.co", ".googleusercontent.com"],
   "proxy_for_assets": true,
   "allow_overseas_asset_redirects": true,

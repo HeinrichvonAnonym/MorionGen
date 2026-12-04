@@ -1,0 +1,635 @@
+{
+  "schema": "s8-han-stress-panel-v1",
+  "protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s8_prep_han_protocol_v1.json",
+    "sha256": "5756d8383295fa79910d30ba5c10de8e6bd94969d79fef3102687be446a8f0f6"
+  },
+  "selection_rule": {
+    "window_seconds": 5.0,
+    "start_offset_seconds": 0.1,
+    "per_actor": 4,
+    "sort": "lexicographic motion ID within class; first support >=5.1s; no residual selection",
+    "classes": {
+      "low_dynamic": [
+        "static",
+        "idling"
+      ],
+      "walk": [
+        "walk"
+      ],
+      "squat_sit": [
+        "squat",
+        "chair"
+      ],
+      "high_dynamic": [
+        "ballethighleg",
+        "balletsmalljump",
+        "hopping",
+        "jumpingjack",
+        "lambadadance",
+        "soccerkick"
+      ]
+    },
+    "duplicate_rule": "same raw label sort, no error-based exclusions"
+  },
+  "windows": [
+    {
+      "window_id": "h000",
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_idling_1",
+      "action": "idling",
+      "family": "low_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        2.224,
+        7.224
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s001/records/s001_20220513_idling_1/result.json",
+        "sha256": "67934d16879accdac9652b3502721f851520c35bf93b27f71204da0c036b255b"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_idling_1/states.npz",
+        "sha256": "4314c6d07c03c0f232f40046f45f9cccd931bfd640b31e917d53be7443874d10"
+      },
+      "source_index": 17,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h001",
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_walk_1",
+      "action": "walk",
+      "family": "walk",
+      "role": "validation",
+      "bounds_s": [
+        12.74,
+        16.948
+      ],
+      "duration_s": 4.208,
+      "short_walk_exception": true,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s001/records/s001_20220513_walk_1/result.json",
+        "sha256": "27c7c64ad1561d5308acbdb8a6cc26a8e43bd8e6d76c158e30b5e01ea2384437"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_walk_1/states.npz",
+        "sha256": "645ec191ed8161f61e299c29421c510a5140d8c4ef3ae0838b8667ef86bf853f"
+      },
+      "source_index": 54,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h002",
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_chair_1",
+      "action": "chair",
+      "family": "squat_sit",
+      "role": "validation",
+      "bounds_s": [
+        2.692,
+        7.692
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s001/records/s001_20220513_chair_1/result.json",
+        "sha256": "021e75646d365f591daa2405580e7c4a06da8350cb47d82f55ad830cd98b4989"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_chair_1/states.npz",
+        "sha256": "b52cca28a3867f44fc6f6ca861cac51ae6a4505691ce48098b567471ae241c0c"
+      },
+      "source_index": 8,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h003",
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_ballethighleg_1",
+      "action": "ballethighleg",
+      "family": "high_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        3.444,
+        8.443999999999999
+      ],
+      "duration_s": 4.999999999999999,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s001/records/s001_20220513_ballethighleg_1/result.json",
+        "sha256": "1ee449581ea7b46ae7038a6a3affd9f1121e3d13f1ee6d5bdbfcf5673da39200"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_ballethighleg_1/states.npz",
+        "sha256": "ed27e27cd1936bd9827c286ea7131b489d31b0f8149b52969fac127f917f009b"
+      },
+      "source_index": 2,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h004",
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_idling_4",
+      "action": "idling",
+      "family": "low_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        2.8480000000000003,
+        7.848000000000001
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s002/records/s002_20220520_idling_4/result.json",
+        "sha256": "7f5854b998420c4fb6214196da1321e061598121c4d10d4495e219e53efecebb"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_idling_4/states.npz",
+        "sha256": "0870210aaa1ce0e218d1fd130571f280da1650ee06d4161be676216342adf79e"
+      },
+      "source_index": 16,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h005",
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_walk_1",
+      "action": "walk",
+      "family": "walk",
+      "role": "validation",
+      "bounds_s": [
+        12.44,
+        16.688
+      ],
+      "duration_s": 4.247999999999999,
+      "short_walk_exception": true,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s002/records/s002_20220520_walk_1/result.json",
+        "sha256": "34fc541276963d960f68368f0bf74ada688fd1381016fa40b5afd6f7411e9730"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_walk_1/states.npz",
+        "sha256": "33f65a10b316592ad85b9bb5798fa26a29be14dbf0e60e6740afc05fd32bcdd6"
+      },
+      "source_index": 51,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h006",
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_chair_1",
+      "action": "chair",
+      "family": "squat_sit",
+      "role": "validation",
+      "bounds_s": [
+        2.904,
+        7.904
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s002/records/s002_20220520_chair_1/result.json",
+        "sha256": "348f31b5a4b2540d72743f286519f28d83221a2265fe7b577383e284b81179da"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_chair_1/states.npz",
+        "sha256": "cb1772624edb5e928af427e8099d673cc0f2cbb1b0730d50c7e712d38c65dcbd"
+      },
+      "source_index": 8,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h007",
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_ballethighleg_2",
+      "action": "ballethighleg",
+      "family": "high_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        4.576,
+        9.576
+      ],
+      "duration_s": 5.000000000000001,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s002/records/s002_20220520_ballethighleg_2/result.json",
+        "sha256": "15895089a95c4356e13234daa3f910847c38fb04f09e8529aa39f793898310fd"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_ballethighleg_2/states.npz",
+        "sha256": "dae489aaf866c9b711af02c66f57d038c842dfee880dc7f5d54aaa157e60d5f5"
+      },
+      "source_index": 2,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h008",
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_idling_1",
+      "action": "idling",
+      "family": "low_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        2.352,
+        7.352
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s004/records/s004_20220524_idling_1/result.json",
+        "sha256": "26a3b8361a44657d03285aada8a84c74621bc4783b2bf7449826b89a3ac0a9ed"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_idling_1/states.npz",
+        "sha256": "bb6a8b4eccd8fd8307bc5ed6a03e754f7b6a259166ec623623ea5baffdb1a169"
+      },
+      "source_index": 13,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h009",
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_walk_5",
+      "action": "walk",
+      "family": "walk",
+      "role": "validation",
+      "bounds_s": [
+        11.572,
+        15.176
+      ],
+      "duration_s": 3.604000000000001,
+      "short_walk_exception": true,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s004/records/s004_20220524_walk_5/result.json",
+        "sha256": "f08e1dfcea9fd818cc6a9c1a988ef1e4fad18c125b2e9773f923642f6bdb6717"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_walk_5/states.npz",
+        "sha256": "79d5899fdce158d63564c02b8fd2fde4b707351a37114d6ba837006c22e14603"
+      },
+      "source_index": 42,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h010",
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_chair_2",
+      "action": "chair",
+      "family": "squat_sit",
+      "role": "validation",
+      "bounds_s": [
+        2.928,
+        7.928
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s004/records/s004_20220524_chair_2/result.json",
+        "sha256": "89fd798914d2b4b0e6a3322ccee7a93608ab73819ad9f44b7290229554cd9cbf"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_chair_2/states.npz",
+        "sha256": "ca3d64fa3204d4180f259c103855cf191b063c067383ac73c6e22a614b4d68dc"
+      },
+      "source_index": 8,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h011",
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_ballethighleg_1",
+      "action": "ballethighleg",
+      "family": "high_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        5.656,
+        10.655999999999999
+      ],
+      "duration_s": 4.999999999999999,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s004/records/s004_20220524_ballethighleg_1/result.json",
+        "sha256": "f7c5b84f97f0b61fb597e8fa08a04b0f17cd3d84f1134d47ecaa9aa33ce0b349"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_ballethighleg_1/states.npz",
+        "sha256": "543b8bf298454e9294040308608fd6ccc2e8f1b046be8d83051160cf6f621c4a"
+      },
+      "source_index": 2,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h012",
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_idling_2",
+      "action": "idling",
+      "family": "low_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        4.4959999999999996,
+        9.495999999999999
+      ],
+      "duration_s": 4.999999999999999,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s006/records/s006_20220614_idling_2/result.json",
+        "sha256": "25807025913ec55b013517c586a5436a0a0e0048994a819d7658f41b970fdf9d"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_idling_2/states.npz",
+        "sha256": "c7eab0add9c0c72411deedbba2f8a0ac9354124ddf71147199f8a617f89a2c7f"
+      },
+      "source_index": 21,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h013",
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_walk_3",
+      "action": "walk",
+      "family": "walk",
+      "role": "validation",
+      "bounds_s": [
+        8.94,
+        12.116
+      ],
+      "duration_s": 3.176,
+      "short_walk_exception": true,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s006/records/s006_20220614_walk_3/result.json",
+        "sha256": "c6f37ec2b828fad1a207378efbba6aa7d219a1fb302d0ee3886725e8bc55d212"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_walk_3/states.npz",
+        "sha256": "62fe863297e818f02c32c791f84342d35d1bec8197ed137a3e30540f816cbc9d"
+      },
+      "source_index": 58,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h014",
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_chair_2",
+      "action": "chair",
+      "family": "squat_sit",
+      "role": "validation",
+      "bounds_s": [
+        2.656,
+        7.656000000000001
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s006/records/s006_20220614_chair_2/result.json",
+        "sha256": "e5712cb5e996b26763a5bceb08f3851c162223ec9ff72ba8cdbce08acf573a99"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_chair_2/states.npz",
+        "sha256": "77af370ec8cda18bdd4739c6f3edfddf066846605fc4c5c3d5b8bf024c87982a"
+      },
+      "source_index": 12,
+      "k4_window_key": null
+    },
+    {
+      "window_id": "h015",
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_ballethighleg_1",
+      "action": "ballethighleg",
+      "family": "high_dynamic",
+      "role": "validation",
+      "bounds_s": [
+        3.24,
+        8.24
+      ],
+      "duration_s": 5.0,
+      "short_walk_exception": false,
+      "source_record": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v2/han_s006/records/s006_20220614_ballethighleg_1/result.json",
+        "sha256": "136a3154b3e278613a71c83c64141ec4c6d302d1a5919f8be5ef6767e3751571"
+      },
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_ballethighleg_1/states.npz",
+        "sha256": "280c8d83bb4a72d2c1234d25f4dcf23c70553f74616d386991d4a8f3ce964cba"
+      },
+      "source_index": 2,
+      "k4_window_key": null
+    }
+  ],
+  "window_count": 16,
+  "methods": [
+    "ardy",
+    "chois",
+    "closd",
+    "dart",
+    "kimodo",
+    "primal",
+    "motionlcm",
+    "omnicontrol"
+  ],
+  "D_routes": 128,
+  "fit_routes": 256,
+  "selection_reads": "original labels and native source time only; no projection, fit error or force inputs",
+  "considered": [
+    {
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_idling_1",
+      "family": "low_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_idling_1/states.npz",
+        "sha256": "4314c6d07c03c0f232f40046f45f9cccd931bfd640b31e917d53be7443874d10"
+      },
+      "first": 2.124,
+      "last": 29.912,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_walk_1",
+      "family": "walk",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_walk_1/states.npz",
+        "sha256": "645ec191ed8161f61e299c29421c510a5140d8c4ef3ae0838b8667ef86bf853f"
+      },
+      "first": 12.64,
+      "last": 16.948,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_chair_1",
+      "family": "squat_sit",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_chair_1/states.npz",
+        "sha256": "b52cca28a3867f44fc6f6ca861cac51ae6a4505691ce48098b567471ae241c0c"
+      },
+      "first": 2.592,
+      "last": 24.176,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s001",
+      "motion_id": "s001_20220513_ballethighleg_1",
+      "family": "high_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s001/records/s001_20220513_ballethighleg_1/states.npz",
+        "sha256": "ed27e27cd1936bd9827c286ea7131b489d31b0f8149b52969fac127f917f009b"
+      },
+      "first": 3.344,
+      "last": 26.264,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_idling_4",
+      "family": "low_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_idling_4/states.npz",
+        "sha256": "0870210aaa1ce0e218d1fd130571f280da1650ee06d4161be676216342adf79e"
+      },
+      "first": 2.748,
+      "last": 26.956,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_walk_1",
+      "family": "walk",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_walk_1/states.npz",
+        "sha256": "33f65a10b316592ad85b9bb5798fa26a29be14dbf0e60e6740afc05fd32bcdd6"
+      },
+      "first": 12.34,
+      "last": 16.688,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_chair_1",
+      "family": "squat_sit",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_chair_1/states.npz",
+        "sha256": "cb1772624edb5e928af427e8099d673cc0f2cbb1b0730d50c7e712d38c65dcbd"
+      },
+      "first": 2.804,
+      "last": 28.568,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s002",
+      "motion_id": "s002_20220520_ballethighleg_2",
+      "family": "high_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s002/records/s002_20220520_ballethighleg_2/states.npz",
+        "sha256": "dae489aaf866c9b711af02c66f57d038c842dfee880dc7f5d54aaa157e60d5f5"
+      },
+      "first": 4.476,
+      "last": 14.616,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_idling_1",
+      "family": "low_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_idling_1/states.npz",
+        "sha256": "bb6a8b4eccd8fd8307bc5ed6a03e754f7b6a259166ec623623ea5baffdb1a169"
+      },
+      "first": 2.252,
+      "last": 26.332,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_walk_5",
+      "family": "walk",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_walk_5/states.npz",
+        "sha256": "79d5899fdce158d63564c02b8fd2fde4b707351a37114d6ba837006c22e14603"
+      },
+      "first": 11.472,
+      "last": 15.176,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_chair_2",
+      "family": "squat_sit",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_chair_2/states.npz",
+        "sha256": "ca3d64fa3204d4180f259c103855cf191b063c067383ac73c6e22a614b4d68dc"
+      },
+      "first": 2.828,
+      "last": 27.032,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s004",
+      "motion_id": "s004_20220524_ballethighleg_1",
+      "family": "high_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_optical_certificates_v2/run_v1/han_s004/records/s004_20220524_ballethighleg_1/states.npz",
+        "sha256": "543b8bf298454e9294040308608fd6ccc2e8f1b046be8d83051160cf6f621c4a"
+      },
+      "first": 5.556,
+      "last": 13.352,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_idling_2",
+      "family": "low_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_idling_2/states.npz",
+        "sha256": "c7eab0add9c0c72411deedbba2f8a0ac9354124ddf71147199f8a617f89a2c7f"
+      },
+      "first": 4.396,
+      "last": 25.636,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_walk_3",
+      "family": "walk",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_walk_3/states.npz",
+        "sha256": "62fe863297e818f02c32c791f84342d35d1bec8197ed137a3e30540f816cbc9d"
+      },
+      "first": 8.84,
+      "last": 12.116,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_chair_2",
+      "family": "squat_sit",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_chair_2/states.npz",
+        "sha256": "77af370ec8cda18bdd4739c6f3edfddf066846605fc4c5c3d5b8bf024c87982a"
+      },
+      "first": 2.556,
+      "last": 23.92,
+      "eligible": true
+    },
+    {
+      "actor_id": "han/s006",
+      "motion_id": "s006_20220614_ballethighleg_1",
+      "family": "high_dynamic",
+      "source_states": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_pelvis_controls_cd/run_v1/D/han_s006/records/s006_20220614_ballethighleg_1/states.npz",
+        "sha256": "280c8d83bb4a72d2c1234d25f4dcf23c70553f74616d386991d4a8f3ce964cba"
+      },
+      "first": 3.14,
+      "last": 23.328,
+      "eligible": true
+    }
+  ],
+  "calibration_windows": 0,
+  "heldout_windows": 0,
+  "walk_duration_amendment": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/walk_duration_amendment.json",
+    "sha256": "91ec6183691566e31cd79130a02c8ae8739142fd1bb078d5abab8cd9422e992a"
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "rom-signoff-v1",
+ "date": "2026-11-24",
+ "signed_by": "user (chat sign-off gate, K5 plan)",
+ "gold_config": "config/evalkit_rom_v1/gold.json",
+ "evidence": "develop_logs/test_runs/20261123_rom/{sweep_n200000,map_step5,mocap_check}",
+ "decisions": {
+  "shoulder": {
+   "gold": "mobl_arms",
+   "rule_change": "replaces 'union over gold models' for the shoulder only"
+  },
+  "hip": {
+   "gold": "rajagopal2023 geometry with hip rotation widened to the AAOS 45/45 norm",
+   "mocap_exceedances": "BVH deep-squat/kneeling episodes kept outside (gold wins); attributed to the BVH pelvis frame definition, listed for adjudication"
+  },
+  "knee": {
+   "anatomical_interval_deg": "gold union [-10.75, 139.88] (LFB hyperextension, Rajagopal 140)",
+   "high_flexion": "not extended; deep-flexion windows (MasticCultivation 073/074/075/077) become non_physiological_input",
+   "hyperextension": "included (Rajagopal walker-knee polynomials evaluated below 0)"
+  },
+  "ankle": {
+   "anatomical_interval_deg": [
+    -50,
+    50
+   ],
+   "reason": "gold union; the stricter literature 20 and Rajagopal2016/Han 30 dorsiflexion limits are binding in the Han development trials"
+  },
+  "subtalar": {
+   "anatomical_interval_deg": [
+    -15,
+    35
+   ],
+   "locked": false,
+   "reason": "AAOS whole-foot inversion 35 / eversion 15; the models have no midfoot joint"
+  },
+  "mtp": {
+   "anatomical_interval_deg": [
+    -45,
+    70
+   ],
+   "locked": false,
+   "reason": "first MTP extension 70 / flexion 45 (AAOS)"
+  },
+  "elbow": {
+   "scope": "reported only, not part of the contract change"
+  }
+ },
+ "amendments": [
+  {
+   "date": "2026-11-24",
+   "signed_by": "user (chat, after the gold smoke report)",
+   "changes": "knee.high_flexion and hip.mocap_exceedances",
+   "decision": "a window whose original reference exceeds the gold contract (knee above the gold range or hip outside the gold set, witness p95 above 5 deg) is discarded whole before any K fit instead of being kept as non_physiological_input",
+   "config": "config/evalkit_rom_v1/reference_screen.json",
+   "result": "outputs/evalkit_rom_v1/reference_screen/gold_v1_20261124/index.json: 92 windows screened, 5 discarded (010 hip_l; 073 right_knee; 074, 075, 077 knees and hips), Han none",
+   "disclosed": "the 5 deg threshold is the acceptance target, not a physiological limit; 010 is a 0.17 s hip-twist episode rather than deep flexion; 055 hip_l p95 4.5 deg is kept"
+  }
+ ],
+ "disclosed_deviations": [
+  "swing-twist ball features instead of ISB Y-X-Y (singular only overhead)",
+  "mocap attribution speed ceiling set after viewing both halves; counts unchanged for ceilings 1000-3000 deg/s",
+  "grid step 5 deg, twist tolerance 3.2 deg, box coverage 0.99, twist bin 10 deg are conventions, not derived"
+ ]
+}

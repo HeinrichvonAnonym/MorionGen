@@ -1,0 +1,47 @@
+{
+  "python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-omnicontrol/bin/python",
+  "repository": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/baselines/OmniControl",
+  "names": [
+    "pelvis",
+    "left_hip",
+    "right_hip",
+    "spine1",
+    "left_knee",
+    "right_knee",
+    "spine2",
+    "left_ankle",
+    "right_ankle",
+    "spine3",
+    "left_foot",
+    "right_foot",
+    "neck",
+    "left_collar",
+    "right_collar",
+    "head",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist"
+  ],
+  "face_joint_indices": [
+    2,
+    1,
+    17,
+    16
+  ],
+  "source_receipts": {
+    "known": "develop_logs/test_runs/20261125_osim_native_alignment/native_v1_primal/receipt.json",
+    "actual": "develop_logs/test_runs/20261125_osim_actual_recordings/native_v2_primal/receipt.json"
+  },
+  "known_source_osim": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_primal/actor.actor.json",
+  "native_rotation_indexes": {
+    "motionlcm": "develop_logs/test_runs/20261125_osim_humanml_rotations/native_v3_motionlcm/index.json",
+    "omnicontrol": "develop_logs/test_runs/20261125_osim_humanml_rotations/native_v3_omnicontrol/index.json"
+  },
+  "scope": "Full registered 165 known native states plus 600 actual source states, both source encoder facing modes. No K fit, physiological ROM or whole A qualification. Actual HumanML output fields remain independently preserved.",
+  "precision": "Input-conditioned float32 operation budget in humanml_observations.encoder_direction_bound, frozen before reading discrepancies. No K 5 cm/5 degree threshold.",
+  "actor_identity": "The already verified native PRIMAL SMPL-X asset supplies independent direction semantics and head-loss witnesses. It is never declared the unknown physical/target actor of MotionLCM or OmniControl.",
+  "data_use": "Previously exposed A development source states; no untouched-acceptance claim."
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "m3-hyoid-subject-split-v1",
+  "stage": "M3_Mortensen2018_HYOID_Neck72_DualCohort",
+  "selected_split_option": "M3-A (Dual-Cohort Full Coverage: Han Optical 16w + Industrial BVH 22w + Andy Optical 10w = 48 Dev windows)",
+  "honest_scope_label": "Within-Authorized-Cohort Subject Held-out for M3 (Dev: Han KX-dev 4 actors [16w] + S7-v2 16 actors [22 Industrial BVH + 10 Andy optical = 32w] = 48w; Held-out: Han KX2-B 3 actors [10w] + KX2-A 9 actors [10 Television_AssemblyPackaging BVH + 8 Andy optical = 18w] = 28w; NO neck sEMG or cervical disc load truth)",
+  "parent_manifests": {
+    "kx1_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "han_stress_panel": {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+    },
+    "s7_development_panel_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v2.json",
+      "sha256": "6ee1fa24ae14e7a70f0b64e03cdf3800c4bef378ab24ce7bc90a909d5ff337bf"
+    },
+    "s7_k2_fixed_actor_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v2.json",
+      "sha256": "c833ab66a6b87d3e07017cfd2ec703499f0ce0f16553265a450558b02da5b520"
+    }
+  },
+  "base_model": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/mortensen2018/Mortensen2018.osim",
+    "sha256": "f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b",
+    "muscles_total": 72,
+    "passive_cervical_bushings": 8,
+    "free_coordinates": 12,
+    "reference_body_mass_kg": 79.54,
+    "non_forceplate_cohort_standard_mass_kg": 75.0
+  },
+  "contract_l4": {
+    "rot6_applicable_baselines": [
+      "ardy",
+      "chois",
+      "closd",
+      "dart",
+      "kimodo",
+      "primal"
+    ],
+    "pos2_not_applicable_baselines": [
+      "motionlcm",
+      "omnicontrol"
+    ],
+    "pos2_return_status": "not_applicable",
+    "required_segment_rotations": [
+      "Thorax (index 1)",
+      "Head (index 2)"
+    ],
+    "zero_invented_angles_policy": "NEVER fill missing head/neck rotations from pos2 or occluded frames with 0 deg or synthetic splines"
+  },
+  "dev_cohorts": {
+    "han_optical": {
+      "cohort_id": "han_optical",
+      "actors": [
+        "han/s001",
+        "han/s002",
+        "han/s004",
+        "han/s006"
+      ],
+      "window_ids": [
+        "h000", "h001", "h002", "h003",
+        "h004", "h005", "h006", "h007",
+        "h008", "h009", "h010", "h011",
+        "h012", "h013", "h014", "h015"
+      ]
+    },
+    "industrial_bvh": {
+      "cohort_id": "industrial_bvh",
+      "actors": [
+        "bvh/AirplaneRiveting/S01",
+        "bvh/AirplaneRiveting/S02",
+        "bvh/LAB/S2",
+        "bvh/LAB/S4",
+        "bvh/LAB/S5",
+        "bvh/LAB/S6",
+        "bvh/LAB/S9",
+        "bvh/LAB/S10",
+        "bvh/MasticCultivation/S01",
+        "bvh/MasticCultivation/S02",
+        "bvh/SlikWeaving/S01"
+      ],
+      "window_ids": [
+        "w000", "w001", "w002", "w003", "w004", "w005",
+        "w006", "w007", "w008", "w009", "w010", "w011",
+        "w012", "w013", "w014", "w015", "w016", "w017",
+        "w018", "w019", "w020", "w021"
+      ]
+    },
+    "andy_optical": {
+      "cohort_id": "andy_optical",
+      "actors": [
+        "andy/2274",
+        "andy/3327",
+        "andy/5319",
+        "andy/5521",
+        "andy/8410"
+      ],
+      "window_ids": [
+        "w022", "w023", "w024", "w025", "w026",
+        "w027", "w028", "w029", "w030", "w031"
+      ]
+    }
+  },
+  "internal_heldout_cohorts": {
+    "han_kx2b_heldout": {
+      "actors": [
+        "han/s003",
+        "han/s005",
+        "han/s007"
+      ],
+      "expected_window_count": 10
+    },
+    "kx2a_industrial_bvh_heldout": {
+      "actors": [
+        "bvh/Television_AssemblyPackaging/S01",
+        "bvh/Television_AssemblyPackaging/S02",
+        "bvh/Television_AssemblyPackaging/S03",
+        "bvh/Television_AssemblyPackaging/S04",
+        "bvh/Television_AssemblyPackaging/S05"
+      ],
+      "expected_window_count": 10
+    },
+    "kx2a_andy_optical_heldout": {
+      "actors": [
+        "andy/541",
+        "andy/5535",
+        "andy/9266",
+        "andy/9875"
+      ],
+      "expected_window_count": 8
+    },
+    "phase2_access_policy": "HARD_BLOCKED_IN_CODE_AND_STRACE"
+  },
+  "permanently_excluded_or_quarantined": {
+    "andy_actors": [
+      "andy/5124",
+      "andy/909",
+      "andy/2193",
+      "andy/8524"
+    ],
+    "andy_trials": [
+      {"actor_id": "andy/5319", "motion_id": "S2T2"}
+    ]
+  },
+  "smoke_windows_4": [
+    "h003",
+    "h010",
+    "w011",
+    "w024"
+  ],
+  "exp3_perturbation_windows_16": [
+    "h000", "h001", "h002", "h003",
+    "h004", "h005", "h006", "h007",
+    "h008", "h009", "h010", "h011",
+    "h012", "h013", "h014", "h015"
+  ],
+  "exp3_perturbation_sagittal_flexion_deg": [
+    0.0,
+    10.0,
+    20.0,
+    30.0
+  ]
+}

@@ -1,0 +1,171 @@
+"""X3 process boundary: authorize identities before touching source paths."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import stat
+import sys
+
+ROOT = Path('/home/heinrich/MorionGen-k2-handoff')
+DISK = Path('/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen')
+OUT = DISK / 'outputs/20261129_s8_core1_han_force_audit_and_closure'
+PRIOR = DISK / 'outputs/20261129_s8_prep_han_kxdev_and_k2_stress'
+ACTORS = ('han/s001', 'han/s002', 'han/s004', 'han/s006')
+ANTHRO = {'han/s001': (69.86, 1.68), 'han/s002': (66.68, 1.70),
+          'han/s004': (71.67, 1.82), 'han/s006': (48.99, 1.53)}
+FLAGS = dict(force_eligible=False, X_qualified=False, inertia_verified=False,
+             A_qualified=False, k2_0_allowed=False, anatomical_bone_truth=False)
+
+
+def require_actor(actor):
+    if actor not in ACTORS:
+        raise PermissionError('X3_actor_not_authorized')
+    return actor.split('/')[1]
+
+
+def source_root(actor, layer='raw'):
+    sid = require_actor(actor)
+    if layer not in ('raw', 'force_raw'):
+        raise ValueError('unregistered_source_layer')
+    return DISK / 'datasets/groundlink_v1' / layer / sid
+
+
+def sealed(path):
+    s = os.fsdecode(path)
+    if s.endswith(('.py', '.pyc')) or '/config/' in s:
+        return False  # Source code / split declarations are not actor payloads.
+    return bool(re.search(r'(?:^|[/_])(s003|s005|s007)(?:[/_.]|$)', s, re.I)
+                or 'Television_AssemblyPackaging' in s
+                or re.search(r'(?:andy[/_]+|Participant_)(541|5535|9266|9875|5124|909|2193|8524)(?:\D|$)', s)
+                or ('5319' in s and 'S2T2' in s)
+                or re.search(r'/(?:benchmark|Benchmark)/(?:heldout|test|tasks|rows)(?:/|$)', s))
+
+
+def install_guard():
+    """Guard Python opens AND metadata/enumeration; strace also covers native IO.
+
+    This is not an OS sandbox. Native model inputs are content-pinned and the
+    separate whole-process syscall audit is mandatory, including child workers.
+    """
+    denied = []
+    resolving = False
+    original = {k: getattr(os, k) for k in ('stat', 'lstat', 'listdir', 'scandir', 'readlink')}
+
+    def resolve_checked(s):
+        """Inspect a symlink's target string before any target metadata probe."""
+        pending=os.path.abspath(s).split('/'); resolved='/'; links=0
+        while pending:
+            part=pending.pop(0)
+            if not part or part=='.':continue
+            if part=='..':resolved=os.path.dirname(resolved);continue
+            candidate=os.path.join(resolved,part)
+            if sealed(candidate):
+                denied.append(candidate);raise PermissionError('X3_sealed_path_before_resolution')
+            try:mode=original['lstat'](candidate).st_mode
+            except (FileNotFoundError,NotADirectoryError):resolved=candidate;continue
+            if stat.S_ISLNK(mode):
+                target=original['readlink'](candidate)
+                expanded=os.path.join(target if os.path.isabs(target) else os.path.join(resolved,target),*pending)
+                if sealed(expanded):
+                    denied.append(expanded);raise PermissionError('X3_sealed_symlink_before_target_probe')
+                links+=1
+                if links>40:raise OSError('X3_symlink_loop')
+                pending=expanded.split('/');resolved='/'
+            else:resolved=candidate
+        return Path(resolved)
+
+    def check(path, writing=False, listing=False, entry=False):
+        nonlocal resolving
+        if resolving or not isinstance(path, (str, bytes, os.PathLike)):
+            return
+        s = os.fsdecode(path)
+        if sealed(s):
+            denied.append(s)
+            raise PermissionError('X3_sealed_path_before_resolution')
+        lexical = Path(os.path.abspath(s))
+        if writing and not lexical.is_relative_to(OUT) and str(lexical) not in ('/dev/null','/dev/tty'):
+            raise PermissionError('X3_external_output_rejected_before_resolution')
+        resolving = True
+        try:
+            p = resolve_checked(os.path.dirname(os.path.abspath(s))) / os.path.basename(s) if entry else resolve_checked(s)
+        finally:
+            resolving = False
+        if sealed(str(p)):
+            denied.append(s)
+            raise PermissionError('X3_sealed_symlink')
+        if writing and not p.is_relative_to(OUT) and str(p) not in ('/dev/null', '/dev/tty'):
+            raise PermissionError('X3_external_outputs_only: ' + str(p))
+        main = Path('/home/heinrich/MorionGen')
+        if p.is_relative_to(main) and not any(p.is_relative_to(main / x) for x in
+                ('config', 'plans', 'develop_logs/notes', '.git')):
+            raise PermissionError('X3_main_tree_reference_scope')
+        if listing and any(p == DISK / 'datasets/groundlink_v1' / x for x in ('raw', 'force_raw')):
+            raise PermissionError('X3_no_shared_actor_root_inventory')
+
+    def hook(event, args):
+        if event == 'open':
+            mode, flags = args[1], args[2] or 0
+            writing = (isinstance(mode, str) and any(c in mode for c in 'wax+')) or bool(
+                flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC))
+            check(args[0], writing=writing)
+        elif event in ('os.listdir', 'os.scandir'):
+            check(args[0], listing=True)
+        elif event in ('os.mkdir', 'os.chmod'):
+            check(args[0], writing=True)
+        elif event in ('os.remove', 'os.rmdir'):
+            check(args[0], writing=True, entry=True)
+        elif event == 'os.rename':
+            check(args[0], writing=True, entry=True)
+            check(args[1], writing=True, entry=True)
+        elif event == 'os.link':
+            check(args[0])  # Existing immutable input is read, not overwritten.
+            check(args[1], writing=True, entry=True)
+        elif event == 'os.symlink':
+            # A link target is a string, not a path being accessed. Do not
+            # resolve it while creating disposable output-alias fixtures.
+            check(args[1], writing=True, entry=True)
+    sys.addaudithook(hook)
+    for name, fn in original.items():
+        def wrapped(path='.', *args, _fn=fn, _name=name, **kwargs):
+            check(path, listing=_name in ('listdir', 'scandir'))
+            return _fn(path, *args, **kwargs)
+        setattr(os, name, wrapped)
+    return denied
+
+
+def read(path):
+    if isinstance(path, dict):
+        verify(path)
+        path = path['path']
+    return json.loads(Path(path).read_text())
+
+
+def asset(path):
+    p = Path(path)
+    if sealed(str(p)):
+        raise PermissionError('X3_sealed_hash')
+    h = hashlib.sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda: f.read(4 * 1024 * 1024), b''):
+            h.update(block)
+    return dict(path=str(p), sha256=h.hexdigest())
+
+
+def verify(ref):
+    if asset(ref['path'])['sha256'] != ref['sha256']:
+        raise ValueError('X3_input_changed: ' + ref['path'])
+
+
+def write(path, value):
+    p = Path(path)
+    if not p.resolve().is_relative_to(OUT):
+        raise PermissionError('X3_external_result_only')
+    p.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    if p.exists():
+        if p.read_text() != text:
+            raise FileExistsError('X3_immutable_result: ' + str(p))
+    else:
+        p.write_text(text)
+    return asset(p)

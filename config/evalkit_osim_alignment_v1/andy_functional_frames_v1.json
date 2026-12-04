@@ -1,0 +1,15 @@
+{
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "workers": 4,
+  "world_up": "Z",
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "scope": "All 13 original actors and 195 original MVNX records remain in the ledger. An actor whose literal geometry changes has no shared candidate in this experiment. No source exclusion is inherited from optical or C3D.",
+  "calibration": "Use the same two previously registered native calibration records per actor, every original frame, equal recording weight. Solve one fixed local connection point in each of the parent and child frames. Freeze all parameters before the other 13 original records are evaluated.",
+  "mapping": "T_world_OSIM_body = T_world_source_body @ T_source_OSIM. Rebase every source local landmark by the inverse transform. Source body origins are not assumed to be the target joint centres. Source orientations directly supply coordinate re-expression; no K or inverse kinematics.",
+  "unidentifiable_parameters": "Retain SVD rank and nullspace. A least-norm representative is an explicit coordinate choice, never a uniquely measured anatomical centre. Numerical rank alone does not establish measurement identifiability.",
+  "validation": "Full-frame native OpenSim FK and independent fixed-connection algebra; separately compare to original native body positions and all source local point attachments. Preserve the zero-child-offset experiment as a fixed comparison, never choose a different model by validation score.",
+  "precision_scope": "Prior engineering arithmetic budget is used only for native-versus-analytic implementation checks. Source agreement has no invented acceptance tolerance or measurement grant; source joint laxity and soft tissue are not absorbed into numerical bounds.",
+  "data_use": "Previously exposed development records. Calibration role identities are unchanged. This is a fixed-frame candidate experiment, not blind final acceptance.",
+  "A_qualified": false,
+  "K_allowed": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "active-optical-source-admission-v1",
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_optical_admission/admission_v1.json",
+    "sha256": "051764b0b2e97205328f9986137b34f2f83fc9a810a8bb368223eb7e0d986a97"
+  },
+  "registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_optical_admission/registration_v1.json",
+    "sha256": "ba6e878ce4c1b7b64b11c8cf9db8a8eec9a4c3cf3b9afaf4eafe85f577995f37"
+  },
+  "scope": "A source-work eligibility only. All subsequent Andy calibration/validation must verify this ledger and original CSV member SHA. Excluded actor/records remain in the original denominator.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

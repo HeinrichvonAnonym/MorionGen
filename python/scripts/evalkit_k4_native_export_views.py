@@ -11,6 +11,7 @@ def main():
     for name in ('code-root','fit','input','output'):
         parser.add_argument('--'+name,type=Path,required=True)
     for name in ('window','method'):parser.add_argument('--'+name,required=True)
+    parser.add_argument('--input-alias',help='OLD=NEW path prefix for fits whose recorded inputs were moved; hashes must still match')
     a=parser.parse_args()
     sys.path[:0]=[str(a.code_root/'utils'),str(a.code_root/'utils/motiogen')]
     import numpy as np
@@ -25,7 +26,11 @@ def main():
     osim.Logger.setLevelString('error')
     motion=load(a.input,a.method,config=a.code_root/'config/evalkit_k4_20261117/input.json')
     receipt=json.loads((a.fit/'receipt.json').read_text())
-    if receipt['key']['inputs']!=motion.provenance['inputs']:raise ValueError('Input identity changed')
+    recorded=receipt['key']['inputs']
+    if a.input_alias:
+        old,new=a.input_alias.split('=',1)
+        recorded={(new+k[len(old):] if k.startswith(old) else k):v for k,v in recorded.items()}
+    if recorded!=motion.provenance['inputs']:raise ValueError('Input identity changed')
     t,labels,q=biomech.read_storage(a.fit/'coordinates_refined_native.mot')
     t,clock=native_clock(t,motion.times);physical=t+motion.times[0]
     model=a.fit/'model.osim'

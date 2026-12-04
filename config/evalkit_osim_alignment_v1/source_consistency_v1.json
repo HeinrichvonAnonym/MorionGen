@@ -1,0 +1,14 @@
+{
+  "bvh_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/collaborate_mingei_mocap_v1/files",
+  "archives": ["AirplaneRiveting.zip", "Glassblowing_Process.zip", "LAB.zip", "MasticCultivation.zip", "SlikWeaving.zip", "Television_AssemblyPackaging.zip"],
+  "han_inventory": "develop_logs/test_runs/20261122_actor_prior/s0/han_model_audit.json",
+  "han_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/addbiomechanics_v1/files",
+  "han_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-addb/bin/python",
+  "engineering_precision": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "workers": 2,
+  "trials_per_source": 2,
+  "frames_per_trial": 24,
+  "selection": "All original BVH files. For each previously inventoried Han B3D, first two trials by name and 24 equally spaced existing frame indices each; no interpolation or fit-based choice.",
+  "scope": "Separate dataset model/motion self-consistency from cross-file natural-actor consistency. Ignore agent-generated OSIM as reference. Native model provenance does not imply anatomical truth; engineering precision is not a final A bound.",
+  "k2_0_allowed": false
+}

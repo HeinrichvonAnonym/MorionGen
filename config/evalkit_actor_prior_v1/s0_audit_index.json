@@ -1,0 +1,114 @@
+{
+ "schema": "k5-s0-audit-index-v1",
+ "date": "2026-11-22",
+ "evidence": {
+  "han_model_audit.json": {
+   "path": "develop_logs/test_runs/20261122_actor_prior/s0/han_model_audit.json",
+   "sha256": "240f742420a70d515f6d3274e3c0352398d9226a45e41bede0b47793e2d4955d"
+  },
+  "han_geometry_drift.json": {
+   "path": "develop_logs/test_runs/20261122_actor_prior/s0/han_geometry_drift.json",
+   "sha256": "6581c62c1d370f6c9fdcc5733b257d560201ae566c38c44f6c4898bc325588c2"
+  },
+  "han_pilot_receipt.json": {
+   "path": "develop_logs/test_runs/20261122_actor_prior/s0/han_pilot_receipt.json",
+   "sha256": "1f2a927d0d3cc41429a1ed0b2b51ae5ede18c5668ad70c53bb865baf7e554e33"
+  },
+  "bvh_skeleton_audit.json": {
+   "path": "develop_logs/test_runs/20261122_actor_prior/s0/bvh_skeleton_audit.json",
+   "sha256": "f1e0d308d02675e0b9443ebf0028b731828484d976b17e1c25c62496067fb559"
+  },
+  "andy_dev_inventory.json": {
+   "path": "develop_logs/test_runs/20261122_actor_prior/s0/andy_dev_inventory.json",
+   "sha256": "ca0d9a76e6d2444d717026aad3182893988f68b57e216b608a5d02dde518635a"
+  }
+ },
+ "scripts": {
+  "python/scripts/actor_prior_audit_han.py": "99816a75f3232056ac5a539158607732ee34582f15e057c0e202d91e895388a6",
+  "python/scripts/actor_prior_pilot_receipt.py": "aef218c16a2bdab1eb804a326d38ded5c8cfdcafbc1da7e50c9155e625f61c3d",
+  "python/scripts/actor_prior_audit_bvh.py": "900ef06bd719f3d5356af3248e0aded049b94662f18a5c10cc79f26b8576a0bd",
+  "python/scripts/actor_prior_audit_andy.py": "4bebb783140d80a805806196aa8949aba2a587a42d34ff95d505569d527c9240",
+  "develop_logs/test_runs/20261122_actor_prior/s0/han_geometry_drift.py": "99fbd50b5a271b9d22157d8cf4e2218df4fd0fb37b190f4d2c201b03ec9cb911",
+  "utils/motiogen/evalkit/k/actor_prior/contract.py": "af4a4e7419fceebbcb9a4e24b23debd3771a6caf70c306f00cd6c0acfd295476"
+ },
+ "findings": {
+  "han": {
+   "b3d_files": 18,
+   "kinematics_contracts_across_dev": 1,
+   "per_subject_geometry_digests": {
+    "s001": 5,
+    "s002": 5,
+    "s004": 4,
+    "s006": 4
+   },
+   "within_subject_frame_max_dev_m": {
+    "s001": 0.03413423792042885,
+    "s002": 0.032878127119939156,
+    "s004": 0.025094284616691043,
+    "s006": 0.018214869951266213
+   },
+   "consequence": "Han native model is per B3D split file, not per subject; S3 fixes the model of the file that produced each trial; S5 must treat ~2-3 cm within-subject AddB drift as the native noise floor"
+  },
+  "han_pilot": {
+   "routes_with_out_of_range": 70,
+   "route_coordinate_records": 213,
+   "routes_with_out_of_range_by_method": {
+    "motionlcm": 8,
+    "omnicontrol": 8,
+    "ardy": 9,
+    "chois": 9,
+    "closd": 9,
+    "dart": 9,
+    "kimodo": 9,
+    "primal": 9
+   },
+   "model_range_differences_per_route": [
+    26,
+    27
+   ],
+   "locked_moved": {
+    "subtalar_angle_r": 80,
+    "subtalar_angle_l": 80
+   },
+   "joint_structure_differences": "walker_knee_r/l splines extended (K4 coupling extension) in 80/80"
+  },
+  "bvh": {
+   "readable": 1293,
+   "unreadable_empty": 63,
+   "signatures": 19,
+   "template_families": [
+    "e0de476e1050"
+   ],
+   "actor_entries": 25,
+   "dev_window_entries": 19,
+   "time_varying_body_lengths": 0,
+   "reference_root_files": 33,
+   "correction": "ActorPriorSubPlan/plan note of up to 9.9 cm within-file translation variation is not a bone-length variation: in 33 files an extra 'reference' root makes Hips carry world placement; no body segment length varies in any readable file"
+  },
+  "andy": {
+   "development": [
+    "909",
+    "2193",
+    "2274",
+    "3327",
+    "5124",
+    "5319",
+    "5521",
+    "8410"
+   ],
+   "qualisys_trials_per_participant": {
+    "909": 15,
+    "2193": 15,
+    "2274": 15,
+    "3327": 15,
+    "5124": 15,
+    "5319": 15,
+    "5521": 15,
+    "8410": 15
+   },
+   "markers": 43,
+   "label_orders": 13,
+   "visibility_caveat": "all samples residual>=0; only 4-10% positive residual, gap-filled samples are not distinguishable"
+  }
+ }
+}

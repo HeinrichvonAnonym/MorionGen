@@ -1,0 +1,173 @@
+{
+  "schema": "s6-root-break-refresh-v3.2",
+  "version": "v3.2",
+  "baseline": "436aeb21cabe9721f3d98ac801f187d58c93e84a",
+  "actors": [
+    "bvh/AirplaneRiveting/S01",
+    "bvh/AirplaneRiveting/S02",
+    "bvh/LAB/S2",
+    "bvh/LAB/S4",
+    "bvh/LAB/S5",
+    "bvh/LAB/S6",
+    "bvh/LAB/S9",
+    "bvh/LAB/S10",
+    "bvh/MasticCultivation/S01",
+    "bvh/MasticCultivation/S02",
+    "bvh/SlikWeaving/S01",
+    "andy/2274",
+    "andy/3327",
+    "andy/5319",
+    "andy/5521",
+    "andy/8410"
+  ],
+  "causal_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+    "sha256": "4784a9f14d5a160742c0fcd60ec728dd59bb08d32e6f75c2806e5032a4072594"
+  },
+  "group": "g1_locked_causal",
+  "v3_registration": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_16dev_actor_projection/registration.json",
+    "sha256": "80824a4111346676f2ad01cdc1e86c672368c6c1bc49de7294f1efbccf85d27e"
+  },
+  "v3_summary": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/notes/20261128_s6_16dev_actor_projection.summary.json",
+    "sha256": "d3b625575b10a88b7b85cd7415a009ec80ac2941433daeab63468f03c72e5b33"
+  },
+  "v3_contract": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3.json",
+    "sha256": "396629475cf3963f4dfc9b63c0cb4799142f73f656c18638b63393c1436ca138"
+  },
+  "forensics_registration": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_outlier_forensics/audit_registration.json",
+    "sha256": "592014fd03fd7237607f763a92c1e1b58f062cd287204ade2ba18ca4a88ddb6f"
+  },
+  "forensics_summary": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/notes/20261128_s6_outlier_forensics.summary.json",
+    "sha256": "a1bdec147301739a4597f2746e1b21296a2d573ac32618e6dfa381c916dbf572"
+  },
+  "source_break": {
+    "root_step_m": 0.5,
+    "root_speed_m_s": 15.0,
+    "pelvis_step_deg": 60.0,
+    "pelvis_speed_deg_s": 1000.0,
+    "body_step_deg": 90.0,
+    "body_speed_deg_s": 2000.0,
+    "coherent_body_count": 3,
+    "rationale": "Conservative engineering discontinuity candidates, NOT validated physiological impossibility limits. Absolute step AND rate; fixed before this audit scan. Review false positives using upstream data only."
+  },
+  "geometry": {
+    "version": "v3",
+    "mode": "Same paths and exact SHA-256 bytes for model, independent attachment and canonical mapping; no calibration or calibration selection."
+  },
+  "initialization": {
+    "mask_safe": true,
+    "missing_component": "Registered model coordinate default; no masked source numeric values are consumed.",
+    "root_rotation": "Requires source pelvis full rotation",
+    "root_translation": "Requires pelvis position",
+    "relative_rotation": "Requires both proximal and distal full SO(3)",
+    "bend": "Requires all three joint positions, finite nonzero bone vectors",
+    "head_missing_rotation_world": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "head_scope": "A missing independent head pose uses the registered identity numerical seed, masked from truth/error; no head geometry change."
+  },
+  "unobserved": {
+    "initializations": 0,
+    "status": -1,
+    "q": "Carry immediately previous feasible q, even if previous optimizer status was 0; first frame uses registered defaults.",
+    "target_transform": "Carry previous finite canonical transform including head; first frame uses frozen geometry at defaults with identity head pose.",
+    "objective_and_gradient": "Undefined (NaN), temporal loss exactly zero; no pose-truth claim."
+  },
+  "status_zero_fallback": "Unchanged G1: only preceding status==1 may warm-start; source-continuous status==0 triggers deterministic MASK-SAFE cold initialization, without a source break.",
+  "differentiation": {
+    "mode": "Exact 4c9a187a segmented_derivatives rule",
+    "source_only": true,
+    "minimum_observed_segment_frames": 3,
+    "endpoints": "np.gradient twice on original times, one-sided within each segment; no filtering or unwrapping.",
+    "undefined": "Keep all rows; qd/qdd/ID NaN for no-observation or shorter-than-three observed segments.",
+    "solver_status_does_not_split": true
+  },
+  "dynamics": {
+    "native_settings": {
+      "sample_policy": "Each motion: 21 uniform indices, first/last two, 10 highest scaled qdd norms, 10 largest rotational adjacent jumps and both endpoints of those pairs; deterministic union.",
+      "raw_derivatives": "numpy.gradient on native time, twice; no filtering or unwrapping; offline only.",
+      "forces": "OpenSim 4.6 residual mobility forces; all ForceSet components disabled in state; gravity retained.",
+      "linear_spike_alarm_N": 10000,
+      "anatomical_or_force_qualification": false
+    },
+    "linear_spike_alarm_N": 10000,
+    "sample_policy": "Union of frozen v3 sample indices, 21 uniform original indices, first/last two indices of every derivative-defined segment, 10 largest finite segmented scaled qdd norms, 10 largest within-segment rotational jumps with both endpoints, and every status==0 frame +/-2. Never split or drop frames using K residuals.",
+    "denominator": "All 929 motions; fully undefined motions are unassessable, never counted as passing zero force. Sampled peaks are not all-frame force guarantees.",
+    "frozen_v3_baseline": "Read only frozen v3 ID samples and forces. All NEW qd/qdd and native ID are defined exclusively inside source-continuous observed segments; no new unsegmented control.",
+    "strict_source_segments_only": true
+  },
+  "standing": {
+    "knee_deg_max": 15,
+    "hip_flexion_abs_deg_max": 15,
+    "cohort": "Per-side frozen v3 target q; explicitly target-selected near-standing proxy, not measured contact truth."
+  },
+  "domain": {
+    "knee_boundary_tolerance_rad": 1e-08,
+    "knee_below_140": "Both knees strictly below the native upper bound minus tolerance.",
+    "knee_at_140": "Either knee touches native upper bound; exhaustive complement with knee_below_140.",
+    "all_free_interior_also_reported": true
+  },
+  "comparison": "Calibration/validation separately; own and frozen-v3 knee/standing masks; exact original frame/time pairing.",
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh",
+  "heldout_access": "sealed; no unseal switch",
+  "A_qualified": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "no_baseline_degradation_fits": true,
+  "v3_1_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s6_projection_v3_1.json",
+    "sha256": "9c8977d996434a95f8696a49857652fecb19f2e6af2b847e63c5a86e730c2a9a"
+  },
+  "v3_1_contract": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_1.json",
+    "sha256": "5279a493c5ab0fe2d7725e3fd88b4528aba52cd672ce0ecb9121e812aad664e3"
+  },
+  "v3_1_registration": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_1_continuity_refresh/registration.json",
+    "sha256": "d5205523ed49b2c657d6d710dc9a469b22d74efbf8d737b33299d00b3a291faf"
+  },
+  "v3_1_summary": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/notes/20261128_s6_v3_1_continuity_refresh.summary.json",
+    "sha256": "b6c94756a62791bb0bc28598151b2104d9444b6b6b4829658eddc57cf5f31d72"
+  },
+  "mask_break": {
+    "channels": [
+      "any_observation",
+      "pelvis_position_valid",
+      "pelvis_rotation_valid"
+    ],
+    "peripheral_mask_changes": "No whole-body reset, no segment cut, no temporal override; unchanged G1 eligibility and masked data term.",
+    "all_unobserved": "Source any_observation false exactly corresponds to status -1; no output residual/status-zero break."
+  },
+  "reuse": {
+    "bvh": "Compare every source edge against frozen v3.1. Reuse exact paths and hashes only if all source-break bitsets, times and observation flags are equal. Otherwise rerun the mismatched actor.",
+    "expected_bvh_motions": 855,
+    "expected_bvh_events": 791,
+    "always_rerun_actors": [
+      "andy/2274",
+      "andy/3327",
+      "andy/5319",
+      "andy/5521",
+      "andy/8410"
+    ]
+  }
+}

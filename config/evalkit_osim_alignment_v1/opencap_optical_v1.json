@@ -1,0 +1,34 @@
+{
+  "source_kind": "opencap_zip_trc",
+  "archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/opencap_labvalidation_v1/files/LabValidation_withoutVideos.zip",
+  "decoder_python": "/home/heinrich/.local/share/opensim-api/bin/python",
+  "provided_model_registration": "develop_logs/test_runs/20261125_osim_opencap/registration_v6.json",
+  "calibration_actions": ["walking", "squats"],
+  "selection": "First lexically ordered original recording of each of the two declared calibration action types, per original actor. Every other original TRC, including static1, validates. Preserve all source frames and all source fields; no development window or residual-based selection.",
+  "clusters": {
+    "thorax_surface": {"markers": ["C7", "R_Sternum", "L_Sternum", "R_Shoulder", "L_Shoulder"], "support": [0, 1, 2]},
+    "pelvis_surface": {"markers": ["r.ASIS", "L.ASIS", "r.PSIS", "L.PSIS"], "support": [0, 1, 2]},
+    "upper_arm_right": {"markers": ["R_humerus", "R_elbow_med", "R_elbow_lat"], "support": [0, 1, 2]},
+    "upper_arm_left": {"markers": ["L_humerus", "L_elbow_med", "L_elbow_lat"], "support": [0, 1, 2]},
+    "forearm_right": {"markers": ["R_forearm", "R_wrist_radius", "R_wrist_ulna"], "support": [0, 1, 2]},
+    "forearm_left": {"markers": ["L_forearm", "L_wrist_radius", "L_wrist_ulna"], "support": [0, 1, 2]},
+    "thigh_right": {"markers": ["r_thigh1", "r_thigh2", "r_thigh3", "r_thigh4", "r_thigh5"], "support": [0, 1, 2]},
+    "thigh_left": {"markers": ["L_thigh1", "L_thigh2", "L_thigh3", "L_thigh4"], "support": [0, 1, 2]},
+    "shank_right": {"markers": ["r_shank_antsup", "r_sh2", "r_sh3", "r_sh4", "r_ankle"], "support": [0, 1, 2]},
+    "shank_left": {"markers": ["L_shank_antsup", "L_sh2", "L_sh3", "L_ankle"], "support": [0, 1, 2]}
+  },
+  "joint_hypotheses": {
+    "right_shoulder_fixed_to_thorax": ["thorax_surface", "upper_arm_right"],
+    "left_shoulder_fixed_to_thorax": ["thorax_surface", "upper_arm_left"],
+    "right_elbow": ["upper_arm_right", "forearm_right"],
+    "left_elbow": ["upper_arm_left", "forearm_left"],
+    "right_hip": ["pelvis_surface", "thigh_right"],
+    "left_hip": ["pelvis_surface", "thigh_left"],
+    "right_knee_single_pivot_hypothesis": ["thigh_right", "shank_right"],
+    "left_knee_single_pivot_hypothesis": ["thigh_left", "shank_left"]
+  },
+  "scope": "Original optical source alignment independent of the provided fitted IK trajectory. Publisher marker attachments and world convention are frozen as declarations, not independent anatomical truth. Preserve unmapped and potentially derived HJC fields without using them as independent calibration references. Three-marker arm clusters have no held-out marker and receive no independent full-frame qualification.",
+  "head_neck_capability": "No head marker cluster or independently observed head/neck rotation in this source. Do not invent markers or grant full SE3.",
+  "data_use": "Full original optical corpus is exposed to A development in this registration. Source/provided-IK correspondence was already inspected; no untouched-acceptance claim.",
+  "measurement_uncertainty": "Not independently established. TRC serialization precision and fitted marker residuals are not sensor/anatomical uncertainty. No numerical or K threshold substituted."
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "k5-contract-freeze-v1",
+ "date": "2026-11-24",
+ "contracts": {
+  "rajagopal_gold_v1": {
+   "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+   "file_sha256": "0fd0ad1b92e88ab6b01fd639d4ddece7e21a986b8edadc91b265223ae6d66a0a",
+   "contract_sha256": "0bb76a0900f330857f43bf081e4a9d25f682ba2dfa6d44415030f94aeb1088aa",
+   "rom_npz": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_rom_v1/contracts/rajagopal_gold_v1_rom.npz",
+   "rom_npz_sha256": "66f42ff1a1c4ec3c7fccbb7c07332f5435013b616d9633b5b23d67969c05356d"
+  },
+  "han_gold_v1": {
+   "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/han_gold_v1.json",
+   "file_sha256": "2cadfa9f526acee207a4925df052c544aa3956598b6271a7face73a6f3bcf4ee",
+   "contract_sha256": "fbf44473ad0e2706164f68a04c141d673afc9bf3ee56cf50a6eaf9b92c9adb17",
+   "rom_npz": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_rom_v1/contracts/han_gold_v1_rom.npz",
+   "rom_npz_sha256": "2b8153938d32f0ce952d1abb4998109a4fae6aa19e36111a085a1401f17509a0"
+  }
+ },
+ "generator": {
+  "script": "python/scripts/actor_prior_gold_contracts.py",
+  "sha256": "eecd75d37689a17c1236e92721a5f310dba084634c3fb5f7a4dce80a6a3eb16e",
+  "contract_module_sha256": "1d0198a58ed3beb4976a7b159627bb4b3cf275b9dc8067199377fb7432ff6072"
+ },
+ "rule": "Contracts are read-only inputs; any change requires a new contract name and a new registration"
+}

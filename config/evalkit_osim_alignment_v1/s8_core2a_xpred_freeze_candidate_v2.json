@@ -1,0 +1,140 @@
+{
+  "schema": "s8-core2a-xpred-candidate-v2",
+  "baseline": "ce86a76b",
+  "status": "pending_user_review_and_signature",
+  "user_signature": null,
+  "method": "legacy",
+  "weight": 0.0,
+  "actors": [
+    "han/s001",
+    "han/s002",
+    "han/s004",
+    "han/s006"
+  ],
+  "finite_error_ranking_identifiable": false,
+  "finite_rank_families": [],
+  "selection_note": "If all normalized ranks are undefined, structural ordering is only a deterministic diagnostic fallback; no finite-error winner is certified.",
+  "demand_bandwidth_hz": 10,
+  "output_filter_passes": 0,
+  "temporal_reference_seconds": 0.02,
+  "prior_weights": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "friction_coefficient": 0.8,
+  "support_geometry": "unchanged frozen optical shoe proxy",
+  "output_semantics": "feasible native cone output driven by matched demand; not guaranteed strictly Fourier-bandlimited",
+  "constraints": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/physics_constraints.json",
+    "sha256": "b110eb368b855608c36c4c47ec50121dcd19bbebfd28a1f029875ad59479186c"
+  },
+  "sensitivity": [
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/han__s001/sensitivity/index.json",
+      "sha256": "b85f8e6ebea91ff66bdf6de44bd1f07c522564d2af3a42b35b076fd696429c61"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/han__s002/sensitivity/index.json",
+      "sha256": "dceda4ca38421958355eba3e093a8a24dc30cb344152539a05ac5b96cb7d9b72"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/han__s004/sensitivity/index.json",
+      "sha256": "ac45735fa9a6064764547e8ad89e2329cf12cb9a5cd79179bba383fb612e265e"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/han__s006/sensitivity/index.json",
+      "sha256": "d5cf66e19dbde96d5caed28b3ecd961811359affdf09dd8e498cbb5c7acf377c"
+    }
+  ],
+  "protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s8_core2a_v2_protocol.json",
+    "sha256": "d4eda4610ed9b96cc6d4774fa62e4ad1f661f61005bacd5fcb51d764fcdc37ca"
+  },
+  "inputs": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/registration.json",
+    "sha256": "3bbd31d01817ea8e8a2c091a52f419304b884dc1b68317d5b51ec319b1ca024a"
+  },
+  "CV": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core2a_v2_han_xpred_and_propagation/cross_validation.json",
+    "sha256": "dc7e8b0ab2d807f13edf266fe3d00839f1024d0e5a4e3a4ffe626818b4e8fcf6"
+  },
+  "code": [
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/s8_core2a_v2_bootstrap/sitecustomize.py",
+      "sha256": "c937a5720f17f439dea79f9a07e950c64f0a81ddf4d07edd45c12023cfcde7e8"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_cv.py",
+      "sha256": "8eec2a4c3c11c70f6e65bd28b0dd45c28b0de44e180e16070a67d76c66e76ded"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_diagnostics.py",
+      "sha256": "7a65cdd62d5f9284aad22c986a1251b4937c78e1165eb6560d7812239afde99f"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_freeze.py",
+      "sha256": "74317ef81b83f20840582878fdc72df90ba2a6ab42c0116bc127e03e2550604a"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_predict.py",
+      "sha256": "a96fa86282981f91ebe5ad1770966f6a7af839a13ccb1c96ce18e7960deee140"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_prepare.py",
+      "sha256": "f6305d368f25684539c3bdba18ce8adc4a586f6e36bb11840020027a0f5a1464"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_propagation.py",
+      "sha256": "60359cabcb39f746f73fd6a339f6f8b1ba6683dd4196c3927690977565bc3566"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_run.py",
+      "sha256": "81e42539b435f76214d4962a03fa63831e22110cb24136f6fb40a1c53d8a9650"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/s8_core2a_v2_sensitivity.py",
+      "sha256": "49e43725747556f08a1c7b8a713a81cc6f3620e6490d2ce81ff433624a1eefc4"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/scripts/run_s8_core2a_v2.sh",
+      "sha256": "4e548950efcad912f3a0b3d52d47139686d6a092e93d29ea38098785fb6ae11b"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_math.py",
+      "sha256": "48e632d61417bbd4fb6d93c932f3f49fe6c0d93db214849869a1eb95b90bf5b0"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_metrics.py",
+      "sha256": "2889442563894c889364751ce3ae2a999aaf2c68fdfaf36273d4de9ea02229a1"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_predict.py",
+      "sha256": "7345e64685b9b98281f32d28d5ac037d2814b420db49e1c586c92ea725b36e00"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_propagation.py",
+      "sha256": "503630f26ef637aba37b9a5544acb0cff379b801ec75bc02044164e0a7d59050"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_v2_inputs.py",
+      "sha256": "fb67d3aa361aac11fb121b1f74e7b8db277c4e3efa936a1ad8c5546f2f276053"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_v2_predict.py",
+      "sha256": "6e84e1a711b4dddab97a815d0809c51f0497d54a5df25fd49334816c01d474e9"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/s8_core2a_v2_access.py",
+      "sha256": "c0a01260956402ec4a8570475b2a63c3da7f718a383c0ece32164bfe8ee8e6cf"
+    }
+  ],
+  "external_lock": true,
+  "qualification_claim": false,
+  "force_eligible": false,
+  "X_qualified": false,
+  "inertia_verified": false,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "anatomical_bone_truth": false
+}

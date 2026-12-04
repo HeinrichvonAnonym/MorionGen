@@ -1,0 +1,9 @@
+{
+  "schema": "s8-core2b-original-mask-addendum-v1",
+  "reason": "Engineering correction: wire the existing Phase A original-observation quality masks into the new source adapter. Finite serialized pelvis samples with prior bad-observation flags cannot establish independent seat-off evidence.",
+  "mask_policy": "Verify original prescreen evidence/mask SHA and exact TRC timestamps, set flagged optical points to missing before calibration or chair-window evidence. Read no repaired observations. No new data-dependent threshold or scoring change.",
+  "audit": "94 retained dynamic records checked; six foot-marker channels have zero flagged frames across all94, while pelvis channels have flags in15 records. Keep all94 records and all170 ledger rows.",
+  "prior_attempt": "First raw-TRC-only outputs retained under initial_raw_trc_attempt; corrected final outputs use same frozen solver and source protocol plus this original-quality integration.",
+  "force_eligible": false,
+  "X_qualified": false
+}

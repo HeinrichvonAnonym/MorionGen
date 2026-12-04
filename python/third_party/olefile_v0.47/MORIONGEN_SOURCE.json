@@ -1,0 +1,28 @@
+{
+  "name": "olefile",
+  "version": "0.47",
+  "source_url": "https://files.pythonhosted.org/packages/69/1b/077b508e3e500e1629d366249c3ccb32f95e50258b231705c09e3c7a4366/olefile-0.47.zip",
+  "sha256": "599383381a0bf3dfbd932ca0ca6515acd174ed48870cbf7fee123d698c192c1c",
+  "source_archive": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_qtm/olefile-0.47.zip",
+  "vendor_path": "python/third_party/olefile_v0.47",
+  "license": "BSD-2-Clause and PIL license; LICENSE.txt retained",
+  "purpose": "Read-only original QTM CFB containers; no shared environment installation",
+  "files": [
+    {
+      "path": "python/third_party/olefile_v0.47/LICENSE.txt",
+      "sha256": "cf1498d5b834b3758a89d06d224a1502c54a28b3a852f46130b761deaa4890d1"
+    },
+    {
+      "path": "python/third_party/olefile_v0.47/README.md",
+      "sha256": "60237bd78c0f7adcc0c89a06b99f20df85b7bd6ad760e09d6e510bb7d92e9062"
+    },
+    {
+      "path": "python/third_party/olefile_v0.47/olefile/__init__.py",
+      "sha256": "719e959251c94a8332354270e733ff8638781bf1ec6a9f921902a0b055692456"
+    },
+    {
+      "path": "python/third_party/olefile_v0.47/olefile/olefile.py",
+      "sha256": "dcce514efdcbd04fa689bc920531a1985df0837c92b57fe3af0c45c46f1bbd87"
+    }
+  ]
+}

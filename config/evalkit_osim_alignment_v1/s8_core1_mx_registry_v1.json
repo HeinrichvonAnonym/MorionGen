@@ -1,0 +1,119 @@
+{
+  "schema": "s8-core1-MX-registry-v1",
+  "actors": [
+    {
+      "actor_id": "han/s001",
+      "parent": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s001/target/M_K_actor.osim",
+        "sha256": "0c8a9f991f5118ce6b7d08431cec948fc63dddc200da6bf415153a465ddf022d"
+      },
+      "model": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s001/model/M_X.osim",
+        "sha256": "2bb1ba1ad5363656c32d59b8b45a5ccd9b72cd1d423d7d966946c1b854345baf"
+      },
+      "alpha": 0.9272999986726311,
+      "target_mass_kg": 69.86,
+      "derived_mass_kg": 69.86000000000003,
+      "native_FK_max_m": 0.0,
+      "native_FK_poses": 257,
+      "native_FK_bodies": 22,
+      "geometry_identical": true,
+      "force_eligible": false,
+      "X_qualified": false,
+      "inertia_verified": false,
+      "A_qualified": false,
+      "k2_0_allowed": false,
+      "anatomical_bone_truth": false,
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s001/model/receipt.json",
+        "sha256": "3accd03df65c060138d07551240a59679af4f313a91c29c183e6d7d792ba0c0a"
+      }
+    },
+    {
+      "actor_id": "han/s002",
+      "parent": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s002/target/M_K_actor.osim",
+        "sha256": "3f8631ed5ec633d1252b993eda550883f729f529d4d9dcfe9874f89da515e6c0"
+      },
+      "model": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s002/model/M_X.osim",
+        "sha256": "dc237d491e788b6f4fb7407e8f87df33ab720f0ce06aae5acc9fb648f738e3f8"
+      },
+      "alpha": 0.8850896637774269,
+      "target_mass_kg": 66.68,
+      "derived_mass_kg": 66.68000000000002,
+      "native_FK_max_m": 0.0,
+      "native_FK_poses": 248,
+      "native_FK_bodies": 22,
+      "geometry_identical": true,
+      "force_eligible": false,
+      "X_qualified": false,
+      "inertia_verified": false,
+      "A_qualified": false,
+      "k2_0_allowed": false,
+      "anatomical_bone_truth": false,
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s002/model/receipt.json",
+        "sha256": "f122ef67adec9fe2f50c097f9dddecfa4d6cefef70fcacd3747606c2d5afc869"
+      }
+    },
+    {
+      "actor_id": "han/s004",
+      "parent": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s004/target/M_K_actor.osim",
+        "sha256": "5bec6d263e13e8591f1ae067b2a740c7a3e67356ec1555ecc8dfc1e2ffec86d3"
+      },
+      "model": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s004/model/M_X.osim",
+        "sha256": "7a7722dfa353bfddf908903fcc93d12c58f01e0ceaba987b364c0279efb6209d"
+      },
+      "alpha": 0.9513253779683292,
+      "target_mass_kg": 71.67,
+      "derived_mass_kg": 71.67000000000006,
+      "native_FK_max_m": 0.0,
+      "native_FK_poses": 200,
+      "native_FK_bodies": 22,
+      "geometry_identical": true,
+      "force_eligible": false,
+      "X_qualified": false,
+      "inertia_verified": false,
+      "A_qualified": false,
+      "k2_0_allowed": false,
+      "anatomical_bone_truth": false,
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s004/model/receipt.json",
+        "sha256": "8c443e25792a5e42f0d1e10e68762b6a3ebd5b28b0df5a965de46ce05f7e83b9"
+      }
+    },
+    {
+      "actor_id": "han/s006",
+      "parent": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s006/target/M_K_actor.osim",
+        "sha256": "5b63b9641a7ca17328f303a3ff2724a5e61f75e378f7eac46a37c9e153e16bd6"
+      },
+      "model": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s006/model/M_X.osim",
+        "sha256": "a504f4ee69fefdf403e8cee0aef56c584118a56804606e19bb35f558fddb0bce"
+      },
+      "alpha": 0.6502780838100801,
+      "target_mass_kg": 48.99,
+      "derived_mass_kg": 48.989999999999995,
+      "native_FK_max_m": 0.0,
+      "native_FK_poses": 266,
+      "native_FK_bodies": 22,
+      "geometry_identical": true,
+      "force_eligible": false,
+      "X_qualified": false,
+      "inertia_verified": false,
+      "A_qualified": false,
+      "k2_0_allowed": false,
+      "anatomical_bone_truth": false,
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_core1_han_force_audit_and_closure/han__s006/model/receipt.json",
+        "sha256": "03f0232ba0922a72c1100a8b382cc81ed9fd731910d4018d45622f624bf3cd5e"
+      }
+    }
+  ],
+  "derived_from_frozen_K": true,
+  "new_head_mass_body": false
+}

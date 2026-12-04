@@ -1,0 +1,7 @@
+{
+  "legacy_registration": "develop_logs/test_runs/20261125_osim_alignment/registration_v3.json",
+  "bvh_catalog": "develop_logs/test_runs/20261125_osim_admitted_actors/catalog_v1.json",
+  "han_b3d_admission": "develop_logs/test_runs/20261125_osim_han_b3d_admission/admission_v2.json",
+  "baseline_actor_config": "config/evalkit_osim_alignment_v1/actor_correspondence_v1.json",
+  "scope": "Explicitly reconcile historical model candidates to source-scoped exclusion evidence or current common BVH models. Add the seven actual virtual bodies used by eight baselines. Preserve every gold/source catalog, baseline, compatibility and acceptance-history obligation; unexpanded catalogs remain mandatory. No A qualification is issued by this accounting operation."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "andy-optical-full-roster-v2",
+  "base_config": "config/evalkit_osim_alignment_v1/andy_optical_pig_v3.json",
+  "model_family": "andy_PiG_tracking_17",
+  "history_max_age_s": 0.1,
+  "causal_block_frames": 8,
+  "validation_workers": 4,
+  "long_detector": {
+    "relative_change_guard": 0.25,
+    "mad_multiplier": 8.0,
+    "context_s": 1.0,
+    "maximum_repair_endpoint_interval_s": 0.1
+  },
+  "logging_error_m": 0.029653552787807513,
+  "frozen_2274_calibration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/andy_2274/calibration/calibration.json",
+    "sha256": "a1c556a1a53a5ca7a77fffd63070f44967d45feca38291e8a61714ed8177df9b"
+  },
+  "engineering_threshold": null,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "known_layout_anomalies": [
+    {
+      "actor": "andy/909",
+      "body": "*",
+      "motion": "*",
+      "reason": "two acquisition dates"
+    },
+    {
+      "actor": "andy/2274",
+      "body": "Head",
+      "motion": "*",
+      "reason": "headband layout"
+    },
+    {
+      "actor": "andy/5319",
+      "body": "Pelvis",
+      "motion": "S2T2",
+      "reason": "pelvis layout S2T2"
+    },
+    {
+      "actor": "andy/8524",
+      "body": "LFoot",
+      "motion": "S6T3",
+      "reason": "left foot layout S6T3"
+    },
+    {
+      "actor": "andy/3327",
+      "body": "LForearm",
+      "motion": "*",
+      "reason": "calibration forearm layout discrepancy"
+    }
+  ],
+  "calibration_policy": "2274 frozen v3 model reused byte-for-byte. Other 12: original two calibration motions, same 0.5 s grid/objective/100 geometry iterations; source-only mask, final-gradient corrected 120-step pose solver and bounded causal analytic seed. No repaired points. No action-specific geometry or session splits. This is an expansion, not a paired model improvement claim.",
+  "actor_scope": [
+    "andy/2274",
+    "andy/3327",
+    "andy/2193",
+    "andy/5124",
+    "andy/5319",
+    "andy/5521",
+    "andy/541",
+    "andy/5535",
+    "andy/8410",
+    "andy/8524",
+    "andy/909",
+    "andy/9266",
+    "andy/9875"
+  ],
+  "calibration_missing_seed_policy": "Parameter-specific equal-action means over available original evidence; both full calibration actions remain in objective. Record single-action support, fail if both lack evidence. No imputation.",
+  "initial_failure_evidence": "develop_logs/test_runs/20261127_andy_bvh_closure/seed_preflight_v1.json"
+}

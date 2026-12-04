@@ -1,0 +1,124 @@
+{
+  "schema": "m2-han-subject-split-v1",
+  "stage": "M2_FBLS2016_Lumbar324_Han",
+  "honest_scope_label": "Within-Authorized-Cohort Subject Held-out for M2 (Han KX-dev 4 actors for Dev vs Han KX2-B 3 actors [s005, s007 primary clean + s003 separately tabulated]; kinematics and GRF previously seen in KX2-B confirmation; NOT cross-lab blind; NO direct in-vivo lumbar intradiscal pressure gold standard)",
+  "parent_manifests": {
+    "kx1_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "han_stress_panel": {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+    },
+    "han_xpred_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v2.json",
+      "sha256": "a7646803941c0ce957ca3f9c39597e44f43adfe67bc102e2be58a27854429abb"
+    }
+  },
+  "base_model": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/fbls/FBLSmodel.osim",
+    "sha256": "d9b00516805c9221663c4e971fe7ec53d537293f39f02fbab7c6f324283a1ce4",
+    "muscles_total": 324,
+    "muscles_trunk": 238,
+    "muscles_lower": 86,
+    "free_coordinates": 29
+  },
+  "dev_subjects": [
+    {
+      "actor_id": "han/s001",
+      "mass_kg": 69.86
+    },
+    {
+      "actor_id": "han/s002",
+      "mass_kg": 66.68
+    },
+    {
+      "actor_id": "han/s004",
+      "mass_kg": 71.67
+    },
+    {
+      "actor_id": "han/s006",
+      "mass_kg": 48.99
+    }
+  ],
+  "internal_heldout_subjects": {
+    "primary_clean_subjects": [
+      "han/s005",
+      "han/s007"
+    ],
+    "separately_tabulated_subjects": [
+      "han/s003"
+    ],
+    "all_heldout_subjects": [
+      "han/s003",
+      "han/s005",
+      "han/s007"
+    ],
+    "phase2_access_policy": "HARD_BLOCKED_IN_CODE_AND_STRACE"
+  },
+  "dev_exp1_xpred_27_trials": [
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_ballethighleg_1", "family": "other", "stratum": "non_jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_balletsmalljump_2", "family": "jump", "stratum": "jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_idling_1", "family": "static", "stratum": "non_jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_squat_2", "family": "squat", "stratum": "non_jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_walk_1", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_walk_2", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s001", "motion_id": "s001_20220513_walk_3", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_ballethighleg_2", "family": "other", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_balletsmalljump_1", "family": "jump", "stratum": "jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_idling_4", "family": "static", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_squat_1", "family": "squat", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_walk_1", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_walk_2", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s002", "motion_id": "s002_20220520_walk_3", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_ballethighleg_1", "family": "other", "stratum": "non_jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_balletsmalljump_1", "family": "jump", "stratum": "jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_idling_1", "family": "static", "stratum": "non_jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_squat_1", "family": "squat", "stratum": "non_jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_walk_2", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s004", "motion_id": "s004_20220524_walk_5", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_ballethighleg_1", "family": "other", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_balletsmalljump_2", "family": "jump", "stratum": "jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_idling_2", "family": "static", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_squat_1", "family": "squat", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_walk_1", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_walk_3", "family": "walk", "stratum": "non_jump"},
+    {"actor_id": "han/s006", "motion_id": "s006_20220614_walk_4", "family": "walk", "stratum": "non_jump"}
+  ],
+  "dev_exp2_k2_16_windows": [
+    {"window_id": "h000", "actor_id": "han/s001", "motion_id": "s001_20220513_idling_1", "support_stratum": "force_supported"},
+    {"window_id": "h001", "actor_id": "han/s001", "motion_id": "s001_20220513_walk_1", "support_stratum": "force_supported"},
+    {"window_id": "h002", "actor_id": "han/s001", "motion_id": "s001_20220513_chair_1", "support_stratum": "unmeasured_chair"},
+    {"window_id": "h003", "actor_id": "han/s001", "motion_id": "s001_20220513_ballethighleg_1", "support_stratum": "force_supported"},
+    {"window_id": "h004", "actor_id": "han/s002", "motion_id": "s002_20220520_idling_4", "support_stratum": "force_supported"},
+    {"window_id": "h005", "actor_id": "han/s002", "motion_id": "s002_20220520_walk_1", "support_stratum": "force_supported"},
+    {"window_id": "h006", "actor_id": "han/s002", "motion_id": "s002_20220520_chair_1", "support_stratum": "unmeasured_chair"},
+    {"window_id": "h007", "actor_id": "han/s002", "motion_id": "s002_20220520_ballethighleg_2", "support_stratum": "force_supported"},
+    {"window_id": "h008", "actor_id": "han/s004", "motion_id": "s004_20220524_idling_1", "support_stratum": "force_supported"},
+    {"window_id": "h009", "actor_id": "han/s004", "motion_id": "s004_20220524_walk_5", "support_stratum": "force_supported"},
+    {"window_id": "h010", "actor_id": "han/s004", "motion_id": "s004_20220524_chair_2", "support_stratum": "unmeasured_chair"},
+    {"window_id": "h011", "actor_id": "han/s004", "motion_id": "s004_20220524_ballethighleg_1", "support_stratum": "force_supported"},
+    {"window_id": "h012", "actor_id": "han/s006", "motion_id": "s006_20220614_idling_2", "support_stratum": "force_supported"},
+    {"window_id": "h013", "actor_id": "han/s006", "motion_id": "s006_20220614_walk_3", "support_stratum": "force_supported"},
+    {"window_id": "h014", "actor_id": "han/s006", "motion_id": "s006_20220614_chair_2", "support_stratum": "unmeasured_chair"},
+    {"window_id": "h015", "actor_id": "han/s006", "motion_id": "s006_20220614_ballethighleg_1", "support_stratum": "force_supported"}
+  ],
+  "routes": {
+    "reference": "R_K",
+    "rot6_baselines": [
+      "ardy",
+      "chois",
+      "closd",
+      "dart",
+      "kimodo",
+      "primal"
+    ],
+    "pos2_baselines": [
+      "motionlcm",
+      "omnicontrol"
+    ]
+  },
+  "default_so_step_hz": 10.0,
+  "lumbar_limit_tolerance_deg": 0.5
+}

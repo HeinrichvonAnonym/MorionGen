@@ -1,0 +1,18 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/admission_v1.json",
+  "calibration_registration": "develop_logs/test_runs/20261126_osim_andy_rotation_invariants/registration_v1.json",
+  "groups": {
+    "head_front_rear": ["LFHD", "RFHD", "LBHD", "RBHD"],
+    "pelvis_front_rear": ["LASI", "RASI", "LPSI", "RPSI"]
+  },
+  "semantic_evidence": [
+    "develop_logs/test_runs/20261126_osim_andy_marker_semantics/primary_reference_v1.json",
+    "develop_logs/test_runs/20261126_osim_andy_primary/protocol_binding_v1.json"
+  ],
+  "source_basis": "The publisher declares Plug-in Gait markers. The official Vicon definition places LFHD/RFHD at the left/right temples and LBHD/RBHD at the left/right back of the head. Check the original front and rear left-to-right directions on the same head without a pose fit. Pelvis repeats the already admitted source-level criterion as a control.",
+  "numerical_basis": "Existing outward IEEE binary64 interval sign enclosure of the dot product of the two named vectors. Zero-containing intervals are ambiguous. This does not establish sensor uncertainty or a new distance/angle acceptance tolerance.",
+  "scope": "All 11 currently retained optical actors and all 158 records, including 909. Keep the original 13/195 denominator and all earlier exclusions. No selection by a frame-mapping residual, no relabeling or gap filling.",
+  "interpretation": "Raw correspondence diagnosis only. Original calibration roles and every opposed frame range are retained. Anatomical bone length, the source of a tracking error and correctness of other fields are not inferred. This run changes neither admissions nor A qualification.",
+  "A_qualified": false,
+  "K_allowed": false
+}

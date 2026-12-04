@@ -1,0 +1,14 @@
+{
+  "schema": "official-dataset-asset-v1",
+  "record": "https://zenodo.org/records/3254403",
+  "metadata": "develop_logs/test_runs/20261125_osim_andy_mvnx/zenodo_record_v1.json",
+  "key": "xens_mnvx.zip",
+  "download_url": "https://zenodo.org/records/3254403/files/xens_mnvx.zip",
+  "destination": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/xens_mnvx.zip",
+  "expected_bytes": 14709221749,
+  "expected_md5": "00eb56762140de3ec970cfed3431381c",
+  "range_transfer": {"chunk_bytes": 33554432, "workers": 16},
+  "purpose": "Original Andy MVNX definitions and states. Inspect native shoulder/neck structure and shared actor geometry; no K fitting or anatomical accuracy granted by file availability.",
+  "data_use": "All 13 actors and 195 original recordings remain in the source denominator; keep source-specific exclusions independent.",
+  "iteration": "Slow sequential transfer preserved. Use exact Content-Range checks with 16 independent public source requests; then verify unchanged official full-file MD5 before source acceptance. Chunk size and worker count affect transport only."
+}

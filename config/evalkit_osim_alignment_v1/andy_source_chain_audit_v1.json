@@ -1,0 +1,7 @@
+{
+  "common_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_registration_v1.json",
+  "common_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v1",
+  "maximum_wait_s": 28800,
+  "reporting_threshold_m": 0.005,
+  "scope": "All 13 original actors and 195 original motions. Report actual adjacent body-origin distance variation separately from source connector closure and static source-definition consistency. The 5 mm value is only a transparent reporting scale for this quantity; it does not automatically inherit the declared-body actor exclusion rule or prove anatomical deformation. No centres are fitted and no source-admission or ROM decision is changed."
+}

@@ -1,0 +1,136 @@
+{
+  "policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+  "original_inventory": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+  "archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_csv.zip",
+  "participant_table": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+  "workers": 4,
+  "calibration_rule": "First trial of each of the first two original sequence IDs, except the existing explicit 5124 coverage override. Original observed data only. All other records validate; all are historically exposed.",
+  "calibration_overrides": {
+    "andy/5124": [
+      "qualisys_csv/Participant_5124/Participant_5124_Setup_B_Seq_4_Trial_1.qualisys.csv",
+      "qualisys_csv/Participant_5124/Participant_5124_Setup_B_Seq_4_Trial_2.qualisys.csv"
+    ]
+  },
+  "maximum_endpoint_interval_s": 0.1,
+  "jump_mad_multiplier": 8.0,
+  "detector_basis": "Eight robust scale units is a conservative engineering detector default, not a confidence or measurement-accuracy claim. Scales use equal calibration-action medians/MAD of raw point temporal innovation, with only a floating arithmetic floor. A jump additionally needs two reliable returning endpoints and consistent same-segment peers; no OSIM residual or IMU data enters detection. Unidentifiable scales disable jump detection for that field, not source observations.",
+  "groups": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD",
+      "RBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI",
+      "RPSI"
+    ],
+    "Thorax": [
+      "C7",
+      "CLAV",
+      "T10",
+      "STRN"
+    ],
+    "LeftShoulder": [
+      "LSHO"
+    ],
+    "RightShoulder": [
+      "RBAK",
+      "RSHO"
+    ],
+    "LeftUpperArm": [
+      "LUPA",
+      "LELB"
+    ],
+    "RightUpperArm": [
+      "RUPA",
+      "RELB"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftHand": [
+      "LFIN"
+    ],
+    "RightHand": [
+      "RFIN"
+    ],
+    "LeftUpperLeg": [
+      "LTHI",
+      "LKNE"
+    ],
+    "RightUpperLeg": [
+      "RTHI",
+      "RKNE"
+    ],
+    "LeftLowerLeg": [
+      "LTIB",
+      "LANK"
+    ],
+    "RightLowerLeg": [
+      "RTIB",
+      "RANK"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB",
+      "LTOE"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB",
+      "RTOE"
+    ]
+  },
+  "frame_supports": {
+    "Head": [
+      "LFHD",
+      "RFHD",
+      "LBHD"
+    ],
+    "Pelvis": [
+      "LASI",
+      "RASI",
+      "LPSI"
+    ],
+    "Thorax": [
+      "C7",
+      "CLAV",
+      "T10"
+    ],
+    "LeftForeArm": [
+      "LFRA",
+      "LWRA",
+      "LWRB"
+    ],
+    "RightForeArm": [
+      "RFRA",
+      "RWRA",
+      "RWRB"
+    ],
+    "LeftFoot": [
+      "LHEE",
+      "LTOA",
+      "LTOB"
+    ],
+    "RightFoot": [
+      "RHEE",
+      "RTOA",
+      "RTOB"
+    ]
+  },
+  "scope": "All original 13 actors /195 motions, independent optical source only. Group attachment semantics are explicit hypotheses, not certified anatomical centres. This stage assesses source quality and repair; it does not issue a mapping certificate or reuse historical source exclusions.",
+  "raw_cache_index": "develop_logs/test_runs/20261126_osim_optical_independent/raw_cache_v2.json",
+  "detector_revision": "Require source pair-distance temporal innovation and interior distance excursion, in addition to Cartesian innovation, consistent peers and reliable returning endpoints. This prevents true rigid rotations about stationary peers from being labelled bad. All earlier quality masks are superseded; raw decoded values alone are reused."
+}

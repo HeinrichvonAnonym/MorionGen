@@ -1,0 +1,20 @@
+{
+  "schema": "s8-core2b-source-protocol-v1",
+  "before_first_closure_or_prediction_score": true,
+  "cohort": [3, 4, 5, 9, 10, 11],
+  "source_model": "Exact model basename declared by each original Mocap IK setup; source mass, inertia, gravity, joints and constraints unchanged; disable internal muscles/actuators only",
+  "native_coordinates": "Original serialized IK times; only OpenSim Coordinate::Rotational converted from degrees. Coupled beta values retain native radians. Native five-point differentiation; original limits and two derivative-edge samples per segment recorded.",
+  "time_grid": "250 Hz at absolute multiples of 0.004 s within shared source coverage; no resetting clocks, no offset search, no q interpolation before native ID",
+  "force": "Publisher ForceData R/L world force, world point, free moment bound by ExternalLoads.xml; wrench at fixed world origin is [F, T+p cross F]. Preserve native force including nonzero point Y=0.006 m. These are source-processed assigned channels, not unprocessed individual force-plate electronics.",
+  "antialias": "Force native segment ->250 Hz resample_poly Kaiser beta5 reflect, then timestamp interpolation; native linear demand/Cartesian geometry ->250 Hz linear interpolation without gap bridging. 10 Hz fourth-order odd-reflection lowpass pad min(15,N-1) applied to demands, joint moments and world-origin measured wrench on the SAME complete-support intervals; original arrays and edge masks saved.",
+  "optical_proxy": "Three original calc/toe/5meta markers per foot; raw unexpanded horizontal triangle. A shoe-marker-outline proxy, not true sole boundary. Independently retained squats1 supplies each marker's median Y while knees below30deg, source pelvis_ty within0.05m of its95th percentile and |pelvis vertical speed|<0.05m/s. Ground-clearance proxy subtracts these fixed standing marker heights; no evaluation force or prediction enters template.",
+  "contact": "Frozen Han clearance<=0.02m on the calibrated optical marker proxy. Missing/degenerate raw optical points are unknown. Source R/L Fn>20N plus original optical validity -> measured_assigned (source XML ownership, no COP nearest neighbour). Zero source wrench and optical clearance>0.02m -> conditional known_no_contact. Every other unloaded/near-ground or missing case unknown; zero filling forbidden.",
+  "plate_gate_limit": "Physical plate identities/corners, unthresholded baseline and double-foot-per-plate ownership are absent from provided ForceData. Audit R/L/third source channels and optical COP hull distance; do not certify raw individual-plate assignment or independent noise floor. Geometry disagreement is recorded, not used to improve scores.",
+  "STS": "Third all-zero channel is never chair-force evidence. Score only independently high/upright post-seat-off windows: optical pelvis midpoint >= squats1 upright median minus0.05m, both native knees<30deg, both feet source-assigned Fn>20N, total raw foot Fy>0.5BW. Censor all remaining frames unmeasured_chair_support. This conservative guard excludes much of rising and sitting, so full rising peaks/impulses are NOT certified.",
+  "quiet": "Both knees<30deg, pelvis_ty within0.05m of squats1 upright source level and |pelvis vertical speed|<0.05m/s, no force threshold for DC audit",
+  "events": "Frozen Han event rules, walk/jump optical contact bouts; squat quiet endpoint rules. STS retained windows descriptive only, full rising censored. Never turn censored segment peaks into complete-event pass.",
+  "conditions": "Seven main bins walking/walkingTS/squats/squatsAsym/STS/STSweakLegs/DJ; all DJAsym original rows additionally labeled and reported separately within DJ",
+  "scope": "All94 source-retained dynamic rows attempted; observed/source-valid interval qualification independent of residual/prediction. No scientific thresholds or solver constants adjusted from confirmation results.",
+  "force_eligible": false,
+  "X_qualified": false
+}

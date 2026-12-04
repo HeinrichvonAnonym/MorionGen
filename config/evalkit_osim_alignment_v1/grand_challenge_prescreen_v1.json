@@ -1,0 +1,38 @@
+{
+  "schema": "grand-challenge-source-prescreen-v1",
+  "baseline": "181e1adb941b55309016edc5e0b74fe18870a12d",
+  "original_members": 1159,
+  "original_archives": 6,
+  "natural_codes": [
+    "JW",
+    "DM",
+    "SC",
+    "PS"
+  ],
+  "unique_contents": 917,
+  "known_unparsed_members": 21,
+  "detector_calibrations": "Unchanged v5 named 2legsquat + calfrise source assets; exactly two detector actions per collection; not production actor calibration",
+  "long_detector": {
+    "relative_change_guard": 0.25,
+    "mad_multiplier": 8.0,
+    "context_s": 1.0,
+    "maximum_repair_endpoint_interval_s": 0.1
+  },
+  "scene_guard_m": 100.0,
+  "scene_rule": "Any absolute coordinate component >100 m; proposed exclusion only if qualified surface fields affected; all members retained in denominator",
+  "zeros": "Exact zero triples preserved byte-for-byte; separate unqualified-observation bit, not repaired. A single zero is not claimed proven missing.",
+  "field_admission": "Explicit protocol-backed surface whitelist; equipment, all centres, global axes, later virtual Sacral excluded from surface analysis; undocumented shoulder anterior/posterior, hindfoot and midfoot medial fields kept pending source semantics",
+  "reference_template": "Source-only 100 ms clock quadrature of existing two detector calibration recordings; proper-rotation generalized Procrustes, max20, 1e-7m shape-change stop, conditional reference only",
+  "motion_oracle": "Per representation independent proper rigid fit with a template learned from that motion; numerical diagnostic, not production calibration or a certified global optimum. Pair-distance variance supplies a separate rigorous relaxed RMS lower bound.",
+  "permutation_probe": "All n! assignments for 3<=n<=6; candidate only if identity pair RMS >5mm and best <half identity; no source disposition based on these diagnostics; symmetry/physical deformation remain alternatives",
+  "representation_rank_rule": "Within publisher collection+trial: retained then readable, original raw before synchronized, TRC before CSV, lexical path. Only parsing/scene-domain criteria affect retention; never IK or Procrustes residual.",
+  "label_action": "No relabeling; unresolved layout/permutation candidates stay retained for review",
+  "time": "Original clocks preserved; no absolute capture chronology. Synchronized files are publisher filtered/resampled representations, not independent raw captures.",
+  "collection_6_identity": "DM code only; independent cross-collection natural-person link unqualified",
+  "source_world": "Original XYZ preserved; no gravity-axis guess or basis change in this stage",
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "force_eligible": false,
+  "certificate_issued": false,
+  "IK_called": false
+}

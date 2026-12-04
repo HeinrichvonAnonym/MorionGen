@@ -1,0 +1,14 @@
+{
+  "original_registration": "develop_logs/test_runs/20261125_osim_han_optical_full/registration_v2.json",
+  "diagnostic": "develop_logs/test_runs/20261125_osim_han_head_chirality/validation_v3/result.json",
+  "maximum_tail_fraction": 0.1,
+  "authorization": "User: discard long-tail defective motions, remove actors with widespread source defects, avoid dataset repair work and risk. Han optical is independent of B3D.",
+  "defect_rules": [
+    "Original C3D explicitly declares POINT:USED=0: the complete recording has no motion-reference points.",
+    "Named head-cluster chirality contradicts the frozen multi-action geometry; distance-only correspondence identifies the same left anterior/posterior interchange on every complete reversed frame. This is rejection of inconsistent raw label correspondence, not fitting a better pose or imposing a skin-marker residual threshold."
+  ],
+  "tail_fraction_basis": "Reuse the already frozen 10% actor/motion source-quality policy. Not a sensor accuracy bound.",
+  "excluded_work": "No marker relabeling, mirrored head_top, gap filling, body change, K fit or residual-derived tolerance. Missing actor calibration/measurement accuracy remains unqualified and is not a reason for actor exclusion.",
+  "history": "All 415 original recordings are development-exposed. Six parity defects were localized by the complete v1-v3 source diagnostics; this policy now freezes those source-level defect semantics for admission. No held-out acceptance claim.",
+  "unchanged_scope": "Preserve all 415 records and seven original actor identities in the ledger. The separate 41-point s006 static representation remains retained and mapping-unqualified, not silently deleted."
+}

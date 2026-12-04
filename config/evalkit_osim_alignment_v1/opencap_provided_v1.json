@@ -1,0 +1,12 @@
+{
+  "archive":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/opencap_labvalidation_v1/files/LabValidation_withoutVideos.zip",
+  "native_python":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-addb/bin/python",
+  "frames_per_motion":64,
+  "source_frame_policy":"all",
+  "numerical_budget":{"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "scope":"Every provided Mocap scaled actor model and every original Mocap IK action, bound by the publisher's per-action IK setup. Original source model/coordinate semantics; measured marker and source-derived anatomical truth remain separate A objects.",
+  "unit_policy":"inDegrees applies only to Coordinate::Rotational. Preserve Translational and Coupled native values and original source clocks; no K fit or scene alignment.",
+  "unit_semantics_reference":"https://github.com/opensim-org/opensim-core/blob/4.5.2/OpenSim/Simulation/SimbodyEngine/SimbodyEngine.cpp#L827-L867"
+  ,"native_loader_semantics":"Nimble loadMot converts every Euler joint through ball space when the root is EulerFreeJoint. Compare its physical frames to original source coordinates; source limits must use original coordinates. Native non-Euler fields must remain numerically identical. Independently evaluate exact source q in both engines as well."
+  ,"native_loader_reference":"https://github.com/keenon/nimblephysics/blob/master/dart/biomechanics/OpenSimParser.cpp#L3170-L3196"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "dashboard-closure-v2",
+  "manifest": {
+    "repo_path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+    "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+  },
+  "protocol": {
+    "repo_path": "config/evalkit_osim_alignment_v1/kx2_blind_unsealing_protocol_v1.json",
+    "sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565"
+  },
+  "summaries": {
+    "A_OpenCap": {
+      "repo_path": "develop_logs/notes/20261128_opencap_subject11_closure_summary.json",
+      "sha256": "e0d001146af4b3af5e98780181dfac1579218d1c3ca0a6dd0ecb2cb3b5cbfee6"
+    },
+    "A_Han": {
+      "repo_path": "develop_logs/notes/20261128_han_s005_budget200_closure_summary.json",
+      "sha256": "9130e855df37feab507b784828b3203f58940e49d2f53bd1dd3c313580c57e49"
+    },
+    "A_GC": {
+      "repo_path": "develop_logs/notes/20261128_grand_challenge_lowerlimb_cert_v1_summary.json",
+      "sha256": "5d0f96ceada42e47d557893131a2316dd5296ffe3d45a0bf2cb342dcfda828f1"
+    },
+    "S6_16dev": {
+      "repo_path": "develop_logs/notes/20261128_s6_v3_3_blackout_break_refresh.summary.json",
+      "sha256": "19751cd85dff3ab65d730e3e91fc67e2905633f61e26a946722ee194df88a322"
+    },
+    "S7_v2": {
+      "repo_path": "develop_logs/notes/20261129_s7_v2_k2_core_fix.summary.json",
+      "sha256": "4c4e12c758b44f83954f44c3d885758548326233ca46e16294a474604631f1c5"
+    },
+    "S8_prep": {
+      "repo_path": "develop_logs/notes/20261129_s8_prep_han_kxdev_and_k2_stress.summary.json",
+      "sha256": "8f965315470df66e97e5a26e82ae8d50281d90a0899a18618685d6b2cc0e9adc"
+    },
+    "S8_stress": {
+      "repo_path": "develop_logs/notes/20261129_s8_prep_part2_han_k2_stress.summary.json",
+      "sha256": "91ec2e90db2769febd024a068ea6dd6c5cd8669dd9384e930f501f03b8c3f5f9"
+    },
+    "X3": {
+      "repo_path": "develop_logs/notes/20261129_s8_core1_han_force_audit_and_closure.summary.json",
+      "sha256": "3176d9f23d617e1758d7b9b11f4af129355a288a6aa15ce4d00421994ca983e0"
+    },
+    "X4_1": {
+      "repo_path": "develop_logs/notes/20261129_s8_core2a_han_xpred_and_propagation.summary.json",
+      "sha256": "0db2cf9ec6daea2adf2c5241c369d036b86c491dca191d40fd39034eac0e146e"
+    },
+    "X4_v2": {
+      "repo_path": "develop_logs/notes/20261129_s8_core2a_v2_han_xpred_and_propagation.summary.json",
+      "sha256": "270fa1894967c4b65315e971acd4cd3840c549581991819edf5cd1f7288d40a7"
+    },
+    "X4_v3": {
+      "repo_path": "develop_logs/notes/20261130_s8_core2a_v3_interior_cone_cv.summary.json",
+      "sha256": "b2f7c210092c1d81c5424cfe7ed46bf4ba904fe965074a48b564ec183721199a"
+    },
+    "X4_2": {
+      "repo_path": "develop_logs/notes/20261130_s8_core2b_opencap_confirmation.summary.json",
+      "sha256": "b5f3295943bd6dcdcb84e04fc37b66006e1dfd1b3347549f8cb573c182ce5a07"
+    },
+    "X5": {
+      "repo_path": "develop_logs/notes/20261130_s9_load_gc_orthoload.summary.json",
+      "sha256": "7709ef508a0f61169332311533a7b9e839da2cca0963e43d43ec79be50957c1b"
+    }
+  },
+  "security": "Metadata-only pinned JSON; every refresh rehashes bytes; never follow model/trajectory references",
+  "host": "127.0.0.1",
+  "isolated_port": 8879,
+  "old_port_untouched": 8768,
+  "acceptance": {
+    "repo_path": "develop_logs/notes/20261130_kx1_full_chain_freeze_and_dashboard.summary.json",
+    "sha256": "9b961eda2391ba9646e9c468044329b74fcf0effcd388e74ce80ff48d7adb498"
+  }
+}

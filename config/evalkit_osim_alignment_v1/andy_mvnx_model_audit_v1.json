@@ -1,0 +1,16 @@
+{
+  "common_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_registration_v1.json",
+  "common_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v1",
+  "maximum_source_wait_s": 14400,
+  "seed": 2026112517,
+  "random_states": 64,
+  "step_rad": 0.0001,
+  "step_m": 0.0001,
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 10.0},
+  "precision_scope": "Component local values require exact decoded float equality with the independent native definition. Known-state FK uses the previously registered engineering budget; not final A numerical qualification.",
+  "scope": "All 13 actors' common original geometry. Audit all 23 bodies, native joint connector frames, all 127 local points and all rotation/scene perturbations. No observation-based geometry fitting.",
+  "negative_controls": ["wrong_neck_rotation_axis", "wrong_neck_zero_translation", "wrong_head_landmark_geometry"],
+  "negative_translation_m": 0.01,
+  "A_qualified": false,
+  "K_allowed": false
+}

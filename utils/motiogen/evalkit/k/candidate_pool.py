@@ -9,11 +9,14 @@ from .candidate_quality import assess, choose
 from . import candidate_eligibility, candidate_budget
 
 
-def fit(run, work, mass, floor, settings, *, native_provider=None):
+def fit(run, work, mass, floor, settings, *, native_provider=None, fixed_model=None):
     from .k4_fitting import fit as fit_single
     import biomech
-    if settings.get('version') != 'k4-candidate-pool-1':
+    pool_version,fit_version=('k4-candidate-pool-1','k4-fit-1') if fixed_model is None else ('k5-candidate-pool-1','k5-fit-1')
+    if settings.get('version') != pool_version:
         raise ValueError('Unsupported candidate bank')
+    if fixed_model is not None and native_provider is not None:
+        raise ValueError('Frozen native providers are K4-only')
     candidates = settings['candidates']
     budget=settings.get('candidate_budget');candidate_budget.validate(budget)
     early=None
@@ -21,7 +24,7 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
         raise ValueError('Early acceptance requires actual exported-path diagnostics')
     if not candidates or any(not name.isidentifier() for name in candidates):
         raise ValueError('Candidate names must be identifiers')
-    if any(c.get('version') != 'k4-fit-1' or c.get('export_clock') != 'native_multiple' for c in candidates.values()):
+    if any(c.get('version') != fit_version or c.get('export_clock') != 'native_multiple' for c in candidates.values()):
         raise ValueError('Candidate bank requires independent single fits with exact native knots')
     path_policy=settings.get('coordinated_export_variants')
     if path_policy is not None:
@@ -35,6 +38,9 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
            'input_config_sha256':digest(ROOT/'config/evalkit_k4_20261117/input.json'),
            'biomech_sha256':digest(biomech.__file__)}
     if native_provider is not None:key['frozen_native_provider']=native_provider.identity
+    if fixed_model is not None:
+        from .actor_prior.fitting import identity as actor_identity
+        key['actor_prior']=actor_identity(fixed_model,motion.method)
     out = Path(work); out.mkdir(parents=True,exist_ok=True)
     receipt_path = out/'receipt.json'
     if receipt_path.exists():
@@ -45,7 +51,7 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
             return {**{k:z[k] for k in z.files},'receipt':receipt}
     requirements=settings.get('candidate_requirements',{})
     candidate_eligibility.validate(candidates,requirements)
-    qualities, failures, receipts, skipped, composed, eligibility = {}, {}, {}, {}, {}, {}
+    qualities, failures, receipts, skipped, composed, eligibility, gate_failed = {}, {}, {}, {}, {}, {}, {}
     def record(name,folder,values):
         if values['receipt']['key']['inputs'] != key['inputs']:
             raise ValueError('Candidate input identity differs')
@@ -56,6 +62,12 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
                               include_export_path=settings.get('selection_include_export_path',False),
                               ranking_policy=settings.get('selection_policy','flat_v1'))
         receipts[name]=values['receipt']
+        gate=values['receipt'].get('actor_prior_gate')
+        if gate is not None and not gate['passed']:
+            gate_failed[name]={k:gate.get(k) for k in ('model_invariant','model_contract_satisfied','trajectory_contract_satisfied','rom_sets_satisfied')}
+    def accepts(name):
+        # A hard-gate failure (contract, set membership) is D-only evidence; such candidates never qualify.
+        return name not in gate_failed and candidate_budget.accepts(qualities[name],budget)
     for name, config in candidates.items():
         applicable,eligibility[name]=candidate_eligibility.assess(motion,name,candidates,requirements)
         if not applicable:
@@ -64,10 +76,11 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
         folder = out/'candidates'/name
         try:
             candidate = dict(config, method=motion.method)
-            values = (fit_single(run, folder, mass, floor, candidate) if native_provider is None else
+            extra = {} if fixed_model is None else {'fixed_model':fixed_model}
+            values = (fit_single(run, folder, mass, floor, candidate, **extra) if native_provider is None else
                       native_provider(name,run,folder,mass,floor,candidate))
             record(name,folder,values)
-            if candidate_budget.accepts(qualities[name],budget):
+            if accepts(name):
                 early=name
                 break
         except (ValueError,RuntimeError) as error:
@@ -83,7 +96,7 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
                 exported=build(motion,folder,destination,path_policy)
                 record(variant,destination,exported)
                 composed[name]={'status':'computed','variant':variant,'native_fit_recomputed':False}
-                if candidate_budget.accepts(qualities[variant],budget):
+                if accepts(variant):
                     early=variant
                     break
             except (ValueError,RuntimeError) as error:
@@ -92,7 +105,8 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
     if not qualities:
         (out/'candidate_failures.json').write_text(json.dumps({'failures':failures,'inapplicable':skipped},indent=2)+'\n')
         raise RuntimeError('All candidates failed; see candidate_failures.json')
-    selected = early if early is not None else choose(qualities)
+    eligible={n:q for n,q in qualities.items() if n not in gate_failed}
+    selected = early if early is not None else choose(eligible or qualities)
     for source in (out/'candidates'/selected).iterdir():
         if source.name == 'receipt.json':
             continue
@@ -101,13 +115,19 @@ def fit(run, work, mass, floor, settings, *, native_provider=None):
             shutil.copytree(source,destination,dirs_exist_ok=True)
         else:
             shutil.copyfile(source,destination)
+    if fixed_model is not None:
+        bodies={receipts[name].get('actor_prior_gate',{}).get('solve_model_body_digest') for name in receipts}
+        if bodies!={key['actor_prior']['body_digest']}:
+            raise ValueError('Candidates did not share the frozen actor model')
     selection = {'selected':selected,'qualities':qualities,'failures':failures,'inapplicable':skipped,
                  'composed_exports':composed,'eligibility':eligibility,
+                 'gate_failed':gate_failed,'gate_rule':'hard-gate failures are excluded from selection unless every candidate failed',
                  'rule':('lexicographic: observed missing/failures, path missing/failures, observed worst/mean ratios, path worst/mean ratios, declaration order'
                          if settings.get('selection_policy')=='observed_then_path_v1' else
                          'lexicographic: missing supported observations, failed targets, worst normalized error, mean normalized error, declaration order'),
                  'qualification':'Input-fidelity selection only; independent R acceptance remains required',
-                 'all_candidates_retained':True,'per_frame_switching':False}
+                 'all_candidates_retained':True,'per_frame_switching':False,
+                 'same_model_candidates':fixed_model is not None}
     if budget:
         selection['budget']={'policy':budget,'early_accepted':early,'full_pool_fallback':early is None,'all_computed_candidates_retained':True,
                              'all_declared_native_candidates_visited':len(eligibility)==len(candidates),

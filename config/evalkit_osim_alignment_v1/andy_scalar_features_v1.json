@@ -1,0 +1,21 @@
+{
+  "actor_feature_index": "develop_logs/test_runs/20261126_osim_andy_actor_features/validation_v1/index.json",
+  "approved_gold": "config/evalkit_rom_v1/gold.json",
+  "approved_signoff": "config/evalkit_rom_v1/signoff.json",
+  "source_scalar_validation": "develop_logs/test_runs/20261125_osim_scalar_rom/validation_v1/index.json",
+  "known_states": 64,
+  "seed": 2026112621,
+  "perturbation_rad": 0.0001,
+  "perturbation_coordinates": ["RightLowerLeg_r2", "LeftLowerLeg_r2", "RightFoot_r0", "RightFoot_r2", "LeftFoot_r0", "LeftFoot_r2", "RightToe_r2", "LeftToe_r2"],
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100},
+  "sides": {
+    "r": {"femur": "RightUpperLeg", "shank": "RightLowerLeg", "foot": "RightFoot", "toe": "RightToe", "knee_centres": ["joint_RightUpperLeg", "joint_RightLowerLeg", "joint_RightFoot"]},
+    "l": {"femur": "LeftUpperLeg", "shank": "LeftLowerLeg", "foot": "LeftFoot", "toe": "LeftToe", "knee_centres": ["joint_LeftUpperLeg", "joint_LeftLowerLeg", "joint_LeftFoot"]}
+  },
+  "scope": "Bind the approved projected knee expression and original compound foot/toe observations to each exact current common actor. Reuse original admission, native mapping and full motion evidence without repeating motion decoding. Native known-state tests cover every retained actor, joint-centre offsets, anatomical frames and fixed microperturbations.",
+  "knee_convention": "In the frozen x-anterior/y-superior anatomical femur frame, signed sagittal flexion is -atan2(u_x v_y-u_y v_x, u_x v_x+u_y v_y). Posterior knee bending is positive, hyperextension negative. Missing/degenerate projections stay unobservable. Match the approved reference model expression on prescribed coordinates, not source motion extrema.",
+  "foot_capability": "Preserve full shank-to-foot and foot-to-toe anatomical relative rotations. Current source/common model has no independently observed talus; ankle and subtalar scalar separation and MTP pin-axis/zero identification are not established. Do not assign Euler components to those scalars or enlarge ROM. Missing anatomical identification remains an explicit mandatory gap.",
+  "numerical_basis": "Frozen binary64 gamma_4096 at 100 m for model FK and local point/frame arithmetic; same pre-existing known-state budget as the full actor feature binding. No measured residual enters the bound.",
+  "A_qualified": false,
+  "K_allowed": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "andy-PiG-frozen-output-readonly-diagnosis-v1",
+  "report": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_pig_2274_v3_readonly_diagnosis.md",
+    "sha256": "10e2d2511126b9715d1ca4f0338a031594316e1ed44f489a5f820a2f498a258e"
+  },
+  "diagnostic_code_commits": [
+    "340f7fd",
+    "405c2ea"
+  ],
+  "evidence": {
+    "scan": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/analysis_v1/result.json",
+      "sha256": "457f47e11ac5b077a1791b8b9b2463fe82b86123c71b6f065c85bb9358fecedf"
+    },
+    "scan_registration": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/analysis_v1/registration.json",
+      "sha256": "505021a0e1acedb4319143b5575773a38586c040fc99f1aaf5b6884b4191c60e"
+    },
+    "final_geometry_and_coverage": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/controls_v1/result.json",
+      "sha256": "d1e70e46292043b9ee1bdbd5dbdaa07beb20812f5ec6a84f62a0420cf2a65836"
+    },
+    "controls_registration": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/controls_v1/registration.json",
+      "sha256": "3fd97ab9d95a1190c812b4b2814c7e748e757739bf8418f30ae5e1e84847256b"
+    },
+    "all_failed_frames": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/analysis_v1/failed_frame_ledger.json",
+      "sha256": "3e90ffa762782d605619790a6cf9fc05d59a7d119d7dcc79a62996f3be82389e"
+    },
+    "selected_cases": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/controls_v1/case_ledger_enriched.json",
+      "sha256": "b89a1529b3d1e893ee7b5f85eed835aec74757bfb6a4a434b3aaf4411e3cd4f6"
+    },
+    "saved_state_comparison": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/saved_state_comparisons.json",
+      "sha256": "37b1b68513f8b59b1105a192811241f53f3bc1d41235fc9b36f0a66ef3cbf15c"
+    },
+    "calibration_geometry": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/calibration_reference_geometry.json",
+      "sha256": "9311353a1a3a965a9e64408fe81833f7cece99c843d28da6eebef21273f268ba"
+    },
+    "figures": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/figures/manifest.json",
+      "sha256": "babc8596101e82c85fd25334e2cbc7a803ec28d934a6db24d6c3c0028675e853"
+    },
+    "preservation": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_readonly_diagnosis/final_preservation.json",
+      "sha256": "e965df070ae8ce70576ae5d5d9c920ecc2c4d28e37fdf634d0413302840a89da"
+    }
+  },
+  "targeted_tests_passed": 5,
+  "diagnosis_frames": 171630,
+  "failed_frame_ledger_count": 1921,
+  "selected_case_count": 91,
+  "optimizer_called": false,
+  "model_or_mask_modified": false,
+  "engineering_thresholds_set": false,
+  "old_results_changed": false,
+  "other_actors_run": false,
+  "next_changes_require_user_confirmation": true
+}

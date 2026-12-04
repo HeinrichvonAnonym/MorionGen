@@ -1,0 +1,16 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_source_admission/admission_v1.json",
+  "numerical_budget": {"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "workers": 2,
+  "frames_per_recording": 64,
+  "known_states_seed": 20261125,
+  "known_random_states": 16,
+  "perturbation_rad": 0.017453292519943295,
+  "perturbation_m": 0.001,
+  "calibration": "Unchanged v1 split and same retained source manifest: first admitted recording of first two source action labels; if only one activity, first two distinct recordings. No body parameter refit from validation.",
+  "validation": "Every other admitted recording: all original frames for fixed geometry, 64 evenly spaced original frames for absolute/joint-relative native/OpenSim frames. Every native part remains mandatory.",
+  "coordinate_map": "Read each source CHANNELS intrinsic Euler order, construct its rotation, and re-express the unchanged rotation in the frozen model chart. No new axis, zero, local-frame or geometry parameters. Preserve source reference independently.",
+  "iteration_change": "v1 rejected valid Silk XYZ channels against a ZXY OSIM chart. Original node names, parents and fixed geometry are identical; only serialized Euler order changes in 109 Cards files. Correct the deterministic coordinate decoder, retain all admitted files and v1 failure evidence.",
+  "scope": "Source-declared articulated actors and fixed representation maps; neither physiological ROM nor physical anatomical or blind acceptance qualification.",
+  "k2_0_allowed": false
+}

@@ -1,0 +1,747 @@
+{
+ "schema": "rom-gold-config-v1",
+ "purpose": "K5 contract v2: coordinate-free joint range of motion from reference OpenSim models (primary) checked against literature norms; real mocap is a secondary check (S3). Gold eligibility per model and feature is a proposal for user sign-off.",
+ "scope": {
+  "contract_features": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle",
+   "subtalar",
+   "mtp"
+  ],
+  "reported_only": [
+   "elbow"
+  ],
+  "reason": "Coordinates over range in the K4 frozen census (subtalar, arm_flex/rot, hip_*, knee, ankle) plus mtp whose lock the user revoked on 2026-11-23; elbow is swept for comparison only."
+ },
+ "feature_definitions": {
+  "shoulder": "humerus direction (shoulder->elbow centre) in the thorax body frame: elevation theta from -y, azimuth phi = atan2(z, x); twist psi of the forearm (elbow->wrist) with the elbow held flexed, from the swung anterior reference (psi > 0 = external rotation for the right arm)",
+  "hip": "femur direction (hip->knee centre) in the pelvis body frame; twist psi of the shank with the knee held flexed, from the swung posterior reference (psi > 0 = external rotation for the right leg)",
+  "knee": "signed flexion of the shank (knee->ankle centre) relative to the thigh (hip->knee centre) in the sagittal x-y plane of the femur body; sign per model so the declared flexed knee coordinate is positive (hyperextension negative)",
+  "elbow": "signed flexion of the forearm (elbow->wrist centre) relative to the upper arm in the sagittal x-y plane of the humerus body; same sign rule",
+  "ankle": "ankle plantar/dorsiflexion in anatomical convention (+ dorsiflexion); per model the coordinate sign is read from the child-body rotation for +20 deg (positive rotation about the tibia z axis lifts the foot)",
+  "subtalar": "subtalar inversion/eversion in anatomical convention (+ inversion); sign from the rotation about the talus x (anterior) axis",
+  "mtp": "mtp flexion/extension in anatomical convention (+ extension, toes up); sign from the rotation about the calcaneus z axis (Rajagopal 2016/2023 mtp_angle is + flexion, LFB/FBLS + extension)"
+ },
+ "models": {
+  "rajagopal2023": {
+   "registry": "rajagopal2023",
+   "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec",
+   "citation": "Rajagopal et al. 2016 IEEE TBME, Lai/Uhlrich 2023 update (OpenSim Creator bundle)",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "hip": "hip_r",
+     "knee": "walker_knee_r",
+     "ankle": "ankle_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "knee_coordinate": "knee_angle_r",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_r",
+       "arm_add_r",
+       "arm_rot_r"
+      ],
+      "hip": [
+       "hip_flexion_r",
+       "hip_adduction_r",
+       "hip_rotation_r"
+      ]
+     }
+    },
+    "l": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_l",
+     "elbow": "elbow_l",
+     "wrist": "radius_hand_l",
+     "hip": "hip_l",
+     "knee": "walker_knee_l",
+     "ankle": "ankle_l",
+     "elbow_coordinate": "elbow_flex_l",
+     "knee_coordinate": "knee_angle_l",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_l",
+       "arm_add_l",
+       "arm_rot_l"
+      ],
+      "hip": [
+       "hip_flexion_l",
+       "hip_adduction_l",
+       "hip_rotation_l"
+      ]
+     }
+    }
+   },
+   "coordinate_features": {
+    "ankle": "ankle_angle",
+    "subtalar": "subtalar_angle",
+    "mtp": "mtp_angle"
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": false,
+     "reason": "comparison only; user sign-off 2026-11-24: shoulder gold is MoBL-ARMS only (the five-model union covered 98% of the sphere with a 359 deg median twist width, i.e. no constraint)"
+    },
+    "hip": {
+     "gold": true,
+     "reason": "ranges follow anatomical literature (flex 120, ext 30, abd 50, add 30, rot 40)"
+    },
+    "knee": {
+     "gold": true,
+     "reason": "walker knee kinematics defined to 140 deg flexion"
+    },
+    "elbow": {
+     "gold": true,
+     "reason": "0-150"
+    },
+    "ankle": {
+     "gold": true,
+     "reason": "-50..50 (2023 update)"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "locked in the model: no ROM information"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "locked in the model: no ROM information"
+    }
+   }
+  },
+  "rajagopal2023_literature_hip": {
+   "registry": "rajagopal2023",
+   "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec",
+   "citation": "Rajagopal 2023 geometry with hip rotation widened to the AAOS literature norm (internal 45, external 45); only the hip set is gold",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "hip": "hip_r",
+     "knee": "walker_knee_r",
+     "ankle": "ankle_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "knee_coordinate": "knee_angle_r",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": 90
+     },
+     "drivers": {
+      "hip": [
+       "hip_flexion_r",
+       "hip_adduction_r",
+       "hip_rotation_r"
+      ]
+     }
+    },
+    "l": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_l",
+     "elbow": "elbow_l",
+     "wrist": "radius_hand_l",
+     "hip": "hip_l",
+     "knee": "walker_knee_l",
+     "ankle": "ankle_l",
+     "elbow_coordinate": "elbow_flex_l",
+     "knee_coordinate": "knee_angle_l",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": 90
+     },
+     "drivers": {
+      "hip": [
+       "hip_flexion_l",
+       "hip_adduction_l",
+       "hip_rotation_l"
+      ]
+     }
+    }
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    },
+    "hip": {
+     "gold": true,
+     "reason": "literature extension: AAOS hip rotation 45/45 exceeds Rajagopal +-40; other Rajagopal hip ranges already meet AAOS (flex 120, ext 30, abd 50 >= 45, add 30)"
+    },
+    "knee": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    },
+    "elbow": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    },
+    "ankle": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "covered by rajagopal2023"
+    }
+   },
+   "range_overrides_deg": {
+    "hip_rotation_r": [
+     -45.0,
+     45.0
+    ],
+    "hip_rotation_l": [
+     -45.0,
+     45.0
+    ]
+   }
+  },
+  "rajagopal2016": {
+   "registry": "rajagopal2016",
+   "sha256": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+   "citation": "Rajagopal et al. 2016 IEEE TBME (original release)",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "hip": "hip_r",
+     "knee": "walker_knee_r",
+     "ankle": "ankle_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "knee_coordinate": "knee_angle_r",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": 90
+     },
+     "drivers": {
+      "hip": [
+       "hip_flexion_r",
+       "hip_adduction_r",
+       "hip_rotation_r"
+      ]
+     }
+    }
+   },
+   "coordinate_features": {
+    "ankle": "ankle_angle",
+    "subtalar": "subtalar_angle",
+    "mtp": "mtp_angle"
+   },
+   "gold_for": {
+    "hip": {
+     "gold": true,
+     "reason": "same literature ranges as the 2023 update"
+    },
+    "knee": {
+     "gold": true,
+     "reason": "original 0-120 release; union keeps the 2023 extension"
+    },
+    "ankle": {
+     "gold": true,
+     "reason": "-40..30 original release"
+    },
+    "shoulder": {
+     "gold": false,
+     "reason": "identical to rajagopal2023"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "locked"
+    }
+   }
+  },
+  "lfb": {
+   "registry": "lfb",
+   "sha256": "288601572a3b79bb0b883e81c7638b9c080e89b98f58c4100f94e0956ae8bbca",
+   "citation": "Beaucage-Gauvreau et al. 2019 CMBBE 22(5):451-464 (Lifting Full-Body model)",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "hip": "hip_r",
+     "knee": "knee_r",
+     "ankle": "ankle_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "knee_coordinate": "knee_angle_r",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": -90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_r",
+       "arm_add_r",
+       "arm_rot_r"
+      ]
+     }
+    },
+    "l": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_l",
+     "elbow": "elbow_l",
+     "wrist": "radius_hand_l",
+     "hip": "hip_l",
+     "knee": "knee_l",
+     "ankle": "ankle_l",
+     "elbow_coordinate": "elbow_flex_l",
+     "knee_coordinate": "knee_angle_l",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": -90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_l",
+       "arm_add_l",
+       "arm_rot_l"
+      ]
+     }
+    }
+   },
+   "coordinate_features": {
+    "ankle": "ankle_angle",
+    "subtalar": "subtalar_angle",
+    "mtp": "mtp_angle"
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": false,
+     "reason": "comparison only; user sign-off 2026-11-24: shoulder gold is MoBL-ARMS only (the five-model union covered 98% of the sphere with a 359 deg median twist width, i.e. no constraint)"
+    },
+    "knee": {
+     "gold": true,
+     "reason": "gait2392-convention knee to 135 deg flexion, 10 deg hyperextension"
+    },
+    "elbow": {
+     "gold": true,
+     "reason": "-10..160"
+    },
+    "hip": {
+     "gold": false,
+     "reason": "adduction and rotation +-120 are placeholders, not anatomical"
+    },
+    "ankle": {
+     "gold": false,
+     "reason": "+-90 placeholder"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "locked"
+    }
+   }
+  },
+  "fbls": {
+   "registry": "fbls",
+   "sha256": "d9b00516805c9221663c4e971fe7ec53d537293f39f02fbab7c6f324283a1ce4",
+   "citation": "Raabe & Chaudhari 2016 J Biomech (Full-Body Lumbar Spine)",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "hip": "hip_r",
+     "knee": "knee_r",
+     "ankle": "ankle_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "knee_coordinate": "knee_angle_r",
+     "flexed_deg": {
+      "shoulder": 90,
+      "hip": -90
+     },
+     "drivers": {}
+    }
+   },
+   "coordinate_features": {
+    "ankle": "ankle_angle",
+    "subtalar": "subtalar_angle",
+    "mtp": "mtp_angle"
+   },
+   "gold_for": {
+    "knee": {
+     "gold": true,
+     "reason": "gait2392-convention knee to 120 deg flexion, 10 deg hyperextension"
+    },
+    "elbow": {
+     "gold": true,
+     "reason": "0-150"
+    },
+    "shoulder": {
+     "gold": false,
+     "reason": "identical to Rajagopal shoulder ranges"
+    },
+    "hip": {
+     "gold": false,
+     "reason": "+-120 placeholders"
+    },
+    "ankle": {
+     "gold": false,
+     "reason": "+-90 placeholder"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "locked"
+    }
+   }
+  },
+  "masi": {
+   "registry": "masi",
+   "sha256": "191d1bfdd328273d644f5822d85457e5e8fefd5037459c17d7f24b27d8b2681a",
+   "citation": "Cazzola et al. 2017 PLoS ONE (MASI cervical full-body; clavicle and scapula coupled to arm_flex)",
+   "sides": {
+    "r": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_r",
+     "elbow": "elbow_r",
+     "wrist": "radius_hand_r",
+     "elbow_coordinate": "elbow_flex_r",
+     "flexed_deg": {
+      "shoulder": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_r",
+       "arm_add_r",
+       "arm_rot_r"
+      ]
+     }
+    },
+    "l": {
+     "thorax": "torso",
+     "pelvis": "pelvis",
+     "shoulder": "acromial_l",
+     "elbow": "elbow_l",
+     "wrist": "radius_hand_l",
+     "elbow_coordinate": "elbow_flex_l",
+     "flexed_deg": {
+      "shoulder": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "arm_flex_l",
+       "arm_add_l",
+       "arm_rot_l"
+      ]
+     }
+    }
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": false,
+     "reason": "comparison only; user sign-off 2026-11-24: shoulder gold is MoBL-ARMS only (the five-model union covered 98% of the sphere with a 359 deg median twist width, i.e. no constraint)"
+    },
+    "elbow": {
+     "gold": true,
+     "reason": "0-150"
+    },
+    "hip": {
+     "gold": false,
+     "reason": "lower limb locked"
+    },
+    "knee": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "ankle": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "subtalar": {
+     "gold": false,
+     "reason": "locked"
+    },
+    "mtp": {
+     "gold": false,
+     "reason": "locked"
+    }
+   }
+  },
+  "mobl_arms": {
+   "registry": "mobl_arms",
+   "sha256": "8bf1c3f0db841defaaca2b906ded154a2b1700531b96b491aab3dbc9a7343289",
+   "citation": "Holzbaur et al. 2005 Ann Biomed Eng; Saul et al. 2015 CMBBE 18:1445-58; McFarland et al. 2019 (updated shoulder range of motion)",
+   "sides": {
+    "r": {
+     "thorax": "thorax",
+     "shoulder": "shoulder2",
+     "elbow": "elbow",
+     "wrist": "radiocarpal",
+     "elbow_coordinate": "elbow_flexion",
+     "flexed_deg": {
+      "shoulder": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "elv_angle",
+       "shoulder_elv",
+       "shoulder_rot"
+      ]
+     }
+    }
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": true,
+     "reason": "dedicated upper-limb model; clavicle and scapula follow shoulder_elv through the model's own coordinate couplers (scapulohumeral rhythm); McFarland 2019 range of motion; user sign-off 2026-11-24: shoulder gold is MoBL-ARMS only (the five-model union covered 98% of the sphere with a 359 deg median twist width, i.e. no constraint)"
+    },
+    "elbow": {
+     "gold": false,
+     "reason": "0-130, narrower than the other models; reported only"
+    }
+   }
+  },
+  "seth2019": {
+   "registry": "seth2019",
+   "sha256": "19797e8c46955fe7af329dc3d0303383d434439aa7026ae97c2bc025974cdf9e",
+   "citation": "Seth, Dong, Veloso & Delp 2019 Front Neurorobot 13:90",
+   "sides": {
+    "r": {
+     "thorax": "thorax",
+     "shoulder": "GlenoHumeral",
+     "elbow": "elbow",
+     "wrist": "rc",
+     "elbow_coordinate": "elbow_flexion",
+     "flexed_deg": {
+      "shoulder": 90
+     },
+     "drivers": {
+      "shoulder": [
+       "plane_elv",
+       "shoulder_elv",
+       "axial_rot"
+      ]
+     }
+    }
+   },
+   "unlock": [
+    "elbow_flexion"
+   ],
+   "ignore_constraints": [
+    "AC"
+   ],
+   "motion_drivers": {
+    "shoulder": {
+     "coordinates": [
+      "scapula_abduction",
+      "scapula_elevation",
+      "scapula_upward_rot",
+      "scapula_winging"
+     ],
+     "files": [
+      "../Results/IK/*_IK.mot"
+     ],
+     "reason": "the scapulothoracic coordinates are independent with +-180 placeholder ranges; scapula poses are drawn jointly from the paper's subject IK frames (abduction, flexion, shrug; 18 trials) while the glenohumeral drivers are uniform over their ranges; the AC point constraint only places the clavicle and is off the thorax-scapula-humerus chain"
+    }
+   },
+   "gold_for": {
+    "shoulder": {
+     "gold": false,
+     "reason": "comparison only; user sign-off 2026-11-24: shoulder gold is MoBL-ARMS only (the five-model union covered 98% of the sphere with a 359 deg median twist width, i.e. no constraint)"
+    },
+    "elbow": {
+     "gold": false,
+     "reason": "locked in the model"
+    }
+   }
+  }
+ },
+ "literature": {
+  "source": "AAOS 1965 Joint Motion: Method of Measuring and Recording, as tabulated in Norkin & White 6th ed. Appendix A and Hendriks et al. 2020 PRS-GO SDC1; active goniometric means, not maxima",
+  "shoulder": [
+   {
+    "pose": "flexion 170",
+    "theta_deg": 170,
+    "phi_deg": 0
+   },
+   {
+    "pose": "abduction 170",
+    "theta_deg": 170,
+    "phi_deg": 90
+   },
+   {
+    "pose": "extension 60",
+    "theta_deg": 60,
+    "phi_deg": 180
+   },
+   {
+    "pose": "abduction 90 + external rotation 90",
+    "theta_deg": 90,
+    "phi_deg": 90,
+    "psi_deg": 90
+   },
+   {
+    "pose": "abduction 90 + internal rotation 70",
+    "theta_deg": 90,
+    "phi_deg": 90,
+    "psi_deg": -70
+   }
+  ],
+  "hip": [
+   {
+    "pose": "flexion 120",
+    "theta_deg": 120,
+    "phi_deg": 0
+   },
+   {
+    "pose": "extension 30",
+    "theta_deg": 30,
+    "phi_deg": 180
+   },
+   {
+    "pose": "abduction 45",
+    "theta_deg": 45,
+    "phi_deg": 90
+   },
+   {
+    "pose": "adduction 30 (slightly flexed)",
+    "theta_deg": 30,
+    "phi_deg": -60
+   },
+   {
+    "pose": "neutral + external rotation 45",
+    "theta_deg": 2,
+    "phi_deg": 0,
+    "psi_deg": 45
+   },
+   {
+    "pose": "neutral + internal rotation 45",
+    "theta_deg": 2,
+    "phi_deg": 0,
+    "psi_deg": -45
+   }
+  ],
+  "knee": [
+   {
+    "pose": "flexion 135, extension 0",
+    "interval_deg": [
+     0,
+     135
+    ]
+   }
+  ],
+  "elbow": [
+   {
+    "pose": "flexion 150, extension 0",
+    "interval_deg": [
+     0,
+     150
+    ]
+   }
+  ],
+  "ankle": [
+   {
+    "pose": "dorsiflexion 20, plantarflexion 50",
+    "interval_deg": [
+     -50,
+     20
+    ]
+   }
+  ],
+  "subtalar": [
+   {
+    "pose": "rearfoot inversion 5 / eversion 5 (Norkin)",
+    "interval_deg": [
+     -5,
+     5
+    ]
+   },
+   {
+    "pose": "foot inversion 35 / eversion 15 (AAOS ankle-foot)",
+    "interval_deg": [
+     -15,
+     35
+    ]
+   }
+  ],
+  "mtp": [
+   {
+    "pose": "first MTP extension 70, flexion 45",
+    "interval_deg": [
+     -45,
+     70
+    ]
+   }
+  ]
+ },
+ "coordinate_policy": {
+  "gold_members": "models whose gold_for marks the feature gold and whose coordinate is unlocked and not a placeholder",
+  "union": "gold range union, and separately the union with every literature interval; the choice between Norkin rearfoot and AAOS foot subtalar norms is left to user sign-off"
+ },
+ "targets": {
+  "rajagopal_base": {
+   "contract": "config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+   "spec": "rajagopal2023",
+   "used_by": "BVH references (K)"
+  },
+  "han_native": {
+   "contract": "config/evalkit_actor_prior_v1/contracts/han_native.json",
+   "spec": "rajagopal2023",
+   "used_by": "Han actors (K and X); joint and body names match Rajagopal"
+  }
+ },
+ "mapping": {
+  "step_deg": 5.0,
+  "extent_deg": 180.0,
+  "twist_tolerance_deg": 3.2,
+  "sdf_step_deg": 2.5,
+  "sdf_basis": "the solver's signed distance on the 5 deg grid needed a 7 deg margin to keep 99.9% of solutions inside the exact set, losing 23% of the in-box set volume (develop_logs/test_runs/20261123_rom/calibrate_step5); halving the step on features interpolated from the 5 deg FK grid (direction interpolation error about 0.05 deg) is a convention, the resulting margin is calibrated again (calibrate)",
+  "basis": "step and extent are grid conventions (not derived); twist tolerance is one lattice cell spacing (2 x swing tolerance 1.59 deg) because a cell's twist arc is sampled at scattered directions inside the cell; it is checked by the self-consistency map (each gold model's own set onto itself must recover its declared box); box_coverage (share of reachable (sphere cell, 10 deg twist bin) keys kept inside the greedy-shrunk box) and twist_bin_deg are conventions, not derived",
+  "self_consistency": [
+   [
+    "rajagopal2023",
+    "r",
+    "shoulder",
+    "rajagopal_base"
+   ],
+   [
+    "rajagopal2023",
+    "r",
+    "hip",
+    "rajagopal_base"
+   ]
+  ],
+  "box_coverage": 0.99,
+  "twist_bin_deg": 10.0
+ }
+}

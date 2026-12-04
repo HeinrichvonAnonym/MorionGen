@@ -1,0 +1,18 @@
+{
+  "source_inventory": "develop_logs/test_runs/20261125_osim_source_consistency/bvh_v1/index.json",
+  "unchanged_numerical_budget": {"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "policy": {
+    "version": "20261125-source-quality-v2",
+    "authorization": "User: discard tail motions and exclude actors with widespread problems; avoid repairing dataset quality. User also reminded that BVH is often Y-up.",
+    "excluded_actors": ["LAB/S1","LAB/S3","LAB/S7"],
+    "maximum_tail_fraction": 0.1,
+    "tail_fraction_basis": "Unchanged v1 operational selection convention; not an A/K precision or physiological threshold.",
+    "require_scene_domain": true,
+    "coordinate_scale_m": 100.0,
+    "scene_domain_basis": "Existing preregistered arithmetic domain, unchanged at 100 m. Root norm plus longest path of local translation norms bounds every world position. Check raw Y-up cm data in metres; do not recenter, remap up axes or expand the domain to rescue a source.",
+    "representative_rule": "Unchanged v1: largest coherent original fixed local geometry, all non-scene nodes including fingers; lexical tie break. Bad scene files cannot form the retained representative set.",
+    "denominator": "All 1,889 original files and all known frames; whole-motion exclusion on any source-domain failure. Reapply the same 10% actor policy.",
+    "iteration_change": "Admitted mapping v2 found Silk Cards R34 raw Y near 3.08e24 m; legacy Motion precision guard correctly refused its positions. This is source numeric-domain corruption, not a failed rotation mapping. Add a uniform raw scene-domain audit to all source files, with no motion or body repair.",
+    "history": "All previous selection/mapping iterations remain immutable development evidence. New scope is frozen before rerunning alignment. No anatomical or A qualification is granted by admission."
+  }
+}

@@ -169,6 +169,7 @@ class MotionLCM(Adapter):
             self.model.eval().requires_grad_(False).to('cuda')
         del state
         self.model_cfg=cfg; self.mean,self.std=mean,std
+        self.native_checkpoint=str(checkpoint)
         self.raw_mean,self.raw_std=raw_mean.reshape(22,3),raw_std.reshape(22,3)
         self.fps=20; self.names=HUMANML_NAMES
         self.cache={}
@@ -202,19 +203,34 @@ class MotionLCM(Adapter):
             batch['hint']=torch.from_numpy(hint).cuda(); batch['hint_mask']=torch.from_numpy(mask).cuda()
         return batch
 
-    def generate(self,prompt=None,duration=None,constraints=None,warmup=False,cold=False,benchmark=False):
+    def generate(self,prompt=None,duration=None,constraints=None,warmup=False,cold=False,benchmark=False,retain_native=False):
         import torch
+        from .humanml_io import capture_output
         self.call_flags={'warmup':warmup,'cold':cold,'benchmark':benchmark}
         batch=self.batch(prompt or self.scene['prompt'],duration or self.scene['duration_seconds'],self.scene.get('constraints',[]) if constraints is None else constraints)
-        with self.timed('generation',**self.call_flags),torch.no_grad():
+        self.native_output=None
+        with self.timed('generation',**self.call_flags),torch.no_grad(),(capture_output(self.model) if cold or retain_native else contextlib.nullcontext()) as capture:
             joints=self.model(batch)[0][0].detach().cpu().numpy()
+        if capture is not None:
+            normalized=capture.matched(joints)
+            f=torch.from_numpy(normalized)
+            denormalized=(f*torch.tensor(self.std).to(f)+torch.tensor(self.mean).to(f)).numpy()
+            self.native_output=(normalized,denormalized)
         return joints
+
+    def save_native(self,path,joints,**metadata):
+        from .humanml_io import save_features
+        if self.native_output is None:
+            raise ValueError('Native features were not captured for this motion')
+        return save_features(path,*self.native_output,joints,self.mean,self.std,self.fps,
+            dict(baseline=self.name,checkpoint=self.native_checkpoint,**metadata))
 
     def run(self,benchmark=False):
         self.seed_all(self.seed)
         if self.scene['kind']=='online':
             return self.rolling()
         joints=self.generate(cold=True)
+        self.save_native(self.path/'raw/humanml263.npz',joints)
         np.save(self.path/'raw/joints.npy',joints)
         path=self.save(joints,self.names)
         if benchmark:
@@ -224,12 +240,16 @@ class MotionLCM(Adapter):
     def rolling(self):
         total=int(self.scene['duration_seconds']*self.fps)
         commit=max(1,int(self.scene['commit_seconds']*self.fps)); overlap=max(1,int(self.scene['overlap_seconds']*self.fps))
-        raw=[]; corrected=[]; boundaries=[]; errors=[]; prompt=self.scene['prompt']; applied=set(); previous_prediction=None
+        raw=[]; corrected=[]; boundaries=[]; errors=[]; prompt=self.scene['prompt']; applied=set(); previous_prediction=None; native_chunks=[]
         for start in range(0,total,commit):
             for idx,update in enumerate(self.scene.get('updates',[])):
                 if start/self.fps>=update['time_seconds'] and idx not in applied:
                     prompt=update['prompt']; applied.add(idx); event(self.events,'prompt_update',motion_seconds=start/self.fps,prompt=prompt)
-            joints=self.generate(prompt,self.scene['horizon_seconds'],constraints=[])
+            joints=self.generate(prompt,self.scene['horizon_seconds'],constraints=[],retain_native=True)
+            native_path=self.save_native(self.path/f'raw/humanml_chunks/{start:08d}.npz',joints,
+                chunk_start_frame=start,pose_frame='original unstitched prediction; root integration restarts for each chunk')
+            native_chunks.append({'path':str(native_path.relative_to(self.path)), 'start_frame':start,
+                'predicted_frames':len(joints),'committed_frames':min(commit,total-start)})
             if previous_prediction is not None:
                 count=min(len(previous_prediction)-commit,len(joints),overlap)
                 if count>0:
@@ -250,6 +270,9 @@ class MotionLCM(Adapter):
             corrected.append(segment)
             event(self.events,'chunk_committed',frame=start,frames=take,external_stitch=True)
         self.save(np.concatenate(raw),self.names,filename='motion_pre_stitch.npz',chunk_boundaries=boundaries,overlap_errors_m=errors)
+        json_write(self.path/'raw/humanml_chunks.json',{'chunks':native_chunks,
+            'scope':'Original predictions only; no native rotation qualification for externally stitched points',
+            'A_passed':False,'k2_0_allowed':False})
         np.save(self.path/'raw/rolling_clips.npy',np.concatenate(raw))
         return self.save(np.concatenate(corrected),self.names,chunk_boundaries=boundaries,overlap_errors_m=errors)
 
@@ -374,6 +397,7 @@ class OmniControl(Adapter):
         self.raw_mean=np.load(require(self.cfg,self.name,'Mean_raw.npy')).reshape(22,3)
         self.raw_std=np.load(require(self.cfg,self.name,'Std_raw.npy')).reshape(22,3)
         self.recover=recover_from_ric; self.fps=20; self.names=HUMANML_NAMES
+        self.native_checkpoint=str(checkpoint)
         self.cache={}; original=self.model.model.encode_text
         def encode_text(texts):
             key=tuple(texts); use_cache=self.spec.get('variant','native')=='cached'
@@ -400,9 +424,21 @@ class OmniControl(Adapter):
         with self.timed('generation',**self.call_flags):
             sample=self.diffusion.p_sample_loop(self.model,(1,self.model.njoints,self.model.nfeats,n),clip_denoised=False,model_kwargs={'y':y},progress=False,skip_timesteps=0,init_image=None,noise=None,const_noise=False)
         feats=sample[:,:263].detach().cpu().permute(0,2,3,1)
-        if cold:
+        return self.decode_features(feats,retain_native=cold)
+
+    def decode_features(self,feats,retain_native=False):
+        import torch
+        if feats.ndim!=4 or feats.shape[:2]!=(1,1) or feats.shape[-1]!=263:
+            raise ValueError('Expected the original single-sample OmniControl [1,1,T,263] features')
+        n=feats.shape[2]
+        if retain_native:
             np.save(self.path/'raw/features.npy',feats.numpy())
-        joints=self.recover(feats*torch.tensor(self.std)+torch.tensor(self.mean),22).reshape(n,22,3).numpy()
+        denormalized=feats*torch.tensor(self.std)+torch.tensor(self.mean)
+        joints=self.recover(denormalized,22).reshape(n,22,3).numpy()
+        if retain_native:
+            from .humanml_io import save_features
+            save_features(self.path/'raw/humanml263.npz',feats.reshape(n,263),denormalized.reshape(n,263),
+                joints,self.mean,self.std,self.fps,{'baseline':self.name,'checkpoint':self.native_checkpoint})
         return joints
 
     def run(self,benchmark=False):

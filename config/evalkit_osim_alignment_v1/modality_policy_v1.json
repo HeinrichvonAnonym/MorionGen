@@ -1,0 +1,39 @@
+{
+  "schema": "osim-representation-mapping-policy-v1",
+  "authority": "explicit_user_instruction",
+  "instruction": "光学优先；各模态独立模型；只授予表征映射资格；短缺口优先；位置5mm、旋转1度，逐动作逐部位P95验收。",
+  "qualification_scope": "representation_to_fixed_OSIM",
+  "actor_model_identity": ["natural_actor_id", "modality", "model_version"],
+  "optical_model_uses_IMU": false,
+  "cross_modal_agreement_required": false,
+  "absolute_anatomy_required": false,
+  "independent_sensor_accuracy_required": false,
+  "optional_sources": ["andy_xsens"],
+  "optical_original_actors": 13,
+  "optical_original_records": 195,
+  "engineering_acceptance": {
+    "position_p95_m": 0.005,
+    "rotation_geodesic_p95_deg": 1.0,
+    "aggregation": ["record", "part", "registered_pose_group"],
+    "reference": "original_reliable_unrepaired_observations_not_used_for_calibration",
+    "measurement_accuracy_claim": false,
+    "K_reference_allowed": false
+  },
+  "repair": {
+    "maximum_endpoint_interval_s": 0.1,
+    "same_motion_only": true,
+    "both_endpoints_reliable": true,
+    "extrapolation": false,
+    "long_gap_fill": false,
+    "full_frames": "SE3_log_exp",
+    "position_only": "translation_group_interpolation",
+    "repaired_values_in_alignment_acceptance": false,
+    "repaired_values_in_geometry_calibration": false,
+    "reliable_original_values_unchanged": true,
+    "bad_frame_decision_uses_OSIM_fit_error": false
+  },
+  "geometry_exclusion_rule_separate": true,
+  "ROM_changed": false,
+  "grants_K_X_KX_or_load_validity": false,
+  "historical_results_immutable": true
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "s8-han-kxdev-projection-v1",
+  "baseline": "f02211c1c239f169a063e789ea4ba14a36ffccaa",
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress",
+  "actors": [
+    "han/s001",
+    "han/s002",
+    "han/s004",
+    "han/s006"
+  ],
+  "source_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/han_optical_protocol_v2_1.json",
+    "sha256": "5bd3389ae69da00c4d64f14486c96df4f3406d130c173fee8bd6d0ba57aa9792"
+  },
+  "parent_s7": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v2.json",
+    "sha256": "c833ab66a6b87d3e07017cfd2ec703499f0ce0f16553265a450558b02da5b520"
+  },
+  "continuity_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s6_projection_v3_3.json",
+    "sha256": "e129d32379d7ac7125536037ed17307db45eeeae7fcfc4644041337428d7c3a6"
+  },
+  "causal_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+    "sha256": "4784a9f14d5a160742c0fcd60ec728dd59bb08d32e6f75c2806e5032a4072594"
+  },
+  "base_model": {
+    "path": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/RajagopalLaiUhlrich2023.osim",
+    "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec"
+  },
+  "model_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+    "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+  },
+  "calibration": {
+    "motion_weighting": "equal motion; equal valid frames within each motion",
+    "source_roles_frozen": true,
+    "parameter_fit": "fixed segment scales and joint anchor means; fixed head/neck attachment least squares",
+    "head_attachment_ridge": 1e-06,
+    "geometry_updates_after_freeze": 0
+  },
+  "solver": {
+    "scope": "undegraded source reference to one frozen target; no representation degradation",
+    "batch_frames": 256,
+    "maximum_iterations": 120,
+    "orientation_lever_m": 0.1,
+    "initial_damping": 0.001,
+    "projected_gradient_tolerance": 1e-06,
+    "position_RMS_target_m": 0.02,
+    "observable_rotation_RMS_target_deg": 5.0,
+    "threshold_basis": "preregistered engineering diagnostics, not statistical/anatomical qualification",
+    "initialization": "unchanged v1 initializer; one trajectory shared by both checkpoints",
+    "candidates": 1,
+    "checkpoints": [
+      24,
+      120
+    ]
+  },
+  "local_frame_calibration": {
+    "reference_budget": 24,
+    "motion_weight": "equal 1/3",
+    "foot": "v1_identity",
+    "nonfoot": "v2_observable_SO3"
+  },
+  "panel_rule": {
+    "window_seconds": 5.0,
+    "start_offset_seconds": 0.1,
+    "per_actor": 4,
+    "sort": "lexicographic motion ID within class; first support >=5.1s; no residual selection",
+    "classes": {
+      "low_dynamic": [
+        "static",
+        "idling"
+      ],
+      "walk": [
+        "walk"
+      ],
+      "squat_sit": [
+        "squat",
+        "chair"
+      ],
+      "high_dynamic": [
+        "ballethighleg",
+        "balletsmalljump",
+        "hopping",
+        "jumpingjack",
+        "lambadadance",
+        "soccerkick"
+      ]
+    },
+    "duplicate_rule": "same raw label sort, no error-based exclusions"
+  },
+  "workers": 4,
+  "audit_workers": 2,
+  "legacy_default": "legacy_k4",
+  "radius_policy": "undeclared Han marker radius: no correction, report marker-centre proxy",
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false,
+  "dynamics_model_derived": false
+}

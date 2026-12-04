@@ -1,0 +1,18 @@
+{
+  "schema": "andy-optical-source-only-long-anomaly-review-v1",
+  "actor": "andy/2274",
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "marker_semantics": "config/evalkit_osim_alignment_v1/andy_optical_pig_v3.json",
+  "semantic_fields_used": ["markers", "auxiliary_markers"],
+  "detector": {
+    "relative_change_guard": 0.25,
+    "mad_multiplier": 8.0,
+    "context_s": 1.0,
+    "maximum_repair_endpoint_interval_s": 0.1
+  },
+  "parameter_basis": "Development detector, not a physical impossibility theorem or A precision threshold. Pair bounds use both original calibration actions, 8 robust sigma (same robust multiplier as the old detector) and a broad 25% pair-length change guard to avoid treating ordinary surface deformation or modest cross-action layout drift as dirt. Require two contradictory incident pairs with a mutually consistent peer pair, unique localization, pair-rate evidence and observed return or raw-loss boundary within a 1 s same-motion context. None is tuned from IK residuals.",
+  "sparse_or_ambiguous_policy": "Do not guess which marker is wrong when independent pair witnesses cannot localize one. Record unresolved contradictions and coverage; no new orientation is inferred.",
+  "long_episode_policy": "Flag only; never fill a detected episode beyond the unchanged 100 ms endpoint bound. Repaired values never enter fitting or evaluation.",
+  "A_threshold": null,
+  "new_actor_admission_decisions": false
+}

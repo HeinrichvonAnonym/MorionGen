@@ -1,0 +1,94 @@
+{
+  "schema": "causal-two-development-final-review-v1",
+  "baseline": "c9e40e261a3cd4d87d3e2fbdcf4d282217f9fe81",
+  "actors": ["bvh/AirplaneRiveting/S01", "andy/2274"],
+  "groups": {
+    "g1_locked_causal": {"variant": "subtalar_locked", "neutral_prior": false},
+    "g2_unlocked_causal": {"variant": "subtalar_unlocked_native_domain", "neutral_prior": false},
+    "g3_unlocked_causal_neutral": {"variant": "subtalar_unlocked_native_domain", "neutral_prior": true}
+  },
+  "single_candidate": {
+    "candidates": 1,
+    "maximum_iterations": 120,
+    "projected_gradient_tolerance": 0.000001,
+    "initial_damping": 0.001,
+    "history_rule": "Immediately previous frame of the same motion only; status == 1 and 0 < dt <= 0.100 s.",
+    "history_max_age_s": 0.1,
+    "fallback": "Unchanged deterministic Projector.initialize, evaluated on the CURRENT frame only; no candidate comparison.",
+    "cross_motion_history": false,
+    "future_observations": false,
+    "coordinate_wrap_or_unwrap": false
+  },
+  "temporal": {
+    "time_scale_s": 0.02,
+    "rotation_scale_m_per_rad": 0.1,
+    "translation_scale": 1.0,
+    "formula": "E_temporal = (time_scale_s / dt)^2 * sum_i [scale_i * (x_i(t)-x_i(t-1))]^2; zero on fallback frames.",
+    "basis": "20 ms is a fixed short engineering smoothing scale. Angular scale matches the existing 0.1 m orientation lever; translational coordinates retain metres. No validation-driven tuning.",
+    "physiological_cutoff_validated": false
+  },
+  "neutral": {
+    "coordinates": ["subtalar_angle_l", "subtalar_angle_r"],
+    "weight_m2_per_rad2": 0.0025,
+    "formula": "G3 only: E_neutral = 0.0025 * (subtalar_l^2 + subtalar_r^2), including fallback frames; native zero is the centre.",
+    "basis": "One quarter of one existing complete-orientation residual's small-angle coefficient (0.1 m)^2. Soft engineering prior, not a certified anatomical neutral angle.",
+    "physiological_prior_validated": false
+  },
+  "objective": {
+    "data": "Exactly the c9e40e26 position and observable rotation residuals, masks and 0.1 m orientation lever.",
+    "total": "E_data + E_temporal + E_neutral; LM normal gradient is half the gradient of this squared objective, as in the frozen solver.",
+    "convergence": "Projected gradient of TOTAL objective <= 1e-6; data-only projected gradient and unchanged 20 mm/5 degree target criteria reported separately.",
+    "new_geometry_or_calibration": false
+  },
+  "audit": {
+    "all_frames_retained": true,
+    "roles": ["calibration", "validation"],
+    "native_position_tolerance_m": 1e-10,
+    "history_max_age_s": 0.1,
+    "angle_jump_deg": 5.0,
+    "boundary_tolerance_native": 1e-8,
+    "below_knee_upper": "Both target knees strictly below 140 degrees minus the registered 1e-8 rad boundary tolerance.",
+    "paired_cohorts": "Use the c9 locked baseline masks for fixed In-Domain and knee-below-upper comparisons; also report each solution's own masks.",
+    "standing_cohort": "Identical v1 knee <=15 degrees and abs(hip flexion)<=15 degrees masks, separately per side.",
+    "id_samples": "Exactly the c9 unlocked dynamics_trajectory per-motion indices, shared across all five rows; no resampling to improve results.",
+    "id_settings": "Native OpenSim 4.6 residual mobility forces; all ForceSet components disabled in state, gravity retained, raw-clock finite differences, no filtering. Offline audit only, never fed into solver.",
+    "gastric_warning_occupancy": "Nearest c9 grid cell separately per side in (knee, ankle, subtalar); flag if that original cell had any gaslat/gasmed absolute derivative discrepancy >1e-4 m. This is grid-cell membership, not a newly measured all-frame path defect.",
+    "local_warning_support": {"knee_distance_deg": 5.0, "ankle_distance_deg": 2.5, "subtalar_distance_deg": 0.125001},
+    "native_path_recheck": "Additionally recompute derivative discrepancies on the exact frozen ID sample indices, with the original 1e-4 rad finite-difference step and 1e-4 m warning threshold.",
+    "lag": {
+      "offline_only": true,
+      "channels": ["pelvis_root_xyz", "left_geometric_knee", "right_geometric_knee"],
+      "scan_ms": [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50],
+      "fixed_comparison_denominator": "Interior times with all tested shifts in the same motion; interpolate only consecutive valid source samples separated by <=100 ms.",
+      "metric": "Demeaned tracking RMS versus source(t-lag); positive lag means target follows past source. No recentering or shift is applied to main accuracy metrics.",
+      "nontrivial_min_improvement_fraction": 0.05,
+      "obvious_additional_lag_ms": 20
+    }
+  },
+  "production_decision": {
+    "default": "g1_locked_causal",
+    "g3_required": {
+      "all_identity_domain_and_causality_checks": true,
+      "validation_root_and_each_ankle_p95_vs_g1": "At most 1.10 * G1 + 1 mm, per actor/channel; fixed denominator.",
+      "andy_standing_each_side_p50_vs_g1_max_ratio": 0.9,
+      "bvh_validation_sole_height_rms_max_mm": [9.5767106225933, 6.863759494111025],
+      "subtalar_each_side_each_role_boundary_max_fraction": 0.01,
+      "subtalar_adjacent_over_5deg_pairs_max": 0,
+      "additional_lag_ms_max": 20,
+      "raw_ID_each_actor_peak_vs_g1_max_ratio": 1.1
+    },
+    "S6_release_separate_from_default_choice": "Recommend one default even if release checks fail; do not claim S6 ready when temporal spikes, lag, masks or evidence remain unresolved.",
+    "release_checks": {
+      "peak_raw_ID_reduction_vs_matching_c9_min_factor": 10,
+      "fixed_bad_pair_target_foot_step_p95_max_deg": 10,
+      "validation_convergence_fraction_min": 0.995,
+      "additional_lag_ms_max": 20
+    },
+    "engineering_gates_not_anatomical_or_force_certification": true
+  },
+  "environment": "Unchanged registered Python 3.11.15 / OpenSim 4.6 / NumPy 2.4.6 / SciPy 1.17.1; CPU numerical threads=1; no installed packages.",
+  "A_qualified": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "active_dashboard_changed": false
+}

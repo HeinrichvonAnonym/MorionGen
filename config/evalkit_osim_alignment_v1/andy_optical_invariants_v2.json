@@ -1,0 +1,7 @@
+{
+  "actor_index": "develop_logs/test_runs/20261126_osim_optical_independent/actors_v4/index.json",
+  "scope": "All original 13 actors /195 records; only original reliable optical points. Source-only necessary conditions diagnose the current fixed-rigid hypotheses. No actor exclusion, pose fitting, K reference or changed threshold.",
+  "position": "P95 5mm for both endpoints on common reliable samples requires at least 90% of distances in one 20mm-wide interval. Use the shortest such interval, not central quantiles.",
+  "rotation": "A fixed relative frame within 1 degree on 95% of frames requires their relative rotation angles in one 2-degree interval; use the same calibration-conditioned triads. Not-refuted is not a pass.",
+  "cross_action_rule": "Intersect per-action necessary fixed-distance intervals. Original reliable masks are respected separately for each endpoint; the common set retains the full per-endpoint P95 failure budget. No K, pose fitting, robust censoring, anatomical-size inference, source exclusion or qualification."
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "han-kxdev-target-registry-v1",
+  "contract": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s8_prep_han_protocol_v1.json",
+    "sha256": "5756d8383295fa79910d30ba5c10de8e6bd94969d79fef3102687be446a8f0f6"
+  },
+  "actors": [
+    {
+      "actor_id": "han/s001",
+      "partition": "KX-dev",
+      "state": "target_ready",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s001/target_evidence.json",
+        "sha256": "8b01cb536763485580e030d381a15dc4ab06a4ec2d1410450e039d0888c2a855"
+      },
+      "cache_receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s001/frozen_actor_receipt_v1.json",
+        "sha256": "2e84889ee2bd8e3f5cc7af0e0a5888ddb0dc8e34c2543b66a3549eaac63e1cff"
+      },
+      "freeze": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s001/target/freeze.json",
+        "sha256": "a09ef0f9957803fc96b2b3b3fc4a901f7a12a7b19f5221dc6e5038caaca3b4b0"
+      }
+    },
+    {
+      "actor_id": "han/s002",
+      "partition": "KX-dev",
+      "state": "target_ready",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s002/target_evidence.json",
+        "sha256": "b3dbb0cd10a2eae02620dafe6c0f67dd2cd1c5db0721c30e4c89957b35e21a42"
+      },
+      "cache_receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s002/frozen_actor_receipt_v1.json",
+        "sha256": "f7476b7054594c84aa26a7c05ec3523c0e103f52bb6a509411e46ebbaf8da1a1"
+      },
+      "freeze": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s002/target/freeze.json",
+        "sha256": "d2c90f829c1a816ef1a050a0b4497cd7547d370a7794cf63a991a24a0da7363f"
+      }
+    },
+    {
+      "actor_id": "han/s004",
+      "partition": "KX-dev",
+      "state": "target_ready",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s004/target_evidence.json",
+        "sha256": "514b7801ebd73250274ad5f0886d8eff3d30ef77ec63ee27aacf1666aef9401e"
+      },
+      "cache_receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s004/frozen_actor_receipt_v1.json",
+        "sha256": "417ca5d7d537a88ffb26020bb677aa74ded1f8b9e4d4972783c678039a4f25f0"
+      },
+      "freeze": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s004/target/freeze.json",
+        "sha256": "282ecd8bc12cd8728cd87daca9f2a8c20453a466f3bde38f5a201dc48b59cfcd"
+      }
+    },
+    {
+      "actor_id": "han/s006",
+      "partition": "KX-dev",
+      "state": "target_ready",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s006/target_evidence.json",
+        "sha256": "141e587b23febfdd42342532b1bb1f06e2a76ad865da6992f984f36560ae89c1"
+      },
+      "cache_receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s006/frozen_actor_receipt_v1.json",
+        "sha256": "037ad2b3d7291487001ca6e7cbcf33d5262a4de7697ffe622f97475bfee37d65"
+      },
+      "freeze": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_han_kxdev_and_k2_stress/han__s006/target/freeze.json",
+        "sha256": "9609b0b4e49942c48d3728a941e97af063d90b79e34af19f7f6258c5bfac5ca8"
+      }
+    }
+  ],
+  "sealed_actor_ids": [
+    "han/s003",
+    "han/s005",
+    "han/s007"
+  ],
+  "K_heldout_sealed": true,
+  "target_ready": 4,
+  "no_X_qualification": true,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false,
+  "dynamics_model_derived": false
+}

@@ -1,0 +1,25 @@
+{
+  "reason": "Correct native GRF downsampling before optical-clock transport; preserve the prior same-time results as engineering evidence",
+  "registered_before_any_corrected_GRF_SO": true,
+  "scope": "same seven fixed records and identical q, F_K, required, J and L arrays; rerun only R+gold and F_K+gold SO/JRF",
+  "native_rates_hz": [
+    1000,
+    1200
+  ],
+  "target_rate_hz": 250,
+  "filter": "scipy resample_poly Kaiser(5), rational clock, interval-local reflection",
+  "force_reference": "six-dimensional wrench at fixed world origin; no COP ratio filtering",
+  "foot_assignment": "same original observed intervals, constant plate owner and three-state code asserted; independent air foot remains exactly zero",
+  "source_clock_quantization_tolerance_s": 2e-06,
+  "delay_or_extrinsic_fit": false,
+  "additional_diagnostic_lowpass": "existing fourth-order 10 Hz operator on unchanged 250 Hz grid",
+  "common_metric_context_grid_cells_each_end": 29,
+  "context_formula": "10 FIR target cells + 15 lowpass padding cells + 4 grid cells (two SO samples at 125 Hz)",
+  "thresholds_model_parameters_and_J_L_unchanged": true,
+  "original_results_immutable": true,
+  "source_selection_unchanged": true,
+  "budget_authorization": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_s9_load_gc_orthoload/runtime_scope_addendum.json",
+    "sha256": "40c7b205f32e8ca28b53fc14db0533adcac19dd76c477a915ade2fa211006f1b"
+  }
+}

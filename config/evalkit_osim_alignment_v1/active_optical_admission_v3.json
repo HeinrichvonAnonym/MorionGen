@@ -1,0 +1,13 @@
+{
+  "schema": "active-optical-source-admission-v1",
+  "registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_all_marker_admission/registration_v1.json",
+    "sha256": "7f6698295cc8286d8dd331156a7ec171b7df6096622a5fa5d5af709dcc935c28"
+  },
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+    "sha256": "41f64496991d37238b4b9eb2be821a0a86f350355b7e07991456b9000b9c4dfc"
+  },
+  "A_passed": false,
+  "k2_0_allowed": false
+}

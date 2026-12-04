@@ -1,0 +1,62 @@
+{
+  "archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/xsens_c3d.zip",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "source_admission": "config/evalkit_osim_alignment_v1/active_optical_admission_v1.json",
+  "optical_registration": "develop_logs/test_runs/20261125_osim_andy_admitted/registration_v1.json",
+  "manual": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_andy_xsens/primary_sources/MVN_User_Manual.pdf",
+  "references": [
+    "https://www.movella.com/hubfs/MVN_User_Manual.pdf",
+    "https://www.c3d.org/HTML/Documents/readingtheframecount.htm",
+    "https://www.c3d.org/HTML/Documents/3ddataintegerformat.htm"
+  ],
+  "clusters": {
+    "head": {
+      "markers": [
+        "pTopOfHead",
+        "pRightAuricularis",
+        "pLeftAuricularis",
+        "pBackOfHead"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pelvis": {
+      "markers": [
+        "pRightASI",
+        "pLeftASI",
+        "pSacrum",
+        "pHipOrigin",
+        "pRightCSI",
+        "pLeftCSI",
+        "pRightIschialTub",
+        "pLeftIschialTub"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax": {
+      "markers": [
+        "pIJ",
+        "pPX",
+        "pT8SpinalProcess",
+        "pT4SpinalProcess"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "geometry_contract": "All 64 source points retained. These three preregistered virtual landmark clusters test fixed within-actor head/pelvis/thorax geometry across all admitted recordings; their frames are not anatomical joint origins. Missing neck and shoulder joint frames cannot be replaced by these point clusters.",
+  "qualification": "Source decoder fidelity and frozen multi-action geometry evidence. Do not promote quantization resolution, model-derived landmarks or source-fit residuals to independent sensor/anatomical accuracy. No A completion or k2_0 permission.",
+  "source_scope": "independent_xsens",
+  "scope_change": "Check all 13 original Xsens actors and all 195 recordings independently. Original optical ledger is identity context only; no optical exclusion is inherited. Keep prior 12 Xsens actor calibration identities; add two predeclared actions for actor 2193. Apply user 5 mm geometry admission separately after raw source checks.",
+  "previous_iteration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v2.json"
+}

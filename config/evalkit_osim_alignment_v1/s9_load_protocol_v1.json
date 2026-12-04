@@ -1,0 +1,107 @@
+{
+  "schema": "s9-load-protocol-v1",
+  "baseline": "7d816ebeb2207e50c26b17cb1407fcd70054ad01",
+  "registered_before_any_real_JRF_or_L5_result": true,
+  "scope": {
+    "GC": {
+      "collections": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "layout": 1,
+      "retained": 172,
+      "knee_candidates": 136,
+      "independent_subjects": {
+        "1": "JW",
+        "3": "SC",
+        "4": "JW",
+        "5": "PS",
+        "6": "DM"
+      },
+      "quarantined_members": 54,
+      "competition2": "FAIL_not_reinstated"
+    },
+    "OrthoLoad": {
+      "original": 1221,
+      "VBR": 869,
+      "patients": 5,
+      "fixation_unused": 352,
+      "baseline": "explicit relaxed standing; same patient and same measurement date; no minimum-load or cross-day replacement"
+    },
+    "OpenCap": "EMG only in production; previous accepted calibration tests restored under regression flag"
+  },
+  "frozen": {
+    "model": "RajagopalLaiUhlrich2023.osim",
+    "muscle_parameters": "Fmax,tendon slack length,optimal fiber length,pennation unchanged; activation exponent 2; use muscle physiology",
+    "knee_max_degrees": 140,
+    "subtalar": "locked",
+    "J": {
+      "family": "minimum_joint_moment_temporal",
+      "weight": 0.0001
+    },
+    "L": {
+      "family": "legacy",
+      "weight": 0
+    },
+    "mu": 0.8,
+    "f_floor": 0.005,
+    "tau0_s": 0.02,
+    "demand_lowpass_hz": 10
+  },
+  "engineering_bounds": {
+    "interpretation": "Prospective engineering policy, not clinical standards or literature-derived universal thresholds; all gates conjunctive; missing evidence fails qualification. No threshold tuned to X5 results.",
+    "knee": {
+      "window_rmse_bw_max": 0.5,
+      "peak_absolute_error_bw_max": 0.75,
+      "peak_relative_error_max": 0.2,
+      "pearson_r_min": 0.8,
+      "reserve_rms_nm_max": 5,
+      "reserve_peak_nm_max": 25,
+      "SO_failure_fraction_max": 0.05,
+      "minimum_subjects": 4,
+      "coverage": "available eligible walk and squat/post-seat-off double support for every independent subject; report each chain and subject; no pooling hides failure"
+    },
+    "L5_relative": {
+      "spearman_rho_min": 0.8,
+      "ratio_relative_absolute_error_max": 0.3,
+      "minimum_patients": 2,
+      "minimum_common_activity_categories": 3,
+      "absolute_N_validation": false
+    },
+    "pass_wording": "与体内实测一致",
+    "fail_or_unscorable_wording": "仅为 evalkit 测得量"
+  },
+  "eligibility": {
+    "unknown_support": "never replace by zero; no scored seated/handrail/crutch/loaded/plate-unobserved support without measured expression",
+    "reference": "all optical lower-limb observations; absent upper segments explicitly frozen neutral, never invented gold",
+    "clock": "source absolute time and documented synchronization only; no lag fitting",
+    "joint_force": "only documented units and implant-to-tibia frame mapping; total norm cannot be inferred from scalar axial channel",
+    "SO": "same Rajagopal geometry and common valid time support across chains",
+    "inertia": "single-hop geometry/mass provenance; no GRF or implant force fitting"
+  },
+  "schedule": {
+    "pilots": "lexical first eligible walk and squat/post-seat-off trial; all chains",
+    "budget_s": 7200,
+    "margin": 1.25,
+    "max_workers": 2,
+    "fallback": "lexical first eligible record per independent subject and available core family; never replace after seeing result"
+  },
+  "OrthoLoad_comparison": "controlled or previously certified Han KX-dev motion; never video pose or OpenCap kinematics this round; only relative activity trend, not paired-person kinematics",
+  "EMG": {
+    "type": "descriptive timing only, not force amplitude",
+    "envelope": "documented EMG sample clock; detrend; fourth-order 20-450 Hz bandpass only if Nyquist permits; rectify; fourth-order zero-phase 6 Hz envelope; no phase/lag fitting"
+  },
+  "flags": {
+    "force_eligible": false,
+    "X_qualified": false
+  },
+  "regression": {
+    "prior_pytest": 1149,
+    "restore_GC": 3,
+    "skip_sealed_Han": 3,
+    "frontend": 21
+  }
+}

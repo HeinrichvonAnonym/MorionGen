@@ -1,0 +1,17 @@
+{
+  "corpus_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_registration_v3.json",
+  "corpus_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3",
+  "maximum_source_wait_s": 14400,
+  "world_up": "Z",
+  "numerical_budget": {
+    "dtype": "float64",
+    "operations": 4096,
+    "coordinate_scale_m": 10.0
+  },
+  "numerical_budget_scope": "Reuse the already registered engineering diagnostic budget; not final A precision qualification. No source-position discrepancy is added to this budget.",
+  "calibration_rule": "Use the same two original action/recording identities registered for each actor in the independent original Xsens inventory. Literal native geometry must agree exactly; never refit per action.",
+  "scope": "All 13 actors / 195 original native records. Freeze one common declared actor model with all segment-local source landmarks, then evaluate every original frame. Preserve differing source declarations and source joint-closure errors as failures/evidence, not adjusted body geometry.",
+  "k_fit_used": false,
+  "A_qualified": false,
+  "iteration": "Separate frozen continuation after corpus v2 display-label identity failure; preserve earlier results. Identical numerical and geometry rules; no A or source-admission upgrade."
+}

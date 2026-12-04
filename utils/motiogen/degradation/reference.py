@@ -1,11 +1,21 @@
 """Published BVH reference, without retargeting, filtering or anatomical claims."""
+from dataclasses import dataclass
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 from motion_retarget.bvh import parse_bvh
-from motiogen.evalkit.k.motion import Motion
 
 
-def read_bvh(payload):
+@dataclass(frozen=True)
+class NativeBVHReference:
+    positions: np.ndarray
+    names: list
+    times: np.ndarray
+    rotations: np.ndarray
+    rest_positions: np.ndarray
+    parents: list
+
+
+def read_bvh_native(payload):
     """CoLLaboratE dialect: animated translations replace rest OFFSET axes.
 
     Keep the generic/legacy BVH reader unchanged. CHANNEL order is intrinsic;
@@ -35,15 +45,27 @@ def read_bvh(payload):
     rest=np.zeros((len(bvh.joints),3))
     for j,joint in enumerate(bvh.joints):
         if joint.parent>=0:rest[j]=rest[joint.parent]+joint.offset*.01
-    return Motion(p*.01, [j.name for j in bvh.joints], np.arange(count)/bvh.fps,
-                  'reference', r, [j.name for j in bvh.joints],
+    return NativeBVHReference(p*.01,[j.name for j in bvh.joints],np.arange(count)/bvh.fps,r,
+                              rest,[j.parent for j in bvh.joints])
+
+
+def read_bvh(payload):
+    """Legacy K/degradation adapter; retain its existing Motion input policy.
+
+    A alignment uses read_bvh_native directly. Its independent raw reference
+    must not inherit K's missingness or coordinate-precision thresholds.
+    """
+    from motiogen.evalkit.k.motion import Motion
+    native=read_bvh_native(payload)
+    return Motion(native.positions,native.names,native.times,'reference',native.rotations,list(native.names),
                   {'scope': 'published_bvh_native_frames', 'translation': 'absolute_channels',
                    'anatomical_axes': 'not_established', 'units': 'cm_to_m_geometry_convention',
-                   'rest_positions':rest.tolist(),'parents':[j.parent for j in bvh.joints]})
+                   'rest_positions':native.rest_positions.tolist(),'parents':native.parents})
 
 
 def sample(motion, times):
     """Interpolation only; do not silently smooth the comparison reference."""
+    from motiogen.evalkit.k.motion import Motion
     times = np.asarray(times)
     if times[0] < motion.times[0]-1e-9 or times[-1] > motion.times[-1]+1e-9:
         raise ValueError('Reference extrapolation prohibited')

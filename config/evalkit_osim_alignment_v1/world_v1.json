@@ -1,0 +1,21 @@
+{
+  "native_results":"develop_logs/test_runs/20261125_osim_native_alignment",
+  "recording_results":"develop_logs/test_runs/20261125_osim_actual_recordings",
+  "point_results":"develop_logs/test_runs/20261125_osim_points",
+  "point_config":"config/evalkit_osim_alignment_v1/humanml_points_v1.json",
+  "methods": {
+    "ardy":{"source_up":"Y","basis":[[1,0,0],[0,1,0],[0,0,1]],"original_channel":"Canonical saved motion is Z-up; registered replay converts it to native ARDY Y-up before SDK FK. Keep that source conversion explicit."},
+    "kimodo":{"source_up":"Y","basis":[[1,0,0],[0,1,0],[0,0,1]],"original_channel":"Native SOMA NPZ positions and rotations are Y-up; BVH local rest conventions remain separately bound."},
+    "chois":{"source_up":"Z","basis":[[1,0,0],[0,0,1],[0,-1,0]],"original_channel":"Raw native prediction joints/global rotations in the original Z-up scene; registered subject shape retained."},
+    "closd":{"source_up":"Z","basis":[[1,0,0],[0,0,1],[0,-1,0]],"original_channel":"Native physics rigid-body channels in Z-up; 69 rotational DOFs and root quaternion are independently decoded."},
+    "dart":{"source_up":"Z","basis":[[1,0,0],[0,0,1],[0,-1,0]],"original_channel":"SMPL-X parameter scene in Z-up; native predicted joint positions stay a separate channel."},
+    "primal":{"source_up":"Y","basis":[[1,0,0],[0,1,0],[0,0,1]],"original_channel":"Original pose/joints arrays in Y-up; saved canonical export has a separate Z-up conversion."},
+    "motionlcm":{"source_up":"Y","basis":[[1,0,0],[0,1,0],[0,0,1]],"original_channel":"Native HumanML recovered points in Y-up; canonical saved motion is Z-up. No source latent was retained in the registered output."},
+    "omnicontrol":{"source_up":"Y","basis":[[1,0,0],[0,1,0],[0,0,1]],"original_channel":"Native RIC decoder returns Y-up points; canonical saved motion is Z-up. Unused feature channels do not become observed rotations."}
+  },
+  "precision": {
+    "float32":{"dtype":"float32","operations":512,"coordinate_scale_m":10.0},
+    "float64":{"dtype":"float64","operations":4096,"coordinate_scale_m":10.0}
+  },
+  "precision_scope":"Existing engineering SDK-FK bounds; world signed permutations themselves are exact. No anatomical approximation allowance or empirical scene fit."
+}

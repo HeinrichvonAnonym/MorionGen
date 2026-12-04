@@ -1,0 +1,28 @@
+{
+  "schema": "kx2a-route-gate-exception-authorization-v1",
+  "recorded_at_utc": "2026-11-30T10:24:37Z",
+  "parent_authorization_sha256": "adde2b83317b8ba05ce4eefa6ebb3d4f131f8d825f05414fecd5c1c38716fa5e",
+  "signed_manifest_sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617",
+  "signed_protocol_sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565",
+  "user_instruction": "授权工程例外：仅对 143 路通过导出执行 B/C；失败的 2 路保留在 288 路总分母中",
+  "approved_action": "execute_B_C_for_successful_exports_only",
+  "original_conversion_gate": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx2a_k_heldout_blind/conversion_gate.json",
+    "sha256": "5f42745fcd5ae1937a34077e23a066784982a8b0ed25c66e28a918b73b939aea"
+  },
+  "original_gate_status": "FAIL",
+  "planned_exports": 144,
+  "authorized_exports": 143,
+  "planned_B_C_routes": 288,
+  "authorized_B_C_routes": 286,
+  "failed_export_routes": ["w016_primal"],
+  "failed_actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+  "failed_B_C_routes_retained": 2,
+  "source_or_window_replacement_allowed": false,
+  "history_fabrication_allowed": false,
+  "frozen_numerical_changes_allowed": false,
+  "conversion_threshold_changes_allowed": false,
+  "Track_B_authorized": false,
+  "force_eligible": false,
+  "X_qualified": false
+}

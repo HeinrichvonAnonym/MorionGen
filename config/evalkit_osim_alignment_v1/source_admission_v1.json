@@ -1,0 +1,15 @@
+{
+  "source_inventory": "develop_logs/test_runs/20261125_osim_source_consistency/bvh_v1/index.json",
+  "unchanged_numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "policy": {
+    "version": "20261125-source-quality-v1",
+    "authorization": "User: 长尾数据的演员丢弃有长尾的motion, 普遍存在问题的演员直接除名；尽量不为数据集质量的错误找补额外的工作、引进新的风险。",
+    "excluded_actors": ["LAB/S1", "LAB/S3", "LAB/S7"],
+    "maximum_tail_fraction": 0.1,
+    "tail_fraction_basis": "Operational source-selection convention: at most 10% inconsistent or missing files is a tail. Frozen before this admission run; not a derived scientific tolerance or an A/K threshold. Reviewed 16%, 35%, 43% actor conflicts are excluded regardless.",
+    "representative_rule": "Original source with the largest set of equal-topology, fixed-local-vector neighbours under the unchanged arithmetic diagnostic. Lexical member breaks ties. All non-scene nodes, including fingers, count. No gauge fitting, model fitting, length-only substitution, or repairs.",
+    "denominator": "All original files per source actor label, including empty source files; preserve known-frame counts separately.",
+    "quality_not_truth": "Dominant declaration only selects coherent raw data. It is not a claim that the selected body is physical anatomical truth, nor an A certificate. All retained data still require independent mapping and actor qualification.",
+    "history": "New user-authorized scope supersedes the old no-exclusion scope prospectively. Previous failures and original denominators remain unchanged. No failed part is removed from retained actors."
+  }
+}

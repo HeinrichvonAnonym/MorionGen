@@ -1,0 +1,167 @@
+{
+  "source_kind": "catalog_c3d",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "data_use": "Complete original source corpus used for A development. All calibration and validation records/fields retained; no untouched acceptance claim.",
+  "unqualified_observables": "No full actor geometry or anatomical marker-to-bone transforms inferred. No camera/sensor or surface-to-bone uncertainty threshold inferred from residuals. Present fields remain mandatory; lack of three rigid markers does not justify inventing arm frames.",
+  "raw_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/laas_parkour_v1/raw/c3d",
+  "actor_namespace": "laas",
+  "actors": [
+    "kv",
+    "mu",
+    "pu",
+    "sv"
+  ],
+  "expected_motion_count": 65,
+  "expected_metadata_count": 65,
+  "filename_pattern": "(?P<actor>[a-z]{2})(?P<trial>\\d+)_(?P<action>[A-Z]+)\\.c3d",
+  "calibration_actions": [
+    "PKLP",
+    "PKLT"
+  ],
+  "source_definition_files": [
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/laas_parkour_v1/metadata/maldonado_thesis_2017.txt",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/laas_parkour_v1/supplementary/author_model_ospi_v1/files/models/whole_body/wholebody.osim"
+  ],
+  "source_preprocessing": "Original distributed C3D, including labeled/unlabeled points and explicit residual validity. 65 AppleDouble companions are metadata, not motions. Author model marker attachments are source hypotheses, not anatomical truth; original model has a head/neck body but rigid torso shoulders. Do not substitute calculated joint centres or author IK for original observations.",
+  "clusters": {
+    "head_surface": {
+      "markers": [
+        "SEL",
+        "OCC",
+        "RTEMP",
+        "LTEMP"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface_with_girdle_hypothesis": {
+      "markers": [
+        "STR",
+        "SUP",
+        "C7",
+        "T10",
+        "RA",
+        "LA"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pelvis_surface": {
+      "markers": [
+        "RASIS",
+        "LASIS",
+        "LPSIS",
+        "RPSIS"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thigh_right": {
+      "markers": [
+        "RLFE",
+        "RMFE",
+        "RGT"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thigh_left": {
+      "markers": [
+        "LLFE",
+        "LMFE",
+        "LGT"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "shank_right": {
+      "markers": [
+        "RATT",
+        "RLM",
+        "RSPH"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "shank_left": {
+      "markers": [
+        "LATT",
+        "LLM",
+        "LSPH"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "foot_right": {
+      "markers": [
+        "RCAL",
+        "RMFH1",
+        "RMFH5"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "foot_left": {
+      "markers": [
+        "LCAL",
+        "LMFH1",
+        "LMFH5"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "joint_hypotheses": {
+    "right_hip_fixed_pivot_hypothesis": [
+      "pelvis_surface",
+      "thigh_right"
+    ],
+    "right_knee_fixed_pivot_hypothesis": [
+      "thigh_right",
+      "shank_right"
+    ],
+    "right_ankle_fixed_pivot_hypothesis": [
+      "shank_right",
+      "foot_right"
+    ],
+    "left_hip_fixed_pivot_hypothesis": [
+      "pelvis_surface",
+      "thigh_left"
+    ],
+    "left_knee_fixed_pivot_hypothesis": [
+      "thigh_left",
+      "shank_left"
+    ],
+    "left_ankle_fixed_pivot_hypothesis": [
+      "shank_left",
+      "foot_left"
+    ]
+  }
+}

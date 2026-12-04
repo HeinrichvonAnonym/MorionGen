@@ -1,0 +1,15 @@
+{
+  "archive":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_csv.zip",
+  "distinct_attachment_groups": {
+    "head":["LFHD","RFHD","LBHD","RBHD"],
+    "thorax_surface":["C7","CLAV","T10","STRN","RBAK"],
+    "pelvis_surface":["LASI","RASI","LPSI","RPSI"]
+  },
+  "maximum_tail_fraction":0.1,
+  "workers":2,
+  "authorization":"User: discard tail motions, remove actors with widespread source-quality problems, and avoid repair work/risk for dataset errors.",
+  "tail_fraction_basis":"Same previously frozen 10% operational actor/motion selection rule, not a measurement uncertainty or A/K precision threshold.",
+  "defect_rule":"Any exact finite duplicate coordinate triple for two distinct declared attachments rejects the full original recording. Missing points remain missing. No near-distance cutoff, numerical/physical ROM criterion, relabeling, interpolation or residual-based pruning.",
+  "scope":"All original Andy Qualisys CSV recording identities. A clean source-quality result does not qualify anatomy, sensor uncertainty or A.",
+  "history":"Discovery: Participant_2193_Setup_B_Seq_6_Trial_1, RFHD and LBHD exactly coincide at source frame 7607. This discovery recording is development evidence. The frozen uniform criterion is applied to all original records before any follow-up model calibration."
+}

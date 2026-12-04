@@ -103,10 +103,23 @@ def _matrix(frame,state):
     return np.array([[r.get(i,j) for j in range(3)] for i in range(3)])
 
 
-def interpolate_rotations(model_path,labels,coordinates,times,new_times,interpolated):
+def _project(target,start,order,signs,lower,upper):
+    """In-domain Euler coordinates nearest to ``target`` on SO(3), never worse than ``start``."""
+    from scipy.optimize import least_squares
+    def residual(q):return (target.inv()*Rotation.from_euler(order,q*signs)).as_rotvec()
+    before=float(np.linalg.norm(residual(start)))
+    if before<1e-12:return start,before,before
+    span=upper-lower;x0=np.clip(start,lower+1e-9*span,upper-1e-9*span)
+    opt=least_squares(residual,x0,bounds=(lower,upper),xtol=1e-12,ftol=1e-12,gtol=1e-12,max_nfev=200)
+    after=float(np.linalg.norm(residual(opt.x)))
+    return (opt.x,before,after) if after<before else (start,before,before)
+
+
+def interpolate_rotations(model_path,labels,coordinates,times,new_times,interpolated,fallback_policy='linear_coordinates'):
     import opensim as osim
     import biomech
     from ..constraints import couplers,synchronize
+    if fallback_policy not in ('linear_coordinates','geodesic_projection'):raise ValueError('Unknown SO(3) fallback policy')
     labels=list(labels);coordinates=np.asarray(coordinates);times=np.asarray(times);new_times=np.asarray(new_times)
     if (len(times)<2 or np.any(np.diff(times)<=0) or np.any(np.diff(new_times)<=0)
         or not np.isfinite(times).all() or not np.isfinite(new_times).all()
@@ -151,6 +164,14 @@ def interpolate_rotations(model_path,labels,coordinates,times,new_times,interpol
         ambiguous=set(np.flatnonzero(step>180-1e-7).tolist());bad |= ambiguous
         chosen=q[np.searchsorted(check,new_times)]*180/np.pi
         fallback=np.isin(left,list(bad));result[:,cols]=np.where(fallback[:,None],result[:,cols],chosen)
+        projection=None
+        if fallback_policy=='geodesic_projection' and fallback.any():
+            frames=np.flatnonzero(fallback);goals=Slerp(times,rotations)(new_times[frames]);before=[];after=[]
+            for k,frame in enumerate(frames):
+                projected,error_before,error_after=_project(goals[k],np.deg2rad(result[frame,cols]),order,signs,lo,hi)
+                result[frame,cols]=np.rad2deg(projected);before.append(error_before);after.append(error_after)
+            projection={'frames':int(len(frames)),'max_geodesic_error_before_deg':float(np.rad2deg(max(before))),
+                        'max_geodesic_error_after_deg':float(np.rad2deg(max(after)))}
         # Native coordinate charts can differ, but native rotations must remain.
         knot_error=float((rotations.inv()*Rotation.from_euler(order,q[native_index]*signs)).magnitude().max())
         knot_errors[name]=knot_error
@@ -159,10 +180,12 @@ def interpolate_rotations(model_path,labels,coordinates,times,new_times,interpol
         intervals[name]=records;counts[name]={'native_intervals':len(times)-1,'so3_intervals':len(times)-1-len(bad),
             'fallback_intervals':len(bad),'output_frames':len(new_times),'fallback_output_frames':int(fallback.sum()),
             'native_fk_matrix_error':verification,'native_rotation_preservation_rad':knot_error,'gimbal_warning_count':warnings_count}
+        if projection is not None:counts[name]['fallback_projection']=projection
         # Fallback does not clip to a geodesic or remove frames from evaluation.
         if np.any(np.deg2rad(result[:,cols])<lo-1e-8) or np.any(np.deg2rad(result[:,cols])>hi+1e-8):
             raise ValueError('Output violates declared coordinate domain: '+name)
-    return result,{'version':'whole-body-so3-1','audit':audit,'counts':counts,'fallback_intervals':intervals,
+    return result,{'version':'whole-body-so3-1' if fallback_policy=='linear_coordinates' else 'whole-body-so3-projected-1',
+        'fallback_policy':fallback_policy,'audit':audit,'counts':counts,'fallback_intervals':intervals,
         'native_rotation_preservation_rad':knot_errors,
         'scope':'Same native fitted poses and fixed model; SO(3) eligible joints; explicit whole-interval bounded fallback without dropping coverage',
         'assumption':'Shortest local joint-rotation path; does not recover unobserved high-frequency motion or guarantee angular-velocity continuity',

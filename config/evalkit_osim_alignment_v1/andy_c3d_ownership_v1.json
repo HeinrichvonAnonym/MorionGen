@@ -1,0 +1,9 @@
+{
+  "current_point_registration": "develop_logs/test_runs/20261126_osim_andy_marker_semantics/c3d_registration_v1.json",
+  "pair_result_index": "develop_logs/test_runs/20261125_osim_quantization/validation_v3/index.json",
+  "assumption": "Each exported named virtual point is one rigid local landmark from its literal MVNX owner list. This is an explicit representation hypothesis, not an independent anatomical statement. An interval-consistent assignment alone does not prove one rigid pose satisfies all coordinates.",
+  "calibration": "Use only the same two registered native calibration identities, paired through their verified original C3D correspondence. Ignore historical optical-role labels in older cached diagnostics. Every source remains in its current independent admission ledger.",
+  "method": "A source-quantization contradiction for a pair on a body forbids both points from belonging to that body. Propagate only singleton owner assignments; never rank candidates, choose the smallest residual, fit an offset or alter geometry. An empty/inconsistent domain fails; multiple possible owners remain unresolved.",
+  "validation": "Verify source identities and common geometry before inference; consume contradiction evidence only from the original two calibration actions. Freeze inferred owner domains before consuming the other thirteen per-actor cached pair contradictions. Reuse existing full-frame outward interval checks after exact source, frame-count and declared-pair identity comparison. Validation may refute the frozen map but may not change it.",
+  "scope": "Original 13 actors /195 records; 12 native/C3D admitted actors /180 records. No new motion computation, no independent unseen-validation claim, no change in bounds, model or source admission, and no complete A grant."
+}

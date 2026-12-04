@@ -1,9 +1,15 @@
 {
-  "data_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen",
-  "model_root": "third_party_models",
-  "models": {
-    "fbls": "fbls/FBLSmodel.osim",
-    "hyoid": "mortensen2018/Mortensen2018.osim"
-  },
-  "relocation": "MORIONGEN_DATA_ROOT overrides data_root using motiogen.config.data_root. Paths are resolved once when the model module is imported."
+ "data_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen",
+ "model_root": "third_party_models",
+ "models": {
+  "fbls": "fbls/FBLSmodel.osim",
+  "hyoid": "mortensen2018/Mortensen2018.osim",
+  "lfb": "lfb/LFB_model.osim",
+  "masi": "masi/MASI_HMaleMuscle_HMaleMassDistr.osim",
+  "mobl_arms": "mobl_arms/MoBL-ARMS Upper Extremity Model/Model/4.1/MOBL_ARMS_41.osim",
+  "rajagopal2016": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/Rajagopal2016.osim",
+  "rajagopal2023": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/RajagopalLaiUhlrich2023.osim",
+  "seth2019": "seth2019/ThoracoscapularShoulderPaperMaterials/Model/ThoracoscapularShoulderModel.osim"
+ },
+ "relocation": "MORIONGEN_DATA_ROOT overrides data_root using motiogen.config.data_root. Paths are resolved once when the model module is imported."
 }

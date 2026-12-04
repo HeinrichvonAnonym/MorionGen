@@ -1,0 +1,81 @@
+{
+  "source_kind": "andy_zip_c3d",
+  "archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_c3d.zip",
+  "participant_table": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "actors": [
+    "541",
+    "909",
+    "2193",
+    "2274",
+    "3327",
+    "5124",
+    "5319",
+    "5521",
+    "5535",
+    "8410",
+    "8524",
+    "9266",
+    "9875"
+  ],
+  "selection": "Before residual inspection, sort the three sequence IDs numerically. First trial of each of first two sequences calibrates; first two trials of third sequence validate. Preserve all 13 actors and failed fields.",
+  "clusters": {
+    "head": {
+      "markers": [
+        "LFHD",
+        "RFHD",
+        "LBHD",
+        "RBHD"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface": {
+      "markers": [
+        "C7",
+        "CLAV",
+        "T10",
+        "STRN",
+        "RBAK"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pelvis_surface": {
+      "markers": [
+        "LASI",
+        "RASI",
+        "LPSI",
+        "RPSI"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "joint_hypotheses": {
+    "head_to_thorax_single_pivot": [
+      "thorax_surface",
+      "head"
+    ],
+    "thorax_to_pelvis_single_pivot": [
+      "pelvis_surface",
+      "thorax_surface"
+    ]
+  },
+  "unsupported_anatomical_frames": [
+    "clavicle",
+    "scapula",
+    "individual_cervical_vertebrae"
+  ],
+  "data_use": "Development. All 13 actors have previous K4 exposure; old five test-participant labels are not independent evidence. This registration records selected raw optical C3D exposure. Validation uses other sequences but same capture session.",
+  "scope": "Raw surface-marker rigidity and fixed-pivot hypotheses only; no K fits, inferred marker noise threshold, full anatomical model, or anatomical rotation qualification."
+}

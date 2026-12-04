@@ -1,0 +1,26 @@
+{
+  "bvh_models": "develop_logs/test_runs/20261125_osim_admitted_actors/models_v4/index.json",
+  "bvh_validation": "develop_logs/test_runs/20261125_osim_admitted_actors/validation_v4/index.json",
+  "actor_pairing": "develop_logs/test_runs/20261125_osim_actor_correspondence/pairs_v2.json",
+  "actor_pairing_config": "config/evalkit_osim_alignment_v1/actor_correspondence_v1.json",
+  "baseline_results": {
+    "ardy": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_ardy/result.json",
+    "kimodo": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v2_kimodo/result.json",
+    "chois": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_chois/result.json",
+    "closd": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_closd/result.json",
+    "dart": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_dart/result.json",
+    "primal": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_primal/result.json"
+  },
+  "actual_results_directory": "develop_logs/test_runs/20261125_osim_actual_recordings",
+  "humanml_model": "develop_logs/test_runs/20261125_osim_humanml_target_source/model_v1/index.json",
+  "humanml_results": "develop_logs/test_runs/20261125_osim_humanml_target_source/validation_v1/index.json",
+  "humanml_native_directories": {
+    "motionlcm": "develop_logs/test_runs/20261125_osim_humanml_target_source/native_v1_motionlcm",
+    "omnicontrol": "develop_logs/test_runs/20261125_osim_humanml_target_source/native_v1_omnicontrol"
+  },
+  "bvh_frames_per_recording": 8,
+  "bvh_sampling": "For every retained recording, choose deterministic SHA-seeded frames outside the old uniform sample where available; otherwise retain all available frames. Every original frame is checked for fixed declared local geometry. This is an audit, not fresh independent acceptance.",
+  "scope": "Reproduce raw-source conversion claims separately from common-target actor mapping. Keep original assets, results, admission and denominators immutable. Native SDK fixture provenance is checked; SDK inference is not rerun. Independent BVH arithmetic shares only the syntax parser. All historical engineering bounds stay unchanged and do not become formal precision qualification.",
+  "A_qualified": false,
+  "k2_0_allowed": false
+}

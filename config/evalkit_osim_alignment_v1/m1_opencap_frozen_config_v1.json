@@ -1,0 +1,89 @@
+{
+  "schema": "m1-opencap-frozen-config-v1",
+  "stage": "M1_Rajagopal2023_LowerLimb80_OpenCap_Frozen_Before_Heldout",
+  "honest_scope_label": "Within-OpenCap Subject Held-out for M1/EMG (kinematics and GRF previously seen in X4.2 confirmation; NOT cross-lab blind)",
+  "parent_manifests": {
+    "kx1_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "x42_xpred_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_xpred_frozen_manifest_v1.json",
+      "sha256": "1db509aa873b1d6d54b86b868842f30ddf080614db98023873b3550df99b8ab8"
+    },
+    "opencap_disposition_v2": {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+      "sha256": "afd9198e3b3b18213a71f0a737e78e9f98f707fb8ac6ad59440d25d04dcf6dfe"
+    },
+    "m1_subject_split_v1": {
+      "path": "config/evalkit_osim_alignment_v1/m1_opencap_subject_split_v1.json",
+      "sha256": "90087b552d8f117af980a0acddd272cd15bd1fc886996c97c650a28f0873ba8e"
+    }
+  },
+  "pinned_solver_code": {
+    "solver": {
+      "path": "utils/motiogen/evalkit/alignment/m1_opencap_solver.py",
+      "sha256": "69d32904dd8ecd9e6f3718b66d2f29f217e27198fff9530eab8834060369dfed"
+    },
+    "metrics": {
+      "path": "utils/motiogen/evalkit/alignment/m1_opencap_metrics.py",
+      "sha256": "8fc3c7d25a00695a522fb62d108906ac9692233ff44fd9c5a5c8f5211e333387"
+    }
+  },
+  "frozen_solver_parameters": {
+    "primary_solver_mode": "SO-PhysON",
+    "use_muscle_physiology": true,
+    "activation_exponent": 2,
+    "lower_limb_unlocked_dofs": 14,
+    "lock_mtp": false,
+    "lower_limb_reserve_optimal_force_nm": 1.0,
+    "pelvis_6dof_residual_optimal_force": 1000.0,
+    "upper_body_13dof_lumbar_optimal_force_nm": 250.0,
+    "upper_body_13dof_arm_optimal_force_nm": 100.0,
+    "actuator_control_bounds": [
+      -10000.0,
+      10000.0
+    ],
+    "coord_filter_policy": "x42_sos10",
+    "coord_lowpass_hz": 10.0,
+    "coord_filter_order": 4,
+    "analyzetool_cutoff_frequency": -1.0,
+    "external_loads_filtering": "none (OpenSim 4.6 raw knot lookup on boundary-hold-filled 250 Hz grid)",
+    "common_evaluation_grid_hz": 50,
+    "coordinates_step_interval_from_100hz": 2,
+    "odd_start_100hz_tick_alignment": true,
+    "external_load_chains_evaluated": [
+      "X_gold",
+      "J",
+      "L"
+    ],
+    "primary_external_load_kernel": "J (minimum_joint_moment_temporal_0.0001)"
+  },
+  "m1_valid_trial_gate": {
+    "SO_failure_fraction_max": 0.05,
+    "dof10_reserve_to_ID_ratio_max": 0.05,
+    "reporting_rule": "Mandatory dual reporting of ALL eligible trials alongside M1-Valid gate-passing subset; zero silent censoring",
+    "regime_stratification_rule": "Mandatory separation of routine non-DJ dynamic variants (walking, walkingTS, squats, squatsAsym, STS, STSweakLegs) from high-impact jump variants (DJ, DJAsym)"
+  },
+  "emg_frozen_evaluation_protocol": {
+    "negative_ringing_clamp": 0.0,
+    "scale_normalization": "Subject-wide P95 across that subjects own eligible 50 Hz samples (zero per-trial scale or lag fitting)",
+    "fixed_emd_lags_ms": [
+      0,
+      40
+    ],
+    "mappings_reported": [
+      "primary",
+      "synergist"
+    ],
+    "bilateral_asymmetry_channels_7": [
+      "soleus",
+      "gasmed",
+      "vasmed",
+      "vaslat",
+      "semiten",
+      "bflh",
+      "glmed1"
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "source_kind": "catalog_c3d",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "data_use": "Complete original source corpus used for A development. All calibration and validation records/fields retained; no untouched acceptance claim.",
+  "unqualified_observables": "No full actor geometry or anatomical marker-to-bone transforms inferred. No camera/sensor or surface-to-bone uncertainty threshold inferred from residuals. Present fields remain mandatory; lack of three rigid markers does not justify inventing arm frames.",
+  "raw_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/grouvel_2023_v1/raw",
+  "actor_namespace": "grouvel",
+  "actors": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10"
+  ],
+  "expected_motion_count": 337,
+  "expected_metadata_count": 0,
+  "filename_pattern": "(?P<actor>P\\d+)_S(?P<session>\\d+)_(?P<action>.+)_(?P<trial>\\d+)\\.c3d",
+  "calibration_action_includes_trial": "CalibrationTask",
+  "calibration_actions": [
+    "CalibrationTask_02",
+    "CalibrationTask_03"
+  ],
+  "source_definition_files": [
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/grouvel_2023_v1/supplementary/grouvel_2023_published_official.pdf"
+  ],
+  "source_preprocessing": "Publisher C3D trajectories have already undergone marker-intercorrelation gap filling; eight calculated joint-centre/ASIS/sacrum fields are not independent measured points. Keep every field, do not use calculated points as calibration reference. Reconstructed versus measured frame masks have not been established. Published 1.5 mm calibration-tool length SD is a population average, not an all-pose 3D/anatomical bound.",
+  "clusters": {
+    "head_surface": {
+      "markers": [
+        "LFHD",
+        "RFHD",
+        "LBHD",
+        "RBHD"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface_with_girdle_hypothesis": {
+      "markers": [
+        "C7",
+        "CLAV",
+        "STRN",
+        "T10",
+        "RBAK",
+        "LSHO",
+        "RSHO"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "trunk_device": {
+      "markers": [
+        "TR1",
+        "TR2",
+        "TR3",
+        "TR4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pelvis_device": {
+      "markers": [
+        "SA1",
+        "SA2",
+        "SA3",
+        "SA4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "left_thigh_device": {
+      "markers": [
+        "LT1",
+        "LT2",
+        "LT3",
+        "LT4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "left_shank_device": {
+      "markers": [
+        "LS1",
+        "LS2",
+        "LS3",
+        "LS4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "left_foot_device": {
+      "markers": [
+        "LF1",
+        "LF2",
+        "LF3",
+        "LF4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "right_thigh_device": {
+      "markers": [
+        "RT1",
+        "RT2",
+        "RT3",
+        "RT4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "right_shank_device": {
+      "markers": [
+        "RS1",
+        "RS2",
+        "RS3",
+        "RS4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "right_foot_device": {
+      "markers": [
+        "RF1",
+        "RF2",
+        "RF3",
+        "RF4"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "joint_hypotheses": {
+    "left_hip_fixed_pivot_hypothesis": [
+      "pelvis_device",
+      "left_thigh_device"
+    ],
+    "left_knee_fixed_pivot_hypothesis": [
+      "left_thigh_device",
+      "left_shank_device"
+    ],
+    "left_ankle_fixed_pivot_hypothesis": [
+      "left_shank_device",
+      "left_foot_device"
+    ],
+    "right_hip_fixed_pivot_hypothesis": [
+      "pelvis_device",
+      "right_thigh_device"
+    ],
+    "right_knee_fixed_pivot_hypothesis": [
+      "right_thigh_device",
+      "right_shank_device"
+    ],
+    "right_ankle_fixed_pivot_hypothesis": [
+      "right_shank_device",
+      "right_foot_device"
+    ]
+  }
+}

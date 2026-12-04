@@ -1,0 +1,1164 @@
+{
+ "schema": "k5-model-contract-v1",
+ "name": "han_gold_v1",
+ "provenance": {
+  "model": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)",
+  "representative_file": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_actor_prior_v1/s0/han_models/s001/s001_split0/kinematics.osim",
+  "representative_sha256": "4b4f16e0fe0ce75bbaa2c4f7e5f6ef84870815fa9811824e6f65579f040d34a2",
+  "identical_in": 18,
+  "s0_receipt": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261122_actor_prior/s0/han_model_audit.json",
+  "s0_receipt_sha256": "240f742420a70d515f6d3274e3c0352398d9226a45e41bede0b47793e2d4955d",
+  "subjects": [
+   "s001",
+   "s002",
+   "s004",
+   "s006"
+  ],
+  "decision": "K5 contract v2: gold ROM (signed off by the user 2026-11-24)",
+  "derived_from": {
+   "contract": "han_native.json",
+   "contract_sha256": "b587ba2955e61774c780dc46d2476b8eccce1792eeaa5d1719d06cc143a646c5"
+  },
+  "signoff": "config/evalkit_rom_v1/signoff.json",
+  "signoff_sha256": "ea68adbd6955cd3a912f471edc51d7c0ad43bcc7f002a8ed24374c9212c268e3",
+  "gold_config_sha256": "cda13d9378b6b577bfd27626f4edbd0d5da8b0b4749567a07ac7ff755011b79a",
+  "sweep": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261123_rom/sweep_signed",
+  "sets_sha256": "49f504dc629596db529721dc38240a9135291381d23d698884521f9c1fc88bc8",
+  "mapping": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261123_rom/map_signed_sdf2p5",
+  "mapping_sha256": "5c6870b45aa8b3965e8545d38437a54e74dbc86e6ca46bc12ba7b68b8d762e78"
+ },
+ "root_policy": {
+  "policy": "world_free",
+  "coordinates": [
+   "pelvis_tx",
+   "pelvis_ty",
+   "pelvis_tz",
+   "pelvis_rotation"
+  ],
+  "range": [
+   -1000.0,
+   1000.0
+  ],
+  "scope": "Global position and heading of pelvis; inherited from the K4 build convention"
+ },
+ "coordinates": {
+  "pelvis_tilt": {
+   "motion_type": "rotational",
+   "range": [
+    -3.1415926536,
+    3.1415926536
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -180.0000000005848,
+    180.0000000005848
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)",
+   "flag": {
+    "class": "dataset_declared_wide",
+    "note": "Pelvis orientation range widened to +/-180 deg in Han; kept verbatim."
+   }
+  },
+  "pelvis_list": {
+   "motion_type": "rotational",
+   "range": [
+    -3.1415926536,
+    3.1415926536
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -180.0000000005848,
+    180.0000000005848
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)",
+   "flag": {
+    "class": "dataset_declared_wide",
+    "note": "Pelvis orientation range widened to +/-180 deg in Han; kept verbatim."
+   }
+  },
+  "pelvis_rotation": {
+   "motion_type": "rotational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -3.1415926536,
+    3.1415926536
+   ]
+  },
+  "pelvis_tx": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -40.0,
+    40.0
+   ]
+  },
+  "pelvis_ty": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.94,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -5.0,
+    5.0
+   ]
+  },
+  "pelvis_tz": {
+   "motion_type": "translational",
+   "range": [
+    -1000.0,
+    1000.0
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "role": "root_world",
+   "source": "K5 root policy: world placement is a scene parameter, not a joint limit",
+   "declared_source_range": [
+    -40.0,
+    40.0
+   ]
+  },
+  "hip_flexion_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.6108652381980153,
+    2.181661564992912
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -35.0,
+    125.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "hip_adduction_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.9599310885968813,
+    0.6108652381980153
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -55.0,
+    35.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "hip_rotation_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "knee_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.1660488423994718,
+    2.4295047378396526
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -9.513897862522692,
+    139.2003677852496
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_hinge",
+    "note": "covers the gold anatomical knee interval [-10.75, 139.88] deg; high flexion not extended (sign-off)"
+   }
+  },
+  "knee_angle_r_beta": {
+   "motion_type": "rotational",
+   "range": [
+    -99999.9,
+    99999.9
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -5729572.221730281,
+    5729572.221730281
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "ankle_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-50, 50] deg with model sign +1; gold union; the stricter literature 20 and Rajagopal2016/Han 30 dorsiflexion limits are binding in the Han development trials"
+   }
+  },
+  "subtalar_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.2617993877991494,
+    0.6108652381980153
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -15.0,
+    35.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-15, 35] deg with model sign +1; AAOS whole-foot inversion 35 / eversion 15; the models have no midfoot joint"
+   }
+  },
+  "mtp_angle_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.2217304763960306,
+    0.7853981633974483
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.0,
+    45.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-45, 70] deg with model sign -1; first MTP extension 70 / flexion 45 (AAOS)"
+   }
+  },
+  "hip_flexion_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.6108652381980153,
+    2.181661564992912
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -35.0,
+    125.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "hip_adduction_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.9599310885968813,
+    0.6108652381980153
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -55.0,
+    35.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "hip_rotation_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off hip set on this model (greedy box, coverage 0.995); the set itself is the constraint"
+   }
+  },
+  "knee_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.1660488423994718,
+    2.4295047378396526
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -9.513897862522692,
+    139.2003677852496
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_hinge",
+    "note": "covers the gold anatomical knee interval [-10.75, 139.88] deg; high flexion not extended (sign-off)"
+   }
+  },
+  "knee_angle_l_beta": {
+   "motion_type": "rotational",
+   "range": [
+    -99999.9,
+    99999.9
+   ],
+   "locked": false,
+   "clamped": false,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -5729572.221730281,
+    5729572.221730281
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "ankle_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -50.0,
+    50.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-50, 50] deg with model sign +1; gold union; the stricter literature 20 and Rajagopal2016/Han 30 dorsiflexion limits are binding in the Han development trials"
+   }
+  },
+  "subtalar_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.2617993877991494,
+    0.6108652381980153
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -15.0,
+    35.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-15, 35] deg with model sign +1; AAOS whole-foot inversion 35 / eversion 15; the models have no midfoot joint"
+   }
+  },
+  "mtp_angle_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.2217304763960306,
+    0.7853981633974483
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.0,
+    45.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_coordinate",
+    "note": "signed-off anatomical [-45, 70] deg with model sign -1; first MTP extension 70 / flexion 45 (AAOS)"
+   }
+  },
+  "lumbar_extension": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "lumbar_bending": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "lumbar_rotation": {
+   "motion_type": "rotational",
+   "range": [
+    -1.57079633,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -90.0000001836389,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "arm_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    -3.0543261909900767,
+    3.141592653589793
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -175.0,
+    180.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "arm_add_r": {
+   "motion_type": "rotational",
+   "range": [
+    -3.141592653589793,
+    3.141592653589793
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -180.0,
+    180.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "arm_rot_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.8325957145940461,
+    1.3962634015954636
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -105.0,
+    80.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "elbow_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.618
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    150.00035076524952
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "pro_sup_r": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)",
+   "flag": {
+    "class": "dataset_declared",
+    "note": "Narrower than the Rajagopal base; kept verbatim."
+   }
+  },
+  "wrist_flex_r": {
+   "motion_type": "rotational",
+   "range": [
+    -1.22173048,
+    1.22173048
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.00000020649223,
+    70.00000020649223
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "wrist_dev_r": {
+   "motion_type": "rotational",
+   "range": [
+    -0.43633231,
+    0.61086524
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -24.999999828193886,
+    35.000000103246116
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "arm_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    -3.0543261909900767,
+    3.141592653589793
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -175.0,
+    180.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "arm_add_l": {
+   "motion_type": "rotational",
+   "range": [
+    -3.141592653589793,
+    3.141592653589793
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -180.0,
+    180.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "arm_rot_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.8325957145940461,
+    1.3962634015954636
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -105.0,
+    80.0
+   ],
+   "role": "joint",
+   "source": "K5 gold ROM (config/evalkit_rom_v1/signoff.json)",
+   "flag": {
+    "class": "rom_gold_box",
+    "note": "bounding box of the signed-off shoulder set on this model (greedy box, coverage 0.991); the set itself is the constraint"
+   }
+  },
+  "elbow_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    2.618
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    150.00035076524952
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "pro_sup_l": {
+   "motion_type": "rotational",
+   "range": [
+    0.0,
+    1.57079633
+   ],
+   "locked": false,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    0.0,
+    90.0000001836389
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)",
+   "flag": {
+    "class": "dataset_declared",
+    "note": "Narrower than the Rajagopal base; kept verbatim."
+   }
+  },
+  "wrist_flex_l": {
+   "motion_type": "rotational",
+   "range": [
+    -1.22173048,
+    1.22173048
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -70.00000020649223,
+    70.00000020649223
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  },
+  "wrist_dev_l": {
+   "motion_type": "rotational",
+   "range": [
+    -0.43633231,
+    0.61086524
+   ],
+   "locked": true,
+   "clamped": true,
+   "default_value": 0.0,
+   "prescribed": false,
+   "range_deg": [
+    -24.999999828193886,
+    35.000000103246116
+   ],
+   "role": "joint",
+   "source": "Han KX-dev KINEMATICS pass (AddBiomechanics B3D)"
+  }
+ },
+ "couplers": {
+  "patellofemoral_knee_angle_r_con": {
+   "type": "CoordinateCouplerConstraint",
+   "enforced": true,
+   "independent": [
+    "knee_angle_r"
+   ],
+   "dependent": "knee_angle_r_beta",
+   "function": {
+    "type": "LinearFunction",
+    "coefficients": [
+     1.0,
+     0.0
+    ]
+   },
+   "scale_factor": 1.0
+  },
+  "patellofemoral_knee_angle_l_con": {
+   "type": "CoordinateCouplerConstraint",
+   "enforced": true,
+   "independent": [
+    "knee_angle_l"
+   ],
+   "dependent": "knee_angle_l_beta",
+   "function": {
+    "type": "LinearFunction",
+    "coefficients": [
+     1.0,
+     0.0
+    ]
+   },
+   "scale_factor": 1.0
+  }
+ },
+ "joint_structure": {
+  "ground_pelvis": "8d500bd52da02639af1c86871910ae2e116514e5dd4ca2a8aed343fa8b473583",
+  "hip_r": "c0e4f37da13f285efedff7877465406ea29516af6c6bb2ea32dc2aaafa8bf022",
+  "walker_knee_r": "9915491bd51e6aaf76823b3ff25dfbc7ee0951e4c96166e026fecf6dc92b89d2",
+  "patellofemoral_r": "49cea83bba62187f41f8cb0013d52dd32bb28570b7aecb91d166501f498a89e7",
+  "ankle_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "subtalar_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "mtp_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "hip_l": "7cc3bb20c84639b5f160e651ad4aed5ef29113bea4105e684b9ff55767ea92eb",
+  "walker_knee_l": "2ca19d6b1ccfade1d5e7389db620c9f2b25104f3e2ded4453204e99494f7e467",
+  "patellofemoral_l": "d43e4eb2bdca750cb1f6ce55cc551a5c5b8d07055c3cf3cd065793b4b6c7e3a9",
+  "ankle_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "subtalar_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "mtp_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "back": "7b6bd7184cd099a594cbb895b8a955af50e9e4679b59776d7a08f53122a92be3",
+  "acromial_r": "a2febc538aeb8f590ffd55b82e573937f520dfe677fa7fb95dd72c04415401db",
+  "elbow_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radioulnar_r": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radius_hand_r": "878242ece02f66cce840fecb35aed8be8bf991d180f08f888ff624602f6e9393",
+  "acromial_l": "5a1221a51c056b97465e9f4341a09d9fa489a364a8dc5396eee7d17c86497b6c",
+  "elbow_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radioulnar_l": "4a97d9a9a0067fcff4f41c42fbbd5cb1f225325c27efe5d77ffec35cc8953bcd",
+  "radius_hand_l": "878242ece02f66cce840fecb35aed8be8bf991d180f08f888ff624602f6e9393"
+ },
+ "tolerance": {
+  "rotational_deg": 1e-06,
+  "translational_m": 1e-06
+ },
+ "solver_rule": "Read-only; no fit or candidate may change any field; rom.features are hard constraints",
+ "rom": {
+  "schema": "k5-rom-constraint-v1",
+  "npz": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_rom_v1/contracts/han_gold_v1_rom.npz",
+  "npz_sha256": "2b8153938d32f0ce952d1abb4998109a4fae6aa19e36111a085a1401f17509a0",
+  "rig_spec": {
+   "r": {
+    "thorax": "torso",
+    "pelvis": "pelvis",
+    "shoulder": "acromial_r",
+    "elbow": "elbow_r",
+    "wrist": "radius_hand_r",
+    "hip": "hip_r",
+    "knee": "walker_knee_r",
+    "ankle": "ankle_r",
+    "elbow_coordinate": "elbow_flex_r",
+    "knee_coordinate": "knee_angle_r",
+    "flexed_deg": {
+     "shoulder": 90,
+     "hip": 90
+    },
+    "drivers": {
+     "shoulder": [
+      "arm_flex_r",
+      "arm_add_r",
+      "arm_rot_r"
+     ],
+     "hip": [
+      "hip_flexion_r",
+      "hip_adduction_r",
+      "hip_rotation_r"
+     ]
+    }
+   },
+   "l": {
+    "thorax": "torso",
+    "pelvis": "pelvis",
+    "shoulder": "acromial_l",
+    "elbow": "elbow_l",
+    "wrist": "radius_hand_l",
+    "hip": "hip_l",
+    "knee": "walker_knee_l",
+    "ankle": "ankle_l",
+    "elbow_coordinate": "elbow_flex_l",
+    "knee_coordinate": "knee_angle_l",
+    "flexed_deg": {
+     "shoulder": 90,
+     "hip": 90
+    },
+    "drivers": {
+     "shoulder": [
+      "arm_flex_l",
+      "arm_add_l",
+      "arm_rot_l"
+     ],
+     "hip": [
+      "hip_flexion_l",
+      "hip_adduction_l",
+      "hip_rotation_l"
+     ]
+    }
+   }
+  },
+  "feature_definitions": {
+   "shoulder": "humerus direction (shoulder->elbow centre) in the thorax body frame: elevation theta from -y, azimuth phi = atan2(z, x); twist psi of the forearm (elbow->wrist) with the elbow held flexed, from the swung anterior reference (psi > 0 = external rotation for the right arm)",
+   "hip": "femur direction (hip->knee centre) in the pelvis body frame; twist psi of the shank with the knee held flexed, from the swung posterior reference (psi > 0 = external rotation for the right leg)",
+   "knee": "signed flexion of the shank (knee->ankle centre) relative to the thigh (hip->knee centre) in the sagittal x-y plane of the femur body; sign per model so the declared flexed knee coordinate is positive (hyperextension negative)",
+   "elbow": "signed flexion of the forearm (elbow->wrist centre) relative to the upper arm in the sagittal x-y plane of the humerus body; same sign rule",
+   "ankle": "ankle plantar/dorsiflexion in anatomical convention (+ dorsiflexion); per model the coordinate sign is read from the child-body rotation for +20 deg (positive rotation about the tibia z axis lifts the foot)",
+   "subtalar": "subtalar inversion/eversion in anatomical convention (+ inversion); sign from the rotation about the talus x (anterior) axis",
+   "mtp": "mtp flexion/extension in anatomical convention (+ extension, toes up); sign from the rotation about the calcaneus z axis (Rajagopal 2016/2023 mtp_angle is + flexion, LFB/FBLS + extension)"
+  },
+  "features": {
+   "shoulder_l": {
+    "feature": "shoulder",
+    "side": "l",
+    "drivers": [
+     "arm_flex_l",
+     "arm_add_l",
+     "arm_rot_l"
+    ],
+    "box_deg": [
+     [
+      -175.0,
+      180.0
+     ],
+     [
+      -180.0,
+      180.0
+     ],
+     [
+      -105.0,
+      80.0
+     ]
+    ],
+    "set": "shoulder/set",
+    "sdf": "shoulder/l/sdf_deg",
+    "axis": "shoulder/l/axis_deg",
+    "box_key_coverage": 0.9912640458804308
+   },
+   "hip_l": {
+    "feature": "hip",
+    "side": "l",
+    "drivers": [
+     "hip_flexion_l",
+     "hip_adduction_l",
+     "hip_rotation_l"
+    ],
+    "box_deg": [
+     [
+      -35.0,
+      125.0
+     ],
+     [
+      -55.0,
+      35.0
+     ],
+     [
+      -50.0,
+      50.0
+     ]
+    ],
+    "set": "hip/set",
+    "sdf": "hip/l/sdf_deg",
+    "axis": "hip/l/axis_deg",
+    "box_key_coverage": 0.9949056603773585
+   },
+   "knee_l": {
+    "feature": "knee",
+    "side": "l",
+    "coordinate": "knee_angle_l",
+    "anatomical_interval_deg": [
+     -10.750292400784412,
+     139.88426736190357
+    ],
+    "coordinate_range_deg": [
+     -9.513897862522692,
+     139.2003677852496
+    ]
+   },
+   "ankle_l": {
+    "feature": "ankle",
+    "side": "l",
+    "coordinate": "ankle_angle_l",
+    "anatomical_sign": 1,
+    "anatomical_interval_deg": [
+     -50,
+     50
+    ],
+    "coordinate_range_deg": [
+     -50,
+     50
+    ]
+   },
+   "subtalar_l": {
+    "feature": "subtalar",
+    "side": "l",
+    "coordinate": "subtalar_angle_l",
+    "anatomical_sign": 1,
+    "anatomical_interval_deg": [
+     -15,
+     35
+    ],
+    "coordinate_range_deg": [
+     -15,
+     35
+    ]
+   },
+   "mtp_l": {
+    "feature": "mtp",
+    "side": "l",
+    "coordinate": "mtp_angle_l",
+    "anatomical_sign": -1,
+    "anatomical_interval_deg": [
+     -45,
+     70
+    ],
+    "coordinate_range_deg": [
+     -70,
+     45
+    ]
+   },
+   "shoulder_r": {
+    "feature": "shoulder",
+    "side": "r",
+    "drivers": [
+     "arm_flex_r",
+     "arm_add_r",
+     "arm_rot_r"
+    ],
+    "box_deg": [
+     [
+      -175.0,
+      180.0
+     ],
+     [
+      -180.0,
+      180.0
+     ],
+     [
+      -105.0,
+      80.0
+     ]
+    ],
+    "set": "shoulder/set",
+    "sdf": "shoulder/r/sdf_deg",
+    "axis": "shoulder/r/axis_deg",
+    "box_key_coverage": 0.9912640458804308
+   },
+   "hip_r": {
+    "feature": "hip",
+    "side": "r",
+    "drivers": [
+     "hip_flexion_r",
+     "hip_adduction_r",
+     "hip_rotation_r"
+    ],
+    "box_deg": [
+     [
+      -35.0,
+      125.0
+     ],
+     [
+      -55.0,
+      35.0
+     ],
+     [
+      -50.0,
+      50.0
+     ]
+    ],
+    "set": "hip/set",
+    "sdf": "hip/r/sdf_deg",
+    "axis": "hip/r/axis_deg",
+    "box_key_coverage": 0.9949056603773585
+   },
+   "knee_r": {
+    "feature": "knee",
+    "side": "r",
+    "coordinate": "knee_angle_r",
+    "anatomical_interval_deg": [
+     -10.750292400784412,
+     139.88426736190357
+    ],
+    "coordinate_range_deg": [
+     -9.513897862522692,
+     139.2003677852496
+    ]
+   },
+   "ankle_r": {
+    "feature": "ankle",
+    "side": "r",
+    "coordinate": "ankle_angle_r",
+    "anatomical_sign": 1,
+    "anatomical_interval_deg": [
+     -50,
+     50
+    ],
+    "coordinate_range_deg": [
+     -50,
+     50
+    ]
+   },
+   "subtalar_r": {
+    "feature": "subtalar",
+    "side": "r",
+    "coordinate": "subtalar_angle_r",
+    "anatomical_sign": 1,
+    "anatomical_interval_deg": [
+     -15,
+     35
+    ],
+    "coordinate_range_deg": [
+     -15,
+     35
+    ]
+   },
+   "mtp_r": {
+    "feature": "mtp",
+    "side": "r",
+    "coordinate": "mtp_angle_r",
+    "anatomical_sign": -1,
+    "anatomical_interval_deg": [
+     -45,
+     70
+    ],
+    "coordinate_range_deg": [
+     -70,
+     45
+    ]
+   }
+  },
+  "twist_tolerance_deg": 3.2,
+  "grid_step_deg": 5.0,
+  "rule": "solver: the signed distance (deg, + inside) of each ball feature is a hard constraint (>= 0); gates: every frame's features must lie in the sets (swing excess 0, twist excess <= twist_tolerance_deg) and every coordinate in range"
+ },
+ "contract_sha256": "fbf44473ad0e2706164f68a04c141d673afc9bf3ee56cf50a6eaf9b92c9adb17"
+}

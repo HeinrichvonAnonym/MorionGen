@@ -1,0 +1,304 @@
+{
+  "optical_admission": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/admission_v1.json",
+  "native_admission": "develop_logs/test_runs/20261125_osim_andy_mvnx_admission/admission_v1.json",
+  "optical_calibrations": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/filtered_validation_v1.json",
+  "clock_index": "develop_logs/test_runs/20261125_osim_andy_clocks/validation_v4/index.json",
+  "candidate_index": "develop_logs/test_runs/20261125_osim_functional_frames/validation_v1/index.json",
+  "optical_archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_csv.zip",
+  "workers": 4,
+  "attachments": {
+    "LFHD": {
+      "body": "Head",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RFHD": {
+      "body": "Head",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LBHD": {
+      "body": "Head",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RBHD": {
+      "body": "Head",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LASI": {
+      "body": "Pelvis",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RASI": {
+      "body": "Pelvis",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LPSI": {
+      "body": "Pelvis",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RPSI": {
+      "body": "Pelvis",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "C7": {
+      "body": "T8",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "CLAV": {
+      "body": "T8",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "T10": {
+      "body": "T8",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "STRN": {
+      "body": "T8",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RBAK": {
+      "body": "RightShoulder",
+      "semantic_status": "Scapular-region attachment hypothesis supported by the publisher Plug-in Gait protocol, Vicon RBAK placement and the MVN shoulder sensor location; no independent scapular anatomy certification",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LSHO": {
+      "body": "LeftShoulder",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LUPA": {
+      "body": "LeftUpperArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LELB": {
+      "body": "LeftUpperArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LFRA": {
+      "body": "LeftForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LWRA": {
+      "body": "LeftForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LWRB": {
+      "body": "LeftForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LFIN": {
+      "body": "LeftHand",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LTHI": {
+      "body": "LeftUpperLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LKNE": {
+      "body": "LeftUpperLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LTIB": {
+      "body": "LeftLowerLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LANK": {
+      "body": "LeftLowerLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LHEE": {
+      "body": "LeftFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LTOA": {
+      "body": "LeftFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LTOB": {
+      "body": "LeftFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "LTOE": {
+      "body": "LeftFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RSHO": {
+      "body": "RightShoulder",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RUPA": {
+      "body": "RightUpperArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RELB": {
+      "body": "RightUpperArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RFRA": {
+      "body": "RightForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RWRA": {
+      "body": "RightForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RWRB": {
+      "body": "RightForeArm",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RFIN": {
+      "body": "RightHand",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RTHI": {
+      "body": "RightUpperLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RKNE": {
+      "body": "RightUpperLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RTIB": {
+      "body": "RightLowerLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RANK": {
+      "body": "RightLowerLeg",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RHEE": {
+      "body": "RightFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RTOA": {
+      "body": "RightFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RTOB": {
+      "body": "RightFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    },
+    "RTOE": {
+      "body": "RightFoot",
+      "semantic_status": "fixed anatomical marker-family hypothesis; not independently certified attachment",
+      "parameter_origin": "two registered optical actions only, equal action weight"
+    }
+  },
+  "scope": "All 11 retained optical actors / 158 records; original 13 /195 denominator and exclusions preserved. Optical 909 remains unresolved and cannot borrow excluded native geometry. All other retained optical records are evaluated without a small development window.",
+  "fixed_model": "Existing source-derived actor OSIM body/joint/constraint XML stays identical. Add 43 optical sites as a new frozen observation-model version after calibration, before validation. Existing 127 native sites remain. No extra K freedom or changed ROM.",
+  "calibration": "Original two calibration identities and equal action weights. Factor optical cluster shape from the rigid cluster-to-body transform. Native body observations are auxiliary only for the latter. All parameters freeze before validation; mechanics and limits unchanged.",
+  "clock": "Interpolate original MVNX quaternion SLERP and body positions linearly at the literal optical CSV epoch times; no extrapolation, nominal-rate clock rewrite or lag search. Count and retain every outside-overlap frame. Physical synchronization remains unqualified.",
+  "root_gauge": "LASI/RASI/LPSI place optical surface frame, but are not equated with MVNX anatomical frame. One fixed 6-parameter surface-to-pelvis coordinate map is calibrated only on registered actions, then frozen for all actions. Root support points do not independently validate root placement.",
+  "ambiguity": "All attachment assignments are preregistered hypotheses. C7/T10/shoulder/limb surface movement may refute them. No alternate owner is chosen from a validation residual. Missing anatomical frames and independent measurement bounds remain unqualified.",
+  "validation": "All retained noncalibration actions are previously exposed development validation. Original MVNX auxiliary body observations are not K or IK states. Report each site, pose/record drift, missing fields and complete shoulder/head-neck/lower-limb groups separately. No residual defines an acceptance tolerance.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "surface_frame_calibration": {
+    "solver": {
+      "ftol": 1e-12,
+      "xtol": 1e-12,
+      "gtol": 1e-12,
+      "max_nfev": 200
+    },
+    "parameters": "One proper fixed optical surface-to-native pelvis transform per actor, frozen with local sites before validation; no model mechanics or K freedoms changed",
+    "initialization": "Exactly one initial transform from declared native ASI/ASI/Sacrum surface basis",
+    "objective": "Fixed named optical sites versus original relative native body observations on original clocks. Analytically eliminate sites, equal recording weight per observed site, then solve six fixed gauge parameters. No temporal or per-action parameter fit.",
+    "identifiability": "Analytic rotation derivatives, input-scale numerical rank test; rank < 6 or nonconvergence is failure. Numerical rank is not physical accuracy.",
+    "coverage": "Both registered calibration recordings retained. A site observed in only one uses only those observations and explicitly reports single-record coverage. No synthetic data or automatic recording replacement. A site absent in both remains failure.",
+    "exposure": "v1 and v2 results are development evidence; this change responds to their systematic coordinate-gauge discrepancy. All validation records remain exposed, not independent unseen acceptance.",
+    "budget_basis": "Shared convergence tolerances chosen for double-precision calibration; 200 evaluations is a development budget, not a derived guarantee or per-actor tuning."
+  },
+  "iteration": "Correct a calibration confound: averaging optical points in varying auxiliary native body frames can deform cluster shape. Reuse raw optical cluster calibration and fixed-transform calibration instead. Do not select support/owner/model by validation residual; all old failures and required observables remain.",
+  "semantic_evidence": [
+    "develop_logs/test_runs/20261126_osim_andy_marker_semantics/primary_reference_v1.json",
+    "develop_logs/test_runs/20261126_osim_andy_primary/protocol_binding_v1.json",
+    "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf"
+  ],
+  "optical_cluster_shape": {
+    "supports": {
+      "Head": [
+        "LFHD",
+        "RFHD",
+        "LBHD"
+      ],
+      "Pelvis": [
+        "LASI",
+        "RASI",
+        "LPSI"
+      ],
+      "T8": [
+        "C7",
+        "CLAV",
+        "T10"
+      ],
+      "LeftForeArm": [
+        "LFRA",
+        "LWRA",
+        "LWRB"
+      ],
+      "RightForeArm": [
+        "RFRA",
+        "RWRA",
+        "RWRB"
+      ],
+      "LeftFoot": [
+        "LHEE",
+        "LTOA",
+        "LTOB"
+      ],
+      "RightFoot": [
+        "RHEE",
+        "RTOA",
+        "RTOB"
+      ]
+    },
+    "numerical_budget": {
+      "dtype": "float64",
+      "operations": 4096,
+      "coordinate_scale_m": 10.0
+    },
+    "numerical_budget_scope": "Computational SE3 construction checks only; this does not define measurement, shape or anatomical acceptance. Conservative gamma_n budget for constructed frame/matrix algebra, never based on observed residuals.",
+    "shape": "Equal action means of original optical points in the same preregistered optical triad. No native pose, native clock overlap or K result determines cluster shape.",
+    "attachment": "After freezing shape, one proper fixed OSIM-body-to-optical-surface transform per observable cluster is calibrated using the original two actions and equal action weights. Existing actor-wide pelvis gauge remains the same fixed six-parameter calibration. No transform can scale or deform the optical shape.",
+    "partial_observations": "Bodies with fewer than three points retain their existing local-site calibration and explicit missing frame qualification. No invented rotations or withheld mandatory body."
+  }
+}

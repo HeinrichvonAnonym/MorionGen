@@ -1,0 +1,153 @@
+{
+  "schema": "andy-optical-readonly-cause-review-v1",
+  "parent_frozen_review_commit": "702aa91",
+  "analysis_implementation_commit": "8d773e1",
+  "separate_dashboard_fix_commit": "50de8dd",
+  "report": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_source_cause_review.md",
+    "sha256": "64aaab1e921e58801ad8f8920d305060292ba7217b6e30f162d50c9340064dff"
+  },
+  "motion_tables": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/motion_evidence_tables.md",
+    "sha256": "2606b8bebe38cfff15ccfcf922062fdf6a0971668d9c6df9dae00f4d7771a349"
+  },
+  "ledger": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/index.json",
+    "sha256": "d301ea173d6302095391143d51e1f955e74db20988d0ef383337b41ca762bee8"
+  },
+  "case_review": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+    "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+  },
+  "figure": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/source_controls.png",
+    "sha256": "d8dfccff21e3df9ec6a285adcb78d5fa443d97487aa4cd33a67177382b784e65"
+  },
+  "frozen_handoff_preservation": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/frozen_handoff_preservation.json",
+    "sha256": "ec2e195b86826857375fdacb938694acc64f38fa4f97bea8cc6d3e01a1b96747"
+  },
+  "new_analysis_files": [
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v1/failure.json",
+      "sha256": "42a47b2f0f510f77143fb70644e48c4a4bfc4c6a01a786233481be4a6ad7618b"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v1/implementation.py",
+      "sha256": "152cebcb4281fdbf748ab5651f37ac9bf27bbc293d22ad3c685736a3091982a2"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/preservation.json",
+      "sha256": "8716e8262f6255662832e5b9698c85f7e8a0909a438717aef7b088c16f1d4d28"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+      "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/source_controls.pdf",
+      "sha256": "aac74621615625338e1cf74f4b62603d31362055dbd124fb07a5a688993b7afb"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/source_controls.png",
+      "sha256": "d8dfccff21e3df9ec6a285adcb78d5fa443d97487aa4cd33a67177382b784e65"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/frozen_handoff_preservation.json",
+      "sha256": "ec2e195b86826857375fdacb938694acc64f38fa4f97bea8cc6d3e01a1b96747"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/motion_evidence_tables.md",
+      "sha256": "2606b8bebe38cfff15ccfcf922062fdf6a0971668d9c6df9dae00f4d7771a349"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/review_cases.py",
+      "sha256": "9d22d726801134e2e95d0b18dc4793c0d77d8edd7f088fc0a6ded0aa644ba13c"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v1/andy_2274.json",
+      "sha256": "0c2219151b9d2f47aa44ba310accf670e1b084909524c2e9dccd0379df6846cc"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v1/failure.json",
+      "sha256": "5242317a6d4d4677c6420c13a5bdc0406c6e626a917aed154835e9334ecf94e4"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v1/implementation.py",
+      "sha256": "8c3c5a1040e839de0078ab009d50dd65516574dd334fd5176ac8bbedd5e924bd"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v1/registration.json",
+      "sha256": "57480b7fc59d402b06b5ef19ba268c2be7e4432283de4db85d3f778da6605166"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_2193.json",
+      "sha256": "1160743ee7bd8008eb5e8dd5a34f40a5001c7f569b3b7b724a5c46c79afb4c8d"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_2274.json",
+      "sha256": "0c2219151b9d2f47aa44ba310accf670e1b084909524c2e9dccd0379df6846cc"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_3327.json",
+      "sha256": "a1feeaba2497e2d7e78c4e1469966ab5a76428fc0ff8dfb545001e56ff36aabc"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5124.json",
+      "sha256": "c4a88abedb43d332e47885ed1f59fb68dcf7f56bbb2b0ca01a745264260deffe"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5319.json",
+      "sha256": "6a06f7f15019a606b225208e21ac1b9bf317b6f2cc1d08ca977ee014e4d509e3"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_541.json",
+      "sha256": "0db2d461549a9dda89d80cc2a1e9df35fb2c20f8c0fefc928923a5f4c8f50d43"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5521.json",
+      "sha256": "c5c6eea82ec1c99d229715de1ac2200d62603a36c6d82af7bf54129bca18e118"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5535.json",
+      "sha256": "bed6355ed7dd263fba3fc268229732829ea1e70634d39a8f50705ce0e3dd46c0"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_8410.json",
+      "sha256": "bea7eb3253caae54dc9f706a54127a53e7a55ef3541efc60b7e567f25b93694f"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_8524.json",
+      "sha256": "2d41719913a1f47a72cd0f69857567693f5ea8204e0a9d21c6d250c76144fa73"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_909.json",
+      "sha256": "9f8da1feed6ee256006a2de81937021bdf3841fa5bfc57a4db38817964a3d86c"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_9266.json",
+      "sha256": "706e4c480f455c8870b1f73484e099b4875631779a53044a3c039f31635d4dd6"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_9875.json",
+      "sha256": "ee9b205b74aae1d0ce5279838974aaca38001c41296e9ea05963adf5d071edf5"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/index.json",
+      "sha256": "d301ea173d6302095391143d51e1f955e74db20988d0ef383337b41ca762bee8"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/preservation.json",
+      "sha256": "ec379dcd8eb6b9aede172a2fccdb030c56707e0ec63fcfd67d509c48fcf7debe"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/registration.json",
+      "sha256": "cd15af705734bbb7e8b99aecc15de5ebcd7614080624e6471177d00b521dffd3"
+    }
+  ],
+  "qualification_or_disposition_changed": false,
+  "optimizer_called": false,
+  "new_engineering_threshold": false,
+  "A_qualified": false,
+  "k2_0_allowed": false
+}

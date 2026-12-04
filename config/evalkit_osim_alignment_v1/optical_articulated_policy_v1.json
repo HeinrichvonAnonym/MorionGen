@@ -1,0 +1,33 @@
+{
+  "schema": "osim-optical-articulated-policy-v1",
+  "authority": "explicit_user_instruction",
+  "source": "andy_optical",
+  "supersedes": "modality_policy_v1 engineering thresholds and isolated cluster placement for Andy optical only",
+  "pose_solver": "global_articulated_OSIM_IK",
+  "model": "one frozen optical model per natural actor; declared articulated prior, fixed segment scales and 43 local marker attachments jointly calibrated using optical calibration actions",
+  "optical_model_uses_IMU": false,
+  "segment_minimum_marker_gate": false,
+  "engineering_threshold_status": "pending_user_confirmation_after_distributions",
+  "engineering_acceptance": null,
+  "repaired_values_in_acceptance": false,
+  "repaired_values_in_calibration": false,
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "maximum_repair_endpoint_interval_s": 0.1,
+  "denominator": {
+    "actors": 13,
+    "motions": 195
+  },
+  "report": [
+    "whole_body_and_per_region_IK_marker_residuals",
+    "per_motion_distributions_and_original_coverage",
+    "raw_marker_pair_distance_distributions",
+    "directly_observed_vs_prior_constrained_DOF",
+    "numerical_failure_and_ROM_status_separate"
+  ],
+  "reconstruction_is_independent_anatomical_pose_truth": false,
+  "per_motion_geometry_or_attachment_calibration": false,
+  "ROM_changed": false,
+  "actor_909": "Cross-date source anomaly reviewed separately; no automatic exclusion or silent session-specific actor models",
+  "historical_method": "isolated_cluster_placement_stopped; preserved only as diagnosis, not an articulated IK result",
+  "K_X_KX_load_qualification": false
+}

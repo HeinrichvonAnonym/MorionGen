@@ -1,0 +1,27 @@
+{
+ "schema": "k5-rom-x-audit-config-v1",
+ "purpose": "K5 S7 option A (user, 2026-11-24): read-only flags on X reference kinematics against the gold ROM contract; X code and results unchanged",
+ "contract": "config/evalkit_actor_prior_v1/contracts/han_gold_v1.json",
+ "split_manifest": "config/kx_han_k4_smoke_20261122/split_manifest.json",
+ "split_rule": "per-original outputs and conclusions only for development subjects; test subjects contribute aggregate counts only",
+ "x_reference_index": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_x_20261122/reference_quality100_v335/index.json",
+ "kinematics_file": "kinematics_raw.mot",
+ "residual_file": "optical_reference_audit.npz",
+ "pin_deg": 0.5,
+ "pin_basis": "未经推演: frames within this distance of the reference model's own limit count as stopped by that limit; below the 2.5 deg SDF grid step",
+ "near_deg": 10.0,
+ "near_basis": "未经推演: comparison frames for residual evidence lie within this distance of the same limit but not pinned",
+ "distal_markers": {
+  "knee_angle": ["shank_", "ank_"],
+  "ankle_angle": ["foot_"],
+  "hip_flexion": ["thigh_", "knee_"],
+  "hip_adduction": ["thigh_", "knee_"],
+  "hip_rotation": ["thigh_", "knee_"],
+  "arm_flex": ["bicep", "tricep", "elb_"],
+  "arm_add": ["bicep", "tricep", "elb_"],
+  "arm_rot": ["bicep", "tricep", "elb_"],
+  "elbow_flex": ["farm_", "wri_"],
+  "pro_sup": ["wri_", "hand", "thmb"]
+ },
+ "distal_markers_basis": "marker parent bodies in the X reference models (provided_model_roundtrip.osim): markers on the segment the coordinate moves; side prefix l_/r_ added from the coordinate suffix"
+}

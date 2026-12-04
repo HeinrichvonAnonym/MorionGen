@@ -1,0 +1,47 @@
+{
+  "schema": "baseline-scoped-acceptance-v1",
+  "methods": [
+    "ardy",
+    "chois",
+    "closd",
+    "dart",
+    "kimodo",
+    "primal",
+    "motionlcm",
+    "omnicontrol"
+  ],
+  "required_binding_assets": [
+    "model",
+    "actor_receipt",
+    "semantics",
+    "public_features",
+    "observability",
+    "ROM_contract",
+    "ROM_sets",
+    "implementation_registration"
+  ],
+  "checks": [
+    "content_identity",
+    "source_native_fk",
+    "public_formula_probes",
+    "explicit_observability",
+    "approved_ROM_binding"
+  ],
+  "formula_precision_deg": 1e-08,
+  "compiler_float64_position_and_matrix_limit": 1e-10,
+  "required_false_flags": [
+    "A_qualified",
+    "k2_0_allowed",
+    "inertia_verified",
+    "force_eligible",
+    "anatomical_bone_truth",
+    "dynamics_model_derived",
+    "full_SE3_qualified",
+    "all_motion_frames_ROM_qualified",
+    "natural_actor_compatibility_qualified"
+  ],
+  "scope": "representation/channel bindings only; no natural actor correspondence or dynamics",
+  "failure_policy": "retain failed evaluation, issue no certificate",
+  "numerical_precision": "per-channel registered SDK dtype budgets; never residual-derived",
+  "humanml": "RIC and 6D codec gauges separate; unobservable anatomy is not zero error"
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "osim-alignment-program-v1",
+  "version": "20261125-v2",
+  "phase": "A",
+  "k2_0_allowed_without_complete_A": false,
+  "legacy_freeze": "develop_logs/test_runs/20261125_osim_alignment/legacy_k5/manifest.json",
+  "data_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen",
+  "main_checkout": "/home/heinrich/MorionGen",
+  "actor_indexes": [
+    "outputs/evalkit_actor_prior_v1/bvh_actors/declared_body_gold_v1/index.json",
+    "outputs/evalkit_actor_prior_v1/han_actors/native_model_gold_v1/index.json"
+  ],
+  "baseline_evidence": "config/gold_k_20261115/evidence.json",
+  "bvh_windows": "config/k_degradation_20261117/windows.json",
+  "bvh_routes": "config/evalkit_actor_prior_v1/registrations/s4_bvh_declared_20261122.json",
+  "baseline_representations": {
+    "motionlcm": {
+      "native": "HumanML263",
+      "current_observation": "22 positions",
+      "independent_segment_rotations": false
+    },
+    "omnicontrol": {
+      "native": "HumanML263",
+      "current_observation": "22 positions plus retained features",
+      "independent_segment_rotations": false
+    },
+    "ardy": {
+      "native": "CoreSkeleton27",
+      "current_observation": "positions and global rotations",
+      "independent_segment_rotations": true
+    },
+    "chois": {
+      "native": "SMPL-X body22 plus extra hand points",
+      "current_observation": "24 positions and 22 global rotations",
+      "independent_segment_rotations": true
+    },
+    "closd": {
+      "native": "SMPL simulation bodies",
+      "current_observation": "24 body quaternions and canonical positions",
+      "independent_segment_rotations": true
+    },
+    "dart": {
+      "native": "locked-head SMPL-X",
+      "current_observation": "root/local matrices and distinct predicted joints",
+      "independent_segment_rotations": true,
+      "head_caveat": "A source-locked head is not an independent observed head articulation"
+    },
+    "kimodo": {
+      "native": "SOMA",
+      "current_observation": "77-node export; bind NPZ/BVH rest convention explicitly",
+      "independent_segment_rotations": true
+    },
+    "primal": {
+      "native": "SMPL-X",
+      "current_observation": "pose69, joints, betas and gender",
+      "independent_segment_rotations": true
+    }
+  },
+  "gold_sources": [
+    {
+      "id": "collaborate_bvh",
+      "dataset": "collaborate_mingei_mocap_v1",
+      "representation": "BVH",
+      "reference_class": "deterministic",
+      "potential_scope": "declared skeleton transforms; anatomy unverified"
+    },
+    {
+      "id": "han_native_osim",
+      "dataset": "addbiomechanics_v1",
+      "representation": "native OSIM and B3D coordinates",
+      "reference_class": "deterministic",
+      "potential_scope": "provided model/coordinate semantics; not independent anatomical truth"
+    },
+    {
+      "id": "han_optical",
+      "dataset": "groundlink_v1",
+      "representation": "original optical C3D",
+      "reference_class": "measurement",
+      "potential_scope": "observed points and independently supported segment frames"
+    },
+    {
+      "id": "andy_optical",
+      "dataset": "andydata_lab_oneperson_v1",
+      "representation": "optical marker CSV",
+      "reference_class": "measurement",
+      "potential_scope": "observed marker/cluster frames; no template-body promotion"
+    },
+    {
+      "id": "andy_xsens",
+      "dataset": "andydata_lab_oneperson_v1",
+      "representation": "inertial C3D skeleton",
+      "reference_class": "measurement",
+      "potential_scope": "declared sensor/skeleton frames with source uncertainty"
+    },
+    {
+      "id": "opencap_optical",
+      "dataset": "opencap_labvalidation_v1",
+      "representation": "optical markers",
+      "reference_class": "measurement",
+      "potential_scope": "independently supported points and frames"
+    },
+    {
+      "id": "opencap_osim",
+      "dataset": "opencap_labvalidation_v1",
+      "representation": "provided OSIM and IK",
+      "reference_class": "deterministic",
+      "potential_scope": "provided model/coordinate semantics only"
+    },
+    {
+      "id": "grand_challenge_optical",
+      "dataset": "grand_challenge_kneeloads_v1",
+      "representation": "optical marker trajectories",
+      "reference_class": "measurement",
+      "potential_scope": "independently supported points and frames"
+    },
+    {
+      "id": "grouvel_optical",
+      "dataset": "grouvel_2023_v1",
+      "representation": "optical C3D",
+      "reference_class": "measurement",
+      "potential_scope": "independently calibrated observable geometry"
+    },
+    {
+      "id": "laas_optical",
+      "dataset": "laas_parkour_v1",
+      "representation": "optical C3D",
+      "reference_class": "measurement",
+      "potential_scope": "independently supported points and frames"
+    },
+    {
+      "id": "falling_heads_2d",
+      "dataset": "falling_heads_v1",
+      "representation": "2D trajectories",
+      "reference_class": "measurement",
+      "potential_scope": "image-plane points only; full SE3 unavailable"
+    },
+    {
+      "id": "neck_perturbation_positions",
+      "dataset": "neck_perturbation_ds003739_v1",
+      "representation": "head/sacrum positions",
+      "reference_class": "measurement",
+      "potential_scope": "retained positions only; axial rotation unavailable"
+    },
+    {
+      "id": "orthoload",
+      "dataset": "orthoload_v1",
+      "representation": "load reference; motion correspondence not established",
+      "reference_class": "measurement",
+      "potential_scope": "pending source audit; loads do not imply a mocap reference"
+    }
+  ],
+  "calibration_contract": {
+    "minimum_calibration_recordings": 2,
+    "minimum_independent_validation_recordings": 2,
+    "minimum_pose_groups": 2,
+    "scope": "These are minimum evidence requirements, not proof of sufficient excitation; identifiability remains required",
+    "model_lifecycle": "one frozen actor/model version across clips and representations",
+    "measured_uncertainty": "must have an independent, frozen source; missing uncertainty means no qualification",
+    "mapping": "fixed parameters and declared functional correspondence; no per-clip recalibration",
+    "reference": "no K-fitted states as independent A references"
+  },
+  "rigid_anchor_diagnostic": {
+    "body": "torso",
+    "left_joint": "acromial_l",
+    "right_joint": "acromial_r",
+    "left_source_point": "LeftArm",
+    "right_source_point": "RightArm",
+    "source_of_correspondence": "Existing K source mapping; tests this declared correspondence rather than assuming a new anatomical identity",
+    "windows": "all 82 pre-existing development windows; not a blind validation set",
+    "numerical_budget": {
+      "dtype": "float64",
+      "operations": 4096,
+      "coordinate_scale_m": 100.0
+    },
+    "budget_basis": "Conservative engineering operation/coordinate upper bounds for float64 frame transport, declared before this diagnostic; no physical/model approximation allowance",
+    "second_check": "Even an oracle recalibration of the constant width has endpoint error >= source width range / 4; this is a refutation bound, not a fitted actor or an independent positive validation"
+  },
+  "history": {
+    "old_holdout_labels_are_not_authoritative": true,
+    "bvh_82": "previously exposed development data",
+    "andy_75_and_television": "already used by K4 evaluation; cannot be relabelled untouched",
+    "han": "all seven subjects have development exposure; source/task-specific histories retained"
+  },
+  "limit_policy": "Any independently confirmed outside-limit valid frame rejects the whole registered window; uncertain is not confirmed outside",
+  "head_chest_policy": "Only independently documented lost observables are not applicable; decoder loss of promised fields fails",
+  "next_stage": {
+    "name": "k2_0",
+    "sources": [
+      "collaborate_bvh",
+      "han_native_osim",
+      "andy_optical"
+    ],
+    "solver_count_max": 2,
+    "primary": "bounded_gauss_newton",
+    "backup": "trf_lsmr",
+    "candidate_ranking": false
+  },
+  "previous_iteration": "develop_logs/test_runs/20261125_osim_alignment/registration_v1.json",
+  "hypotheses": [
+    "Fixed torso shoulder anchors cannot match the observed BVH shoulder pair at numerical precision, even after constant-width recalibration.",
+    "The native-model copy may preserve known-state kinematics without qualifying one shared anatomical model for each natural Han subject."
+  ],
+  "han_model_inventory": "outputs/evalkit_actor_prior_v1/s0/han_model_audit.json",
+  "native_transfer_diagnostic": {
+    "rotation_step_rad": 0.017453292519943295,
+    "translation_step_m": 0.001,
+    "numerical_budget": {
+      "dtype": "float64",
+      "operations": 4096,
+      "coordinate_scale_m": 100.0
+    },
+    "scope": "Known coordinate probes from the shared interval; not natural-anatomy validation or ROM admission"
+  },
+  "scope_completeness": "Existing 27 legacy models are candidates only. Every gold actor roster and actual-baseline actor pairing remains a mandatory unresolved object; no roster is inferred complete from these candidates.",
+  "precision_status": "Conservative engineering numerical budget for these implementation/refutation diagnostics only. Formal cross-representation certification still requires representation-specific floating/serialization/quantization bounds."
+}

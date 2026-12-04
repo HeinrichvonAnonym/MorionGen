@@ -1,0 +1,7 @@
+{
+  "source_kind": "mvnx_native_declarations",
+  "source_validation": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "fixed_geometry_difference_limit_m": 0.005,
+  "maximum_tail_fraction": 0.1,
+  "scope": "Native MVNX declarations alone, all 13 actors / 195 records. Every original same-body local landmark pair supplies a source geometry invariant; no moving cross-body distance or agent-generated model. Apply the existing user 5 mm / 10% rule independently of CSV and C3D. Preserve every excluded record and original denominator. This is source disposition, not actor or mapping qualification."
+}

@@ -1,0 +1,13 @@
+{
+  "source_root":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/addbiomechanics_v1/files",
+  "dataset_namespace":"Han2023_Formatted_With_Arm",
+  "archive_index":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/addbiomechanics_v1/index.json",
+  "required_actors":["han/s001","han/s002","han/s003","han/s004","han/s005","han/s006","han/s007"],
+  "native_python":"/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-addb/bin/python",
+  "io_chunk_frames":1024,
+  "numerical_budget":{"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "scope":"All original Han B3D files, trials and frames. Read source-provided KINEMATICS models and states; no agent actor model or K fitter. All original bodies remain mandatory. Native SDK omitted dependent bodies use the independently checked source functions.",
+  "common_actor_rule":"An individual supplied model's replay success does not qualify shared natural-actor geometry. Compare fixed joint attachment distance invariants, permitting arbitrary rigid frame changes; retain every incompatibility.",
+  "data_use":"Complete registered source scope. Opening previous test-tagged source definitions/motion is recorded as A development exposure; no blind acceptance claim, no X implementation changes.",
+  "precision_status":"Existing engineering floating budget, not a measurement uncertainty or a formal whole-A certificate. No residual-derived increase."
+}

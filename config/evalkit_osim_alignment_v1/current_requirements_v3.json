@@ -1,0 +1,136 @@
+{
+  "schema": "osim-alignment-object-registry-config-v2",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v4.json",
+  "previous_requirements": "develop_logs/test_runs/20261125_osim_current_requirements/reconciliation_v1/requirements.json",
+  "sources": [
+    {
+      "source": "collaborate_bvh",
+      "representation": "BVH",
+      "inventory": "develop_logs/test_runs/20261125_osim_source_admission/admission_v2.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone.",
+      "actor_prefix": "bvh/"
+    },
+    {
+      "source": "han_native_osim",
+      "representation": "B3D",
+      "inventory": "develop_logs/test_runs/20261125_osim_han_b3d_admission/admission_v2.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "han_optical",
+      "representation": "optical",
+      "inventory": "develop_logs/test_runs/20261125_osim_han_optical_admission/admission_v1.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "andy_optical",
+      "representation": "CSV",
+      "inventory": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/admission_v1.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "andy_xsens",
+      "representation": "C3D",
+      "inventory": "develop_logs/test_runs/20261125_osim_andy_xsens_admission/admission_v1.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "opencap_osim",
+      "representation": "OSIM_MOT",
+      "inventory": "develop_logs/test_runs/20261125_osim_opencap/validation_v6/index.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "opencap_optical",
+      "representation": "optical",
+      "inventory": "develop_logs/test_runs/20261125_osim_opencap_optical/validation_v2/result.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "grand_challenge_optical",
+      "representation": "optical",
+      "inventory": "develop_logs/test_runs/20261125_osim_grand_challenge/summary_v5.json",
+      "rows_path": [
+        "collections"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone.",
+      "collection_identity": true
+    },
+    {
+      "source": "grouvel_optical",
+      "representation": "C3D",
+      "inventory": "develop_logs/test_runs/20261125_osim_remaining_optical/summary_v1.json",
+      "rows_path": [
+        "grouvel",
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "laas_optical",
+      "representation": "C3D",
+      "inventory": "develop_logs/test_runs/20261125_osim_remaining_optical/summary_v1.json",
+      "rows_path": [
+        "laas",
+        "actors"
+      ],
+      "observables": "Original declared fields; each local point, direction and frame needs explicit qualification. No SE3 inheritance from points alone."
+    },
+    {
+      "source": "falling_heads_2d",
+      "representation": "2D",
+      "inventory": "develop_logs/test_runs/20261125_osim_falling_heads/summary_v2.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original 2D image points only; 3D translation and rotation unavailable.",
+      "body_scope": "limited_observation"
+    },
+    {
+      "source": "neck_perturbation_positions",
+      "representation": "positions",
+      "inventory": "develop_logs/test_runs/20261125_osim_neck_points/source_semantics_v1.json",
+      "rows_path": [
+        "rows"
+      ],
+      "observables": "Original head/sacrum positions only; axial rotation unavailable.",
+      "record_rows": true,
+      "body_scope": "limited_observation"
+    },
+    {
+      "source": "andy_xsens",
+      "representation": "MVNX",
+      "inventory": "develop_logs/test_runs/20261125_osim_andy_mvnx_admission/admission_v1.json",
+      "rows_path": [
+        "actors"
+      ],
+      "observables": "Original 23 body poses, all 127 local sites, original clocks and relative segment translations; translations remain observations, not added K freedoms. Independent source admission: 12 actors / 180 records retained, 909 excluded only in MVNX; optical 909 remains mandatory."
+    }
+  ],
+  "candidate_indexes": [
+    "develop_logs/test_runs/20261125_osim_functional_frames/validation_v1/index.json",
+    "develop_logs/test_runs/20261125_osim_opencap/validation_v6/index.json"
+  ],
+  "scope": "Expand existing evidence into concrete current objects. Missing actor models or mappings remain explicit unqualified prerequisites. No new experiment or positive A claim, and no old registry is rewritten."
+}

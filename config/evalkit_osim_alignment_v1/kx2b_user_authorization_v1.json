@@ -1,0 +1,54 @@
+{
+  "schema": "kx2b-user-authorization-v1",
+  "accepted_commit": "2d19e73f5e7f18ebf355c35310dfd8d591b9696d",
+  "user_signed_hashes": [
+    {
+      "repo_path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    {
+      "repo_path": "config/evalkit_osim_alignment_v1/kx2_blind_unsealing_protocol_v1.json",
+      "sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565"
+    }
+  ],
+  "approval_source": "用户验收 KX2-A 后明确授权同一签字哈希的 Track B 单次开盒；保留失败分母，禁止调参。",
+  "authorization_recorded_at": "2026-11-30T11:16:15.178197+00:00",
+  "opening_timestamp_semantics": "Authorization is recorded before any Track A actor asset access; the guarded preflight must finish before the separate opening receipt is written.",
+  "phased_execution_approved": true,
+  "authorized_track": "B",
+  "track_B_execution_authorized": true,
+  "preserved_seals": [
+    "Benchmark eight heldout task rows",
+    "Grouvel",
+    "LAAS"
+  ],
+  "frozen_code_or_hyperparameter_edits_allowed": false,
+  "result_driven_retuning_allowed": false,
+  "sample_replacement_allowed": false,
+  "all_failures_and_denominators_preserved": true,
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx2b_han_kxtest_blind",
+  "signed_files_rewritten": false,
+  "required_preflight_assets": 946,
+  "force_eligible": false,
+  "X_qualified": false,
+  "track_B_actors": [
+    "han/s003",
+    "han/s005",
+    "han/s007"
+  ],
+  "independent_Table2": {
+    "han/s003": {
+      "mass_kg": 53.07,
+      "height_m": 1.59
+    },
+    "han/s005": {
+      "mass_kg": 90.7,
+      "height_m": 1.95
+    },
+    "han/s007": {
+      "mass_kg": 63.96,
+      "height_m": 1.75
+    }
+  },
+  "historical_Han_tests_restored": 3
+}

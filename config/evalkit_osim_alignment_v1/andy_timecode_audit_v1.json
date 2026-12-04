@@ -1,0 +1,9 @@
+{
+  "clock_index": "develop_logs/test_runs/20261125_osim_andy_clocks/validation_v4/index.json",
+  "source_manual": "develop_logs/test_runs/20261125_osim_andy_mvnx/MVN_User_Manual_2018.pdf",
+  "acquisition_protocol": "develop_logs/test_runs/20261126_osim_andy_primary/protocol_binding_v1.json",
+  "format_basis": "MVN 2018 manual section 14.4.4 identifies tc and ms as absolute recording times; manufacturer Timecode in MVNX documentation defines HH MM SS Frame with MVN frames counted within the second. Preserve the published 240 Hz rate and every original token.",
+  "manufacturer_reference": "https://movella.my.site.com/XsensKnowledgebase/s/article/LTC-Timecode-in-MVN?language=en_US",
+  "criterion": "Compare UTC time-of-day in original tc and original Unix ms using integer arithmetic with midnight wrap. Allow one full frame quantum and one full millisecond quantum for serialization. Do not fit an offset, switch clocks by residual, rewrite sampling or claim cross-device physical synchronization precision.",
+  "scope": "All 13 actors /195 original source clocks, including excluded sources as historical clock evidence only. Reuse fully validated original XML clock caches. No motion fitting or new motion acceptance exposure."
+}

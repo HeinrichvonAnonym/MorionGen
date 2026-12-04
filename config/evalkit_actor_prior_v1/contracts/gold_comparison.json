@@ -1,0 +1,513 @@
+{
+ "schema": "k5-gold-contract-comparison-v1",
+ "contracts": {
+  "rajagopal_gold_v1": {
+   "derived_from": "rajagopal_base",
+   "changed_coordinates": [
+    {
+     "coordinate": "hip_flexion_r",
+     "v1_deg": [
+      -30.0,
+      120.0
+     ],
+     "gold_deg": [
+      -35.0,
+      125.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_adduction_r",
+     "v1_deg": [
+      -50.0,
+      30.0
+     ],
+     "gold_deg": [
+      -55.0,
+      35.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_rotation_r",
+     "v1_deg": [
+      -40.0,
+      40.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "knee_angle_r",
+     "v1_deg": [
+      0.0,
+      140.0
+     ],
+     "gold_deg": [
+      -9.999,
+      140.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "subtalar_angle_r",
+     "v1_deg": [
+      -35.0,
+      35.0
+     ],
+     "gold_deg": [
+      -15.0,
+      35.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "mtp_angle_r",
+     "v1_deg": [
+      -45.0,
+      30.0
+     ],
+     "gold_deg": [
+      -70.0,
+      45.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_flexion_l",
+     "v1_deg": [
+      -30.0,
+      120.0
+     ],
+     "gold_deg": [
+      -35.0,
+      125.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_adduction_l",
+     "v1_deg": [
+      -50.0,
+      30.0
+     ],
+     "gold_deg": [
+      -55.0,
+      35.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_rotation_l",
+     "v1_deg": [
+      -40.0,
+      40.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "knee_angle_l",
+     "v1_deg": [
+      0.0,
+      140.0
+     ],
+     "gold_deg": [
+      -9.999,
+      140.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "subtalar_angle_l",
+     "v1_deg": [
+      -35.0,
+      35.0
+     ],
+     "gold_deg": [
+      -15.0,
+      35.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "mtp_angle_l",
+     "v1_deg": [
+      -45.0,
+      30.0
+     ],
+     "gold_deg": [
+      -70.0,
+      45.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_flex_r",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -180.0,
+      175.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_add_r",
+     "v1_deg": [
+      -120.0,
+      90.0
+     ],
+     "gold_deg": [
+      -180.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_rot_r",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -105.0,
+      80.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_flex_l",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -180.0,
+      175.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_add_l",
+     "v1_deg": [
+      -120.0,
+      90.0
+     ],
+     "gold_deg": [
+      -180.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_rot_l",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -105.0,
+      80.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    }
+   ],
+   "changed": 18,
+   "verify_issues": []
+  },
+  "han_gold_v1": {
+   "derived_from": "han_native",
+   "changed_coordinates": [
+    {
+     "coordinate": "hip_flexion_r",
+     "v1_deg": [
+      -30.0,
+      120.0
+     ],
+     "gold_deg": [
+      -35.0,
+      125.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_adduction_r",
+     "v1_deg": [
+      -50.0,
+      30.0
+     ],
+     "gold_deg": [
+      -55.0,
+      35.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_rotation_r",
+     "v1_deg": [
+      -40.0,
+      40.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "knee_angle_r",
+     "v1_deg": [
+      0.0,
+      120.0
+     ],
+     "gold_deg": [
+      -9.514,
+      139.2
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "ankle_angle_r",
+     "v1_deg": [
+      -40.0,
+      30.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "subtalar_angle_r",
+     "v1_deg": [
+      -20.0,
+      20.0
+     ],
+     "gold_deg": [
+      -15.0,
+      35.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "mtp_angle_r",
+     "v1_deg": [
+      -30.0,
+      30.0
+     ],
+     "gold_deg": [
+      -70.0,
+      45.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_flexion_l",
+     "v1_deg": [
+      -30.0,
+      120.0
+     ],
+     "gold_deg": [
+      -35.0,
+      125.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_adduction_l",
+     "v1_deg": [
+      -50.0,
+      30.0
+     ],
+     "gold_deg": [
+      -55.0,
+      35.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "hip_rotation_l",
+     "v1_deg": [
+      -40.0,
+      40.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "knee_angle_l",
+     "v1_deg": [
+      0.0,
+      120.0
+     ],
+     "gold_deg": [
+      -9.514,
+      139.2
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "ankle_angle_l",
+     "v1_deg": [
+      -40.0,
+      30.0
+     ],
+     "gold_deg": [
+      -50.0,
+      50.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "subtalar_angle_l",
+     "v1_deg": [
+      -20.0,
+      20.0
+     ],
+     "gold_deg": [
+      -15.0,
+      35.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "mtp_angle_l",
+     "v1_deg": [
+      -30.0,
+      30.0
+     ],
+     "gold_deg": [
+      -70.0,
+      45.0
+     ],
+     "v1_locked": true,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_flex_r",
+     "v1_deg": [
+      -572.958,
+      572.958
+     ],
+     "gold_deg": [
+      -175.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_add_r",
+     "v1_deg": [
+      -572.958,
+      572.958
+     ],
+     "gold_deg": [
+      -180.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_rot_r",
+     "v1_deg": [
+      -572.958,
+      572.958
+     ],
+     "gold_deg": [
+      -105.0,
+      80.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_flex_l",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -175.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_add_l",
+     "v1_deg": [
+      -120.0,
+      90.0
+     ],
+     "gold_deg": [
+      -180.0,
+      180.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    },
+    {
+     "coordinate": "arm_rot_l",
+     "v1_deg": [
+      -90.0,
+      90.0
+     ],
+     "gold_deg": [
+      -105.0,
+      80.0
+     ],
+     "v1_locked": false,
+     "gold_locked": false
+    }
+   ],
+   "changed": 20,
+   "verify_issues": []
+  }
+ }
+}

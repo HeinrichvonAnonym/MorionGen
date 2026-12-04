@@ -1,0 +1,12 @@
+{
+  "previous_admission": "config/evalkit_osim_alignment_v1/active_optical_admission_v1.json",
+  "diagnostic": "develop_logs/test_runs/20261125_osim_andy_bilateral/validation_v1/result.json",
+  "maximum_tail_fraction": 0.1,
+  "markers": ["LASI", "RASI", "LPSI", "RPSI"],
+  "defect_rule": "Declared anterior and posterior left-to-right pelvic attachment vectors have a strictly negative dot product in at least one complete source frame, independently reproduced from the original CSV. The frozen same-actor calibration records contain no such opposition. Reject the full motion; retain the original frame evidence. Do not repair labels.",
+  "numerical_rule": "Outward IEEE binary64 interval evaluation encloses subtraction, products and sums for the stored coordinates. An interval containing zero is ambiguous, not a definite opposition. This is not measurement uncertainty or a 5 mm skin-marker criterion.",
+  "semantic_basis": "Publisher protocol declares Plug-in Gait attachments; Vicon defines LASI/RASI and LPSI/RPSI as left/right anterior and posterior points on the same pelvis. The criterion checks this bilateral correspondence, not a fitted pelvis pose, K output or anatomical bone length.",
+  "history": "Development-exposed full retained-source diagnosis found one persistent and seven transient opposition records. This policy freezes the source-correspondence interpretation before original-CSV adjudication; no untouched acceptance claim.",
+  "authorization": "User authorized discarding defective tail motions and excluding actors with widespread original source defects, without source repair. Reuse the existing frozen 10% tail policy; no threshold change.",
+  "scope": "Preserve all original 13 actors and 195 records. Add evidence only to the 179 previously retained sources; prior source exclusions remain in the ledger. Optical and Xsens admission remain independent. A remains unqualified."
+}

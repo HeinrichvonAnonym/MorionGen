@@ -1,0 +1,62 @@
+{
+  "schema": "s6-16dev-projection-v3",
+  "version": "v3",
+  "baseline": "1ef04b55bcb8738e505005f30d4de47b89365fb1",
+  "actors": [
+    "bvh/AirplaneRiveting/S01",
+    "bvh/AirplaneRiveting/S02",
+    "bvh/LAB/S2",
+    "bvh/LAB/S4",
+    "bvh/LAB/S5",
+    "bvh/LAB/S6",
+    "bvh/LAB/S9",
+    "bvh/LAB/S10",
+    "bvh/MasticCultivation/S01",
+    "bvh/MasticCultivation/S02",
+    "bvh/SlikWeaving/S01",
+    "andy/2274",
+    "andy/3327",
+    "andy/5319",
+    "andy/5521",
+    "andy/8410"
+  ],
+  "group": "g1_locked_causal",
+  "causal_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+    "sha256": "4784a9f14d5a160742c0fcd60ec728dd59bb08d32e6f75c2806e5032a4072594"
+  },
+  "calibration": {
+    "records_per_actor": 2,
+    "andy": "Exact registered original calibration roles; only retained whitelist records.",
+    "bvh": "Reuse existing K calibration when present; otherwise lexicographic first two admitted motions. Original A calibration outside the motion whitelist is not loaded.",
+    "geometry": "Unchanged actor_projection.calibrate: equal-motion segment/anchor means and ridge 1e-6 independent head attachment.",
+    "nonfoot_frames": "Unchanged v2 non-foot chordal SO(3) rule. Calibration-only v1 reference poses use the original single-candidate 24-step template; no validation poses enter this stage.",
+    "feet": "Identity v1 local frames; never compute or apply foot Wahba.",
+    "pilot_reuse": "Require identical source model, mapping, all admitted motion identities/roles and calibration inputs before byte-identical frozen geometry/readout reuse."
+  },
+  "standing": {
+    "knee_deg_max": 15,
+    "hip_flexion_abs_deg_max": 15,
+    "cohort": "Per-side frozen v3 target q; explicitly target-selected near-standing proxy, not measured contact truth."
+  },
+  "domain": {
+    "knee_boundary_tolerance_rad": 1e-08,
+    "knee_below_140": "Both knees strictly below the native upper bound minus tolerance.",
+    "knee_at_140": "Either knee touches native upper bound; exhaustive complement with knee_below_140.",
+    "all_free_interior_also_reported": true
+  },
+  "dynamics": {
+    "sample_policy": "Each motion: 21 uniform indices, first/last two, 10 highest scaled qdd norms, 10 largest rotational adjacent jumps and both endpoints of those pairs; deterministic union.",
+    "raw_derivatives": "numpy.gradient on native time, twice; no filtering or unwrapping; offline only.",
+    "forces": "OpenSim 4.6 residual mobility forces; all ForceSet components disabled in state; gravity retained.",
+    "linear_spike_alarm_N": 10000,
+    "anatomical_or_force_qualification": false
+  },
+  "source_cache": "Native A all-frame transforms only; v3 source caches never use K output as truth.",
+  "target_readiness": "Source/geometry/domain/attachment/identity and native-readback readiness; does not imply all pose targets or dynamics checks pass.",
+  "heldout_access": "sealed; no unseal switch",
+  "no_baseline_degradation_fits": true,
+  "A_qualified": false,
+  "inertia_verified": false,
+  "force_eligible": false
+}

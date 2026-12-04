@@ -1,0 +1,10 @@
+{
+  "actor_id": "bvh/MasticCultivation/S01",
+  "selection_registration": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_actor_reconciliation/registration_v1.json",
+  "archive_name": "MasticCultivation.zip",
+  "arithmetic_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "conditional_significant_digits": 6,
+  "hypothesis": "Cross-action local-offset differences may be fixed export frame changes. Fit only proper local-frame rotations; a remaining bone-length mismatch stays failed.",
+  "qualification": "The six-digit decimal rounding experiment is conditional. It cannot grant A until the actual source serialization bound is established. Physiological ROM and anatomical axes are separate requirements.",
+  "k2_0_allowed": false
+}

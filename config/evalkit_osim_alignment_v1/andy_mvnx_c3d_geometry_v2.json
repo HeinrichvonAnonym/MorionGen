@@ -1,0 +1,14 @@
+{
+  "c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "native_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_registration_v2.json",
+  "native_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v2",
+  "maximum_source_wait_s": 14400,
+  "scope": "All 13 actors / 195 original Xsens C3D recordings; optical and previous C3D admission decisions are not inherited or changed by this diagnostic.",
+  "reference": "One literal common original MVNX geometry per actor, frozen before reading any C3D observations in this experiment. C3D body placement uses only three uniquely owned original points; all remaining points test the independent source geometry.",
+  "selection_rule": "Maximum triangle area among uniquely owned local points using only the original model definition. Duplicate point owners remain separate hypotheses; no residual-based selection.",
+  "clock_pairing_hypothesis": "Same original filename, sample rate and frame count; C3D first frame 1 corresponds to MVNX index 0. No shift or warp fitted. Cross-format pose differences are diagnostic; geometry invariants do not require this timing hypothesis.",
+  "precision_scope": "Report original quantization step and geometric differences separately. No measurement bound or final deterministic precision grant is inferred from observed residuals.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "iteration": "Separate frozen continuation after corpus v2 display-label identity failure; preserve earlier results. Identical numerical and geometry rules; no A or source-admission upgrade."
+}

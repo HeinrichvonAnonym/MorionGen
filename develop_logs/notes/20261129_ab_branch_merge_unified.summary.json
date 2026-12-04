@@ -1,0 +1,140 @@
+{
+  "schema": "ab-branch-merge-unified-v1",
+  "merge_commit": "d4cd2aaf6031bc203cc381c428e78a46cbaa2676",
+  "parents": [
+    "caa0b5266507b53feaf5a4bb4e216cffc9319344",
+    "a536466922111569eeed267eee03a991c2553a7e"
+  ],
+  "architecture": {
+    "ours_entries": 370,
+    "theirs_entries": 346,
+    "merged_entries": 393,
+    "all_entries_unchanged": true,
+    "all_keys_recursively_preserved": true,
+    "public_entries": 17,
+    "pilot_entrypoints": 38
+  },
+  "target_version": "v3.3",
+  "development_target_ready": 16,
+  "heldout_sealed": 9,
+  "baseline_historical_scoped_bindings": 8,
+  "scoped_A": {
+    "BVH": "16/16 historical registration",
+    "Andy": "9/10 historical registration; 1 FAIL, 3 excluded",
+    "OpenCap": "6/7; subject2 FAIL, 3 excluded, subject11/squatsAsym1 quarantined",
+    "Han": "v2.1 7/7; 4 KX-dev + 3 previously exposed KX-test",
+    "GrandChallenge": "lowerlimb7 5/6; 172 trials, 136 positive-overlap knee-load candidates; edition2 FAIL, edition6 cross-edition DM identity unqualified"
+  },
+  "validation": {
+    "pytest_unique_passed": 614,
+    "pytest_skipped": 0,
+    "page_script_passed": 23,
+    "http_fault_scenarios_passed": 38,
+    "evidence_links_verified": 86,
+    "concurrency": {
+      "overlapping_success_requests": 3,
+      "distinct_snapshot_generations": 1,
+      "maximum_seconds": 28.20198571193032,
+      "overlapping_fault_statuses": [
+        503,
+        503,
+        503
+      ],
+      "cross_refresh_cache": false
+    },
+    "live": {
+      "status": 200,
+      "url": "http://127.0.0.1:8768/",
+      "snapshot_seconds": 13.157021393999457,
+      "target_ready": 16,
+      "heldout_sealed": 9,
+      "baselines_bound": 8,
+      "phase_a_counts": {
+        "OpenCap": "6/7",
+        "Han": "7/7",
+        "GrandChallenge": "5/6"
+      },
+      "page_exit_code": 0
+    }
+  },
+  "preservation": {
+    "verified_assets": 33277,
+    "changed": [],
+    "sealed_metadata_count": 814,
+    "heldout_payload_reads": 0,
+    "heldout_denials": [],
+    "master": "ab180b1025eb1526684e0f688da6409ff4d60256",
+    "reference_HEAD": "a536466922111569eeed267eee03a991c2553a7e",
+    "original_3350": {
+      "original_total": 3350,
+      "rehash_count": 2540,
+      "sealed_registration_metadata_only": 810,
+      "all_allowed_hashes_unchanged": true,
+      "heldout_payload_reads": 0,
+      "denied": []
+    },
+    "plans_changed": false,
+    "master_written": false
+  },
+  "qualifications": {
+    "A_qualified": false,
+    "k2_0_allowed": false,
+    "inertia_verified": false,
+    "force_eligible": false
+  },
+  "no_new_production_IK": true,
+  "no_new_han_projection_adapter": true,
+  "no_baseline_task_payload_reads": true,
+  "no_S7_started": true,
+  "packages_installed": false,
+  "evidence": {
+    "merge_tree_audit.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/merge_tree_audit.json",
+      "sha256": "c0fa2fb3b1e766fb8ce034d7dab823dae04f52106f10d7e02e778c7f1544a787"
+    },
+    "architecture_union_result.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/architecture_union_result.json",
+      "sha256": "e9186df9c37a405a591c3cf114857926a0f2fb892a131a7a0d3280e8cfc90726"
+    },
+    "environment.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/environment.json",
+      "sha256": "521dfd503a0288bbeb0f12bdf0339a18770bb191df8afde3c4f550f23bff564a"
+    },
+    "joint_regression_receipt.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/joint_regression_receipt.json",
+      "sha256": "23957073cadff8b5f528bc15ef90d075e8709558f5bac699af1b36734556d025"
+    },
+    "regression_result.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/regression_result.json",
+      "sha256": "af8e79ca6ed808f471aaf8fed06b10139865f3f4afbb9705fa1b49bf258fb8e3"
+    },
+    "regression_concurrency_result.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/regression_concurrency_result.json",
+      "sha256": "5732470a1144a536c7024b709672d51fa16783ff7d2db61329dff3d4bd4db99a"
+    },
+    "http_check_joined/result.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/http_check_joined/result.json",
+      "sha256": "930c88a4376166da59cdf2fe393c9ceb77237c2c4f07235002fee4c62b58b60b"
+    },
+    "http_check_joined/concurrency_result.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/http_check_joined/concurrency_result.json",
+      "sha256": "8a59ba09f6667d5e95f7aa76fb633d26f0a414f7bc353b6b3a16b1734c188f00"
+    },
+    "live_coalesced_validation.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/live_coalesced_validation.json",
+      "sha256": "bd338c6c82a6d45c3c7a3fbf769f043f9f9c7fff94d2a3678ac8b4b5f19b2b95"
+    },
+    "original_frozen_check.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/original_frozen_check.json",
+      "sha256": "eb554d1abf4dcf9f5de00434ea1dc85652006cc34fee6f30c4a2e2c5a47abdce"
+    },
+    "preservation_after.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/preservation_after.json",
+      "sha256": "8852e57353c85dd197785986751cd86df7c4ed6f4777b4c3c2a8363faf4498a5"
+    },
+    "protected_inventory.json": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_ab_branch_merge_unified/protected_inventory.json",
+      "sha256": "5cedd88e00857b91b50670cf23bb4b2474c1167bc20b9dd0e9246e04c83a8a18"
+    }
+  }
+}

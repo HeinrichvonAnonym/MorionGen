@@ -1,0 +1,309 @@
+{
+  "schema": "andy-PiG-tracking-run-v1",
+  "model_family": "andy_PiG_tracking_17",
+  "policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v2.json",
+  "actor_scope": [
+    "andy/2274"
+  ],
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "participant_table": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+  "source_to_OSIM_world": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "world_up": "Y",
+  "names": [
+    "Pelvis",
+    "Thorax",
+    "Head",
+    "LClavicle",
+    "LUpperArm",
+    "LForearm",
+    "LHand",
+    "RClavicle",
+    "RUpperArm",
+    "RForearm",
+    "RHand",
+    "LThigh",
+    "LShank",
+    "LFoot",
+    "RThigh",
+    "RShank",
+    "RFoot"
+  ],
+  "parents": [
+    -1,
+    0,
+    1,
+    1,
+    3,
+    4,
+    5,
+    1,
+    7,
+    8,
+    9,
+    0,
+    11,
+    12,
+    0,
+    14,
+    15
+  ],
+  "intrinsic_orders": [
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY",
+    "ZXY"
+  ],
+  "markers": {
+    "LFHD": {
+      "body": "Head",
+      "region": "Head"
+    },
+    "RFHD": {
+      "body": "Head",
+      "region": "Head"
+    },
+    "LBHD": {
+      "body": "Head",
+      "region": "Head"
+    },
+    "RBHD": {
+      "body": "Head",
+      "region": "Head"
+    },
+    "C7": {
+      "body": "Thorax",
+      "region": "Thorax"
+    },
+    "T10": {
+      "body": "Thorax",
+      "region": "Thorax"
+    },
+    "CLAV": {
+      "body": "Thorax",
+      "region": "Thorax"
+    },
+    "STRN": {
+      "body": "Thorax",
+      "region": "Thorax"
+    },
+    "LASI": {
+      "body": "Pelvis",
+      "region": "Pelvis"
+    },
+    "LPSI": {
+      "body": "Pelvis",
+      "region": "Pelvis"
+    },
+    "RASI": {
+      "body": "Pelvis",
+      "region": "Pelvis"
+    },
+    "RPSI": {
+      "body": "Pelvis",
+      "region": "Pelvis"
+    },
+    "LSHO": {
+      "body": "LClavicle",
+      "region": "LClavicle"
+    },
+    "LUPA": {
+      "body": "LUpperArm",
+      "region": "LUpperArm"
+    },
+    "LELB": {
+      "body": "LUpperArm",
+      "region": "LUpperArm"
+    },
+    "LFRA": {
+      "body": "LForearm",
+      "region": "LForearm"
+    },
+    "LWRA": {
+      "body": "LForearm",
+      "region": "LForearm"
+    },
+    "LWRB": {
+      "body": "LForearm",
+      "region": "LForearm"
+    },
+    "LFIN": {
+      "body": "LHand",
+      "region": "LHand"
+    },
+    "LTHI": {
+      "body": "LThigh",
+      "region": "LThigh"
+    },
+    "LKNE": {
+      "body": "LThigh",
+      "region": "LThigh"
+    },
+    "LTIB": {
+      "body": "LShank",
+      "region": "LShank"
+    },
+    "LANK": {
+      "body": "LShank",
+      "region": "LShank"
+    },
+    "LHEE": {
+      "body": "LFoot",
+      "region": "LFoot"
+    },
+    "LTOE": {
+      "body": "LFoot",
+      "region": "LFoot"
+    },
+    "LTOA": {
+      "body": "LFoot",
+      "region": "LFoot"
+    },
+    "LTOB": {
+      "body": "LFoot",
+      "region": "LFoot"
+    },
+    "RSHO": {
+      "body": "RClavicle",
+      "region": "RClavicle"
+    },
+    "RUPA": {
+      "body": "RUpperArm",
+      "region": "RUpperArm"
+    },
+    "RELB": {
+      "body": "RUpperArm",
+      "region": "RUpperArm"
+    },
+    "RFRA": {
+      "body": "RForearm",
+      "region": "RForearm"
+    },
+    "RWRA": {
+      "body": "RForearm",
+      "region": "RForearm"
+    },
+    "RWRB": {
+      "body": "RForearm",
+      "region": "RForearm"
+    },
+    "RFIN": {
+      "body": "RHand",
+      "region": "RHand"
+    },
+    "RTHI": {
+      "body": "RThigh",
+      "region": "RThigh"
+    },
+    "RKNE": {
+      "body": "RThigh",
+      "region": "RThigh"
+    },
+    "RTIB": {
+      "body": "RShank",
+      "region": "RShank"
+    },
+    "RANK": {
+      "body": "RShank",
+      "region": "RShank"
+    },
+    "RHEE": {
+      "body": "RFoot",
+      "region": "RFoot"
+    },
+    "RTOE": {
+      "body": "RFoot",
+      "region": "RFoot"
+    },
+    "RTOA": {
+      "body": "RFoot",
+      "region": "RFoot"
+    },
+    "RTOB": {
+      "body": "RFoot",
+      "region": "RFoot"
+    }
+  },
+  "auxiliary_markers": [
+    "RBAK"
+  ],
+  "marker_radius_m": 0.00625,
+  "calibration_interval_s": 0.5,
+  "calibration_max_iterations": 100,
+  "geometry_stop_m": 0.0001,
+  "calibration_objective": {
+    "marker_scale_m": 0.01,
+    "offset_prior_m": 0.02,
+    "local_attachment_prior_m": 0.03
+  },
+  "ik": {
+    "max_iterations": 60,
+    "gradient_tolerance": 1e-06,
+    "relative_cost_tolerance": 1e-06,
+    "step_tolerance": 1e-06,
+    "initial_damping": 0.001,
+    "maximum_rotation_step_rad": 0.35,
+    "chunk_frames": 256,
+    "step_rule": "isotropic damping per joint; each joint step bounded separately; cost/step convergence only with unclipped, trusted local model"
+  },
+  "validation_workers": 4,
+  "numerical_FK_bound_m": 1e-10,
+  "numerical_rotation_matrix_bound": 1e-10,
+  "engineering_acceptance": null,
+  "ROM_contract": "config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+  "ROM_usage": "Only frozen public anatomical feature sets; no model bodies, coordinate laws or couplers imported",
+  "old_comparison_run": "develop_logs/test_runs/20261127_optical_articulated_reset/actor_2274_v3",
+  "hyperparameter_basis": "Declared numerical/regularization conventions before this experiment; not inferred sensor error or acceptance thresholds. Same maximum 60 pose iterations and 1e-6 stopping scale as previous solver; sparse gauges regularized to explicit PiG measurement seed.",
+  "sources": [
+    "https://help.vicon.com/download/attachments/673091964/Plug-in%20Gait%20Reference%20Guide.pdf",
+    "https://www.vicon.com/support/faqs/what-are-the-required-subject-measurements-for-plug-in-gait/"
+  ],
+  "semantics": {
+    "naming": "Fixed optical tracking model built from Andy PiG markers, participant measurements and registered calibration actions; not a supplied calibrated skeleton or bone truth",
+    "root": "ASI midpoint",
+    "thorax_origin": "registered waist anchor; source thorax origin at CLAV corrected by marker radius is distinct",
+    "head_origin": "registered neck anchor from C7; head surface frame distinct",
+    "hip": "Davis regression using leg length and calibrated inter-ASIS; hip_width not substituted",
+    "bilateral_dimensions": "One source size shared across sides, explicitly assumed",
+    "shoulder_ROM": "Upper arm in Thorax, not Clavicle",
+    "forearm": "Tracking frame from elbow/wrist centres and wrist double markers; not classic clinical Radius",
+    "foot": "Single segment; TOE is metatarsal marker, no independent MTP/subtalar qualification",
+    "TOA_TOB": "Both foot markers; ambiguous first/fifth naming not used to select axes",
+    "RBAK": "Raw auxiliary identity/quality retained; excluded by approved source semantics, not residual"
+  },
+  "numerical_precision_basis": {
+    "dtype": "float64",
+    "operation_budget": 4096,
+    "scene_scale_bound_m": 100,
+    "rule": "gamma(4096) * 100 m = 9.095e-11 m, conservatively rounded up to 1e-10; same bound on rotation-matrix elements. Implementation error may not enlarge this bound."
+  },
+  "revision_basis": "v1 full-actor diagnostic: geometry update still 0.175 mm at 30 rounds, above the unchanged 0.1 mm stability condition. A sparse frame had gradient 3.28 yet was labeled cost-converged after a globally clipped step; fix numerical stopping and retain the same 60 pose iterations/1e-6 tolerance. No change to source masks, marker denominator, ROM or acceptance thresholds."
+}

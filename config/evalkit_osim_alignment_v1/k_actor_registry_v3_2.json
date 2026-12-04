@@ -1,0 +1,270 @@
+{
+  "schema": "a-to-k-target-registry-v1",
+  "actors": [
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/AirplaneRiveting/S01",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__AirplaneRiveting__S01/target_evidence_v3_2.json",
+        "sha256": "f9b4a241266778a820498d9cfa1b202f31ba5ee96519893f19687d2d5469d69e"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/AirplaneRiveting/S02",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__AirplaneRiveting__S02/target_evidence_v3_2.json",
+        "sha256": "39e9ecf9e526e818c5f5f6f3ff4682a04a2dae2258415ef5a7f052e7c73885ff"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S10",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S10/target_evidence_v3_2.json",
+        "sha256": "67abd36332e9bdc0f46f6fb68aed8f20c6d7a54821b6913cef12af4798537d2b"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S2",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S2/target_evidence_v3_2.json",
+        "sha256": "96cbd48e75d59fb09f11e97ce2c6a05fca0b2fc1c4bbd3bc2edc8901d9ce4034"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S4",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S4/target_evidence_v3_2.json",
+        "sha256": "6c598b2f1aa3e58e70f1327029a7edac7fce90e02c97fa3e275eafd971f4e35e"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S5",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S5/target_evidence_v3_2.json",
+        "sha256": "a27eae20cefc54e4664351bd1a198615cdab9adff742a87077871c415cc9700d"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S6",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S6/target_evidence_v3_2.json",
+        "sha256": "44dbce3d266928a8d18696b5d2269d17193927344c90926d4add95bd3e6bb7c0"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S9",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__LAB__S9/target_evidence_v3_2.json",
+        "sha256": "0c9f450afaf93463675abe454406945c86880c177e1fb808471972ac09a32a50"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/MasticCultivation/S01",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__MasticCultivation__S01/target_evidence_v3_2.json",
+        "sha256": "e341b3aa5a6d9efa4bbad7771737a34b44b5dc99c8ef67109d2813c25aa90c3b"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/MasticCultivation/S02",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__MasticCultivation__S02/target_evidence_v3_2.json",
+        "sha256": "1b78d1b651bfe6c8464ec3b2cd86a14fc6f63964a935ccca9c12834cbf3084f0"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/SlikWeaving/S01",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/bvh__SlikWeaving__S01/target_evidence_v3_2.json",
+        "sha256": "915e4b13e38852e06f067d533f5c054f5f55f48165430fd1abd291f8e2e8904d"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S01",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S02",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S03",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/2274",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/andy__2274/target_evidence_v3_2.json",
+        "sha256": "2415a0b5151da3afacad239365fada1612af49c88afbf7372e20f88aef2d37ca"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/3327",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/andy__3327/target_evidence_v3_2.json",
+        "sha256": "eb8d7d655825257bc2df22a3a2b731cb20e1514212686c06a8bc1eccf5e1d496"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5319",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/andy__5319/target_evidence_v3_2.json",
+        "sha256": "14bca17a052305a954ed2250d80f1ccfa237273b897beea3b9f91bc7c1bb89b1"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5521",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/andy__5521/target_evidence_v3_2.json",
+        "sha256": "e0701a7d692cd4bc3133ccdf6cfb341d25e390b6def50700da8dfe5ae06bbfe0"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5535",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/541",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/8410",
+      "partition": "development",
+      "version": "v3.2",
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_v3_2_root_break_refresh/andy__8410/target_evidence_v3_2.json",
+        "sha256": "12cacdfd193b4cdbf22fb66b17441176705cc0142aca1466fa68b85c137ba834"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/9266",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/9875",
+      "partition": "heldout_test",
+      "version": "v3.2",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    }
+  ],
+  "phase": "development",
+  "models_per_actor_version": 1,
+  "state": "sixteen_development_ready_nine_heldout_sealed",
+  "actor_projection_performed": true,
+  "version": "v3.2",
+  "v1_unchanged": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/k_actor_registry_v1.json",
+    "sha256": "dace78cf9759d5543008b801d244aaacc258998594f2c11fbc689815fdd19c31"
+  },
+  "v2_unchanged": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/k_actor_registry_v2.json",
+    "sha256": "edf762c7aaa1c9ae61e4dffdb780d2c52482d1845ddcc64dac96a2b7914e416d"
+  },
+  "v3_unchanged": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/k_actor_registry_v3.json",
+    "sha256": "fecaa55140117cd0584b705961b2118bf997d4dd56d9e649ff316ead1c7b9b01"
+  }
+}

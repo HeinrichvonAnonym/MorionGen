@@ -1,0 +1,38 @@
+{
+  "schema": "fixed-skeleton-public-feature-policy-v1",
+  "families": [
+    "grand_challenge_lowerlimb7"
+  ],
+  "ROM_contract": "config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+  "approved_range_bindings": [
+    "hip_l",
+    "hip_r",
+    "knee_l",
+    "knee_r",
+    "ankle_l",
+    "ankle_r"
+  ],
+  "reported_no_approved_range": [],
+  "unobservable": [
+    "thorax",
+    "shoulders",
+    "elbows",
+    "head_thorax",
+    "hands",
+    "wrists",
+    "independent subtalar",
+    "independent first MTP"
+  ],
+  "ankle_scope": "compound single-foot pitch, no independent subtalar/MTP",
+  "zero_policy": "Native core feature formula: geometric long-axis collinearity and shank/foot perpendicular zero; no source extrema.",
+  "numeric_bounds": {
+    "feature_deg": 1e-08,
+    "native_FK_m": 1e-10,
+    "native_matrix": 1e-10
+  },
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

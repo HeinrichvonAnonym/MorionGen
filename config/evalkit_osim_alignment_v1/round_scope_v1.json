@@ -1,0 +1,27 @@
+{
+  "schema": "osim-alignment-round-scope-v1",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v3.json",
+  "phase": "A",
+  "retain_full_program_denominator": true,
+  "deferred_gold_sources": {
+    "orthoload": {
+      "status": "deferred_not_qualified",
+      "authority": "explicit_user_instruction",
+      "instruction": "ortoload有动作提取的前置问题，先记录成todo,本轮先跳过",
+      "date": "2026-11-25",
+      "reason": "Original videos need a separately defined motion extraction and independent validation workflow before a motion-to-OSIM mapping can be accepted.",
+      "todo": "develop_logs/notes/20261125_A_OrthoLoad_deferred_TODO.md",
+      "evidence": "develop_logs/test_runs/20261125_osim_orthoload/audit_v1.json",
+      "A_qualified": false,
+      "K_reference_qualified": false,
+      "use_by_downstream_K_allowed": false
+    }
+  },
+  "other_gold_sources_remain_mandatory": true,
+  "all_eight_baselines_remain_mandatory": true,
+  "acceptance_threshold_changes": false,
+  "accepted_round_status_when_all_other_objects_pass": "passed_with_todo",
+  "conditional_pass_authority": "explicit_user_instruction",
+  "conditional_pass_instruction": "不算ortho可以记录为有todo的通过，前提是其余过线",
+  "scope_rule": "When all other mandatory gold and baseline objects pass, the current A round is accepted as passed_with_todo. Only explicitly user-deferred OrthoLoad is omitted from this round gate. Full program and OrthoLoad-specific qualification remain unresolved; the deferred source grants no downstream capability."
+}

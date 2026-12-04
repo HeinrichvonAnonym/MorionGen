@@ -36,5 +36,14 @@
     "python/third_party/ardy/MOTIOGEN_SOURCE.json",
     "python/third_party/kimodo/MOTIOGEN_SOURCE.json"
   ],
-  "purpose": "Official missing dependencies only; checkout does not imply successful installation or compiled extension compatibility."
+  "purpose": "Official missing dependencies only; checkout does not imply successful installation or compiled extension compatibility.",
+  "vendored_archives": [
+    {
+      "path": "python/third_party/olefile_v0.47",
+      "official_url": "https://files.pythonhosted.org/packages/69/1b/077b508e3e500e1629d366249c3ccb32f95e50258b231705c09e3c7a4366/olefile-0.47.zip",
+      "sha256": "599383381a0bf3dfbd932ca0ca6515acd174ed48870cbf7fee123d698c192c1c",
+      "receipt": "python/third_party/olefile_v0.47/MORIONGEN_SOURCE.json",
+      "purpose": "Read-only QTM CFB container evidence; no environment installation"
+    }
+  ]
 }

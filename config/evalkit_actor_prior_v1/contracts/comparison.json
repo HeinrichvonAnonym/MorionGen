@@ -1,0 +1,432 @@
+{
+ "schema": "k5-contract-comparison-v1",
+ "han_native_sha256": "b587ba2955e61774c780dc46d2476b8eccce1792eeaa5d1719d06cc143a646c5",
+ "rajagopal_base_sha256": "e481f70d20382c5c4050e2ae0e84e44f2ef1937f0bd989d488eaa7b46c0c26ca",
+ "coordinate_differences": [
+  {
+   "coordinate": "pelvis_tilt",
+   "role": "joint",
+   "range": {
+    "han": [
+     -3.1415926536,
+     3.1415926536
+    ],
+    "base": [
+     -1.57079633,
+     1.57079633
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -180.0,
+     180.0
+    ],
+    "base": [
+     -90.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "coordinate": "pelvis_list",
+   "role": "joint",
+   "range": {
+    "han": [
+     -3.1415926536,
+     3.1415926536
+    ],
+    "base": [
+     -1.57079633,
+     1.57079633
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -180.0,
+     180.0
+    ],
+    "base": [
+     -90.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "coordinate": "pelvis_rotation",
+   "role": "root_world",
+   "declared_source_range": {
+    "han": [
+     -3.1415926536,
+     3.1415926536
+    ],
+    "base": [
+     -1.57079633,
+     1.57079633
+    ]
+   }
+  },
+  {
+   "coordinate": "pelvis_tx",
+   "role": "root_world",
+   "declared_source_range": {
+    "han": [
+     -40.0,
+     40.0
+    ],
+    "base": [
+     -5.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "coordinate": "pelvis_ty",
+   "role": "root_world",
+   "declared_source_range": {
+    "han": [
+     -5.0,
+     5.0
+    ],
+    "base": [
+     -1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "coordinate": "pelvis_tz",
+   "role": "root_world",
+   "declared_source_range": {
+    "han": [
+     -40.0,
+     40.0
+    ],
+    "base": [
+     -3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "coordinate": "knee_angle_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     0.0,
+     2.0944
+    ],
+    "base": [
+     0.0,
+     2.44346095279206
+    ]
+   },
+   "range_deg": {
+    "han": [
+     0.0,
+     120.0
+    ],
+    "base": [
+     0.0,
+     140.0
+    ]
+   }
+  },
+  {
+   "coordinate": "ankle_angle_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.6981317,
+     0.52359878
+    ],
+    "base": [
+     -0.8726646259971648,
+     0.8726646259971648
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -40.0,
+     30.0
+    ],
+    "base": [
+     -50.0,
+     50.0
+    ]
+   }
+  },
+  {
+   "coordinate": "subtalar_angle_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.34906585,
+     0.34906585
+    ],
+    "base": [
+     -0.610865238198015,
+     0.610865238198015
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -20.0,
+     20.0
+    ],
+    "base": [
+     -35.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "coordinate": "mtp_angle_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.52359878,
+     0.52359878
+    ],
+    "base": [
+     -0.7853981633974483,
+     0.52359878
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -30.0,
+     30.0
+    ],
+    "base": [
+     -45.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "coordinate": "knee_angle_l",
+   "role": "joint",
+   "range": {
+    "han": [
+     0.0,
+     2.0944
+    ],
+    "base": [
+     0.0,
+     2.44346095279206
+    ]
+   },
+   "range_deg": {
+    "han": [
+     0.0,
+     120.0
+    ],
+    "base": [
+     0.0,
+     140.0
+    ]
+   }
+  },
+  {
+   "coordinate": "ankle_angle_l",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.6981317,
+     0.52359878
+    ],
+    "base": [
+     -0.8726646259971648,
+     0.8726646259971648
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -40.0,
+     30.0
+    ],
+    "base": [
+     -50.0,
+     50.0
+    ]
+   }
+  },
+  {
+   "coordinate": "subtalar_angle_l",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.34906585,
+     0.34906585
+    ],
+    "base": [
+     -0.610865238198015,
+     0.610865238198015
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -20.0,
+     20.0
+    ],
+    "base": [
+     -35.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "coordinate": "mtp_angle_l",
+   "role": "joint",
+   "range": {
+    "han": [
+     -0.52359878,
+     0.52359878
+    ],
+    "base": [
+     -0.7853981633974483,
+     0.52359878
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -30.0,
+     30.0
+    ],
+    "base": [
+     -45.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "coordinate": "arm_flex_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -10.0,
+     10.0
+    ],
+    "base": [
+     -1.57079633,
+     1.57079633
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -572.958,
+     572.958
+    ],
+    "base": [
+     -90.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "coordinate": "arm_add_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -10.0,
+     10.0
+    ],
+    "base": [
+     -2.0943951,
+     1.57079633
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -572.958,
+     572.958
+    ],
+    "base": [
+     -120.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "coordinate": "arm_rot_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     -10.0,
+     10.0
+    ],
+    "base": [
+     -1.57079633,
+     1.57079633
+    ]
+   },
+   "range_deg": {
+    "han": [
+     -572.958,
+     572.958
+    ],
+    "base": [
+     -90.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "coordinate": "pro_sup_r",
+   "role": "joint",
+   "range": {
+    "han": [
+     0.0,
+     1.57079633
+    ],
+    "base": [
+     0.0,
+     2.09
+    ]
+   },
+   "range_deg": {
+    "han": [
+     0.0,
+     90.0
+    ],
+    "base": [
+     0.0,
+     119.748
+    ]
+   }
+  },
+  {
+   "coordinate": "pro_sup_l",
+   "role": "joint",
+   "range": {
+    "han": [
+     0.0,
+     1.57079633
+    ],
+    "base": [
+     0.0,
+     2.09
+    ]
+   },
+   "range_deg": {
+    "han": [
+     0.0,
+     90.0
+    ],
+    "base": [
+     0.0,
+     119.748
+    ]
+   }
+  }
+ ],
+ "coordinate_difference_count": 19,
+ "non_root_coordinate_differences": 15,
+ "joint_structure_differences": [
+  "walker_knee_r",
+  "walker_knee_l"
+ ],
+ "joint_structure_note": "Han knee uses Rajagopal-2016 SimmSpline (0-120 deg knots); base uses Lai-Uhlrich polynomial knee functions",
+ "han_contract_variants_across_kx_dev": 1,
+ "han_models_checked": 18
+}

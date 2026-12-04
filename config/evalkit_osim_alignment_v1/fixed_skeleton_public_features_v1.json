@@ -1,0 +1,16 @@
+{
+  "schema": "fixed-skeleton-public-feature-policy-v1",
+  "families": ["pig17", "bvh65"],
+  "ROM_contract": "config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+  "approved_range_bindings": ["shoulder_l", "shoulder_r", "hip_l", "hip_r", "knee_l", "knee_r", "ankle_l", "ankle_r"],
+  "reported_no_approved_range": ["elbow_l", "elbow_r", "head_thorax", "wrist_l", "wrist_r"],
+  "unobservable": ["independent subtalar", "independent first MTP"],
+  "ankle_scope": "Single-foot pitch in a frozen shank frame, + dorsiflexion. Compound tracking interpretation, not isolated talocrural truth.",
+  "zero_policy": "Signed knee/elbow use collinear long axes and declared sagittal anatomical basis. Foot pitch uses perpendicular shank/foot forward axes. No data extrema or fitted motion chooses a zero.",
+  "numeric_bounds": {"feature_deg": 1e-8, "native_FK_m": 1e-10, "native_matrix": 1e-10},
+  "numeric_basis": "Float64 gamma(4096) budget, conservative angular propagation away from declared chart singularities. Known-state expected values are construction inputs. Not an optical engineering threshold.",
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false,
+  "k2_0_allowed": false
+}

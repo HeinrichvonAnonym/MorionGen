@@ -1,0 +1,600 @@
+{
+  "schema": "andy-optical-source-disposition-v1",
+  "version": 1,
+  "authority": "explicit user-approved Step 1b A1 policy, 2026-11-27",
+  "frozen_source_handoff": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/handoff_v1.json",
+    "sha256": "b1a724752f230fab5829b1ed11e68f73903a289c158741795714e1e4d32f1cbb"
+  },
+  "evidence_reports_by_commit": {
+    "cce365c": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_source_cause_review.md",
+      "sha256": "64aaab1e921e58801ad8f8920d305060292ba7217b6e30f162d50c9340064dff"
+    },
+    "802b93a": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_5124_multistart_control.md",
+      "sha256": "fc911240fc60ed921ca4c8eb78b52064eb298b2b02b2e77a574ad68c18e4d29a"
+    }
+  },
+  "multistart_scope": "802b93a applies only to 5124; not raw-source evidence for other actors",
+  "original_actors": 13,
+  "original_motions": 195,
+  "original_frames": 2621445,
+  "excluded_actors": 3,
+  "retained_actors": 10,
+  "quarantined_motions": 1,
+  "retained_motions": 149,
+  "source_files_changed": false,
+  "labels_changed": false,
+  "models_recalibrated": false,
+  "ROM_used_to_exclude": false,
+  "actors": [
+    {
+      "actor_id": "andy/2274",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S3T1",
+        "S3T2",
+        "S3T3",
+        "S3T4",
+        "S3T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S1T1",
+        "S3T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "头带跨动作布局差按既有证据披露。",
+      "mandatory_disclosures": [
+        "头带跨动作布局差按既有证据披露。"
+      ],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_2274.json",
+          "sha256": "0c2219151b9d2f47aa44ba310accf670e1b084909524c2e9dccd0379df6846cc"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_2274/result.json",
+          "sha256": "f08904b0b2316de45a0e51ffb5d8140551df66e564ad123872e10fbe91519349"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/2193",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "source_layout_conflict",
+      "excluded_actor": true,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [],
+      "calibration_motions": [
+        "S3T1",
+        "S5T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "RTHI–RKNE持续布局跳变；S5T5及S6T1–T5共6/15（40%），约310→133 mm；S5T4另有RTHI缺测。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_2193.json",
+          "sha256": "1160743ee7bd8008eb5e8dd5a34f40a5001c7f569b3b7b724a5c46c79afb4c8d"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_2193/result.json",
+          "sha256": "d21d94a3cd6891a0e0a1aa0df1368170f6837b34c53fbe57b79d22c5391af3f2"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/5124",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_unqualified_pending",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S4T1",
+        "S4T2"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留但不预设通过；不得按源错误除名。802b93a显示几何不相容证据，24初值不证明全局最优；统一门槛实测决定FAIL项。",
+      "mandatory_disclosures": [
+        "保留但不预设通过；不得按源错误除名。802b93a显示几何不相容证据，24初值不证明全局最优；统一门槛实测决定FAIL项。"
+      ],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5124.json",
+          "sha256": "c4a88abedb43d332e47885ed1f59fb68dcf7f56bbb2b0ca01a745264260deffe"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_5124/result.json",
+          "sha256": "589b31e21fc55b907f17f031b05052e934f7f181a4c246751e6c3258732efdae"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_5124_multistart_control/geometric_controls.json",
+          "sha256": "5358d482d85b471b35f127780de985b5ed6679f8721f17b11fe97894a07e0be8"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/3327",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S3T1",
+        "S3T2",
+        "S3T3",
+        "S3T4",
+        "S3T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S3T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "左前臂两标定点距布局RMS差12.22 mm，保留并披露。",
+      "mandatory_disclosures": [
+        "左前臂两标定点距布局RMS差12.22 mm，保留并披露。"
+      ],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_3327.json",
+          "sha256": "a1feeaba2497e2d7e78c4e1469966ab5a76428fc0ff8dfb545001e56ff36aabc"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_3327/result.json",
+          "sha256": "bbd7f428d91c56bc0a290251d0329f58056151199f65625d988d80aedfe2045b"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/5319",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "single_trial_label_swap_quarantine",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [
+        "S2T2"
+      ],
+      "retained_motions": [
+        "S2T1",
+        "S2T3",
+        "S2T4",
+        "S2T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S6T1",
+        "S6T2",
+        "S6T3",
+        "S6T4",
+        "S6T5"
+      ],
+      "calibration_motions": [
+        "S2T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "仅隔离S2T2：8760个四点共同可靠帧后侧左右反转；只读交换对照30.47→1.51 mm。另披露S2T5及S6T1–T5（6/15，40%）左大腿约30 mm中位点距偏移，不隔离这些动作。",
+      "mandatory_disclosures": [
+        "仅隔离S2T2：8760个四点共同可靠帧后侧左右反转；只读交换对照30.47→1.51 mm。另披露S2T5及S6T1–T5（6/15，40%）左大腿约30 mm中位点距偏移，不隔离这些动作。"
+      ],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5319.json",
+          "sha256": "6a06f7f15019a606b225208e21ac1b9bf317b6f2cc1d08ca977ee014e4d509e3"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_5319/result.json",
+          "sha256": "2731100f78db7196fe5118f0db5834efc538aec87b804a540e149698c4295ce3"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/5521",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S3T1",
+        "S3T2",
+        "S3T3",
+        "S3T4",
+        "S3T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S6T1",
+        "S6T2",
+        "S6T3",
+        "S6T4",
+        "S6T5"
+      ],
+      "calibration_motions": [
+        "S3T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "S3T4/T5左大腿中位点距约14 mm变化，2/15（13.33%）；保留并披露。",
+      "mandatory_disclosures": [
+        "S3T4/T5左大腿中位点距约14 mm变化，2/15（13.33%）；保留并披露。"
+      ],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5521.json",
+          "sha256": "c5c6eea82ec1c99d229715de1ac2200d62603a36c6d82af7bf54129bca18e118"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_5521/result.json",
+          "sha256": "95090ef27e1e0d2b3d5da1e74e3cdd4f56e9afe8b17096031875840cdaad76cd"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/5535",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S2T1",
+        "S2T2",
+        "S2T3",
+        "S2T4",
+        "S2T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S1T1",
+        "S2T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留；按统一契约实测评估。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_5535.json",
+          "sha256": "bed6355ed7dd263fba3fc268229732829ea1e70634d39a8f50705ce0e3dd46c0"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_5535/result.json",
+          "sha256": "7411a8c93a71692f75dd38e1c2c5ef349d4ed1e38cbcad1d17a92033983fe01a"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/541",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S3T1",
+        "S3T2",
+        "S3T3",
+        "S3T4",
+        "S3T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S3T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留；按统一契约实测评估。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_541.json",
+          "sha256": "0db2d461549a9dda89d80cc2a1e9df35fb2c20f8c0fefc928923a5f4c8f50d43"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_541/result.json",
+          "sha256": "c684769d323551ba398ccdadab8e59cde6310bdbefa7eee982c725981f0a992c"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/8410",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S2T1",
+        "S2T2",
+        "S2T3",
+        "S2T4",
+        "S2T5",
+        "S6T1",
+        "S6T2",
+        "S6T3",
+        "S6T4",
+        "S6T5"
+      ],
+      "calibration_motions": [
+        "S1T1",
+        "S2T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留；按统一契约实测评估。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_8410.json",
+          "sha256": "bea7eb3253caae54dc9f706a54127a53e7a55ef3541efc60b7e567f25b93694f"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_8410/result.json",
+          "sha256": "10b9e6f09f0df433be43a25711aeb67ff4e5e0d3f3c5facd8b9e39d36f61189d"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/8524",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "source_layout_conflict",
+      "excluded_actor": true,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [],
+      "calibration_motions": [
+        "S2T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "LTHI–LKNE双布局9/15与6/15；两标定315.25/104.36 mm，冻结模型210.34 mm；不靠删少量动作修复标定。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_8524.json",
+          "sha256": "2d41719913a1f47a72cd0f69857567693f5ea8204e0a9d21c6d250c76144fa73"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_8524/result.json",
+          "sha256": "a08b9402d67dafeb5fbd784979be2f27b9b077230a4a9c02d26cf1ca52d51c12"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/909",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "source_layout_conflict",
+      "excluded_actor": true,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [],
+      "calibration_motions": [
+        "S1T1",
+        "S3T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "跨日期重贴；3/15（20%），头部约43 mm，左大腿中位点距约120 vs 92 mm。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_909.json",
+          "sha256": "9f8da1feed6ee256006a2de81937021bdf3841fa5bfc57a4db38817964a3d86c"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_909/result.json",
+          "sha256": "66b8f8e327608b6759fe5fe721dab71ef35a8d9178e04056eb6718cf1eb92ca7"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/9266",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5",
+        "S5T1",
+        "S5T2",
+        "S5T3",
+        "S5T4",
+        "S5T5"
+      ],
+      "calibration_motions": [
+        "S1T1",
+        "S4T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留；按统一契约实测评估。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_9266.json",
+          "sha256": "706e4c480f455c8870b1f73484e099b4875631779a53044a3c039f31635d4dd6"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_9266/result.json",
+          "sha256": "7dc32282193d7cfd651a5879ee4ead2c0e5f6b378c684eece62f6556acbc60ce"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    },
+    {
+      "actor_id": "andy/9875",
+      "natural_actor_scope": "Andy optical single fixed attachment model only",
+      "decision": "retained_for_evaluation",
+      "excluded_actor": false,
+      "original_motions": 15,
+      "quarantined_motions": [],
+      "retained_motions": [
+        "S1T1",
+        "S1T2",
+        "S1T3",
+        "S1T4",
+        "S1T5",
+        "S3T1",
+        "S3T2",
+        "S3T3",
+        "S3T4",
+        "S3T5",
+        "S4T1",
+        "S4T2",
+        "S4T3",
+        "S4T4",
+        "S4T5"
+      ],
+      "calibration_motions": [
+        "S1T1",
+        "S3T1"
+      ],
+      "calibration_quarantine_overlap": false,
+      "reason": "保留；按统一契约实测评估。",
+      "mandatory_disclosures": [],
+      "original_evidence": [
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/scan_v2/andy_9875.json",
+          "sha256": "ee9b205b74aae1d0ce5279838974aaca38001c41296e9ea05963adf5d071edf5"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/andy_9875/result.json",
+          "sha256": "13622fa4e9cc1f54ae604c41db7a1c3a9ae89f710000b7f1792c79418dc52653"
+        },
+        {
+          "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_source_diagnosis/case_review_v2/result.json",
+          "sha256": "23af78ee35f1c211ae486b077422e3cb0c5886ce8b95379a136a385b6fc07b46"
+        }
+      ]
+    }
+  ],
+  "global_A_qualified": false,
+  "k2_0_allowed": false
+}

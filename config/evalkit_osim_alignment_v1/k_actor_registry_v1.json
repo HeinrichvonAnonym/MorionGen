@@ -1,0 +1,215 @@
+{
+  "schema": "a-to-k-target-registry-v1",
+  "actors": [
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/AirplaneRiveting/S01",
+      "partition": "development",
+      "version": "v1",
+      "receipt": {
+        "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/test_runs/20261128_dev_actor_projection_pilot/bvh__AirplaneRiveting__S01/frozen_actor_receipt.json",
+        "sha256": "47176b81ab073facf6a18697d38e7325b57e88ce5e40275159d14cb8cc88a693"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/AirplaneRiveting/S02",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S10",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S2",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S4",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S5",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S6",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/LAB/S9",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/MasticCultivation/S01",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/MasticCultivation/S02",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/SlikWeaving/S01",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S01",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S02",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S03",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "collaborate_bvh",
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/2274",
+      "partition": "development",
+      "version": "v1",
+      "receipt": {
+        "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/test_runs/20261128_dev_actor_projection_pilot/andy__2274/frozen_actor_receipt.json",
+        "sha256": "d8d9dde953b5c95954ef3e4522604341cb3891da7a1a93bea347f2f0dc41f124"
+      },
+      "state": "target_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/3327",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5319",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5521",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/5535",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/541",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/8410",
+      "partition": "development",
+      "version": "v1",
+      "receipt": null,
+      "state": "target_not_ready"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/9266",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    },
+    {
+      "source_id": "andy_optical",
+      "actor_id": "andy/9875",
+      "partition": "heldout_test",
+      "version": "v1",
+      "receipt": null,
+      "state": "heldout_test_sealed"
+    }
+  ],
+  "phase": "development",
+  "models_per_actor_version": 1,
+  "state": "two_development_pilots_ready",
+  "actor_projection_performed": true
+}

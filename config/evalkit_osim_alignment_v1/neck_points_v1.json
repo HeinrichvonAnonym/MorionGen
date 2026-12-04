@@ -1,0 +1,15 @@
+{
+  "source_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/neck_perturbation_ds003739_v1",
+  "primary_format_references": "develop_logs/test_runs/20261125_osim_neck_points/primary_sources/receipt.json",
+  "actor_count": 30,
+  "sessions": {"01": "pullstand", "02": "pullwalk", "03": "rotatestand", "04": "rotatewalk"},
+  "scope": "Every original named head/sacrum 3D point channel, original sampling clock and publisher channel-quality mask. No interpolation, fitting, EEG coordinate-system inheritance, anatomical body frame, physiological ROM or actor geometry inference.",
+  "format": "Official EEGLAB .fdt little-endian float32, MATLAB [channels,samples] column-major. Exact byte extent, original SET/TSV column identity and unit checks; independent struct scalar decoding of every selected value.",
+  "units": "Original mocap TSV explicitly declares mm; convert once to m. Do not apply EEG microvolt scaling.",
+  "world": "Component names ML/SI/AP retained. Sign and handedness relative to OSIM have not been established. coordsystem.json explicitly describes EEG electrodes and cannot supply mocap world calibration.",
+  "geometry": "One point per body does not identify body orientation, marker-to-joint offset or a common articulated actor. Head-to-sacrum distance can vary with trunk/neck posture; it is not a fixed bone length for the 5 mm source-admission rule.",
+  "quality": "Retain all raw values. Use original one-based EEG.etc.good_chans for per-channel quality, independently from numerical presence; finite zeros are not treated as missing. No subject exclusion copied from another source.",
+  "data_use": "All original records used in A source development; no independent final-acceptance claim.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

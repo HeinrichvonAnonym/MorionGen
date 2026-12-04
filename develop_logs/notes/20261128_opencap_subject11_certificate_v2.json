@@ -1,0 +1,191 @@
+{
+  "schema": "osim-alignment-certificate-v1",
+  "binding": {
+    "object_id": "opencap/subject11:optical:retained_native_tracking_public_ROM_v2",
+    "actor_id": "opencap/subject11",
+    "modality": "optical",
+    "model": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject11/actor.osim",
+      "sha256": "a6f1b847b22fa0876b9c0c86f39e1d3d3168882a4c8887d71060658f1024afa6"
+    },
+    "actor_receipt": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject11/actor.actor.json",
+      "sha256": "3694c8a670936c1274e98508bf1a6683d2f81d15fed3c38d3565233bdede3ece"
+    },
+    "source_mapping": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject11/calibration.json",
+      "sha256": "a038e06dd9ca1729a9f2f71bef01bffbb6a12712111be7e54f909cb782eb1ef3"
+    },
+    "source_validation": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/source_validation.json",
+      "sha256": "1cfc21c0c7f7b5e24bc587602973f5dc815aec62c80b5b02fe7b979a2762d259"
+    },
+    "source_disposition": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+      "sha256": "afd9198e3b3b18213a71f0a737e78e9f98f707fb8ac6ad59440d25d04dcf6dfe"
+    },
+    "frozen_handoff": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_han_opencap_prescreen/handoff.json",
+      "sha256": "01fc8ba7a2544c2b7c8d3f1da98e45824470cab171a6f2784b2ed2dc070baf48"
+    },
+    "public_features": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261128_opencap_optical_certificates/run_v1/opencap_subject11/public_features.json",
+      "sha256": "f1baf80ccb94fd2a96f5ce94d8ca42a420e309c87054ebe2b84b691ddc5b6fff"
+    },
+    "ROM_contract": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+      "sha256": "0fd0ad1b92e88ab6b01fd639d4ddece7e21a986b8edadc91b265223ae6d66a0a"
+    },
+    "ROM_sets": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/evalkit_rom_v1/contracts/rajagopal_gold_v1_rom.npz",
+      "sha256": "66f42ff1a1c4ec3c7fccbb7c07332f5435013b616d9633b5b23d67969c05356d"
+    },
+    "feature_policy": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/opencap_native_public_features_v1.json",
+      "sha256": "892d457edc60df847a025e9a493d17d01544c98222682d4ddece6da55e5c1ae2"
+    },
+    "observability": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/observability.json",
+      "sha256": "4f2f7affbb4131bf6b4fa775189735b112059fc71cbad6be146f0a577c5e3365"
+    },
+    "implementation_registration": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/registration.json",
+      "sha256": "3e30ec3905c6d3343683264fc2cb7d06ab0120e7b2804593e68098190d7a5120"
+    },
+    "acceptance_contract": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_osim_alignment_v1/optical_public_binding_acceptance_v1.json",
+      "sha256": "c459951942cad0469aa0bcee32500e23ba31fe8ae0fedae1900a8f654270176a"
+    }
+  },
+  "status": "passed",
+  "independent_validation": true,
+  "qualification_scope": "complete_A_object",
+  "scope": "one retained optical actor and explicitly enumerated retained recordings: fixed OSIM tracking representation, original-reliable-marker reconstruction and declared public feature/ROM bindings",
+  "grants": [
+    "retained_optical_to_fixed_OSIM_tracking_representation",
+    "retained_original_reliable_marker_IK_engineering_acceptance",
+    "declared_tracking_axes_and_public_features",
+    "approved_shoulder_hip_knee_compound_ankle_ROM_bindings"
+  ],
+  "checks": {
+    "frozen_model_and_source_scope": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "frozen_model_and_source_scope"
+    },
+    "native_FK_all_frames": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "native_FK_all_frames"
+    },
+    "signed_axes_zero_known_states_and_perturbations": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "signed_axes_zero_known_states_and_perturbations"
+    },
+    "approved_ROM_asset_and_observability": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "approved_ROM_asset_and_observability"
+    },
+    "optical_IK_retained_all": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "optical_IK_retained_all"
+    },
+    "optical_IK_retained_noncalibration": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "optical_IK_retained_noncalibration"
+    },
+    "tail_disclosures": {
+      "asset": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evidence.json",
+        "sha256": "49a6bad11f2a47fabd201f4f1c022b204777ed1d355f7765f74f8c92abe38d17"
+      },
+      "claim_id": "tail_disclosures"
+    }
+  },
+  "evaluation": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/evaluation.json",
+    "sha256": "398649bccb0adeb94bc1532c74d7d162ac15b57a2a03a72bbb639486bc2a8def"
+  },
+  "k_fit_used": false,
+  "kinematic_representation_qualified": true,
+  "available_ROM_binding_qualified": true,
+  "all_motion_frames_ROM_qualified": false,
+  "disclosures": {
+    "threshold_triggers": [
+      {
+        "id": "retained_all:Pelvis:P95",
+        "scope": "retained_all",
+        "region": "Pelvis",
+        "metric": "p95",
+        "value_m": 0.03872435357311825,
+        "trigger_m": 0.03
+      },
+      {
+        "id": "retained_noncalibration:Pelvis:P95",
+        "scope": "retained_noncalibration",
+        "region": "Pelvis",
+        "metric": "p95",
+        "value_m": 0.039618849718179236,
+        "trigger_m": 0.03
+      }
+    ],
+    "source_findings": [
+      "No head cluster: head relative thorax unobservable; no independent hand cluster: wrist/hand channels unobservable",
+      "Shoulder/elbow terminal anchor is a frozen FOREARM wrist-surface midpoint, not an observed hand or independent anatomical centre",
+      "Single-point shoulder girdle is not a complete scapula/clavicle anatomical frame",
+      "Four provider HJC fields never enter surface detection, calibration, IK or independent reference scoring",
+      "Four static-only medial knee/ankle points remain in the original ledger, not dynamic calibrated attachments or scored points",
+      "Numbered clusters and inferred hip/axial anchors define tracking conventions, not independent bone axes or centres",
+      "All original retained nonquarantined records, including static and layout candidates, are scored; no residual-based disposal",
+      "User-approved squatsAsym1 source quarantine: simultaneous L_thigh1/3 and L_thigh2/4 correspondence, 1414/1414 frames; original walking2+squats1 calibration and all source labels unchanged"
+    ],
+    "attribution": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_opencap_s11_and_han_pilot_v2/opencap_subject11_closure/run_v1/attribution.json",
+      "sha256": "b5782923515b034a46b8ef9ad341772d92b06289716b1611e163dc9285dca251"
+    },
+    "historical_exposure": "Development exposed; not blind validation"
+  },
+  "retained_motions": [
+    "squats1",
+    "walking2",
+    "DJ1",
+    "DJ4",
+    "DJ5",
+    "DJAsym3",
+    "DJAsym4",
+    "DJAsym5",
+    "STS1",
+    "STSweakLegs1",
+    "static1",
+    "walking3",
+    "walking4",
+    "walkingTS1",
+    "walkingTS2",
+    "walkingTS3"
+  ],
+  "quarantined_motions": [
+    "squatsAsym1"
+  ],
+  "global_A_qualified": false,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "k5-rom-reference-screen-config-v1",
+ "decision": "user 2026-11-24: a window whose original reference exceeds the gold contract (knee above the gold range or hip outside the gold set) is discarded whole, before any K fit; amends signoff.json knee.high_flexion",
+ "registrations": [
+  "config/evalkit_actor_prior_v1/registrations/s4_bvh_declared_20261122.json",
+  "config/evalkit_actor_prior_v1/registrations/s3_han_native_gate_20261122.json"
+ ],
+ "actor_indexes": [
+  "outputs/evalkit_actor_prior_v1/bvh_actors/declared_body_gold_v1/index.json",
+  "outputs/evalkit_actor_prior_v1/han_actors/native_model_gold_v1/index.json"
+ ],
+ "exclude_on": {
+  "hinges": ["left_knee", "right_knee"],
+  "sets": ["hip_l", "hip_r"]
+ },
+ "target_deg": 5.0,
+ "target_basis": "strict acceptance target (5 deg); a reference witness p95 above it is the attribution non_physiological_input proof that the metric cannot pass on the frozen gold actor model",
+ "reported_only": "every other hinge and ball-set witness (feet, shoulders) is written but never excludes",
+ "scope": "reference R only, no K output read; development windows of the two registrations (Han KX-test and TV holdout are not in them)"
+}

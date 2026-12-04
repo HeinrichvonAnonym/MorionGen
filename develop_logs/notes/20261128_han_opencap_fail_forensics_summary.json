@@ -1,0 +1,2024 @@
+{
+  "baseline": "ea58b3a54e52fae882937e3e5a2147bc56be86ae",
+  "scope": {
+    "han": {
+      "original_records": 415,
+      "original_frames": 1625112,
+      "analyzed_records": 403,
+      "analyzed_frames": 1581818,
+      "bound_markers": 95
+    },
+    "opencap": {
+      "original_records": 170,
+      "original_frames": 86582,
+      "retained_records_prior_milestone": 118,
+      "analyzed_actors": [
+        "subject2",
+        "subject11"
+      ],
+      "analyzed_records": 34,
+      "analyzed_frames": 16191,
+      "bound_dynamic_markers": 47
+    }
+  },
+  "interpretation": "Read-only attribution, not a new A evaluation. Correspondence hypotheses do not uniquely distinguish labels from physical cluster attachment. Scalar rigid minima are conditional on frozen attachment geometry, not universal physical limits.",
+  "han_whole": {
+    "n": 149244216,
+    "rms": 0.012954071137290532,
+    "p50": 0.006347943834499969,
+    "p90": 0.01988004789326285,
+    "p95": 0.026555608289014637,
+    "p99": 0.04496016183563847,
+    "max": 0.24244799461699015,
+    "SSE_m2": 25044.367283989934
+  },
+  "han_candidate_counts": {
+    "prior": 66,
+    "prior_retained_denominator": 408,
+    "original_denominator": 415,
+    "current": 62,
+    "current_denominator": 403
+  },
+  "han_cohorts": {
+    "historical_candidates": {
+      "frames": 338936,
+      "statistics": {
+        "n": 31934386,
+        "rms": 0.016415234936359463,
+        "p50": 0.00786733749710326,
+        "p90": 0.025633248480283734,
+        "p95": 0.03344444314274446,
+        "p99": 0.057518282885346175,
+        "max": 0.19106212961555508,
+        "SSE_m2": 8605.037672135057
+      },
+      "SSE_fraction": 0.34359173759745903
+    },
+    "not_flagged_controls": {
+      "frames": 1242882,
+      "statistics": {
+        "n": 117309830,
+        "rms": 0.011837904959052988,
+        "p50": 0.006043954387349278,
+        "p90": 0.018381505498798842,
+        "p95": 0.024409637493777347,
+        "p99": 0.0390278937426321,
+        "max": 0.24244799461699015,
+        "SSE_m2": 16439.329611854817
+      },
+      "SSE_fraction": 0.6564082624025386
+    },
+    "not_flagged_noncalibration_controls": {
+      "frames": 1214478,
+      "statistics": {
+        "n": 114629081,
+        "rms": 0.011910860826599257,
+        "p50": 0.006089650258634537,
+        "p90": 0.01849665146286717,
+        "p95": 0.024542540125672516,
+        "p99": 0.03924582382763825,
+        "max": 0.24244799461699015,
+        "SSE_m2": 16262.267886188874
+      },
+      "SSE_fraction": 0.6493383403055594
+    },
+    "original_calibration": {
+      "frames": 28404,
+      "statistics": {
+        "n": 2680749,
+        "rms": 0.008127075043952835,
+        "p50": 0.004463954793979956,
+        "p90": 0.012358193426466678,
+        "p95": 0.016318132035214046,
+        "p99": 0.027592841400417536,
+        "max": 0.1958959487423809,
+        "SSE_m2": 177.0617256659388
+      },
+      "SSE_fraction": 0.007069922096979017
+    }
+  },
+  "han_pooled_top20": [
+    {
+      "rank": 1,
+      "marker": "l_hip_grtr",
+      "body": "LThigh",
+      "n": 1543201,
+      "rms": 0.033095256202995,
+      "p50": 0.015447635240591064,
+      "p90": 0.05879321863819116,
+      "p95": 0.06961720453334892,
+      "p99": 0.0969172543969723,
+      "max": 0.12531454459804472,
+      "SSE_m2": 1690.2618564805284,
+      "SSE_fraction": 0.06749069909867753
+    },
+    {
+      "rank": 2,
+      "marker": "r_hip_grtr",
+      "body": "RThigh",
+      "n": 1525412,
+      "rms": 0.030786669381136632,
+      "p50": 0.017060391090917608,
+      "p90": 0.05121001929121478,
+      "p95": 0.06379551740121871,
+      "p99": 0.10069152828416833,
+      "max": 0.13666501187215532,
+      "SSE_m2": 1445.8144940974812,
+      "SSE_fraction": 0.05773012660702131
+    },
+    {
+      "rank": 3,
+      "marker": "r_sho_post",
+      "body": "RUpperArm",
+      "n": 1580614,
+      "rms": 0.0287840097594889,
+      "p50": 0.023065401902317456,
+      "p90": 0.04352269939787201,
+      "p95": 0.05206813597479284,
+      "p99": 0.06795555282297452,
+      "max": 0.07700315692955173,
+      "SSE_m2": 1309.5690749780279,
+      "SSE_fraction": 0.052289964451016246
+    },
+    {
+      "rank": 4,
+      "marker": "r_sho_ant",
+      "body": "RUpperArm",
+      "n": 1576927,
+      "rms": 0.02700531999324478,
+      "p50": 0.024865618940402446,
+      "p90": 0.0389595565049693,
+      "p95": 0.044614384504565244,
+      "p99": 0.05196232300902068,
+      "max": 0.10514587751680089,
+      "SSE_m2": 1150.0328466440326,
+      "SSE_fraction": 0.045919820357338874
+    },
+    {
+      "rank": 5,
+      "marker": "l_sho_ant",
+      "body": "LUpperArm",
+      "n": 1572495,
+      "rms": 0.02614537138099743,
+      "p50": 0.02303508643228728,
+      "p90": 0.03838214885873142,
+      "p95": 0.04353588159388352,
+      "p99": 0.05564445379070299,
+      "max": 0.11482388724731418,
+      "SSE_m2": 1074.926831310338,
+      "SSE_fraction": 0.04292090189866783
+    },
+    {
+      "rank": 6,
+      "marker": "l_sho_post",
+      "body": "LUpperArm",
+      "n": 1579664,
+      "rms": 0.026068596962480768,
+      "p50": 0.02176340155948107,
+      "p90": 0.039623792616972374,
+      "p95": 0.04579543627455828,
+      "p99": 0.05507478895842847,
+      "max": 0.06657888190704762,
+      "SSE_m2": 1073.4950250885795,
+      "SSE_fraction": 0.042863731110301624
+    },
+    {
+      "rank": 7,
+      "marker": "trunk_xyph",
+      "body": "Thorax",
+      "n": 1558669,
+      "rms": 0.022153902361476855,
+      "p50": 0.01464087605898304,
+      "p90": 0.030346406423252485,
+      "p95": 0.040074431899741976,
+      "p99": 0.0782221645418989,
+      "max": 0.1269463623643436,
+      "SSE_m2": 764.9875594894062,
+      "SSE_fraction": 0.030545293910397103
+    },
+    {
+      "rank": 8,
+      "marker": "r_tricep",
+      "body": "RUpperArm",
+      "n": 1578686,
+      "rms": 0.019654105878429088,
+      "p50": 0.01785206565830566,
+      "p90": 0.02904815962831376,
+      "p95": 0.03127005639083217,
+      "p99": 0.03450832936278411,
+      "max": 0.08594080106211593,
+      "SSE_m2": 609.8209500356561,
+      "SSE_fraction": 0.02434962493244919
+    },
+    {
+      "rank": 9,
+      "marker": "pelvis_l_asis",
+      "body": "Pelvis",
+      "n": 1558598,
+      "rms": 0.019763461824891762,
+      "p50": 0.008798161459080512,
+      "p90": 0.03367858192821772,
+      "p95": 0.0442212831620233,
+      "p99": 0.06630485018525559,
+      "max": 0.10145969936916178,
+      "SSE_m2": 608.7796869726969,
+      "SSE_fraction": 0.024308048195806106
+    },
+    {
+      "rank": 10,
+      "marker": "pelvis_sac",
+      "body": "Pelvis",
+      "n": 1559801,
+      "rms": 0.01933347065372118,
+      "p50": 0.009838149644369599,
+      "p90": 0.029060119896449077,
+      "p95": 0.04636360254177076,
+      "p99": 0.07092234418553206,
+      "max": 0.09240839825545713,
+      "SSE_m2": 583.0272336941291,
+      "SSE_fraction": 0.023279774932339372
+    },
+    {
+      "rank": 11,
+      "marker": "l_tricep",
+      "body": "LUpperArm",
+      "n": 1578159,
+      "rms": 0.019194578003870446,
+      "p50": 0.017069376679410643,
+      "p90": 0.02810327905072706,
+      "p95": 0.030214521863846204,
+      "p99": 0.035060014996395356,
+      "max": 0.07513255665782714,
+      "SSE_m2": 581.4440001103748,
+      "SSE_fraction": 0.023216557779923368
+    },
+    {
+      "rank": 12,
+      "marker": "pelvis_r_asis",
+      "body": "Pelvis",
+      "n": 1557475,
+      "rms": 0.01876229678800703,
+      "p50": 0.009185777860507349,
+      "p90": 0.029596764447391115,
+      "p95": 0.043280577550260164,
+      "p99": 0.06486426444915368,
+      "max": 0.09060613939252822,
+      "SSE_m2": 548.2682379411413,
+      "SSE_fraction": 0.02189187819057548
+    },
+    {
+      "rank": 13,
+      "marker": "r_elb_lat",
+      "body": "RUpperArm",
+      "n": 1574154,
+      "rms": 0.01826727699298567,
+      "p50": 0.014196021114592207,
+      "p90": 0.02923617166638021,
+      "p95": 0.03274173694291182,
+      "p99": 0.04114583900780311,
+      "max": 0.07727198211424371,
+      "SSE_m2": 525.2848141392874,
+      "SSE_fraction": 0.020974169887497427
+    },
+    {
+      "rank": 14,
+      "marker": "l_elb_lat",
+      "body": "LUpperArm",
+      "n": 1577426,
+      "rms": 0.017394021635004957,
+      "p50": 0.014030664083599296,
+      "p90": 0.026849783786053693,
+      "p95": 0.02953985352651962,
+      "p99": 0.037131840271492356,
+      "max": 0.09549601822077815,
+      "SSE_m2": 477.2533732308966,
+      "SSE_fraction": 0.019056315850150843
+    },
+    {
+      "rank": 15,
+      "marker": "trunk_t12",
+      "body": "Thorax",
+      "n": 1577267,
+      "rms": 0.016904256820095418,
+      "p50": 0.01198906197824297,
+      "p90": 0.02587463932121146,
+      "p95": 0.03182683644296387,
+      "p99": 0.045942809777836116,
+      "max": 0.16910028533469473,
+      "SSE_m2": 450.71019444581015,
+      "SSE_fraction": 0.01799646959873228
+    },
+    {
+      "rank": 16,
+      "marker": "l_knee_med",
+      "body": "LThigh",
+      "n": 1562841,
+      "rms": 0.016344875356956536,
+      "p50": 0.009217599594488429,
+      "p90": 0.027141780858612956,
+      "p95": 0.03154191981222178,
+      "p99": 0.05235608654577038,
+      "max": 0.09320762943743882,
+      "SSE_m2": 417.5207098919182,
+      "SSE_fraction": 0.016671242086392254
+    },
+    {
+      "rank": 17,
+      "marker": "pelvis_r_psis",
+      "body": "Pelvis",
+      "n": 1561348,
+      "rms": 0.016112448382620548,
+      "p50": 0.008602188691588304,
+      "p90": 0.026457762281730406,
+      "p95": 0.03540444179930827,
+      "p99": 0.052516309532045564,
+      "max": 0.0817628644407259,
+      "SSE_m2": 405.3431045152804,
+      "SSE_fraction": 0.016185000799537202
+    },
+    {
+      "rank": 18,
+      "marker": "pelvis_l_psis",
+      "body": "Pelvis",
+      "n": 1562684,
+      "rms": 0.016057668770676426,
+      "p50": 0.008778969686464973,
+      "p90": 0.025962150239087295,
+      "p95": 0.03371909209128305,
+      "p99": 0.053458456195641976,
+      "max": 0.0742154833469906,
+      "SSE_m2": 402.9360790855806,
+      "SSE_fraction": 0.016088890348735813
+    },
+    {
+      "rank": 19,
+      "marker": "r_elb_med",
+      "body": "RUpperArm",
+      "n": 1567983,
+      "rms": 0.015882690551020245,
+      "p50": 0.012568746516840265,
+      "p90": 0.02475889695663077,
+      "p95": 0.027517463508971544,
+      "p99": 0.034663577049234874,
+      "max": 0.12932726519935223,
+      "SSE_m2": 395.53917071308007,
+      "SSE_fraction": 0.01579353817279048
+    },
+    {
+      "rank": 20,
+      "marker": "r_knee_med",
+      "body": "RThigh",
+      "n": 1571021,
+      "rms": 0.01569213531610814,
+      "p50": 0.00813158167568723,
+      "p90": 0.02614056788150874,
+      "p95": 0.03140608997665708,
+      "p99": 0.04770743657506573,
+      "max": 0.09212346722718603,
+      "SSE_m2": 386.85309813921174,
+      "SSE_fraction": 0.015446710781410501
+    }
+  ],
+  "han_marker_families": {
+    "shoulder_surface_4": {
+      "n": 6309700,
+      "rms": 0.027024209579378525,
+      "p50": 0.023108514585009333,
+      "p90": 0.04010145963655729,
+      "p95": 0.04661461421599473,
+      "p99": 0.057539809188779024,
+      "max": 0.11482388724731418,
+      "SSE_m2": 4608.023778020997,
+      "SSE_fraction": 0.18399441781732534,
+      "markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post"
+      ]
+    },
+    "upperarm_elbow_4": {
+      "n": 6288798,
+      "rms": 0.016779035465768092,
+      "p50": 0.012839830621735774,
+      "p90": 0.026006832864001128,
+      "p95": 0.029596024097988373,
+      "p99": 0.03894489667457414,
+      "max": 0.13876343812954228,
+      "SSE_m2": 1770.5232296963993,
+      "SSE_fraction": 0.07069546655419953,
+      "markers": [
+        "l_elb_lat",
+        "l_elb_med",
+        "r_elb_lat",
+        "r_elb_med"
+      ]
+    },
+    "upperarm_bicep_tricep_4": {
+      "n": 6305019,
+      "rms": 0.015657154071160168,
+      "p50": 0.011788416042139132,
+      "p90": 0.025740720332617085,
+      "p95": 0.028611356247055846,
+      "p99": 0.03350158899627918,
+      "max": 0.24244799461699015,
+      "SSE_m2": 1545.6531738817416,
+      "SSE_fraction": 0.06171659904020927,
+      "markers": [
+        "l_bicep",
+        "l_tricep",
+        "r_bicep",
+        "r_tricep"
+      ]
+    },
+    "hip_grtr_2": {
+      "n": 3068613,
+      "rms": 0.03196849957978534,
+      "p50": 0.016350878576175346,
+      "p90": 0.05602890651418108,
+      "p95": 0.06647081063527728,
+      "p99": 0.09836050324233228,
+      "max": 0.13666501187215532,
+      "SSE_m2": 3136.076350578014,
+      "SSE_fraction": 0.125220825705699,
+      "markers": [
+        "l_hip_grtr",
+        "r_hip_grtr"
+      ]
+    },
+    "thumb_2": {
+      "n": 3156935,
+      "rms": 0.003308051129141213,
+      "p50": 0.002037065888072268,
+      "p90": 0.00502988460302427,
+      "p95": 0.006411028603688666,
+      "p99": 0.010074143608230841,
+      "max": 0.13477237860006988,
+      "SSE_m2": 34.54697826775264,
+      "SSE_fraction": 0.0013794310663155552,
+      "markers": [
+        "l_thmb",
+        "r_thmb"
+      ]
+    },
+    "hand_surface_2": {
+      "n": 3161808,
+      "rms": 0.004413666602020182,
+      "p50": 0.0025244006540702944,
+      "p90": 0.007213591360436205,
+      "p95": 0.00904557723272942,
+      "p99": 0.013204754184093632,
+      "max": 0.057257843503642526,
+      "SSE_m2": 61.593451739967136,
+      "SSE_fraction": 0.002459373440803269,
+      "markers": [
+        "l_hand",
+        "r_hand"
+      ]
+    },
+    "Pelvis": {
+      "n": 14002046,
+      "rms": 0.016247531024666223,
+      "p50": 0.008837290244499446,
+      "p90": 0.025323256833461028,
+      "p95": 0.03355091823506055,
+      "p99": 0.0554125477969057,
+      "max": 0.10145969936916178,
+      "SSE_m2": 3696.2918092778364,
+      "SSE_fraction": 0.1475897461239022,
+      "markers": [
+        "pelvis_l_asis",
+        "pelvis_r_asis",
+        "pelvis_r",
+        "pelvis_r_ilcr",
+        "pelvis_r_psis",
+        "pelvis_sac",
+        "pelvis_l_psis",
+        "pelvis_l_ilcr",
+        "pelvis_l"
+      ]
+    },
+    "Thorax": {
+      "n": 7871901,
+      "rms": 0.017074315217487267,
+      "p50": 0.01113791127274549,
+      "p90": 0.02458722545685461,
+      "p95": 0.030538393895738803,
+      "p99": 0.05660637383145597,
+      "max": 0.16910028533469473,
+      "SSE_m2": 2294.9129327384608,
+      "SSE_fraction": 0.09163389542707776,
+      "markers": [
+        "trunk_c7",
+        "trunk_manu",
+        "trunk_xyph",
+        "trunk_t8",
+        "trunk_t12"
+      ]
+    },
+    "Head": {
+      "n": 7894987,
+      "rms": 0.008392085817132452,
+      "p50": 0.0050016598857225494,
+      "p90": 0.0128277674130464,
+      "p95": 0.016861517815109615,
+      "p99": 0.026050887140682138,
+      "max": 0.06529351085676954,
+      "SSE_m2": 556.0210733865441,
+      "SSE_fraction": 0.02220144222776954,
+      "markers": [
+        "head_top",
+        "head_l_ant",
+        "head_r_ant",
+        "head_l_post",
+        "head_r_post"
+      ]
+    },
+    "LShoulderGirdle": {
+      "n": 1581818,
+      "rms": 0.010471423736546734,
+      "p50": 0.007465687253721494,
+      "p90": 0.016799837802536,
+      "p95": 0.018167504843785053,
+      "p99": 0.03081458601354004,
+      "max": 0.05968293481637084,
+      "SSE_m2": 173.44747481109457,
+      "SSE_fraction": 0.006925608175454847,
+      "markers": [
+        "trunk_l_acro"
+      ]
+    },
+    "LUpperArm": {
+      "n": 9449022,
+      "rms": 0.01995794527106892,
+      "p50": 0.01505855800857322,
+      "p90": 0.031210920711871152,
+      "p95": 0.03624725182103527,
+      "p99": 0.05082801541912207,
+      "max": 0.24244799461699015,
+      "SSE_m2": 3763.730469187477,
+      "SSE_fraction": 0.1502825136889567,
+      "markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "l_bicep",
+        "l_tricep",
+        "l_elb_lat",
+        "l_elb_med"
+      ]
+    },
+    "LForearm": {
+      "n": 6307425,
+      "rms": 0.010066380303207346,
+      "p50": 0.007557107877209325,
+      "p90": 0.01569778945927192,
+      "p95": 0.017793421855529765,
+      "p99": 0.024030294249586363,
+      "max": 0.12058656095151572,
+      "SSE_m2": 639.1440683675783,
+      "SSE_fraction": 0.025520471773953047,
+      "markers": [
+        "l_farm_ant",
+        "l_farm_post",
+        "l_wri_lat",
+        "l_wri_med"
+      ]
+    },
+    "LHand": {
+      "n": 3159029,
+      "rms": 0.003931165519579138,
+      "p50": 0.0022125231909835203,
+      "p90": 0.006033621401463821,
+      "p95": 0.008030176410011473,
+      "p99": 0.013013836968804477,
+      "max": 0.057257843503642526,
+      "SSE_m2": 48.819831107221894,
+      "SSE_fraction": 0.0019493337784752445,
+      "markers": [
+        "l_hand",
+        "l_thmb"
+      ]
+    },
+    "RShoulderGirdle": {
+      "n": 1581818,
+      "rms": 0.010069356881881384,
+      "p50": 0.006698435596336465,
+      "p90": 0.01668930009721985,
+      "p95": 0.01802727482500218,
+      "p99": 0.02627867019635079,
+      "max": 0.05944795399676528,
+      "SSE_m2": 160.38360842470433,
+      "SSE_fraction": 0.006403979250345544,
+      "markers": [
+        "trunk_r_acro"
+      ]
+    },
+    "RUpperArm": {
+      "n": 9454495,
+      "rms": 0.020977417130691796,
+      "p50": 0.01511996083996043,
+      "p90": 0.032953433978984786,
+      "p95": 0.03854841460951117,
+      "p99": 0.05218510738291073,
+      "max": 0.12932726519935223,
+      "SSE_m2": 4160.469712411624,
+      "SSE_fraction": 0.16612396972277593,
+      "markers": [
+        "r_sho_ant",
+        "r_sho_post",
+        "r_bicep",
+        "r_tricep",
+        "r_elb_lat",
+        "r_elb_med"
+      ]
+    },
+    "RForearm": {
+      "n": 6309391,
+      "rms": 0.009706344800412145,
+      "p50": 0.007100536033737761,
+      "p90": 0.015015394385885616,
+      "p95": 0.017574152358227877,
+      "p99": 0.02267244731779542,
+      "max": 0.12407148655944242,
+      "SSE_m2": 594.4274706203257,
+      "SSE_fraction": 0.023734976566979364,
+      "markers": [
+        "r_farm_ant",
+        "r_farm_post",
+        "r_wri_lat",
+        "r_wri_med"
+      ]
+    },
+    "RHand": {
+      "n": 3159714,
+      "rms": 0.0038699132436327962,
+      "p50": 0.002318159429817159,
+      "p90": 0.0062741394486353795,
+      "p95": 0.00801341246931823,
+      "p99": 0.011236615704578073,
+      "max": 0.13477237860006988,
+      "SSE_m2": 47.320598900497934,
+      "SSE_fraction": 0.0018894707286435815,
+      "markers": [
+        "r_hand",
+        "r_thmb"
+      ]
+    },
+    "LThigh": {
+      "n": 15655658,
+      "rms": 0.015118485347404875,
+      "p50": 0.007608458349103212,
+      "p90": 0.02043610760263201,
+      "p95": 0.0271211231834677,
+      "p99": 0.0588862495016549,
+      "max": 0.19106212961555508,
+      "SSE_m2": 3578.3918186095,
+      "SSE_fraction": 0.14288210111409172,
+      "markers": [
+        "l_hip_grtr",
+        "l_thigh_antprox",
+        "l_thigh_postprox",
+        "l_thigh_postdist",
+        "l_thigh_antdist",
+        "l_thigh_ant",
+        "l_thigh_med",
+        "l_thigh_pos",
+        "l_knee_lat",
+        "l_knee_med"
+      ]
+    },
+    "LShank": {
+      "n": 11008620,
+      "rms": 0.006664952973783416,
+      "p50": 0.005030608352082485,
+      "p90": 0.010069394775683744,
+      "p95": 0.012597120957114794,
+      "p99": 0.017572085534534567,
+      "max": 0.13393752129389147,
+      "SSE_m2": 489.02049374618133,
+      "SSE_fraction": 0.019526166830287486,
+      "markers": [
+        "l_shank_antprox",
+        "l_shank_postprox",
+        "l_shank_postdist",
+        "l_shank_antdist",
+        "l_shank_med",
+        "l_ank_lat",
+        "l_ank_med"
+      ]
+    },
+    "LFoot": {
+      "n": 12587008,
+      "rms": 0.005758165575452155,
+      "p50": 0.003626801507812728,
+      "p90": 0.008366372778617728,
+      "p95": 0.011034273713420134,
+      "p99": 0.017363088236783026,
+      "max": 0.08116181758854867,
+      "SSE_m2": 417.3407631398979,
+      "SSE_fraction": 0.016664056967679537,
+      "markers": [
+        "l_foot_heel",
+        "l_foot_lat",
+        "l_foot_m5",
+        "l_foot_m2",
+        "l_foot_toe",
+        "l_foot_m1",
+        "l_foot_med",
+        "l_foot_navi"
+      ]
+    },
+    "RThigh": {
+      "n": 15642638,
+      "rms": 0.014683088452336913,
+      "p50": 0.007531787826173792,
+      "p90": 0.021760894222191542,
+      "p95": 0.027115462167942625,
+      "p99": 0.051949232401558715,
+      "max": 0.1958959487423809,
+      "SSE_m2": 3372.4446074089024,
+      "SSE_fraction": 0.13465880647600942,
+      "markers": [
+        "r_hip_grtr",
+        "r_thigh_antprox",
+        "r_thigh_postprox",
+        "r_thigh_postdist",
+        "r_thigh_antdist",
+        "r_thigh_ant",
+        "r_thigh_med",
+        "r_thigh_pos",
+        "r_knee_lat",
+        "r_knee_med"
+      ]
+    },
+    "RShank": {
+      "n": 10995219,
+      "rms": 0.00696354417004722,
+      "p50": 0.005146429244305208,
+      "p90": 0.01071485527635577,
+      "p95": 0.013111017389560024,
+      "p99": 0.018155279085817915,
+      "max": 0.10259698395600181,
+      "SSE_m2": 533.1685862706278,
+      "SSE_fraction": 0.021288962113707118,
+      "markers": [
+        "r_shank_antprox",
+        "r_shank_postprox",
+        "r_shank_postdist",
+        "r_shank_antdist",
+        "r_shank_med",
+        "r_ank_lat",
+        "r_ank_med"
+      ]
+    },
+    "RFoot": {
+      "n": 12583427,
+      "rms": 0.0064224034746398805,
+      "p50": 0.0036914707649823874,
+      "p90": 0.009177749108648275,
+      "p95": 0.012082838808502335,
+      "p99": 0.019639302624610177,
+      "max": 0.0950619436657139,
+      "SSE_m2": 519.0319655815345,
+      "SSE_fraction": 0.020724499033893944,
+      "markers": [
+        "r_foot_heel",
+        "r_foot_lat",
+        "r_foot_m5",
+        "r_foot_m2",
+        "r_foot_toe",
+        "r_foot_m1",
+        "r_foot_med",
+        "r_foot_navi"
+      ]
+    }
+  },
+  "han_pooled_subset_sensitivity": [
+    {
+      "actor": "pooled",
+      "scenario": "all_95",
+      "scope": "retained_all",
+      "removed_markers": [],
+      "remaining_marker_count": 95,
+      "n": 149244216,
+      "rms": 0.012954071137290532,
+      "p50": 0.006347943834499969,
+      "p90": 0.01988004789326285,
+      "p95": 0.026555608289014637,
+      "p99": 0.04496016183563847,
+      "max": 0.24244799461699015,
+      "SSE_m2": 25044.367283989934,
+      "SSE_fraction_removed": 0.0,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "all_95",
+      "scope": "retained_noncalibration",
+      "removed_markers": [],
+      "remaining_marker_count": 95,
+      "n": 146563467,
+      "rms": 0.013025712865527823,
+      "p50": 0.006393248521154633,
+      "p90": 0.02000325349247562,
+      "p95": 0.026686177438407777,
+      "p99": 0.04519430220388184,
+      "max": 0.24244799461699015,
+      "SSE_m2": 24867.305558324046,
+      "SSE_fraction_removed": 0.0,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_4_shoulder_surface_points",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post"
+      ],
+      "remaining_marker_count": 91,
+      "n": 142934516,
+      "rms": 0.011957297625341722,
+      "p50": 0.00610052642794707,
+      "p90": 0.01808545703991295,
+      "p95": 0.02356378725752415,
+      "p99": 0.04075455797982009,
+      "max": 0.24244799461699015,
+      "SSE_m2": 20436.343505968856,
+      "SSE_fraction_removed": 0.1839944178173285,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_4_shoulder_surface_points",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post"
+      ],
+      "remaining_marker_count": 91,
+      "n": 140366992,
+      "rms": 0.012024676382249017,
+      "p50": 0.0061431868045657865,
+      "p90": 0.018182890057065325,
+      "p95": 0.023687944224567336,
+      "p99": 0.041025286133548354,
+      "max": 0.24244799461699015,
+      "SSE_m2": 20296.062310001522,
+      "SSE_fraction_removed": 0.183825434468607,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_2_hip_grtr",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr"
+      ],
+      "remaining_marker_count": 93,
+      "n": 146175603,
+      "rms": 0.012242406695125848,
+      "p50": 0.006247390178289159,
+      "p90": 0.019256015415817306,
+      "p95": 0.025581798620053164,
+      "p99": 0.04033073584098744,
+      "max": 0.24244799461699015,
+      "SSE_m2": 21908.290933411827,
+      "SSE_fraction_removed": 0.1252208257057027,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_2_hip_grtr",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr"
+      ],
+      "remaining_marker_count": 93,
+      "n": 143551409,
+      "rms": 0.012308697781525118,
+      "p50": 0.006291808585205826,
+      "p90": 0.01936954129400851,
+      "p95": 0.025701123399444505,
+      "p99": 0.04050751432941244,
+      "max": 0.24244799461699015,
+      "SSE_m2": 21748.618565785848,
+      "SSE_fraction_removed": 0.1254131447906005,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_shoulder4_and_hip2",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post",
+        "l_hip_grtr",
+        "r_hip_grtr"
+      ],
+      "remaining_marker_count": 89,
+      "n": 139865903,
+      "rms": 0.01112168212369547,
+      "p50": 0.0060009047017708685,
+      "p90": 0.017517294261844004,
+      "p95": 0.02248644928149684,
+      "p99": 0.0341864109599163,
+      "max": 0.24244799461699015,
+      "SSE_m2": 17300.267155390968,
+      "SSE_fraction_removed": 0.30921524352302254,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_shoulder4_and_hip2",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post",
+        "l_hip_grtr",
+        "r_hip_grtr"
+      ],
+      "remaining_marker_count": 89,
+      "n": 137354934,
+      "rms": 0.011182947091037414,
+      "p50": 0.006042880163773991,
+      "p90": 0.01761330435889304,
+      "p95": 0.0225977034852045,
+      "p99": 0.034340376825542564,
+      "max": 0.24244799461699015,
+      "SSE_m2": 17177.375317463364,
+      "SSE_fraction_removed": 0.30923857925920595,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_shoulder4_hip2_thumb2",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post",
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "l_thmb",
+        "r_thmb"
+      ],
+      "remaining_marker_count": 87,
+      "n": 136708968,
+      "rms": 0.011238124695353176,
+      "p50": 0.006125876958830485,
+      "p90": 0.017675493370049786,
+      "p95": 0.022653290569799017,
+      "p99": 0.03439280396658624,
+      "max": 0.24244799461699015,
+      "SSE_m2": 17265.72017712325,
+      "SSE_fraction_removed": 0.31059467458933665,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_shoulder4_hip2_thumb2",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "r_sho_ant",
+        "r_sho_post",
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "l_thmb",
+        "r_thmb"
+      ],
+      "remaining_marker_count": 87,
+      "n": 134254767,
+      "rms": 0.01130002342422245,
+      "p50": 0.006168815617158394,
+      "p90": 0.017772840074181125,
+      "p95": 0.02276573861663161,
+      "p99": 0.03455387319779666,
+      "max": 0.24244799461699015,
+      "SSE_m2": 17143.06227108938,
+      "SSE_fraction_removed": 0.3106184250287246,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_pooled_top10_posthoc",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "r_sho_post",
+        "r_sho_ant",
+        "l_sho_ant",
+        "l_sho_post",
+        "trunk_xyph",
+        "r_tricep",
+        "pelvis_l_asis",
+        "pelvis_sac"
+      ],
+      "remaining_marker_count": 85,
+      "n": 133610149,
+      "rms": 0.010501116478987261,
+      "p50": 0.005831214486880349,
+      "p90": 0.016733709541575978,
+      "p95": 0.02128998882845505,
+      "p99": 0.03188937260155681,
+      "max": 0.24244799461699015,
+      "SSE_m2": 14733.651725199115,
+      "SSE_fraction_removed": 0.4116979854940128,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_pooled_top10_posthoc",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "r_sho_post",
+        "r_sho_ant",
+        "l_sho_ant",
+        "l_sho_post",
+        "trunk_xyph",
+        "r_tricep",
+        "pelvis_l_asis",
+        "pelvis_sac"
+      ],
+      "remaining_marker_count": 85,
+      "n": 131212214,
+      "rms": 0.010557812419022435,
+      "p50": 0.005871170222390924,
+      "p90": 0.0168256577720423,
+      "p95": 0.02139091345230561,
+      "p99": 0.03200874798623302,
+      "max": 0.24244799461699015,
+      "SSE_m2": 14625.884746335834,
+      "SSE_fraction_removed": 0.41184280250901617,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_pooled_top20_posthoc",
+      "scope": "retained_all",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "r_sho_post",
+        "r_sho_ant",
+        "l_sho_ant",
+        "l_sho_post",
+        "trunk_xyph",
+        "r_tricep",
+        "pelvis_l_asis",
+        "pelvis_sac",
+        "l_tricep",
+        "pelvis_r_asis",
+        "r_elb_lat",
+        "l_elb_lat",
+        "trunk_t12",
+        "l_knee_med",
+        "pelvis_r_psis",
+        "pelvis_l_psis",
+        "r_elb_med",
+        "r_knee_med"
+      ],
+      "remaining_marker_count": 75,
+      "n": 117919791,
+      "rms": 0.009274257184914635,
+      "p50": 0.005431073856599152,
+      "p90": 0.014927206738142474,
+      "p95": 0.018552963011046246,
+      "p99": 0.027306111669032036,
+      "max": 0.24244799461699015,
+      "SSE_m2": 10142.498942986482,
+      "SSE_fraction_removed": 0.5950187589897606,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    },
+    {
+      "actor": "pooled",
+      "scenario": "without_pooled_top20_posthoc",
+      "scope": "retained_noncalibration",
+      "removed_markers": [
+        "l_hip_grtr",
+        "r_hip_grtr",
+        "r_sho_post",
+        "r_sho_ant",
+        "l_sho_ant",
+        "l_sho_post",
+        "trunk_xyph",
+        "r_tricep",
+        "pelvis_l_asis",
+        "pelvis_sac",
+        "l_tricep",
+        "pelvis_r_asis",
+        "r_elb_lat",
+        "l_elb_lat",
+        "trunk_t12",
+        "l_knee_med",
+        "pelvis_r_psis",
+        "pelvis_l_psis",
+        "r_elb_med",
+        "r_knee_med"
+      ],
+      "remaining_marker_count": 75,
+      "n": 115802733,
+      "rms": 0.009322225225960355,
+      "p50": 0.005466726873760743,
+      "p90": 0.015003150758011776,
+      "p95": 0.018626939416935596,
+      "p99": 0.027405107332119948,
+      "max": 0.24244799461699015,
+      "SSE_m2": 10063.707178649523,
+      "SSE_fraction_removed": 0.595303674736855,
+      "diagnostic_only_not_reoptimized_not_a_gate": true
+    }
+  ],
+  "opencap_calibration_checks": [
+    {
+      "actor": "subject2",
+      "calibration_motions": [
+        "squats1",
+        "walking1"
+      ],
+      "calibration_pair_median_difference_RMS_m": 0.002729615306105186,
+      "calibration_pair_median_difference_max_m": 0.006501267592903065,
+      "pairs_with_nonoverlapping_equal_frozen_bound_intervals": 0,
+      "identity_best_for_both_calibrations": true,
+      "identity_best_in_all_frames_of_other_records": 14,
+      "normal_records": 14,
+      "cannot_prove_unique_physical_cause": true
+    },
+    {
+      "actor": "subject11",
+      "calibration_motions": [
+        "squats1",
+        "walking2"
+      ],
+      "calibration_pair_median_difference_RMS_m": 0.0026912575151686576,
+      "calibration_pair_median_difference_max_m": 0.005204529478640918,
+      "pairs_with_nonoverlapping_equal_frozen_bound_intervals": 0,
+      "identity_best_for_both_calibrations": true,
+      "identity_best_in_all_frames_of_other_records": 16,
+      "normal_records": 16,
+      "cannot_prove_unique_physical_cause": true
+    }
+  ],
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "IK_runs": 0,
+  "pose_fits": 0,
+  "model_changes": false,
+  "source_disposition_changes": false,
+  "labels_changed": false,
+  "acceptance_threshold_changes": false,
+  "repaired_points_used": 0,
+  "han_actors": [
+    {
+      "actor": "han/s001",
+      "motions": 66,
+      "frames": 268354,
+      "whole": {
+        "n": 25308717,
+        "rms": 0.014199801314482357,
+        "p50": 0.007225545478279151,
+        "p90": 0.0202712595730348,
+        "p95": 0.026914258686117992,
+        "p99": 0.050616303501904054,
+        "max": 0.13666501187215532,
+        "SSE_m2": 5103.106888173825
+      },
+      "historical_candidate_motions": 6,
+      "candidate_SSE_fraction": 0.27300738550624676,
+      "unconverged_frames": 0,
+      "unconverged_SSE_fraction": 0.0
+    },
+    {
+      "actor": "han/s002",
+      "motions": 63,
+      "frames": 218188,
+      "whole": {
+        "n": 20672631,
+        "rms": 0.013359686871983925,
+        "p50": 0.006474118848788015,
+        "p90": 0.020580024393345445,
+        "p95": 0.028097707172146272,
+        "p99": 0.04840776427540904,
+        "max": 0.1269463623643436,
+        "SSE_m2": 3689.6766767967856
+      },
+      "historical_candidate_motions": 12,
+      "candidate_SSE_fraction": 0.3797345730817345,
+      "unconverged_frames": 0,
+      "unconverged_SSE_fraction": 0.0
+    },
+    {
+      "actor": "han/s003",
+      "motions": 67,
+      "frames": 291026,
+      "whole": {
+        "n": 27392093,
+        "rms": 0.014251728975006149,
+        "p50": 0.006784873797775578,
+        "p90": 0.023470042932533516,
+        "p95": 0.030767312302918133,
+        "p99": 0.04535437061178725,
+        "max": 0.19106212961555508,
+        "SSE_m2": 5563.656733655818
+      },
+      "historical_candidate_motions": 18,
+      "candidate_SSE_fraction": 0.48144843222267586,
+      "unconverged_frames": 9,
+      "unconverged_SSE_fraction": 2.223291298045584e-05
+    },
+    {
+      "actor": "han/s004",
+      "motions": 47,
+      "frames": 179735,
+      "whole": {
+        "n": 16999393,
+        "rms": 0.010976598108941107,
+        "p50": 0.005881352449053445,
+        "p90": 0.016579567307884915,
+        "p95": 0.022222274583408266,
+        "p99": 0.03902736870153543,
+        "max": 0.24244799461699015,
+        "SSE_m2": 2048.1838679450016
+      },
+      "historical_candidate_motions": 7,
+      "candidate_SSE_fraction": 0.19836488262669125,
+      "unconverged_frames": 1,
+      "unconverged_SSE_fraction": 4.1968152211284906e-05
+    },
+    {
+      "actor": "han/s005",
+      "motions": 61,
+      "frames": 229129,
+      "whole": {
+        "n": 21728637,
+        "rms": 0.012682000484124566,
+        "p50": 0.006575675176150969,
+        "p90": 0.02039076155450128,
+        "p95": 0.0265857631539628,
+        "p99": 0.03976526569090301,
+        "max": 0.12122099539149604,
+        "SSE_m2": 3494.684835785221
+      },
+      "historical_candidate_motions": 7,
+      "candidate_SSE_fraction": 0.30992048633517766,
+      "unconverged_frames": 0,
+      "unconverged_SSE_fraction": 0.0
+    },
+    {
+      "actor": "han/s006",
+      "motions": 69,
+      "frames": 270139,
+      "whole": {
+        "n": 25417847,
+        "rms": 0.012252445690919782,
+        "p50": 0.005471311896996295,
+        "p90": 0.0184807329604552,
+        "p95": 0.02463554459343711,
+        "p99": 0.045145923182083936,
+        "max": 0.1958959487423809,
+        "SSE_m2": 3815.788840313316
+      },
+      "historical_candidate_motions": 7,
+      "candidate_SSE_fraction": 0.31288692113175953,
+      "unconverged_frames": 40,
+      "unconverged_SSE_fraction": 0.00025486395181804054
+    },
+    {
+      "actor": "han/s007",
+      "motions": 30,
+      "frames": 125247,
+      "whole": {
+        "n": 11724898,
+        "rms": 0.010647606036288884,
+        "p50": 0.005874336130087197,
+        "p90": 0.01692441917123444,
+        "p95": 0.021499904643686032,
+        "p99": 0.03197992660425434,
+        "max": 0.08686053715477166,
+        "SSE_m2": 1329.2694413201184
+      },
+      "historical_candidate_motions": 5,
+      "candidate_SSE_fraction": 0.33767991708375344,
+      "unconverged_frames": 4,
+      "unconverged_SSE_fraction": 3.755292820533997e-05
+    }
+  ],
+  "fixed_attachment_independent_body_scalar_minima": [
+    {
+      "actor": "han/s001",
+      "whole": {
+        "n": 25308717,
+        "scalar_minimum_SSE_m2": 2504.6992959954423,
+        "frozen_SSE_m2": 5103.106888173806,
+        "scalar_minimum_RMS_m": 0.009948159323800288,
+        "frozen_RMS_m": 0.014199801314482358,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.5091814945518862
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 2376026,
+          "scalar_minimum_SSE_m2": 142.669193610681,
+          "frozen_SSE_m2": 901.2084835148735,
+          "scalar_minimum_RMS_m": 0.007748890233155346,
+          "frozen_RMS_m": 0.019475429373708723,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8416912443453198
+        },
+        "LUpperArm": {
+          "n": 1603960,
+          "scalar_minimum_SSE_m2": 488.81518346451946,
+          "frozen_SSE_m2": 565.8857569158,
+          "scalar_minimum_RMS_m": 0.017457239773074108,
+          "frozen_RMS_m": 0.018783114882674624,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.13619458081315194
+        },
+        "RUpperArm": {
+          "n": 1603178,
+          "scalar_minimum_SSE_m2": 552.920105560587,
+          "frozen_SSE_m2": 634.2153113820929,
+          "scalar_minimum_RMS_m": 0.018571215042558206,
+          "frozen_RMS_m": 0.019889665946780422,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.12818234495844316
+        },
+        "Thorax": {
+          "n": 1334858,
+          "scalar_minimum_SSE_m2": 126.91058983597397,
+          "frozen_SSE_m2": 478.2161639814328,
+          "scalar_minimum_RMS_m": 0.009750601263547402,
+          "frozen_RMS_m": 0.018927558249721012,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7346166871914823
+        },
+        "LThigh": {
+          "n": 2650368,
+          "scalar_minimum_SSE_m2": 473.10948414464127,
+          "frozen_SSE_m2": 1056.1389953724674,
+          "scalar_minimum_RMS_m": 0.01336065462093579,
+          "frozen_RMS_m": 0.019962156195276578,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.5520386178167862
+        },
+        "RThigh": {
+          "n": 2639513,
+          "scalar_minimum_SSE_m2": 401.60232737300606,
+          "frozen_SSE_m2": 749.1333450159306,
+          "scalar_minimum_RMS_m": 0.012334916327075436,
+          "frozen_RMS_m": 0.01684680937009458,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.4639107576175696
+        }
+      }
+    },
+    {
+      "actor": "han/s002",
+      "whole": {
+        "n": 20672631,
+        "scalar_minimum_SSE_m2": 2312.3186259673753,
+        "frozen_SSE_m2": 3689.6766767967483,
+        "scalar_minimum_RMS_m": 0.010576110078556543,
+        "frozen_RMS_m": 0.013359686871983925,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.37330047358652263
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 1946998,
+          "scalar_minimum_SSE_m2": 88.69768322269823,
+          "frozen_SSE_m2": 320.9859718622413,
+          "scalar_minimum_RMS_m": 0.006749527721686737,
+          "frozen_RMS_m": 0.012839859564035518,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7236711538884169
+        },
+        "LUpperArm": {
+          "n": 1307243,
+          "scalar_minimum_SSE_m2": 481.0199861313584,
+          "frozen_SSE_m2": 587.2864998362629,
+          "scalar_minimum_RMS_m": 0.01918242011457209,
+          "frozen_RMS_m": 0.021195655216548454,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.18094492847108168
+        },
+        "RUpperArm": {
+          "n": 1308005,
+          "scalar_minimum_SSE_m2": 579.3446122192311,
+          "frozen_SSE_m2": 700.3293539971455,
+          "scalar_minimum_RMS_m": 0.021045719810212818,
+          "frozen_RMS_m": 0.02313909999775196,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.1727540636236241
+        },
+        "Thorax": {
+          "n": 1082513,
+          "scalar_minimum_SSE_m2": 114.47044982531537,
+          "frozen_SSE_m2": 341.60392722158485,
+          "scalar_minimum_RMS_m": 0.01028324384882849,
+          "frozen_RMS_m": 0.01776416781267003,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.6649030040247079
+        },
+        "LThigh": {
+          "n": 2174272,
+          "scalar_minimum_SSE_m2": 348.46820075709286,
+          "frozen_SSE_m2": 537.5447007213412,
+          "scalar_minimum_RMS_m": 0.012659735729708205,
+          "frozen_RMS_m": 0.015723540942077528,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.3517409802580568
+        },
+        "RThigh": {
+          "n": 2176600,
+          "scalar_minimum_SSE_m2": 386.31266573502324,
+          "frozen_SSE_m2": 580.7019844859655,
+          "scalar_minimum_RMS_m": 0.01332232920517929,
+          "frozen_RMS_m": 0.01633380410443577,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.3347488452670171
+        }
+      }
+    },
+    {
+      "actor": "han/s003",
+      "whole": {
+        "n": 27392093,
+        "scalar_minimum_SSE_m2": 3104.545560874624,
+        "frozen_SSE_m2": 5563.656733655826,
+        "scalar_minimum_RMS_m": 0.010645998732293075,
+        "frozen_RMS_m": 0.014251728975006149,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.44199548795048393
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 2557391,
+          "scalar_minimum_SSE_m2": 121.04345071587956,
+          "frozen_SSE_m2": 918.5531429575611,
+          "scalar_minimum_RMS_m": 0.006879740889914458,
+          "frozen_RMS_m": 0.018951935842827946,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8682237912483285
+        },
+        "LUpperArm": {
+          "n": 1729650,
+          "scalar_minimum_SSE_m2": 732.5661159805383,
+          "frozen_SSE_m2": 925.812992536292,
+          "scalar_minimum_RMS_m": 0.020579949175976164,
+          "frozen_RMS_m": 0.023135693386300032,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.20873208532788912
+        },
+        "RUpperArm": {
+          "n": 1737032,
+          "scalar_minimum_SSE_m2": 996.4933426461705,
+          "frozen_SSE_m2": 1156.8587277114195,
+          "scalar_minimum_RMS_m": 0.02395153166971741,
+          "frozen_RMS_m": 0.02580692466857815,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.13862140745784512
+        },
+        "Thorax": {
+          "n": 1444030,
+          "scalar_minimum_SSE_m2": 142.1524677019066,
+          "frozen_SSE_m2": 355.3397338902838,
+          "scalar_minimum_RMS_m": 0.009921768592662,
+          "frozen_RMS_m": 0.01568677901167816,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.5999533569026699
+        },
+        "LThigh": {
+          "n": 2873790,
+          "scalar_minimum_SSE_m2": 309.6281226864622,
+          "frozen_SSE_m2": 606.8128897554211,
+          "scalar_minimum_RMS_m": 0.010379888423756974,
+          "frozen_RMS_m": 0.014531146594255324,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.48974695838900306
+        },
+        "RThigh": {
+          "n": 2882352,
+          "scalar_minimum_SSE_m2": 330.2885747764261,
+          "frozen_SSE_m2": 584.1315581909156,
+          "scalar_minimum_RMS_m": 0.010704669593923516,
+          "frozen_RMS_m": 0.014235798316555678,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.4345647480520549
+        }
+      }
+    },
+    {
+      "actor": "han/s004",
+      "whole": {
+        "n": 16999393,
+        "scalar_minimum_SSE_m2": 1236.359164014494,
+        "frozen_SSE_m2": 2048.183867944991,
+        "scalar_minimum_RMS_m": 0.008528165484011523,
+        "frozen_RMS_m": 0.010976598108941105,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.3963631960176638
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 1598301,
+          "scalar_minimum_SSE_m2": 65.1073236499684,
+          "frozen_SSE_m2": 151.3943888174422,
+          "scalar_minimum_RMS_m": 0.006382423764768342,
+          "frozen_RMS_m": 0.009732526702525415,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.5699488986446019
+        },
+        "LUpperArm": {
+          "n": 1075985,
+          "scalar_minimum_SSE_m2": 254.56428045331012,
+          "frozen_SSE_m2": 335.29360199024717,
+          "scalar_minimum_RMS_m": 0.015381391416765339,
+          "frozen_RMS_m": 0.017652634317524823,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.24077203101324096
+        },
+        "RUpperArm": {
+          "n": 1075520,
+          "scalar_minimum_SSE_m2": 288.4498622136694,
+          "frozen_SSE_m2": 364.8944846011209,
+          "scalar_minimum_RMS_m": 0.016376682244527062,
+          "frozen_RMS_m": 0.018419354402253237,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.209497883945864
+        },
+        "Thorax": {
+          "n": 896223,
+          "scalar_minimum_SSE_m2": 75.5473514859192,
+          "frozen_SSE_m2": 275.39456454545257,
+          "scalar_minimum_RMS_m": 0.00918124505511204,
+          "frozen_RMS_m": 0.017529504475073718,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7256759529346104
+        },
+        "LThigh": {
+          "n": 1787066,
+          "scalar_minimum_SSE_m2": 123.22070261035255,
+          "frozen_SSE_m2": 175.58952283388638,
+          "scalar_minimum_RMS_m": 0.008303697971990901,
+          "frozen_RMS_m": 0.009912404204282384,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.2982457004173108
+        },
+        "RThigh": {
+          "n": 1784637,
+          "scalar_minimum_SSE_m2": 190.18788800276258,
+          "frozen_SSE_m2": 262.5251570336107,
+          "scalar_minimum_RMS_m": 0.010323250870469817,
+          "frozen_RMS_m": 0.01212859563739317,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.2755441415528299
+        }
+      }
+    },
+    {
+      "actor": "han/s005",
+      "whole": {
+        "n": 21728637,
+        "scalar_minimum_SSE_m2": 1850.9780174819564,
+        "frozen_SSE_m2": 3494.6848357852173,
+        "scalar_minimum_RMS_m": 0.009229632060278135,
+        "frozen_RMS_m": 0.012682000484124567,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.4703447937484577
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 2047673,
+          "scalar_minimum_SSE_m2": 81.77592813330095,
+          "frozen_SSE_m2": 470.97296194702994,
+          "scalar_minimum_RMS_m": 0.006319495938241824,
+          "frozen_RMS_m": 0.01516588246181939,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8263681044550106
+        },
+        "LUpperArm": {
+          "n": 1373734,
+          "scalar_minimum_SSE_m2": 565.9277651976593,
+          "frozen_SSE_m2": 668.5571072311386,
+          "scalar_minimum_RMS_m": 0.020296875004008574,
+          "frozen_RMS_m": 0.022060631051341557,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.1535087143991688
+        },
+        "RUpperArm": {
+          "n": 1373710,
+          "scalar_minimum_SSE_m2": 547.3069441371464,
+          "frozen_SSE_m2": 648.8115465615992,
+          "scalar_minimum_RMS_m": 0.019960340673808096,
+          "frozen_RMS_m": 0.021732603431351805,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.15644697287275522
+        },
+        "Thorax": {
+          "n": 1144967,
+          "scalar_minimum_SSE_m2": 93.25410012870542,
+          "frozen_SSE_m2": 348.20422473213637,
+          "scalar_minimum_RMS_m": 0.0090247978544381,
+          "frozen_RMS_m": 0.01743895805853621,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7321856154949207
+        },
+        "LThigh": {
+          "n": 2283149,
+          "scalar_minimum_SSE_m2": 178.26227220988113,
+          "frozen_SSE_m2": 401.3379484053704,
+          "scalar_minimum_RMS_m": 0.008836140068016233,
+          "frozen_RMS_m": 0.013258304396732928,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.5558300107972154
+        },
+        "RThigh": {
+          "n": 2284040,
+          "scalar_minimum_SSE_m2": 229.15374642639804,
+          "frozen_SSE_m2": 388.25333294920426,
+          "scalar_minimum_RMS_m": 0.010016399278581911,
+          "frozen_RMS_m": 0.013037842897974765,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.40978292527271476
+        }
+      }
+    },
+    {
+      "actor": "han/s006",
+      "whole": {
+        "n": 25417847,
+        "scalar_minimum_SSE_m2": 1809.9417289715775,
+        "frozen_SSE_m2": 3815.788840313317,
+        "scalar_minimum_RMS_m": 0.00843845455596907,
+        "frozen_RMS_m": 0.012252445690919782,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.5256703647094472
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 2375705,
+          "scalar_minimum_SSE_m2": 89.50315160230903,
+          "frozen_SSE_m2": 804.6216890943751,
+          "scalar_minimum_RMS_m": 0.0061379438073472,
+          "frozen_RMS_m": 0.018403465513196823,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8887636850765888
+        },
+        "LUpperArm": {
+          "n": 1611490,
+          "scalar_minimum_SSE_m2": 419.8042327624659,
+          "frozen_SSE_m2": 498.8242145481126,
+          "scalar_minimum_RMS_m": 0.016140225538739277,
+          "frozen_RMS_m": 0.017593812376093906,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.1584124817541812
+        },
+        "RUpperArm": {
+          "n": 1610077,
+          "scalar_minimum_SSE_m2": 371.08496863899944,
+          "frozen_SSE_m2": 444.2320632813527,
+          "scalar_minimum_RMS_m": 0.015181453664588486,
+          "frozen_RMS_m": 0.016610458772446143,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.16465964681172918
+        },
+        "Thorax": {
+          "n": 1346773,
+          "scalar_minimum_SSE_m2": 104.91673204182199,
+          "frozen_SSE_m2": 346.0917336573048,
+          "scalar_minimum_RMS_m": 0.008826228707097369,
+          "frozen_RMS_m": 0.016030549616153824,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.6968528229983411
+        },
+        "LThigh": {
+          "n": 2652407,
+          "scalar_minimum_SSE_m2": 322.57529152341004,
+          "frozen_SSE_m2": 642.1422559066136,
+          "scalar_minimum_RMS_m": 0.011027967220004693,
+          "frozen_RMS_m": 0.015559496598765002,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.4976575851281122
+        },
+        "RThigh": {
+          "n": 2651676,
+          "scalar_minimum_SSE_m2": 318.16230638524456,
+          "frozen_SSE_m2": 562.816190471548,
+          "scalar_minimum_RMS_m": 0.010953783027355479,
+          "frozen_RMS_m": 0.014568775874312538,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.43469588869027287
+        }
+      }
+    },
+    {
+      "actor": "han/s007",
+      "whole": {
+        "n": 11724898,
+        "scalar_minimum_SSE_m2": 762.793431448356,
+        "frozen_SSE_m2": 1329.2694413201225,
+        "scalar_minimum_RMS_m": 0.008065827610235618,
+        "frozen_RMS_m": 0.010647606036288884,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.42615589606061244
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 1099952,
+          "scalar_minimum_SSE_m2": 27.718171844952927,
+          "frozen_SSE_m2": 128.555171084315,
+          "scalar_minimum_RMS_m": 0.005019904147759312,
+          "frozen_RMS_m": 0.010810801879656565,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7843869553347371
+        },
+        "LUpperArm": {
+          "n": 746960,
+          "scalar_minimum_SSE_m2": 145.37682920637099,
+          "frozen_SSE_m2": 182.07029612963277,
+          "scalar_minimum_RMS_m": 0.01395079391504227,
+          "frozen_RMS_m": 0.015612443380418726,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.20153461439496034
+        },
+        "RUpperArm": {
+          "n": 746973,
+          "scalar_minimum_SSE_m2": 165.5295392283935,
+          "frozen_SSE_m2": 211.1282248769022,
+          "scalar_minimum_RMS_m": 0.01488624975091613,
+          "frozen_RMS_m": 0.016812050894491594,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.2159762659639416
+        },
+        "Thorax": {
+          "n": 622537,
+          "scalar_minimum_SSE_m2": 33.9165240996847,
+          "frozen_SSE_m2": 150.06258471026598,
+          "scalar_minimum_RMS_m": 0.007381133912038577,
+          "frozen_RMS_m": 0.01552578711805235,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7739841402494221
+        },
+        "LThigh": {
+          "n": 1234606,
+          "scalar_minimum_SSE_m2": 112.88775122794667,
+          "frozen_SSE_m2": 158.82550561441218,
+          "scalar_minimum_RMS_m": 0.00956223074244461,
+          "frozen_RMS_m": 0.011342164236712218,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.2892341139337574
+        },
+        "RThigh": {
+          "n": 1223820,
+          "scalar_minimum_SSE_m2": 198.66729429512912,
+          "frozen_SSE_m2": 244.8830392617102,
+          "scalar_minimum_RMS_m": 0.012741026393932793,
+          "frozen_RMS_m": 0.014145574170142021,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.18872578969092912
+        }
+      }
+    },
+    {
+      "actor": "opencap/subject11",
+      "whole": {
+        "n": 427580,
+        "scalar_minimum_SSE_m2": 13.309846252070948,
+        "frozen_SSE_m2": 102.63246704717716,
+        "scalar_minimum_RMS_m": 0.0055792757681767365,
+        "frozen_RMS_m": 0.015492934784024416,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.8703154407663922
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 36203,
+          "scalar_minimum_SSE_m2": 5.967105895861793,
+          "frozen_SSE_m2": 13.28095841774963,
+          "scalar_minimum_RMS_m": 0.012838361267543383,
+          "frozen_RMS_m": 0.01915324783635159,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.5507021625873836
+        },
+        "LUpperArm": {
+          "n": 27306,
+          "scalar_minimum_SSE_m2": 0.188671692078972,
+          "frozen_SSE_m2": 1.2007988639972251,
+          "scalar_minimum_RMS_m": 0.0026285989449422197,
+          "frozen_RMS_m": 0.006631413227766268,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8428781890658018
+        },
+        "RUpperArm": {
+          "n": 27306,
+          "scalar_minimum_SSE_m2": 0.2368034919773161,
+          "frozen_SSE_m2": 1.1989954309833046,
+          "scalar_minimum_RMS_m": 0.0029448624083338805,
+          "frozen_RMS_m": 0.006626431626108028,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8024984200455945
+        },
+        "Thorax": {
+          "n": 27306,
+          "scalar_minimum_SSE_m2": 0.20568468402806428,
+          "frozen_SSE_m2": 5.509413052375184,
+          "scalar_minimum_RMS_m": 0.0027445549726064053,
+          "frozen_RMS_m": 0.014204423881942048,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.9626666793589944
+        },
+        "LThigh": {
+          "n": 45508,
+          "scalar_minimum_SSE_m2": 5.488549597428698,
+          "frozen_SSE_m2": 70.0019656758514,
+          "scalar_minimum_RMS_m": 0.010982088061193428,
+          "frozen_RMS_m": 0.03922032994957919,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.921594350323764
+        },
+        "RThigh": {
+          "n": 54612,
+          "scalar_minimum_SSE_m2": 0.5567447309009992,
+          "frozen_SSE_m2": 2.7240596459949304,
+          "scalar_minimum_RMS_m": 0.0031928904433033405,
+          "frozen_RMS_m": 0.007062594397073473,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7956194785530643
+        }
+      }
+    },
+    {
+      "actor": "opencap/subject2",
+      "whole": {
+        "n": 333182,
+        "scalar_minimum_SSE_m2": 3.072592148818584,
+        "frozen_SSE_m2": 44.5085113719521,
+        "scalar_minimum_RMS_m": 0.0030367685485984297,
+        "frozen_RMS_m": 0.011557948876967507,
+        "frozen_SSE_above_independent_body_floor_fraction": 0.9309661892948674
+      },
+      "bodies": {
+        "Pelvis": {
+          "n": 28356,
+          "scalar_minimum_SSE_m2": 0.25665661974189646,
+          "frozen_SSE_m2": 5.57224077511862,
+          "scalar_minimum_RMS_m": 0.003008525876522781,
+          "frozen_RMS_m": 0.014018206496698056,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.9539401418388219
+        },
+        "LUpperArm": {
+          "n": 21267,
+          "scalar_minimum_SSE_m2": 0.2576042960780524,
+          "frozen_SSE_m2": 1.0601660108506727,
+          "scalar_minimum_RMS_m": 0.0034803541224566856,
+          "frozen_RMS_m": 0.007060473425239375,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.7570151340058979
+        },
+        "RUpperArm": {
+          "n": 21267,
+          "scalar_minimum_SSE_m2": 0.402476836937237,
+          "frozen_SSE_m2": 1.0810040772211456,
+          "scalar_minimum_RMS_m": 0.0043502811963039515,
+          "frozen_RMS_m": 0.0071295242486238255,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.6276824061830983
+        },
+        "Thorax": {
+          "n": 21267,
+          "scalar_minimum_SSE_m2": 0.16325693447918002,
+          "frozen_SSE_m2": 2.3062122191303747,
+          "scalar_minimum_RMS_m": 0.0027706566079500235,
+          "frozen_RMS_m": 0.010413495145075941,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.9292099256413008
+        },
+        "LThigh": {
+          "n": 35445,
+          "scalar_minimum_SSE_m2": 0.9574244006261363,
+          "frozen_SSE_m2": 21.861288099167798,
+          "scalar_minimum_RMS_m": 0.005197263732662162,
+          "frozen_RMS_m": 0.02483478379373887,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.9562045751246203
+        },
+        "RThigh": {
+          "n": 42533,
+          "scalar_minimum_SSE_m2": 0.2931642470852781,
+          "frozen_SSE_m2": 2.8921156339549072,
+          "scalar_minimum_RMS_m": 0.0026253819454718718,
+          "frozen_RMS_m": 0.008246028254007085,
+          "frozen_SSE_above_independent_body_floor_fraction": 0.8986332898853072
+        }
+      }
+    }
+  ],
+  "opencap_correspondence_hypotheses": [
+    {
+      "actor": "opencap/subject2",
+      "motion": "DJAsym4",
+      "frames": 256,
+      "hypothesis": {
+        "L_thigh1": "L_thigh3",
+        "L_thigh2": "L_thigh4",
+        "L_thigh3": "L_thigh1",
+        "L_thigh4": "L_thigh2",
+        "L_knee": "L_knee"
+      },
+      "identity_pair_RMS_m": 0.005754598555397341,
+      "best_pair_RMS_m": 0.0034300064072438647,
+      "winning_fraction": 1.0,
+      "actor_whole_SSE_fraction": 0.25283545344163166,
+      "actor_LThigh_SSE_fraction": 0.32969243963741124,
+      "unconverged_frames": 0,
+      "evidence": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/opencap/subject2/permutations/DJAsym4.json.gz",
+        "sha256": "290cedd32fc962b303542b8f4115261e392e6ed0ea1ff74183d8ed432d079bf8"
+      }
+    },
+    {
+      "actor": "opencap/subject2",
+      "motion": "DJAsym5",
+      "frames": 256,
+      "hypothesis": {
+        "L_thigh1": "L_thigh3",
+        "L_thigh2": "L_thigh4",
+        "L_thigh3": "L_thigh1",
+        "L_thigh4": "L_thigh2",
+        "L_knee": "L_knee"
+      },
+      "identity_pair_RMS_m": 0.005606763253795848,
+      "best_pair_RMS_m": 0.002996152265139708,
+      "winning_fraction": 1.0,
+      "actor_whole_SSE_fraction": 0.2533791271762599,
+      "actor_LThigh_SSE_fraction": 0.32415179382603676,
+      "unconverged_frames": 0,
+      "evidence": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/opencap/subject2/permutations/DJAsym5.json.gz",
+        "sha256": "0833e071ed249eb93534a6cacc91c5ded1c0d74e599f1ca11e19d7113a8ee0fc"
+      }
+    },
+    {
+      "actor": "opencap/subject2",
+      "motion": "walkingTS1",
+      "frames": 184,
+      "hypothesis": {
+        "L_thigh1": "L_thigh3",
+        "L_thigh2": "L_thigh4",
+        "L_thigh3": "L_thigh1",
+        "L_thigh4": "L_thigh2",
+        "L_knee": "L_knee"
+      },
+      "identity_pair_RMS_m": 0.00481681776250536,
+      "best_pair_RMS_m": 0.0031911127158620357,
+      "winning_fraction": 1.0,
+      "actor_whole_SSE_fraction": 0.15828915398049234,
+      "actor_LThigh_SSE_fraction": 0.22340060411792934,
+      "unconverged_frames": 1,
+      "evidence": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/opencap/subject2/permutations/walkingTS1.json.gz",
+        "sha256": "8590952174952a07f9ea468a4724764be6c67d9ff19c278a4bea2a454fee414a"
+      }
+    },
+    {
+      "actor": "opencap/subject11",
+      "motion": "squatsAsym1",
+      "frames": 1414,
+      "hypothesis": {
+        "L_thigh1": "L_thigh3",
+        "L_thigh2": "L_thigh4",
+        "L_thigh3": "L_thigh1",
+        "L_thigh4": "L_thigh2",
+        "L_knee": "L_knee"
+      },
+      "identity_pair_RMS_m": 0.01875058610032418,
+      "best_pair_RMS_m": 0.0015018614439400624,
+      "winning_fraction": 1.0,
+      "actor_whole_SSE_fraction": 0.7308475730884082,
+      "actor_LThigh_SSE_fraction": 0.9629985648790161,
+      "unconverged_frames": 91,
+      "evidence": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/opencap/subject11/permutations/squatsAsym1.json.gz",
+        "sha256": "b619be4ee97c7de84589a23181627feadac168b7803ce6252989c4b61ed6894d"
+      }
+    }
+  ],
+  "artifacts": {
+    "external_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics",
+    "readable_tables": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/review_tables.md",
+      "sha256": "482406ec4acda6b56999f180aa4fbcb0ab30107c10f89b547da384803c1cc4f7"
+    },
+    "main_audit": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/execution_audit.json",
+      "sha256": "fdfabced2485118bc77d679407e55160fa3dc1cc5d72cc650c176c99c7f4db06"
+    },
+    "main_self_tests": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/run_v1/self_tests.json",
+      "sha256": "eeec55fe20fd23b10df44b383c3590dc952049b60b408b651782e8a7819e2185"
+    },
+    "single_interchange_audit": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/han_correspondence_review/audit.json",
+      "sha256": "6c1650f3f6bd5df6be9b04aab030e45d1c1dfd2bc14ec8eba674c3a540c3c4df"
+    },
+    "scalar_minimum_audit": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/shape_floor_review/audit.json",
+      "sha256": "738a4b2ee16765ffeed5dbaecdb3730befb8e08273043934362498e8543b3b46"
+    },
+    "manifest": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/delivery_manifest.json",
+      "sha256": "2840594cc3f53d3ed00e21fa73c9664f8f43d55542620b43bc2b75c81e69a94e",
+      "bytes": 202760
+    },
+    "protection": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/protection_after.json",
+      "sha256": "31a54ec68405ebaafae91abaa505d4802ddd286da1bc7c713ed74f7d9e0d88c5",
+      "bytes": 389
+    },
+    "crosschecks": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_han_opencap_fail_forensics/delivery_crosschecks.json",
+      "sha256": "b765ca6a0ec8632ab11b919db8d3da8804278eab0f0c244da7ed443b02d6f469",
+      "bytes": 4491
+    },
+    "report": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261128_han_opencap_fail_forensics.md",
+      "sha256": "b7947726ff0bc2b2a3daa2bc0a0792428128cf59f570e293447f90a9f4c50d96",
+      "bytes": 19911
+    },
+    "implementations": [
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/scripts/osim_han_opencap_fail_forensics.py",
+        "sha256": "4e568400d077e46f68ae6a3fc51c18bbd6ce96d3c09e0e47478dbd2ec2a195f9",
+        "bytes": 41945
+      },
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/scripts/osim_han_fail_correspondence_review.py",
+        "sha256": "66668cdf89a947b1f2ea7da294398698a0368fabd8a305e3d5e663a0e3e5278a",
+        "bytes": 12490
+      }
+    ]
+  },
+  "next_actions_pending_review": {
+    "han": "Review fixed attachment/binding and calibration representativeness for upper arm and hip_grtr; separate pelvis/tree-anchor investigations. No new source disposition justified by current Han single-swap evidence.",
+    "subject2": "Confirm correspondence/physical attachment evidence in DJAsym4, DJAsym5, walkingTS1. If confirmed abnormal, review actor-level single-attachment A disposition at 3/17; near-symmetry prevents unique label-cause proof.",
+    "subject11": "Review single-record isolation of squatsAsym1 at 1/17, preserving original calibrations; no change applied.",
+    "qualification": "No re-evaluation or prospective PASS claim; old 0/7 Han and 5/7 OpenCap statuses remain."
+  }
+}

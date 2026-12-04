@@ -1,0 +1,6 @@
+{
+  "sources": [
+    {"name":"andy", "registration":"develop_logs/test_runs/20261125_osim_andy_optical/registration_v4.json", "decoded":"develop_logs/test_runs/20261125_osim_andy_optical/decoded_v4/receipt.json", "calibration":"develop_logs/test_runs/20261125_osim_andy_optical/calibration_v4/receipt.json"},
+    {"name":"han", "registration":"develop_logs/test_runs/20261125_osim_han_optical/registration_v2.json", "decoded":"develop_logs/test_runs/20261125_osim_han_optical/decoded_v2/receipt.json", "calibration":"develop_logs/test_runs/20261125_osim_han_optical/calibration_v2/receipt.json"}
+  ]
+}

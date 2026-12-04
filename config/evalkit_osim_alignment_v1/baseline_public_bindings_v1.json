@@ -1,0 +1,89 @@
+{
+  "methods": [
+    "ardy",
+    "chois",
+    "closd",
+    "dart",
+    "kimodo",
+    "primal",
+    "motionlcm",
+    "omnicontrol"
+  ],
+  "precision": {
+    "float32": {
+      "dtype": "float32",
+      "operations": 512,
+      "coordinate_scale_m": 10.0
+    },
+    "float64": {
+      "dtype": "float64",
+      "operations": 4096,
+      "coordinate_scale_m": 10.0
+    }
+  },
+  "acceptance_contract": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/baseline_public_binding_acceptance_v1.json",
+    "sha256": "7f7d540b7464434c7ed54740778ee8abded6c6783f2b161ff95b1391a2f91b7d"
+  },
+  "ROM_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_gold_v1.json",
+    "sha256": "0fd0ad1b92e88ab6b01fd639d4ddece7e21a986b8edadc91b265223ae6d66a0a"
+  },
+  "world_registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/registration_v2.json",
+    "sha256": "48bb51c339c193f1292d1a981b89e7612ae28bc3408949600255acff6553319e"
+  },
+  "world_results": {
+    "ardy": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/ardy/result.json",
+      "sha256": "0ffec1ad323091ee886dc1977d261eed5bd1387783e3edcfb753e06e489c93e8"
+    },
+    "chois": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/chois/result.json",
+      "sha256": "e15a802b3544d18ba5c4c05d50960317d6d557fd7fde68920efc96519f6af173"
+    },
+    "closd": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/closd/result.json",
+      "sha256": "5fd6d668ec2d88904f400cd80e429f7a9c555b93abc232bc0350d994edefebca"
+    },
+    "dart": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/dart/result.json",
+      "sha256": "b63b535d5452314001e7eb69df300058b2bfd0748b6919e5496cc2119d612e6a"
+    },
+    "kimodo": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/kimodo/result.json",
+      "sha256": "0fd5571c66fb6d416680a476d1cafd5d048096ab0f679e088b496519a01bfaeb"
+    },
+    "primal": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/primal/result.json",
+      "sha256": "4195a04ac43a1f2fc6745c5dd82e339f6db8e8189075e9c8a053c8954b7aeffa"
+    },
+    "motionlcm": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/motionlcm/result.json",
+      "sha256": "9f866a4cce1cb21839ad4f87e5883db45f3886780f58dc141e194a2a717ed67e"
+    },
+    "omnicontrol": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_world/validation_v2/omnicontrol/result.json",
+      "sha256": "582418b5201233c406b40c370a905c30db86d737d0600aeb8ba0825d389f75dd"
+    }
+  },
+  "humanml_native": {
+    "motionlcm": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_humanml_rotations/native_v3_motionlcm/index.json",
+      "sha256": "2fcce39737cc82c1fa0bf165005e37796f57833265d9b8cef18c055a8e53cc6d"
+    },
+    "omnicontrol": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_humanml_rotations/native_v3_omnicontrol/index.json",
+      "sha256": "b7ebd65f19e1f99166a5c8588bef200ae65eb7c74b75e2648655e010dbb5851e"
+    }
+  },
+  "humanml_model": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_humanml_target_source/model_v1/index.json",
+    "sha256": "d8851b2a04b7f0ac5ba91d0d09396e7cb957fc1b0c6d4bffb666c4469384a94f"
+  },
+  "humanml_record_counts": {
+    "motionlcm": 16,
+    "omnicontrol": 1
+  },
+  "no_regeneration": true
+}

@@ -6,8 +6,5 @@ develop_rules.md
 report_rules.md
 .vscode
 
-# Local presentation build cache and rendered intermediates
-/.codex-ppt-build/
-
 # OpenSim runtime log
 /opensim.log

@@ -1,0 +1,48 @@
+{
+  "schema": "kx2a-user-authorization-v1",
+  "accepted_commit": "814ecf5497ec7c617810efce91480382a23e5854",
+  "user_signed_hashes": [
+    {
+      "repo_path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    {
+      "repo_path": "config/evalkit_osim_alignment_v1/kx2_blind_unsealing_protocol_v1.json",
+      "sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565"
+    }
+  ],
+  "approval_source": "用户本轮明确签署两份 SHA-256，授权工程分阶段单次开盒；本轮仅 Track A。",
+  "authorization_recorded_at": "2026-11-30T07:54:21.289954+00:00",
+  "opening_timestamp_semantics": "Authorization is recorded before any Track A actor asset access; the guarded preflight must finish before the separate opening receipt is written.",
+  "phased_execution_approved": true,
+  "authorized_track": "A",
+  "track_A_actors": [
+    "bvh/Television_AssemblyPackaging/Packaging/S01",
+    "bvh/Television_AssemblyPackaging/Packaging/S02",
+    "bvh/Television_AssemblyPackaging/Packaging/S03",
+    "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+    "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+    "andy/5535",
+    "andy/541",
+    "andy/9266",
+    "andy/9875"
+  ],
+  "track_B_execution_authorized": false,
+  "preserved_seals": [
+    "han/s003",
+    "han/s005",
+    "han/s007",
+    "Benchmark eight heldout task rows",
+    "Grouvel",
+    "LAAS"
+  ],
+  "frozen_code_or_hyperparameter_edits_allowed": false,
+  "result_driven_retuning_allowed": false,
+  "sample_replacement_allowed": false,
+  "all_failures_and_denominators_preserved": true,
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx2a_k_heldout_blind",
+  "signed_files_rewritten": false,
+  "required_preflight_assets": 946,
+  "force_eligible": false,
+  "X_qualified": false
+}

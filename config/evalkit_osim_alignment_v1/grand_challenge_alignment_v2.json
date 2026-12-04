@@ -1,0 +1,310 @@
+{
+  "prepared_index": "develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/index.json",
+  "source_definition_files": [
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_1/outer/Competition Data Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_2/outer/Competition Data Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_3/outer/Competition Data Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_4/outer/Competition Data Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_4/outer/Marker Set Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_5/outer/Competition Data Description.pdf",
+    "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_grand_challenge/prepared_v1/competition_5/outer/Marker Set Description.pdf"
+  ],
+  "source_bindings": {
+    "1": {
+      "source_actor_code": "JW",
+      "actor_id": "grand_challenge/JW",
+      "cross_collection_identity": "publisher subject code; collections 1/4 explicitly same actor in fourth protocol",
+      "actor_binding_qualified": true
+    },
+    "2": {
+      "source_actor_code": "DM",
+      "actor_id": "grand_challenge/DM",
+      "cross_collection_identity": "publisher subject code; collections 1/4 explicitly same actor in fourth protocol",
+      "actor_binding_qualified": true
+    },
+    "3": {
+      "source_actor_code": "SC",
+      "actor_id": "grand_challenge/SC",
+      "cross_collection_identity": "publisher subject code; collections 1/4 explicitly same actor in fourth protocol",
+      "actor_binding_qualified": true
+    },
+    "4": {
+      "source_actor_code": "JW",
+      "actor_id": "grand_challenge/JW",
+      "cross_collection_identity": "publisher subject code; collections 1/4 explicitly same actor in fourth protocol",
+      "actor_binding_qualified": true
+    },
+    "5": {
+      "source_actor_code": "PS",
+      "actor_id": "grand_challenge/PS",
+      "cross_collection_identity": "publisher subject code; collections 1/4 explicitly same actor in fourth protocol",
+      "actor_binding_qualified": true
+    },
+    "6": {
+      "source_actor_code": "DM",
+      "actor_id": "grand_challenge/DM",
+      "cross_collection_identity": "DM source code matches collection 2; independent sixth subject document unavailable locally, identity link remains unqualified",
+      "actor_binding_qualified": false
+    }
+  },
+  "calibration_actions": [
+    "2legsquat",
+    "calfrise"
+  ],
+  "expected_source_members": {
+    "1": 60,
+    "2": 74,
+    "3": 196,
+    "4": 600,
+    "5": 107,
+    "6": 122
+  },
+  "early_clusters": {
+    "pelvis_surface": {
+      "markers": [
+        "rasis",
+        "lasis",
+        "sacral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "torso_rigid_shoulder_hypothesis": {
+      "markers": [
+        "rshoulder",
+        "lshoulder",
+        "back"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_thigh_surface": {
+      "markers": [
+        "lthighsuperior",
+        "lthighinferior",
+        "lthighlateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_shank_surface": {
+      "markers": [
+        "lshanksuperior",
+        "lshankinferior",
+        "lshanklateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_foot_surface": {
+      "markers": [
+        "lheel",
+        "lmidfootsuperior",
+        "lmidfootlateral",
+        "ltoe"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_thigh_surface": {
+      "markers": [
+        "rthighsuperior",
+        "rthighinferior",
+        "rthighlateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_shank_surface": {
+      "markers": [
+        "rshanksuperior",
+        "rshankinferior",
+        "rshanklateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_foot_surface": {
+      "markers": [
+        "rheel",
+        "rmidfootsuperior",
+        "rmidfootlateral",
+        "rtoe"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "later_clusters": {
+    "pelvis_surface": {
+      "markers": [
+        "rasis",
+        "lasis",
+        "rpsis",
+        "lpsis",
+        "lumbar"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface": {
+      "markers": [
+        "neck",
+        "sternum",
+        "xiphoid",
+        "thoracic"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_rigid_shoulder_hypothesis": {
+      "markers": [
+        "neck",
+        "sternum",
+        "xiphoid",
+        "thoracic",
+        "rshoulder",
+        "lshoulder"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_thigh_surface": {
+      "markers": [
+        "lthighsuperior",
+        "lthighinferior",
+        "lthighlateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_shank_surface": {
+      "markers": [
+        "lshanksuperior",
+        "lshankinferior",
+        "lshanklateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_foot_surface": {
+      "markers": [
+        "lheel",
+        "lmidfootsuperior",
+        "lmidfootlateral",
+        "ltoe"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "l_hand_surface": {
+      "markers": [
+        "lwrist",
+        "lradius",
+        "lulna"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_hand_surface": {
+      "markers": [
+        "rwrist",
+        "rradius",
+        "rulna"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_thigh_surface": {
+      "markers": [
+        "rthighsuperior",
+        "rthighinferior",
+        "rthighlateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_shank_surface": {
+      "markers": [
+        "rshanksuperior",
+        "rshankinferior",
+        "rshanklateral"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "r_foot_surface": {
+      "markers": [
+        "rheel",
+        "rmidfootsuperior",
+        "rmidfootlateral",
+        "rtoe"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "shared_actor_geometry": "JW collection 1 and 4 share natural identity. Collection-specific marker templates are rig/session mappings only; they do not establish distinct body geometries. No independent complete anatomical body geometry claimed.",
+  "source_units": "mm, explicit source protocols and TRC metadata. No image/CT coordinates inferred.",
+  "source_world": "Original source axes preserved, no automatic Y/Z-up heuristic. No anatomy/world qualification from magnitudes.",
+  "missing": "Original zero triples remain explicit and ambiguous; virtual shoulder centres and global axes are retained but not independent anatomy references.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

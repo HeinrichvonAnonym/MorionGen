@@ -1,0 +1,13 @@
+{
+  "schema": "osim-articulated-source-geometry-v1",
+  "existing_bvh_inventory": "develop_logs/test_runs/20261122_actor_prior/s0/bvh_skeleton_audit.json",
+  "archive_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/collaborate_mingei_mocap_v1/files",
+  "hypothesis": "Preserving the actual articulated shoulder/axial chain in OSIM removes the fixed-torso shoulder contradiction without per-pose body changes.",
+  "actor_policy": "One natural package/subject identity; all known body-declaration families included. Conflicting fixed geometries are failed, not split into new natural people.",
+  "calibration": "First two complete recording families in each already-known declaration family; equal recording weight; all local offsets frozen jointly.",
+  "validation": "Next two complete recordings per declaration family; no calibration frame or K result as reference.",
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "physiological_ROM": "Native coordinate charts do not grant physiological ROM. Approved-ROM mapping is still required before actor A or K qualification.",
+  "independent_acceptance": "Not claimed by this development run; all original source recordings have S0 inventory exposure.",
+  "k2_0_allowed": false
+}

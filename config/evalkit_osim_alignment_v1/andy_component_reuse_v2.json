@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "task": "native_points",
+      "old_index": "develop_logs/test_runs/20261126_osim_common_observation_bundle/validation_v1/index.json",
+      "new_registration": "develop_logs/test_runs/20261126_osim_andy_optical_shape/native_registration_v1.json"
+    },
+    {
+      "task": "c3d_points",
+      "old_index": "develop_logs/test_runs/20261126_osim_andy_ownership/c3d_validation_v1/index.json",
+      "new_registration": "develop_logs/test_runs/20261126_osim_andy_optical_shape/c3d_registration_v1.json"
+    },
+    {
+      "task": "native_angles",
+      "old_index": "develop_logs/test_runs/20261126_osim_andy_anatomical/validation_v2/index.json",
+      "new_registration": "develop_logs/test_runs/20261126_osim_andy_optical_shape/angles_registration_v1.json"
+    }
+  ],
+  "allowed_configuration_changes": [
+    "candidate_index",
+    "revision"
+  ],
+  "scope": "Compare complete source inputs, original role/admission clocks, environment, frozen numerical AST and all non-optical model XML. Verify both optical bundles against actual OSIM local sites. This is evidence reuse, not a newly executed full run, and not a complete A certificate."
+}

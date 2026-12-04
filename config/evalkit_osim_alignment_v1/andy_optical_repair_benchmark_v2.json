@@ -1,0 +1,29 @@
+{
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "hidden_frames": [
+    1,
+    4,
+    10
+  ],
+  "maximum_spans_per_marker_and_gap": 16,
+  "jump_hidden_frames": [
+    1,
+    4
+  ],
+  "maximum_jump_spans_per_marker_and_gap": 2,
+  "injected_translation_m": [
+    0.04,
+    0.05,
+    0.03
+  ],
+  "selection": "All 195 original motions; only the four channels whose source quality peer groups changed. Same deterministic span rule and injection parameters. Unchanged other-channel probes remain in v1; no artificial four-point rigid thorax frame is qualified.",
+  "scope": "Artificial masking and jump injection assess repair against the original optical samples. They do not promote repaired data to independent transform reference or prove physical sensor accuracy.",
+  "workers": 4,
+  "marker_names": [
+    "C7",
+    "CLAV",
+    "T10",
+    "STRN"
+  ],
+  "body_names": []
+}

@@ -1,0 +1,17 @@
+{
+  "gold": "config/evalkit_rom_v1/gold.json",
+  "signoff": "config/evalkit_rom_v1/signoff.json",
+  "objects": [
+    {"feature":"shoulder", "side":"r", "gold_model":"mobl_arms", "proximal":"thorax", "distal":"humerus"},
+    {"feature":"hip", "side":"r", "gold_model":"rajagopal2023_literature_hip", "proximal":"pelvis", "distal":"femur_r"},
+    {"feature":"hip", "side":"l", "gold_model":"rajagopal2023_literature_hip", "proximal":"pelvis", "distal":"femur_l"}
+  ],
+  "random_states": 1024,
+  "seed": 2026112511,
+  "boundary_step_rad": 0.00001,
+  "perturbation_rad": 0.0001,
+  "numerical_budget": {"dtype":"float64", "operations":4096, "coordinate_scale_m":10.0},
+  "data_use": "The development seed and boundary probes informed iterations v1-v5. Freeze the implementation before evaluating this new random seed; boundary probes remain development regressions. This is independent known-state implementation validation, not untouched measured-motion acceptance.",
+  "scope": "Continuous approved ball-feature set via verified source-model algebra. Actor-to-feature mapping, source-operation precision audit and complete A remain separate.",
+  "unknown_policy": "No outside verdict from singularity or numerical ambiguity. Never enlarge the physical domain."
+}

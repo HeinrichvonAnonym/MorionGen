@@ -1,0 +1,14 @@
+{
+  "schema": "active-declared-geometry-admission-v1",
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_andy_xsens_admission/admission_v1.json",
+    "sha256": "3b47557fe6aa271cc7926a70183215db98195aac637e0222ac1e0923ae5c3561"
+  },
+  "registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_andy_xsens_admission/registration_v1.json",
+    "sha256": "a225528d317b33bb76dea4e720c152237f5ba8790130bf09c9165d1990b4d31f"
+  },
+  "scope": "Andy Xsens only; optical and other sources remain independently assessed. Original files unchanged. Source eligibility is not A qualification.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

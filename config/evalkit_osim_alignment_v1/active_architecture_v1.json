@@ -1,0 +1,3060 @@
+{
+  "schema": "osim-alignment-active-architecture-v1",
+  "baseline_commit": "5af3fb8",
+  "original_alignment_inventory": {
+    "python_files": 119,
+    "html_files": 1
+  },
+  "classification_rule": "New runtime and acceptance logic imports only core public APIs. Source adapters provide semantics and decoding; historical imports are forbidden. Existing low-level active primitives are implementation-only. No old file is moved or modified.",
+  "public_entries": {
+    "osim_compiler": "motiogen.evalkit.alignment.core.osim_compiler",
+    "optical_prescreen": "motiogen.evalkit.alignment.core.optical_prescreen",
+    "fixed_tree_solver": "motiogen.evalkit.alignment.core.fixed_tree_solver",
+    "certification": "motiogen.evalkit.alignment.core.certification",
+    "handoff_contract": "motiogen.evalkit.alignment.core.handoff_contract",
+    "canonical_features": "motiogen.evalkit.alignment.core.canonical_features",
+    "actor_projection_v2": "motiogen.evalkit.alignment.core.actor_projection_v2",
+    "subtalar_experiment": "motiogen.evalkit.alignment.core.subtalar_experiment",
+    "subtalar_dynamics": "motiogen.evalkit.alignment.core.subtalar_dynamics",
+    "task_domain": "motiogen.evalkit.alignment.core.task_domain",
+    "causal_projection": "motiogen.evalkit.alignment.core.causal_projection",
+    "temporal_audit": "motiogen.evalkit.alignment.core.temporal_audit",
+    "development_projection_v3": "motiogen.evalkit.alignment.core.development_projection_v3",
+    "continuity_projection_v3_1": "motiogen.evalkit.alignment.core.continuity_projection_v3_1",
+    "continuity_audit_v3_1": "motiogen.evalkit.alignment.core.continuity_audit_v3_1",
+    "continuity_projection_v3_2": "motiogen.evalkit.alignment.core.continuity_projection_v3_2",
+    "continuity_projection_v3_3": "motiogen.evalkit.alignment.core.continuity_projection_v3_3",
+    "k2_fixed_actor": "motiogen.evalkit.alignment.core.k2_fixed_actor",
+    "s8_core1_native": "motiogen.evalkit.alignment.core.s8_core1_native",
+    "s8_core1_math": "motiogen.evalkit.alignment.core.s8_core1_math",
+    "s8_core2a_math": "motiogen.evalkit.alignment.core.s8_core2a_math",
+    "s8_core2a_metrics": "motiogen.evalkit.alignment.core.s8_core2a_metrics",
+    "s8_core2a_native": "motiogen.evalkit.alignment.core.s8_core2a_native",
+    "s8_core2a_predict": "motiogen.evalkit.alignment.core.s8_core2a_predict",
+    "s8_core2a_propagation": "motiogen.evalkit.alignment.core.s8_core2a_propagation",
+    "s8_core2a_v2_predict": "motiogen.evalkit.alignment.core.s8_core2a_v2_predict",
+    "s8_core2a_v2_inputs": "motiogen.evalkit.alignment.core.s8_core2a_v2_inputs",
+    "s8_core2a_v3_predict": "motiogen.evalkit.alignment.core.s8_core2a_v3_predict",
+    "kx1_freeze": "motiogen.evalkit.alignment.core.kx1_freeze",
+    "kx2a_protocol": "motiogen.evalkit.alignment.core.kx2a_protocol",
+    "kx2b_protocol": "motiogen.evalkit.alignment.core.kx2b_protocol"
+  },
+  "dashboard": {
+    "only_active_config": "config/evalkit_osim_alignment_v1/dashboard_closure_v1.json",
+    "only_active_cli": "python/scripts/osim_alignment_dashboard_closure.py",
+    "sealed_compatibility_note": "The hash-frozen live renderer still transitively loads historical display code. This is an existing read-only compatibility island, NOT an exception allowing core or new source pipelines to import historical code. New sources publish indices through the closure entry; no alternative server.",
+    "legacy_config_status": "frozen_legacy",
+    "versioned_metadata_extension": {
+      "config": "config/evalkit_osim_alignment_v1/dashboard_closure_v2.json",
+      "cli": "python/scripts/osim_alignment_dashboard_closure_v2.py",
+      "port": 8879,
+      "legacy_entry_preserved": true
+    }
+  },
+  "frozen_generations": {
+    "isolated_clusters": [
+      "optical_actor",
+      "optical_cluster_mapping",
+      "optical_rigid",
+      "optical_pipeline"
+    ],
+    "MASI_36_body": [
+      "optical_articulated",
+      "optical_articulated_model",
+      "optical_articulated_report",
+      "optical_articulated_view",
+      "optical_prior_composition"
+    ]
+  },
+  "extracted_pure_logic_provenance": {
+    "core/certification.py": [
+      "optical_full_roster.distribution",
+      "scoped_optical_certificates.acceptance",
+      "scoped_optical_certificates.disclosure_triggers",
+      "scoped_bvh_certificates.source_evidence_ok"
+    ],
+    "core/optical_prescreen.py": [
+      "optical_layout_screen.pair_metrics/summarize_group: raw-only definitions",
+      "optical_closure_diagnostics.lateral: relative direction sign"
+    ],
+    "core/fixed_tree_solver.py": [
+      "optical_full_roster.solve_with_missing: missing-run orchestration"
+    ]
+  },
+  "entries": [
+    {
+      "path": "utils/motiogen/evalkit/alignment/__init__.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_correspondence.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_feature_evidence.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_features.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_shape.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/admission.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/articulated.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/articulated_ik.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/artifacts.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/audit.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/bilateral.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/bvh_source.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/c3d_points.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/certificates.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/clinical_angles.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_completion_audit.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_delivery.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_distributions.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/component_reuse.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/cross_source_observations.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard.html",
+      "class": "frozen_historical",
+      "role": "sealed_dashboard_renderer",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard_closure.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard_comparisons.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_geometry_admission.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_observations.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_validation.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/eeglab_points.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_feature_validation.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_skeleton_features.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_tree_ik.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_tree_ik_review.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/forensic_fk.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_actor.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_observations.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_rotations.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/joint_calibration.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/live_jobs.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/load_sources.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/marker_chirality.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/marker_clusters.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/modality_registry.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_anatomical.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_identity.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_kinematics.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_pose_replay.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_source.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_model_audit.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_point_mapping.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/object_registry.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/observation_mapping.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_actor.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_model.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_report.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_view.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_calibration_seed.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_catalog.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_closure_diagnostics.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_cluster_mapping.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_evidence.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_full_roster.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_invariants.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_layout_screen.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_long_anomalies.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_long_anomaly_run.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_metrics.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_observations.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_combined_review.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_diagnostics.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_forensics.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_report.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_review.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_review_report.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pipeline.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_prior_composition.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_quality.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_quality_update.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_records.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_registry.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_repair_benchmark.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_report.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_rigid.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_rom_binding.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_roster_resume.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_sources.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/pig_tracking.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/planar_sources.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/point_ownership.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/point_sources.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/probes.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_joint.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_motion.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_native.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/qtm_evidence.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/quantized_frames.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/quantized_geometry.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/requirements.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rig_frames.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rigidity.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rotation_invariants.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/round_gate.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scalar_features.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scoped_bvh_certificates.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scoped_optical_certificates.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/segment_frames.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_catalog.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_chain_geometry.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_clocks.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_consistency.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_disposition.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_observations.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_views.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/spherical_arc.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/surface_frame_calibration.py",
+      "class": "frozen_historical",
+      "role": "reproducibility_only",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/transforms.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/world.py",
+      "class": "active_core",
+      "role": "implementation_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/__init__.py",
+      "class": "active_core",
+      "role": "internal_support",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/_io.py",
+      "class": "active_core",
+      "role": "internal_support",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/certification.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/fixed_tree_solver.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/optical_prescreen.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/osim_compiler.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_andy_xsens_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_han_b3d_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_han_optical_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_source_catalog_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/actor_correspondence_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/actual_recordings_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v4.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_acquisition_protocol_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_actor_features_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_all_marker_disposition_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_all_marker_identity_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_ownership_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_quantized_geometry_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_quantized_geometry_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_clocks_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_clocks_v2.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_component_reuse_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_component_reuse_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_full_roster_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_full_roster_v2.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_functional_frames_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_head_bilateral_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_head_consistency_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_marker_spheres_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v4.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_c3d_geometry_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_c3d_geometry_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_common_actors_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_common_actors_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_first_member_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_model_audit_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_model_audit_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_pose_replay_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_pose_replay_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_native_entry_audit_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_disposition_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_invariants_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_invariants_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_layout_screen_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_long_anomalies_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v3.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_repair_benchmark_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_repair_benchmark_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v5.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v6.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v7.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v8.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pelvis_surface_consistency_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pelvis_surface_consistency_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pig_combined_review_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pig_solver_review_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_qtm_asset_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_qtm_evidence_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_rotation_invariants_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_rotation_invariants_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_scalar_features_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_chain_audit_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_chain_audit_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_views_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_views_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_thorax_surface_consistency_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_timecode_audit_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/articulated_bvh_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/articulated_bvh_v2.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/bvh_public_binding_acceptance_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/conclusion_audit_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v10.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v11.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v12.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v13.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v14.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v15.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v16.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v17.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v18.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v5.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v6.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v7.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v8.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v9.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/dashboard_closure_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/dashboard_v1.json",
+      "class": "frozen_historical",
+      "role": "frozen_legacy"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/falling_heads_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/falling_heads_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/fixed_skeleton_public_features_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_alignment_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_alignment_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_sources_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grouvel_optical_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_b3d_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_full_source_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_actor_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_points_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_rotations_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_rotations_v2.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_semantics_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/laas_optical_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/mastic_frame_repair_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/native_assets_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/native_formats_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/neck_points_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_girdle_arc_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_observations_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_provided_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_bilateral_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_public_binding_acceptance_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_rigidity_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/orthoload_scope_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v5.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rom_rotation_acceptance_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rom_rotation_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/scalar_rom_alignment_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/segment_frames_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_admission_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_admission_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v1.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v2.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v3.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v4.json",
+      "class": "frozen_historical",
+      "role": "reproducibility_only"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/world_v1.json",
+      "class": "source_adapter",
+      "role": "source_definition_or_frozen_profile"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_architecture_v1.json",
+      "class": "active_core",
+      "role": "architecture_manifest"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/baseline_binding.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/canonical_features.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/handoff_contract.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/baseline_public_bindings_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/baseline_public_binding_acceptance_v1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/partitions.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/pilot_access.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/target_kinematics.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection_audit.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection_v2.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v2.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v2.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v2.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/subtalar_experiment.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rajagopal_subtalar_experiment_v1.json",
+      "class": "active_core",
+      "role": "experimental_contract_not_production",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/task_domain_sources.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/task_domain.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/subtalar_dynamics.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/causal_projection.py",
+      "class": "active_core",
+      "role": "causal_temporal_final_review",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_temporal.py",
+      "class": "source_adapter",
+      "role": "causal_temporal_final_review",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+      "class": "active_core",
+      "role": "causal_temporal_final_review",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/temporal_audit.py",
+      "class": "active_core",
+      "role": "offline_audit_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/development_projection_v3.py",
+      "class": "active_core",
+      "role": "public_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_1.py",
+      "class": "active_core",
+      "role": "public_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_audit_v3_1.py",
+      "class": "active_core",
+      "role": "public_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_1.py",
+      "class": "source_adapter",
+      "role": "registered_v3_native_A_cache_reader",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_1.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_2.py",
+      "class": "active_core",
+      "role": "public_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_2.py",
+      "class": "source_adapter",
+      "role": "registered_v3_native_A_cache_reader",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_2.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_2.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_2.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_3.py",
+      "class": "active_core",
+      "role": "public_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_3.py",
+      "class": "source_adapter",
+      "role": "registered_v3_native_A_cache_reader",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_3.json",
+      "class": "active_core",
+      "role": "frozen_contract_or_entry",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_optical_tracking.py",
+      "class": "source_adapter",
+      "role": "approved_native_optical_marker_semantics_and_tracking_initialization",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/feature_geometry.py",
+      "class": "active_core",
+      "role": "additive_public_feature_math_API",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/opencap_native_tracking.py",
+      "class": "source_adapter",
+      "role": "approved_14_body_native_surface_semantics",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/opencap_native_features.py",
+      "class": "source_adapter",
+      "role": "forearm_surface_endpoints_and_explicit_unobservable_channels",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_native_public_features_v1.json",
+      "class": "source_adapter",
+      "role": "approved_ROM_endpoint_and_missing_channel_policy",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v1.json",
+      "class": "source_adapter",
+      "role": "user_approved_source_disposition",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_disposition_v1.json",
+      "class": "source_adapter",
+      "role": "user_approved_source_disposition_2026_11_28"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/selected_anchor_calibration.py",
+      "class": "active_core",
+      "role": "additive_selected_offset_prior_calibration",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_anchor_pilot.py",
+      "class": "source_adapter",
+      "role": "approved_95_vs_89_plus_6_roles",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_s001_s006_ablation_v2.json",
+      "class": "source_adapter",
+      "role": "approved_two_actor_AB_experiment"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+      "class": "source_adapter",
+      "role": "approved_subject11_single_record_quarantine"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_optical_protocol_v2.py",
+      "class": "source_adapter",
+      "role": "approved_D_numerical_calibration_and_production_89_plus_6_semantics",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2.json",
+      "class": "source_adapter",
+      "role": "approved_seven_actor_three_action_production_protocol"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2_1.json",
+      "class": "source_adapter",
+      "role": "Han_v2_budget_only_extension_100_to_200"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_prescreen.py",
+      "class": "source_adapter",
+      "role": "source_semantics_raw_views_and_independent_rigidity_diagnostics",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_prescreen_v1.json",
+      "class": "source_adapter",
+      "role": "read_only_prescreen_preregistration",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v1.json",
+      "class": "source_adapter",
+      "role": "draft_only_full_member_source_disposition",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_lowerlimb.py",
+      "class": "source_adapter",
+      "role": "lowerlimb_source_geometry_and_coordinate_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v2.json",
+      "class": "source_adapter",
+      "role": "approved_source_disposition_and_layout_scopes",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_protocol_v1.json",
+      "class": "source_adapter",
+      "role": "preregistered_lowerlimb_seven_body_optical_protocol",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_tracking.py",
+      "class": "source_adapter",
+      "role": "native_lowerlimb7_source_and_four_action_calibration",
+      "new_import_allowed": true,
+      "production_script": "python/scripts/osim_grand_challenge_lowerlimb_cert.py"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_execution_v1.json",
+      "class": "source_adapter",
+      "role": "frozen_numerical_execution_without_source_protocol_changes",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_features_v1.json",
+      "class": "source_adapter",
+      "role": "available_lowerlimb_public_ROM_binding_policy",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/k2_fixed_actor.py",
+      "class": "active_core",
+      "role": "D_only_fixed_actor_streaming_capability_and_architecture_two",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_formats.py",
+      "class": "source_adapter",
+      "role": "explicit_native_format_readers_without_reference_access",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_degradation.py",
+      "class": "source_adapter",
+      "role": "isolated_validation_R_to_D_fixed_input_rig_export",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v1.json",
+      "class": "source_adapter",
+      "role": "preregistered_S7_solver_and_comparison_protocol",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v1.json",
+      "class": "source_adapter",
+      "role": "32_validation_window_256_route_panel",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s7_metrics.py",
+      "class": "active_core",
+      "role": "offline_paired_error_and_native_readback_ledger",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_humanml_codec.py",
+      "role": "position_only_HumanML263_encoder_equations",
+      "class": "source_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/k2_entry.py",
+      "role": "explicit_architecture_two_D_only_runtime_entry",
+      "class": "source_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/k2_position_initialization.py",
+      "class": "active_core",
+      "role": "D_only_position_geometry_seed_v2",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v2.json",
+      "class": "source_adapter",
+      "role": "S7_v2_three_engineering_fixes",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v2.json",
+      "class": "source_adapter",
+      "role": "S7_v2_three_engineering_fixes",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_actor_projection.py",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "active_core",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_fixed_actor.py",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "active_core",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_kxdev_access.py",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "active_core",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_projection_source.py",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "source_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_protocol_v1.json",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "source_adapter",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "source_adapter",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_kxdev_k_actor_registry_v1.json",
+      "role": "S8_Han_KX_dev_only_bridge",
+      "class": "source_adapter",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_degradation_v1.py",
+      "role": "S8_Part2_Han_auxiliary_names_only",
+      "class": "source_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han17_auxiliary_nodes_v1.json",
+      "role": "S8_Part2_Han_auxiliary_names_only",
+      "class": "source_adapter",
+      "new_import_allowed": false
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_part2_han_k2_stress_v1.json",
+      "role": "S8_Part2_Han_auxiliary_names_only",
+      "class": "source_adapter",
+      "new_import_allowed": false
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core1_math.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core1_native.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_access.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_c3d.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_models.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_source.py",
+      "class": "source_adapter",
+      "role": "source_semantics_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core1_protocol_v1.json",
+      "class": "active_config",
+      "role": "X3_protocol",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_interface.py",
+      "class": "source_adapter",
+      "role": "s8_core1_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core1_mx_registry_v1.json",
+      "class": "active_config",
+      "role": "s8_core1_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_protocol_v1.json",
+      "class": "active_config",
+      "role": "s8_core2a_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_math.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_metrics.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_native.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_predict.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_propagation.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_access.py",
+      "class": "source_adapter",
+      "role": "s8_core2a_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_source.py",
+      "class": "source_adapter",
+      "role": "s8_core2a_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v1.json",
+      "class": "active_config",
+      "role": "X4_1_pending_candidate",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v2_predict.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v2_inputs.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_v2_access.py",
+      "class": "source_adapter",
+      "role": "s8_core2a_v2_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v2_protocol.json",
+      "class": "active_config",
+      "role": "s8_core2a_v2_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v2.json",
+      "class": "active_config",
+      "role": "s8_core2a_v2_pending_candidate",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v3_predict.py",
+      "class": "active_core",
+      "role": "public_api",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_v3_access.py",
+      "class": "source_adapter",
+      "role": "s8_core2a_v3_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v3_protocol.json",
+      "class": "active_config",
+      "role": "s8_core2a_v3_versioned",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v3_diagnostic_addendum.json",
+      "class": "active_config",
+      "role": "s8_core2a_v3_diagnostic_only",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_access.py",
+      "class": "source_adapter",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2b_frozen.py",
+      "class": "active_core",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_observation.py",
+      "class": "source_adapter",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_source.py",
+      "class": "source_adapter",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_source_protocol_v1.json",
+      "class": "active_config",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_xpred_frozen_manifest_v1.json",
+      "class": "active_config",
+      "role": "s8_core2b_frozen_confirmation",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_original_mask_addendum_v1.json",
+      "class": "active_config",
+      "role": "original_quality_correction",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_access.py",
+      "class": "source_adapter",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_k2.py",
+      "class": "source_adapter",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_native.py",
+      "class": "source_adapter",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_observation.py",
+      "class": "source_adapter",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s9_load_metrics.py",
+      "class": "active_core",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s9_load_protocol_v1.json",
+      "class": "active_config",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s9_load_resampling.py",
+      "class": "active_core",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s9_load_antialias_protocol_v1.json",
+      "class": "active_config",
+      "role": "s9_load_in_vivo_audit",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx1_access.py",
+      "class": "active_adapter",
+      "role": "runtime_boundary",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard_closure_v2.py",
+      "class": "active_adapter",
+      "role": "dashboard_compatibility",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/kx1_freeze.py",
+      "class": "active_core",
+      "role": "public_core",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/dashboard_closure_v2.json",
+      "class": "active_config",
+      "role": "dashboard_compatibility",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2_blind_unsealing_protocol_v1.json",
+      "class": "active_config",
+      "role": "frozen_protocol",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx1_execution_policy_v1.json",
+      "class": "active_config",
+      "role": "frozen_protocol",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "class": "active_config",
+      "role": "frozen_protocol",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/kx2a_protocol.py",
+      "class": "active_core",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2a_access.py",
+      "class": "source_adapter",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2a_capability.py",
+      "class": "source_adapter",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2a_sources.py",
+      "class": "source_adapter",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2a_execution_v1.json",
+      "class": "active_config",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2a_user_authorization_v1.json",
+      "class": "active_config",
+      "role": "signed_track_A_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2a_route_gate_exception_authorization_v1.json",
+      "class": "active_config",
+      "role": "explicit_143_route_execution_authorization",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2b_runtime.py",
+      "class": "source_adapter",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2b_sources.py",
+      "class": "source_adapter",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2b_access.py",
+      "class": "source_adapter",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/kx2b_protocol.py",
+      "class": "active_core",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2b_user_authorization_v1.json",
+      "class": "active_config",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/kx2b_window_exception_authorization_v1.json",
+      "class": "active_config",
+      "role": "signed_missing_window_denominator_exception",
+      "new_import_allowed": true
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/kx2b_capability.py",
+      "class": "source_adapter",
+      "role": "signed_track_B_scope_adapter",
+      "new_import_allowed": true
+    }
+  ],
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "external_read_only_primitive": {
+    "module": "motiogen.evalkit.k.actor_prior.contract",
+    "symbols": [
+      "parse_model",
+      "verify_model"
+    ],
+    "scope": "XML/domain parser only; no model build, apply, fit or candidate imports"
+  },
+  "pilot_external_read_only_primitives": [
+    {
+      "module": "motiogen.degradation.reference",
+      "symbols": [
+        "read_bvh_native"
+      ],
+      "called_from": "motiogen.evalkit.alignment.bvh_source.read",
+      "scope": "native source channels/FK only; legacy lazy read_bvh/sample K imports are unreachable; symbol-level and runtime tests required"
+    },
+    {
+      "module": "motion_retarget.bvh",
+      "symbols": [
+        "parse_bvh"
+      ],
+      "scope": "raw BVH syntax only"
+    }
+  ],
+  "pilot_entrypoints": [
+    "python/scripts/osim_actor_projection_pilot.py",
+    "python/scripts/osim_projection_publish.py",
+    "python/scripts/osim_projection_http_check.py",
+    "python/scripts/osim_projection_final_audit.py",
+    "python/scripts/osim_actor_projection_pilot_v2.py",
+    "python/scripts/osim_projection_v2_reporting.py",
+    "python/scripts/osim_projection_v2_http_check.py",
+    "python/scripts/osim_projection_v2_finalize.py",
+    "python/scripts/osim_pilot_subtalar.py",
+    "python/scripts/osim_task_development_domain.py",
+    "python/scripts/osim_subtalar_dynamics.py",
+    "python/scripts/osim_subtalar_reporting.py",
+    "python/scripts/osim_subtalar_regression.py",
+    "python/scripts/osim_pilot_temporal.py",
+    "python/scripts/osim_temporal_diagnostics.py",
+    "python/scripts/osim_temporal_regression.py",
+    "python/scripts/osim_temporal_reporting.py",
+    "python/scripts/osim_s6_projection.py",
+    "python/scripts/osim_s6_publication.py",
+    "python/scripts/osim_s6_regression.py",
+    "python/scripts/osim_s6_http_check.py",
+    "python/scripts/osim_s6_reporting.py",
+    "python/scripts/osim_s6_v3_1_refresh.py",
+    "python/scripts/osim_s6_v3_1_publication.py",
+    "python/scripts/osim_s6_v3_1_regression.py",
+    "python/scripts/osim_s6_v3_1_http_check.py",
+    "python/scripts/osim_s6_v3_1_reporting.py",
+    "python/scripts/osim_s6_v3_2_refresh.py",
+    "python/scripts/osim_s6_v3_2_publication.py",
+    "python/scripts/osim_s6_v3_2_regression.py",
+    "python/scripts/osim_s6_v3_2_http_check.py",
+    "python/scripts/osim_s6_v3_2_reporting.py",
+    "python/scripts/osim_s6_v3_3_preflight.py",
+    "python/scripts/osim_s6_v3_3_refresh.py",
+    "python/scripts/osim_s6_v3_3_publication.py",
+    "python/scripts/osim_s6_v3_3_regression.py",
+    "python/scripts/osim_s6_v3_3_http_check.py",
+    "python/scripts/osim_s6_v3_3_reporting.py"
+  ],
+  "han_optical_v2_production_entries": {
+    "script": "python/scripts/osim_han_optical_certificates_v2.py",
+    "protocol": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2.json",
+    "adapter": "utils/motiogen/evalkit/alignment/han_optical_protocol_v2.py",
+    "old_entries_unchanged": true
+  },
+  "han_optical_v2_1_budget_closure_entries": {
+    "script": "python/scripts/osim_han_s005_budget200_closure.py",
+    "protocol": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2_1.json",
+    "adapter": "utils/motiogen/evalkit/alignment/han_optical_protocol_v2.py",
+    "only_new_IK_actor": "han/s005",
+    "old_entries_unchanged": true
+  },
+  "grand_challenge_prescreen_v1_entries": {
+    "script": "python/scripts/osim_grand_challenge_prescreen.py",
+    "pairing_script": "python/scripts/osim_grand_challenge_pairing_audit.py",
+    "protocol": "config/evalkit_osim_alignment_v1/grand_challenge_prescreen_v1.json",
+    "disposition": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v1.json",
+    "old_entries_unchanged": true
+  },
+  "grand_challenge_lowerlimb_prep_v1_entries": {
+    "script": "python/scripts/osim_grand_challenge_lowerlimb_prep.py",
+    "native_corroboration_script": "python/scripts/osim_grand_challenge_lowerlimb_freeze.py",
+    "registration_script": "python/scripts/osim_grand_challenge_lowerlimb_register.py",
+    "adapter": "utils/motiogen/evalkit/alignment/grand_challenge_lowerlimb.py",
+    "disposition": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v2.json",
+    "protocol": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_protocol_v1.json",
+    "old_entries_unchanged": true
+  },
+  "s7_entrypoints": [
+    "python/scripts/evalkit_kinematics.py",
+    "python/scripts/s7_acceptance.py",
+    "python/scripts/s7_audit_launch.py",
+    "python/scripts/s7_codec_equations_probe.py",
+    "python/scripts/s7_complete_formats.py",
+    "python/scripts/s7_conversion_audit.py",
+    "python/scripts/s7_correct_rig.py",
+    "python/scripts/s7_evaluate.py",
+    "python/scripts/s7_evaluate_k4.py",
+    "python/scripts/s7_evaluation_status.py",
+    "python/scripts/s7_export_panel.py",
+    "python/scripts/s7_finalize_evidence.py",
+    "python/scripts/s7_fit_worker.py",
+    "python/scripts/s7_launch.py",
+    "python/scripts/s7_preregister.py",
+    "python/scripts/s7_preservation_audit.py",
+    "python/scripts/s7_publish_assets.py",
+    "python/scripts/s7_regression.py",
+    "python/scripts/s7_rerun_codec.py",
+    "python/scripts/s7_summarize.py",
+    "python/scripts/s7_v2_acceptance.py",
+    "python/scripts/s7_v2_export.py",
+    "python/scripts/s7_v2_jumps.py",
+    "python/scripts/s7_v2_prepare.py",
+    "python/scripts/s7_v2_regression.py",
+    "python/scripts/s7_v2_run.py",
+    "python/scripts/s7_v2_summary.py"
+  ],
+  "s7_external_primitives": [
+    "motiogen.evalkit.k.actor_prior.fixed_settings"
+  ],
+  "s7_mode_dispatch": {
+    "path": "utils/motiogen/evalkit/k/modes.py",
+    "default": "legacy_k4",
+    "opt_in": "k2_0_fixed_actor",
+    "legacy_files_changed": false
+  },
+  "s8_entrypoints": [
+    "python/scripts/s8_han_acceptance.py",
+    "python/scripts/s8_han_conversion_diagnosis.py",
+    "python/scripts/s8_han_evaluate.py",
+    "python/scripts/s8_han_export.py",
+    "python/scripts/s8_han_fit_worker.py",
+    "python/scripts/s8_han_launch.py",
+    "python/scripts/s8_han_panel.py",
+    "python/scripts/s8_han_prepare.py",
+    "python/scripts/s8_han_projection.py",
+    "python/scripts/s8_han_publish.py",
+    "python/scripts/s8_han_regression.py",
+    "python/scripts/s8_han_stress_run.py",
+    "python/scripts/s8_han_summary.py"
+  ],
+  "s8_part2_entrypoints": [
+    "python/scripts/s8_part2_acceptance.py",
+    "python/scripts/s8_part2_export.py",
+    "python/scripts/s8_part2_prepare.py",
+    "python/scripts/s8_part2_regression.py",
+    "python/scripts/s8_part2_run.py",
+    "python/scripts/s8_part2_summary.py"
+  ],
+  "s8_core1_entrypoints": [
+    "python/scripts/s8_core1_accept_tests.py",
+    "python/scripts/s8_core1_access_audit.py",
+    "python/scripts/s8_core1_audit.py",
+    "python/scripts/s8_core1_closure.py",
+    "python/scripts/s8_core1_evidence.py",
+    "python/scripts/s8_core1_frontend.py",
+    "python/scripts/s8_core1_manifest.py",
+    "python/scripts/s8_core1_models.py",
+    "python/scripts/s8_core1_prepare.py",
+    "python/scripts/s8_core1_regression.py",
+    "python/scripts/s8_core1_replay.py",
+    "python/scripts/s8_core1_schedule.py",
+    "python/scripts/s8_core1_stationarity.py",
+    "python/scripts/s8_core1_summary.py",
+    "python/scripts/s8_core1_tests.py"
+  ],
+  "s8_core2a_entrypoints": [
+    "python/scripts/s8_core2a_accept_tests.py",
+    "python/scripts/s8_core2a_access_audit.py",
+    "python/scripts/s8_core2a_attachments.py",
+    "python/scripts/s8_core2a_cv.py",
+    "python/scripts/s8_core2a_freeze.py",
+    "python/scripts/s8_core2a_frontend.py",
+    "python/scripts/s8_core2a_interface.py",
+    "python/scripts/s8_core2a_manifest.py",
+    "python/scripts/s8_core2a_native.py",
+    "python/scripts/s8_core2a_physics_audit.py",
+    "python/scripts/s8_core2a_plots.py",
+    "python/scripts/s8_core2a_plots3d.py",
+    "python/scripts/s8_core2a_predict.py",
+    "python/scripts/s8_core2a_prepare.py",
+    "python/scripts/s8_core2a_propagation.py",
+    "python/scripts/s8_core2a_regression.py",
+    "python/scripts/s8_core2a_rescore.py",
+    "python/scripts/s8_core2a_run.py",
+    "python/scripts/s8_core2a_schedule.py",
+    "python/scripts/s8_core2a_science_acceptance.py",
+    "python/scripts/s8_core2a_sensitivity.py",
+    "python/scripts/s8_core2a_summary.py",
+    "python/scripts/s8_core2a_tests.py"
+  ],
+  "s8_core2a_v2_entrypoints": [
+    "python/scripts/s8_core2a_v2_accept_tests.py",
+    "python/scripts/s8_core2a_v2_access_audit.py",
+    "python/scripts/s8_core2a_v2_cv.py",
+    "python/scripts/s8_core2a_v2_diagnostics.py",
+    "python/scripts/s8_core2a_v2_freeze.py",
+    "python/scripts/s8_core2a_v2_frontend.py",
+    "python/scripts/s8_core2a_v2_manifest.py",
+    "python/scripts/s8_core2a_v2_predict.py",
+    "python/scripts/s8_core2a_v2_prepare.py",
+    "python/scripts/s8_core2a_v2_propagation.py",
+    "python/scripts/s8_core2a_v2_regression.py",
+    "python/scripts/s8_core2a_v2_run.py",
+    "python/scripts/s8_core2a_v2_science.py",
+    "python/scripts/s8_core2a_v2_sensitivity.py",
+    "python/scripts/s8_core2a_v2_summary.py",
+    "python/scripts/s8_core2a_v2_tests.py"
+  ],
+  "s8_core2a_v3_entrypoints": [
+    "python/scripts/s8_core2a_v3_accept_tests.py",
+    "python/scripts/s8_core2a_v3_access_audit.py",
+    "python/scripts/s8_core2a_v3_balance_audit.py",
+    "python/scripts/s8_core2a_v3_conflicts.py",
+    "python/scripts/s8_core2a_v3_cv.py",
+    "python/scripts/s8_core2a_v3_diagnostics.py",
+    "python/scripts/s8_core2a_v3_freeze.py",
+    "python/scripts/s8_core2a_v3_frontend.py",
+    "python/scripts/s8_core2a_v3_manifest.py",
+    "python/scripts/s8_core2a_v3_positive_diagnostic.py",
+    "python/scripts/s8_core2a_v3_predict.py",
+    "python/scripts/s8_core2a_v3_prepare.py",
+    "python/scripts/s8_core2a_v3_propagation.py",
+    "python/scripts/s8_core2a_v3_regression.py",
+    "python/scripts/s8_core2a_v3_run.py",
+    "python/scripts/s8_core2a_v3_science.py",
+    "python/scripts/s8_core2a_v3_sensitivity.py",
+    "python/scripts/s8_core2a_v3_summary.py",
+    "python/scripts/s8_core2a_v3_tests.py"
+  ],
+  "s8_core2b_entrypoints": [
+    "python/scripts/s8_core2b_accept_tests.py",
+    "python/scripts/s8_core2b_access_audit.py",
+    "python/scripts/s8_core2b_diagnostics.py",
+    "python/scripts/s8_core2b_finalize.py",
+    "python/scripts/s8_core2b_frontend.py",
+    "python/scripts/s8_core2b_loaded_id_check.py",
+    "python/scripts/s8_core2b_native.py",
+    "python/scripts/s8_core2b_predict.py",
+    "python/scripts/s8_core2b_prepare.py",
+    "python/scripts/s8_core2b_regression.py",
+    "python/scripts/s8_core2b_report.py",
+    "python/scripts/s8_core2b_review.py",
+    "python/scripts/s8_core2b_run.py",
+    "python/scripts/s8_core2b_source_acceptance.py",
+    "python/scripts/s8_core2b_source_context.py",
+    "python/scripts/s8_core2b_summary.py"
+  ],
+  "s9_load_entrypoints": [
+    "python/scripts/s9_load_accept_tests.py",
+    "python/scripts/s9_load_access_audit.py",
+    "python/scripts/s9_load_antialias.py",
+    "python/scripts/s9_load_antialias_panel.py",
+    "python/scripts/s9_load_docs.py",
+    "python/scripts/s9_load_frontend.py",
+    "python/scripts/s9_load_gc_observe.py",
+    "python/scripts/s9_load_gc_sources.py",
+    "python/scripts/s9_load_manifest.py",
+    "python/scripts/s9_load_model.py",
+    "python/scripts/s9_load_orthoload.py",
+    "python/scripts/s9_load_panel.py",
+    "python/scripts/s9_load_raw_units.py",
+    "python/scripts/s9_load_regression.py",
+    "python/scripts/s9_load_report.py",
+    "python/scripts/s9_load_restore_gc.py",
+    "python/scripts/s9_load_score.py",
+    "python/scripts/s9_load_summary.py",
+    "python/scripts/s9_load_trial.py",
+    "python/scripts/s9_load_unit_check.py"
+  ],
+  "kx1_entrypoints": {
+    "freeze": "python/scripts/kx1_freeze.py",
+    "dashboard_v2": "python/scripts/osim_alignment_dashboard_closure_v2.py",
+    "regression": "python/scripts/kx1_regression.py",
+    "frontend": "python/scripts/kx1_frontend.py",
+    "audit": "python/scripts/kx1_access_audit.py",
+    "launcher": "scripts/run_kx1.sh",
+    "port": 8879,
+    "legacy_8768_untouched": true,
+    "KX2_execution_authorized": false,
+    "report": "python/scripts/kx1_report.py"
+  },
+  "kx2a_entrypoints": {
+    "launcher": "scripts/run_kx2a.sh",
+    "registration": "python/scripts/kx2a_prepare.py",
+    "S6": "python/scripts/kx2a_s6.py",
+    "panel": "python/scripts/kx2a_panel.py",
+    "export": "python/scripts/kx2a_export.py",
+    "K2": "python/scripts/kx2a_k2.py",
+    "regression": "python/scripts/kx2a_regression.py",
+    "Track_B_authorized": false,
+    "summary": "python/scripts/kx2a_summary.py",
+    "report": "python/scripts/kx2a_report.py",
+    "gate_failure_report": "python/scripts/kx2a_gate_report.py",
+    "audit": "python/scripts/kx2a_access_audit.py",
+    "trace_parser": "python/scripts/kx2a_trace.py",
+    "ordered_stages": "python/scripts/kx2a_continue.py"
+  },
+  "kx2b_entrypoints": {
+    "launcher": "scripts/run_kx2b.sh",
+    "registration": "python/scripts/kx2b_prepare.py",
+    "S6": "python/scripts/kx2b_s6.py",
+    "force": "python/scripts/kx2b_force.py",
+    "regression": "python/scripts/kx2b_regression.py",
+    "native": "python/scripts/kx2b_native.py",
+    "prediction": "python/scripts/kx2b_predict.py",
+    "K2": "python/scripts/kx2b_k2.py",
+    "propagation": "python/scripts/kx2b_propagation.py",
+    "report": "python/scripts/kx2b_report.py",
+    "access_audit": "python/scripts/kx2b_access_audit.py"
+  }
+}

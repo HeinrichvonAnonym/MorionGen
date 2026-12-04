@@ -1,0 +1,95 @@
+{
+  "schema": "m3-hyoid-frozen-config-v1",
+  "stage": "M3_Mortensen2018_HYOID_Neck72_DualCohort_Frozen_Before_Heldout",
+  "honest_scope_label": "Within-Authorized-Cohort Subject Held-out for M3 (Dev: 48w [16 Han + 22 Industrial BVH + 10 Andy Optical]; Held-out: 28w [10 Han KX2-B + 10 Television_AssemblyPackaging BVH + 8 Andy Optical]; NO neck sEMG or cervical disc load truth)",
+  "parent_manifests": {
+    "kx1_freeze": {
+      "path": "config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "han_stress_panel": {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+    },
+    "s7_development_panel_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v2.json",
+      "sha256": "6ee1fa24ae14e7a70f0b64e03cdf3800c4bef378ab24ce7bc90a909d5ff337bf"
+    },
+    "s7_k2_fixed_actor_v2": {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v2.json",
+      "sha256": "c833ab66a6b87d3e07017cfd2ec703499f0ce0f16553265a450558b02da5b520"
+    },
+    "m3_subject_split_v1": {
+      "path": "config/evalkit_osim_alignment_v1/m3_hyoid_subject_split_v1.json",
+      "sha256": "db0eaaca572949474df1271a5aa39118d01d9bf8a3f344c2439f21332b029fff"
+    }
+  },
+  "base_model": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/mortensen2018/Mortensen2018.osim",
+    "sha256": "f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b"
+  },
+  "pinned_solver_code": {
+    "solver": {
+      "path": "utils/motiogen/evalkit/alignment/m3_hyoid_solver.py",
+      "sha256": "665c375e37e725d9e1b39e883c43d28817641a3737dfffa73f1d67e0abdce26f"
+    },
+    "metrics": {
+      "path": "utils/motiogen/evalkit/alignment/m3_hyoid_metrics.py",
+      "sha256": "b6b9450380bf1b544abb952ad77679e794c58bac141177526e297390d053d964"
+    }
+  },
+  "contract_l4": {
+    "rot6_applicable_baselines": [
+      "ardy",
+      "chois",
+      "closd",
+      "dart",
+      "kimodo",
+      "primal"
+    ],
+    "pos2_not_applicable_baselines": [
+      "motionlcm",
+      "omnicontrol"
+    ],
+    "pos2_deterministic_status": "not_applicable",
+    "pos2_max_files_opened": 0,
+    "insufficient_observation_min_valid_frames": 12
+  },
+  "frozen_solver_parameters": {
+    "primary_solver_mode": "SO-PhysON",
+    "use_muscle_physiology": true,
+    "activation_exponent": 2,
+    "millard2012_rigid_tendon_for_so_jrf_consistency": true,
+    "passive_cervical_bushing_forces_8": "enabled_and_decomposed",
+    "pose_grid_hz": 50.0,
+    "so_evaluation_grid_hz": 25.0,
+    "coordinates_step_interval_from_50hz": 2,
+    "coord_lowpass_hz": 6.0,
+    "coord_filter_order": 4,
+    "w_rhythm": 0.05,
+    "w_smooth": 0.005,
+    "base_6dof_residual_optimal_force": 1000.0,
+    "neck_6dof_reserve_optimal_force_nm": 0.1,
+    "actuator_control_bounds": [
+      -10000.0,
+      10000.0
+    ],
+    "jrf_mode": "controls (so_so_controls.xml)",
+    "reference_body_mass_kg": 79.54,
+    "non_forceplate_cohort_standard_mass_kg": 75.0,
+    "exp3_sagittal_flexion_perturbation_deg": [
+      0.0,
+      10.0,
+      20.0,
+      30.0
+    ]
+  },
+  "m3_valid_gate": {
+    "both_rot_valid_frac_min": 0.90,
+    "skull_fit_err_mean_deg_max": 2.0,
+    "so_failure_fraction_max": 0.05,
+    "neck_6dof_reserve_to_net_id_ratio_max": 0.05,
+    "neck_6dof_reserve_rms_nm_fallback_max": 0.05,
+    "reporting_rule": "Mandatory 3-subcohort stratified dual reporting (Han Optical / Industrial BVH / Andy Optical; All Denominator & All Observable alongside M3-Valid gate-passing subset); zero silent censoring"
+  }
+}

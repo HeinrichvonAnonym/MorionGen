@@ -1,0 +1,21 @@
+{
+  "schema": "osim-alignment-acceptance-contract-v1",
+  "object_scope": "one retained BVH actor: full native kinematic representation plus explicitly available public ROM feature bindings",
+  "engineering_threshold_status": "deterministic_numeric_bounds_preregistered",
+  "grants": ["full_native_BVH_to_fixed_OSIM_kinematic_representation", "declared_tracking_axes_and_public_features", "approved_shoulder_hip_knee_compound_ankle_ROM_bindings"],
+  "required_binding_assets": ["model", "actor_receipt", "source_mapping", "source_validation", "version_equivalence", "public_features", "ROM_contract", "ROM_sets", "feature_policy", "implementation_registration"],
+  "checks": {
+    "model_and_mapping_equivalence": {"reference_class": "deterministic", "reference_origins": ["frozen_content_identity"]},
+    "all_native_parts_and_source_geometry": {"reference_class": "deterministic", "reference_origins": ["raw_source_independent_FK"]},
+    "signed_axes_zero_known_states_and_perturbations": {"reference_class": "deterministic", "reference_origins": ["prescribed_state_native_OSIM"]},
+    "approved_ROM_asset_and_coverage": {"reference_class": "deterministic", "reference_origins": ["approved_ROM_signoff"]}
+  },
+  "not_granted": ["all_motion_frames_within_ROM", "independent_elbow_head_wrist_approved_bounds", "independent_subtalar_or_first_MTP_observations", "independent_anatomical_axes", "inertia", "force", "K", "X", "KX"],
+  "required_false_flags": ["inertia_verified", "force_eligible", "anatomical_bone_truth", "k2_0_allowed"],
+  "source_validation_coverage": "Existing all-frame fixed-geometry checks, 64 native FK samples per recording (or all frames if shorter), and full-node known-state perturbations. Not falsely relabelled as all-frame native FK.",
+  "formula_precision_deg": 1e-8,
+  "native_FK_precision_m": 1e-10,
+  "native_matrix_precision": 1e-10,
+  "motion_ROM_policy": "A mapping formula is not invalidated by an out-of-set input pose. No actor, action, frame, or native part is removed by ROM diagnostics. Runtime legal-motion gating remains separate.",
+  "anatomical_convention_policy": "Frozen source-derived tracking axes and geometric zeros, not anatomical bone truth. Head/thorax and wrists are report-only; elbow has no newly approved bound. Single-foot ankle is explicitly compound. Native toe frames remain preserved without claiming first-MTP semantics."
+}

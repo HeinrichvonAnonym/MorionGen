@@ -1,0 +1,135 @@
+{
+  "schema": "s8-core2b-xpred-frozen-manifest-v1",
+  "status": "user_approved_immutable_confirmation",
+  "baseline": "2cd76632216256c0e010dbe2d0975837dd5c6d8e",
+  "authorization": {
+    "path": "/home/heinrich/.codex/attachments/a700aba3-049c-4c37-b72d-e8a7e181db3f/Pasted text.txt",
+    "sha256": "d83d168147085572b1e876b321a59e3bd46fea061349825eddc4e144f68e85bb"
+  },
+  "issued_before_any_OpenCap_data_access": true,
+  "code": [
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_v3_predict.py",
+      "sha256": "20a7afaf46422e699c0ff1cf2bccabbc40e57fc92d58576ed51796f5b03f52f5"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_v2_inputs.py",
+      "sha256": "fb67d3aa361aac11fb121b1f74e7b8db277c4e3efa936a1ad8c5546f2f276053"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_v2_predict.py",
+      "sha256": "6e84e1a711b4dddab97a815d0809c51f0497d54a5df25fd49334816c01d474e9"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_predict.py",
+      "sha256": "7345e64685b9b98281f32d28d5ac037d2814b420db49e1c586c92ea725b36e00"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_math.py",
+      "sha256": "48e632d61417bbd4fb6d93c932f3f49fe6c0d93db214849869a1eb95b90bf5b0"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_metrics.py",
+      "sha256": "2889442563894c889364751ce3ae2a999aaf2c68fdfaf36273d4de9ea02229a1"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/s8_core2a_propagation.py",
+      "sha256": "503630f26ef637aba37b9a5544acb0cff379b801ec75bc02044164e0a7d59050"
+    }
+  ],
+  "solver": "motiogen.evalkit.alignment.core.s8_core2a_v3_predict",
+  "configurations": [
+    {
+      "role": "primary",
+      "family": "legacy",
+      "weight": 0.0
+    },
+    {
+      "role": "contact_wrench_control",
+      "family": "minimum_contact_wrench",
+      "weight": 0.0001
+    },
+    {
+      "role": "joint_moment_temporal_control",
+      "family": "minimum_joint_moment_temporal",
+      "weight": 0.0001
+    }
+  ],
+  "independent_physics_control": {
+    "family": "physics",
+    "weight": 0.0,
+    "f_floor": 0.005,
+    "mu": 0.8
+  },
+  "f_floor_fraction_BW": 0.005,
+  "friction_coefficient": 0.8,
+  "temporal_reference_seconds": 0.02,
+  "demand_filter": {
+    "cutoff_hz": 10.0,
+    "order": 4,
+    "operator": "Butterworth sosfiltfilt",
+    "shared_grid_hz": 250.0,
+    "padding": "odd min(15,N-1), N<3 identity logged",
+    "unknown_gap_crossing": false
+  },
+  "native_ID": "Source-paired laboratory Mocap model and native Mocap IK; no second retargeting, no force-fitted kinematics. Project cached native linear demands and Cartesian geometry to the common grid before frozen filtering, never interpolate q for ID.",
+  "total_output_postfilter_passes": 0,
+  "base_formula": "min(0.005*BW,max(0,0.25*required_y/n_active)) per active foot at arithmetic-mean support point projected to Y=0",
+  "zero_demand_safety": "No active contact OR required_y<=0: total predicted wrench is exactly zero",
+  "constraints": {
+    "normal": 0.0,
+    "friction": 0.0,
+    "COP": 0.0,
+    "free_moment": 0.0,
+    "inactive": 0.0,
+    "display_decimals": 4,
+    "numerical_tolerance": 1e-09
+  },
+  "original_legacy_constants": "Preserved unchanged: four-ray cone, original 10*height moment weighting and 1e-4 coefficient regularizer; weight=0 means no searched behavioral-prior hyperparameter, not absence of numerical constants",
+  "official_scoring": "Unchanged s8_core2a_metrics TARGETS/score/rank_records, undefined COP infinite; positive-demand subset diagnostic only",
+  "cohort": {
+    "source": "OpenCap LabValidation",
+    "role": "post-freeze cross-laboratory confirmation, not unseen-subject blind test",
+    "subjects": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ],
+    "disposition": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+    "excluded_subjects": [
+      6,
+      7,
+      8
+    ],
+    "failed_subjects": [
+      2
+    ],
+    "quarantined": [
+      "subject4/STSweakLegs1",
+      "subject11/squatsAsym1"
+    ],
+    "original_records": 170,
+    "unpaired_static_records": 10,
+    "historical_overlap": "10 OpenCap subjects overlap the old Uhlrich2023 experiments"
+  },
+  "external_lock": true,
+  "unlocked_sources": [
+    "opencap_labvalidation_v1"
+  ],
+  "regression_exception": "Restore the 10 explicitly authorized OpenCap historical tests; subject2 historical calibration is not restored to the formal confirmation cohort",
+  "forbidden_sources": [
+    "Han KX-test s003/s005/s007",
+    "9 K Held-Out",
+    "Grand Challenge",
+    "OrthoLoad",
+    "Grouvel",
+    "LAAS",
+    "Benchmark held-out rows"
+  ],
+  "retuning_after_OpenCap_access": false,
+  "force_eligible": false,
+  "X_qualified": false
+}

@@ -1,0 +1,14 @@
+{
+  "task": "frozen_observation_transport",
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_common_observation_bundle/index.json",
+  "workers": 4,
+  "chunk_frames": 512,
+  "scope": "All 13 actors / 195 original records remain. All frames of each available frozen common actor model; no new candidate calibration, no geometry selection or per-motion changes. Missing common models remain unqualified.",
+  "precision_basis": "Stored binary64 source positions, homogeneous quaternion orientation and local sites; existing fixed body-origin translation only. Independent longdouble quaternion-vector action checks the binary64 matrix/affine implementation. gamma_64 times (abs(source world component) + 8*(L1 local point + L1 body-origin shift)), plus underflow allowance. At most 24 elementary steps per normalized quaternion matrix entry plus local subtraction and two affine evaluations; source norm-squared is constrained to [0.5,2]. Bound depends only on input magnitudes, not discrepancy; XML local values must exactly match the frozen mapping. This is coordinate-conversion precision, not physical measurement uncertainty or anatomy.",
+  "observations": "Keep all 23 body poses and all 127 named body-local sites, including every shoulder, head/neck and lower-limb point. Preserve body-relative translations as observations without adding K freedoms. Mapped frames are not asserted to be realized OSIM states.",
+  "data_use": "Previously exposed development corpus. Neither the current K nor an IK result supplies a reference. Raw source quaternion action supplies an independent conversion calculation; it cannot establish anatomical truth.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "revision": "Bind ten new common models to exact native and optical map identities; preserve two native-only models and the excluded native actor failure. All 127 native sites rechecked on all original retained frames under unchanged numerical bounds."
+}

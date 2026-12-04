@@ -1,0 +1,474 @@
+{
+  "schema": "osim-A-live-dashboard-v1",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+  "sources": [
+    {
+      "id": "collaborate_bvh",
+      "title": "BVH / Mingei",
+      "kind": "bvh",
+      "inputs": {
+        "admission": "develop_logs/test_runs/20261125_osim_source_admission/admission_v2.json",
+        "mapping": "develop_logs/test_runs/20261125_osim_admitted_actors/validation_v4/index.json",
+        "conclusion_audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/bvh_v2/index.json"
+      },
+      "detail": "每来源演员一份源骨架 OSIM 转写；含原生肩带、头颈与全部节点。历史 16/16 只指源声明几何和原生 FK 子项。",
+      "remaining": "当前源骨架演员 OSIM 的完整观测契约、正式数值误差界及批准 ROM 坐标绑定尚未完整验收。"
+    },
+    {
+      "id": "han_native_osim",
+      "title": "Han · B3D",
+      "kind": "han_b3d",
+      "inputs": {
+        "admission": "develop_logs/test_runs/20261125_osim_han_b3d_admission/admission_v2.json",
+        "disposition": "develop_logs/test_runs/20261125_A_contract_v4/han_impact.json"
+      },
+      "detail": "来源筛选已完成：7 位演员均按来源除名；零映射资格、零下游覆盖。原分母与失败依据保留。",
+      "remaining": "不新增 TODO，不要求恢复已除名演员。Han K 等待原始光学独立验收；旧 B3D 模型、坐标、参考和派生标签不传递资格。"
+    },
+    {
+      "id": "han_optical",
+      "title": "Han · 原始光学",
+      "kind": "optical",
+      "inputs": {
+        "admission": "develop_logs/test_runs/20261125_osim_han_optical_admission/admission_v1.json",
+        "mapping": "develop_logs/test_runs/20261125_osim_han_optical_retained/validation_v1/result.json",
+        "chirality": "develop_logs/test_runs/20261125_osim_han_head_chirality/validation_v3/result.json"
+      },
+      "detail": "共同表面模板与关节假设",
+      "remaining": "408 条已重验，七个共同标定不变，约 200 mm 标签异常已隔离。共同演员、肩颈、独立精度未闭合"
+    },
+    {
+      "id": "andy_optical",
+      "title": "Andy · 光学 CSV",
+      "kind": "andy_optical",
+      "inputs": {
+        "admission": "develop_logs/test_runs/20261126_osim_modality_reset/optical_review_v1.json",
+        "historical_cross_modal_summary": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/current_views_v1/cross_summary.json",
+        "modality_policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+        "historical_optical_summary": "develop_logs/test_runs/20261126_osim_optical_independent/summary_v4_current.json",
+        "optical_workflow_policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v2.json",
+        "qtm_session_bindings": "develop_logs/test_runs/20261126_osim_andy_qtm/calibration_reference_bindings_v1.json",
+        "historical_native_120deg_run": "develop_logs/test_runs/20261127_optical_articulated_reset/actor_2274_v2/registration.json",
+        "historical_composite_publication": "develop_logs/test_runs/20261127_optical_articulated_reset/published_2274_v3/index.json",
+        "articulated_publication": "develop_logs/test_runs/20261127_andy_pig_kinematic/published_2274_v3/index.json"
+      },
+      "detail": "2274的PiG 17段固定追踪树已冻结：42点重构＋RBAK辅助，原两条标定与13条非标定动作完整运行。原始13人/195条清洗和旧日志保留。",
+      "remaining": "2274参数标定已稳定，共同42点P95 16.14 mm、1.12%帧预算内未收敛；头胸仍有较大残差，完整ROM及工程阈值未获资格。其余12人未扩跑，A与k2_0未通过。",
+      "articulated_run": "develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3"
+    },
+    {
+      "id": "andy_xsens",
+      "title": "Andy · IMU / Xsens（补充）",
+      "kind": "xsens",
+      "inputs": {
+        "admission": "develop_logs/test_runs/20261125_osim_andy_xsens_admission/admission_v1.json",
+        "native_admission": "develop_logs/test_runs/20261125_osim_andy_mvnx_admission/admission_v1.json",
+        "native_observation_index": "develop_logs/test_runs/20261126_osim_common_observation_bundle/validation_v1/index.json",
+        "point_mapping_summary": "develop_logs/test_runs/20261126_osim_andy_ownership/c3d_summary_v1.json",
+        "native_angle_summary": "develop_logs/test_runs/20261126_osim_andy_anatomical/summary_v3.json",
+        "component_reuse": "develop_logs/test_runs/20261126_osim_andy_optical_shape/component_reuse_v1.json",
+        "current_native_entry_check": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/native_entries_v1/result.json",
+        "actor_feature_summary": "develop_logs/test_runs/20261126_osim_andy_actor_features/summary_v1.json"
+      },
+      "detail": "C3D 最新 180 条全帧证据：53 个声明唯一点 +11 个条件归属点，13 个框架、7 个有额外点，最大留点误差 0.417 mm。新光学模型版本核对后复用原生/C3D/角度证据，未重复跑动作。 当前12人/180条模型入口已复核，光学除名不再移除原生所需的被动模型定义。 共同OSIM完整头颈/左右肩带旋转链：12人/180条/5555985帧数值通过，最大0.000209°；并非物理解剖验收通过。",
+      "remaining": "独立模态资格，非光学A前置条件；历史原生数值检查保留。光学与IMU不同模型、独立标定，不要求轨迹吻合。"
+    },
+    {
+      "id": "opencap_osim",
+      "title": "OpenCap · OSIM/MOT",
+      "kind": "provided",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_opencap/validation_v6/index.json"
+      },
+      "detail": "每演员固定源 OSIM 与原始坐标",
+      "remaining": "正式精度与 ROM 绑定；原模型无独立头颈链"
+    },
+    {
+      "id": "opencap_optical",
+      "title": "OpenCap · 光学",
+      "kind": "optical",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_opencap_optical/validation_v2/result.json"
+      },
+      "detail": "表面模板；共同肩带运动弧已试验",
+      "remaining": "肩带假设未验收；独立测量和演员映射不足"
+    },
+    {
+      "id": "grand_challenge_optical",
+      "title": "Grand Challenge",
+      "kind": "grand",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_grand_challenge/summary_v5.json"
+      },
+      "detail": "6 组采集的固定表面簇；不是 6 个独立演员",
+      "remaining": "JW 骨几何来源、DM 跨届身份、异常原始值与固定映射漂移"
+    },
+    {
+      "id": "grouvel_optical",
+      "title": "Grouvel",
+      "kind": "grouvel",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_remaining_optical/summary_v1.json"
+      },
+      "detail": "共同表面模板与关节假设",
+      "remaining": "P02 头部异常；肩胸漂移、补洞语义和独立精度"
+    },
+    {
+      "id": "laas_optical",
+      "title": "LAAS Parkour",
+      "kind": "laas",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_remaining_optical/summary_v1.json"
+      },
+      "detail": "共同表面模板与关节假设",
+      "remaining": "肩胸漂移、头部观测缺失、演员与精度绑定"
+    },
+    {
+      "id": "falling_heads_2d",
+      "title": "Falling Heads · 2D",
+      "kind": "planar",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_falling_heads/summary_v2.json",
+        "definition": "develop_logs/test_runs/20261125_osim_falling_heads/registration_v2.json"
+      },
+      "detail": "固定标记几何与 OSIM 二维投影",
+      "remaining": "P4 通道异常；二维测量误差依据。缺少三维本身不算失败"
+    },
+    {
+      "id": "neck_perturbation_positions",
+      "title": "Neck Perturbation",
+      "kind": "neck",
+      "inputs": {
+        "mapping": "develop_logs/test_runs/20261125_osim_neck_points/source_semantics_v1.json"
+      },
+      "detail": "头/骶部位置读取；尚未建立演员映射",
+      "remaining": "原点、点偏移、坐标、零值/恒定值语义和测量精度"
+    },
+    {
+      "id": "orthoload",
+      "title": "OrthoLoad",
+      "kind": "deferred",
+      "inputs": {},
+      "detail": "动作映射尚未建立",
+      "remaining": "用户批准本轮 TODO；先完成动作提取前置工作"
+    }
+  ],
+  "baselines": [
+    {
+      "method": "ardy",
+      "title": "ARDY",
+      "actor": "CoreSkeleton27 / cskel27",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_ardy/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/ardy.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应"
+    },
+    {
+      "method": "kimodo",
+      "title": "KIMODO",
+      "actor": "SOMA77 / somaskel77",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v2_kimodo/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/kimodo.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应"
+    },
+    {
+      "method": "chois",
+      "title": "CHOIS",
+      "actor": "男性 SMPL-X / sub16_clothesstand_000",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_chois/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/chois.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应"
+    },
+    {
+      "method": "closd",
+      "title": "CLOSD",
+      "actor": "原生 MJCF / 24 bodies",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_closd/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/closd.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应"
+    },
+    {
+      "method": "dart",
+      "title": "DART",
+      "actor": "男性零体型 SMPL-X / 原始头部旋转字段存在",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_dart/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/dart.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应；独立预测点与参数 FK 不一致"
+    },
+    {
+      "method": "primal",
+      "title": "PRIMAL",
+      "actor": "中性零体型 SMPL-X",
+      "result": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_primal/result.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/primal.json",
+      "remaining": "正式数值精度、批准 ROM 绑定、完整 A 及真实演员对应"
+    },
+    {
+      "method": "motionlcm",
+      "title": "MotionLCM",
+      "actor": "HumanML22 / author uniform body",
+      "result": "develop_logs/test_runs/20261125_osim_humanml_target_source/validation_v1/index.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/motionlcm.json",
+      "remaining": "绿色子项只指解码/旋转 FK 算子。实际 RIC 位置通道与固定模型不一致，不能获得完整点变换资格；头部独立旋转和 ROM 仍未验收。"
+    },
+    {
+      "method": "omnicontrol",
+      "title": "OmniControl",
+      "actor": "HumanML22 / 同一作者身体",
+      "result": "develop_logs/test_runs/20261125_osim_humanml_target_source/validation_v1/index.json",
+      "audit": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/omnicontrol.json",
+      "remaining": "绿色子项只指解码/旋转 FK 算子。实际 RIC 位置通道与固定模型不一致，不能获得完整点变换资格；头部独立旋转和 ROM 仍未验收。"
+    }
+  ],
+  "required": "develop_logs/test_runs/20261127_andy_pig_kinematic/objects_v2/requirements.json",
+  "scope": "config/evalkit_osim_alignment_v1/round_scope_v3.json",
+  "certificates": null,
+  "live_progress": [
+    {
+      "path": "develop_logs/test_runs/20261126_osim_andy_optical_shape/optical_validation_v1/progress.json",
+      "title": "历史原始光学到共同OSIM转换（144条已完成）",
+      "source_label": "Andy · 光学 CSV",
+      "phase_label": "新光学局部点的直接转换；相同 144 条时钟/掩码，验证时无 Xsens 姿态或 K",
+      "population_label": "历史144条转换实验，旧名单仅保留历史证据；当前光学重新评估原始13人/195条。",
+      "admission_effect": "旧模型含IMU标定依赖，其证书不能继承到当前独立光学路线。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261126_osim_andy_anatomical/validation_v2/progress.json",
+      "title": "原生关节角与固定解剖框架的全量核验",
+      "source_label": "Andy · 原生 MVNX",
+      "phase_label": "两条登记标定动作解析确定固定角度正负约定，冻结后全量复验",
+      "population_label": "12 位保留演员 / 180 条；原始 13 位 / 195 条分母保留",
+      "admission_effect": "不恢复原生 909；源通道自洽不等于物理 ROM 或完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261126_osim_andy_qtm/metadata_v1/progress.json",
+      "title": "QTM 原始采集元数据全量核查",
+      "source_label": "Andy · 官方 QTM",
+      "phase_label": "整包发布者校验后核对所有原始记录",
+      "population_label": "原始 13 位演员 / 195 条记录；来源排除不变",
+      "admission_effect": "原始标定引用不自动授予测量精度资格。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261126_osim_andy_ownership/c3d_validation_v1/progress.json",
+      "title": "固定点归属接入后的 C3D 映射重验",
+      "source_label": "Andy · Xsens C3D",
+      "phase_label": "原标定动作冻结 11 点归属；源几何选固定三点，其余点验证；只有 C3D 重跑",
+      "population_label": "12 位保留演员 / 180 条 / 5,555,985 帧；原始 13 人 / 195 条保留在账本",
+      "admission_effect": "C3D 的 909 除名仍有效；不把三点定姿、自身重构或区间相交升级为完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261126_osim_common_observation_bundle/validation_v1/progress.json",
+      "title": "同一演员模型的全部原生观测复核",
+      "source_label": "Andy · 原生 MVNX / 光学共同模型",
+      "phase_label": "绑定 127 原生点和 43 光学点的身份；数值误差界不变",
+      "population_label": "12 位原生保留演员 / 180 条；原始 13 人 / 195 条分母保留",
+      "admission_effect": "不恢复原生 909，不影响光学 909 的独立保留。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261126_osim_andy_qtm/asset_v1_download.json",
+      "title": "核查原始采集文件中的标定与时钟证据",
+      "source_label": "Andy · 官方 QTM",
+      "phase_label": "官方整包 MD5 校验后才进入证据检查",
+      "population_label": "全部 13 位演员 / 195 条原始记录",
+      "admission_effect": "文件下载不授予任何 A 资格，不改变来源处置。"
+    },
+    "develop_logs/test_runs/20261125_osim_A_live/work.json",
+    {
+      "path": "develop_logs/test_runs/20261125_osim_conclusion_audit/bvh_v2/progress.json",
+      "title": "BVH 原结论独立复算",
+      "source_label": "BVH · 全部 16 位保留演员",
+      "phase_label": "原生转换数值审计；不授予目标演员 transform",
+      "population_label": "1,404 条保留记录全部纳入；全帧局部几何，每记录最多 8 个新的 FK 抽样帧。",
+      "admission_effect": "原名单、原结果和容差不变；发现结论超出证据时单独更正。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_conclusion_audit/baselines_v2/progress.json",
+      "title": "八基线原结论复算",
+      "source_label": "八基线 · 冻结的真实资产与参考",
+      "phase_label": "源算子与实际输出通道分别核查",
+      "population_label": "原生 SDK 已知状态和实际输出参考全部回放；HumanML 旋转 FK 与 RIC 位置分开报告。",
+      "admission_effect": "不会把算子保真升级为共同演员映射；完整 A 和 k2_0 门禁不变。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/asset_verified_v4_download.json",
+      "title": "官方原生包获取",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "原始资料获取",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/progress.json",
+      "title": "完整原生动作读取",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "原始表征解码",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v2/progress.json",
+      "title": "源几何复用与零关节平移假设检验",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "源结构候选；尚未完成演员观测映射",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/c3d_geometry_v2/progress.json",
+      "title": "C3D 与 MVNX 原生局部点的对应核查",
+      "source_label": "Andy · Xsens C3D → MVNX 定义",
+      "phase_label": "源内跨格式对应；尚未授予演员映射资格",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/source_replay_v2/progress.json",
+      "title": "原生完整位姿回放",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "OSIM 读入子检查",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_andy_mvnx/model_audit_v3/progress.json",
+      "title": "原生模型组件与故意错误检验",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "固定定义 / 微扰子检查",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_quantization/validation_v3/progress.json",
+      "title": "固定局部几何的序列化误差界检验",
+      "source_label": "Andy · Xsens C3D → MVNX 定义",
+      "phase_label": "源局部点距一致性；不证明目标关节中心对应",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不修改既有准入账本，不恢复已除名的光学 CSV；子项完成不等于完整 A。"
+    },
+    {
+      "path": "develop_logs/test_runs/20261125_osim_source_chain/validation_v2/progress.json",
+      "title": "原始段原点距离与连接点分离核查",
+      "source_label": "Andy · Xsens MVNX",
+      "phase_label": "源状态诊断；不等于解剖骨长或演员映射验收",
+      "population_label": "原始目录为 13 位演员 / 195 条动作；这是核验总目录，不是准入人数。",
+      "admission_effect": "不拟合关节中心，不修改准入；5 mm 仅为该诊断的报告尺度，不新增除名规则。"
+    }
+  ],
+  "live_pipelines": [
+    {
+      "title": "Andy 光学质量 v4 · 修正不同脊柱层级的同段假设",
+      "process": {
+        "pid": 941937,
+        "start_ticks": "36876589"
+      },
+      "phases": [
+        {
+          "title": "全13人/195条重新计算掩码；原始解码缓存不变",
+          "receipt": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+          "receipt_rows": "actors",
+          "total": 13,
+          "unit": "位演员",
+          "output_directory": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4",
+          "output_glob": "andy_*/result.json"
+        }
+      ]
+    },
+    {
+      "title": "Andy 光学插值 · 原始数据人工遮挡及跳变注入",
+      "process": {
+        "pid": 937258,
+        "start_ticks": "36674289"
+      },
+      "phases": [
+        {
+          "title": "完整登记范围；不授予A或K",
+          "receipt": "develop_logs/test_runs/20261126_osim_optical_independent/repair_benchmark_v1/index.json",
+          "receipt_rows": "records",
+          "total": 195,
+          "unit": "条motion",
+          "output_directory": "develop_logs/test_runs/20261126_osim_optical_independent/repair_benchmark_v1",
+          "output_glob": "andy_*/Participant_*.json"
+        }
+      ]
+    },
+    {
+      "title": "历史逐段点簇方法（已停止，不是全身IK）",
+      "process": {
+        "pid": 937259,
+        "start_ticks": "36674289"
+      },
+      "phases": [
+        {
+          "title": "历史13份候选仅留档，不向当前全身铰链路线传递资格",
+          "receipt": "develop_logs/test_runs/20261126_osim_optical_independent/actors_v4/index.json",
+          "receipt_rows": "actors",
+          "total": 13,
+          "unit": "位演员",
+          "output_directory": "develop_logs/test_runs/20261126_osim_optical_independent/actors_v4",
+          "output_glob": "andy_*/result.json"
+        }
+      ]
+    },
+    {
+      "title": "Andy 光学独立质量处理 v3（13人/195条，未授予准入）",
+      "process": {
+        "pid": 936726,
+        "start_ticks": "36654890"
+      },
+      "phases": [
+        {
+          "title": "原始质量掩码与100ms内短缺口修复",
+          "receipt": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v3/index.json",
+          "receipt_rows": "actors",
+          "total": 13,
+          "unit": "位演员（每人15条）",
+          "output_directory": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v3",
+          "output_glob": "andy_*/result.json"
+        }
+      ]
+    },
+    {
+      "title": "Andy 光学 CSV · 历史表面标定（旧 179 条口径，已完成；当前保留数以来源账本为准）",
+      "process": {
+        "pid": 696677,
+        "start_ticks": "25931884"
+      },
+      "phases": [
+        {
+          "title": "原始 C3D / CSV 解码",
+          "receipt": "develop_logs/test_runs/20261125_osim_andy_recalibration/decoded_v2/receipt.json",
+          "receipt_rows": "rows",
+          "total": 179,
+          "unit": "个解码输出文件",
+          "output_directory": "develop_logs/test_runs/20261125_osim_andy_recalibration/decoded_v2",
+          "output_glob": "*.npz"
+        },
+        {
+          "title": "共同模板标定",
+          "receipt": "develop_logs/test_runs/20261125_osim_andy_recalibration/calibration_v2/receipt.json",
+          "receipt_rows": "actors",
+          "total": 12,
+          "unit": "份演员模板",
+          "output_directory": "develop_logs/test_runs/20261125_osim_andy_recalibration/calibration_v2",
+          "output_glob": "andy_*.json"
+        },
+        {
+          "title": "全量跨动作核验",
+          "receipt": "develop_logs/test_runs/20261125_osim_andy_recalibration/validation_v2/result.json",
+          "receipt_rows": "actors",
+          "total": 12,
+          "unit": "位演员已写日志",
+          "log": "develop_logs/test_runs/20261125_osim_andy_recalibration/validate_v2.log"
+        }
+      ]
+    }
+  ],
+  "andy_comparison": {
+    "registration": "develop_logs/test_runs/20261125_osim_functional_frames/registration_v1.json",
+    "latest_directory": "develop_logs/test_runs/20261125_osim_functional_frames/validation_v1",
+    "declared_connection_directories": [
+      "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v2",
+      "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v1"
+    ]
+  },
+  "modality_split": true
+}

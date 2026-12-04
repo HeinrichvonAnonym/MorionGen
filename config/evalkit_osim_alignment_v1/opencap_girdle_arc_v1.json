@@ -1,0 +1,11 @@
+{
+  "decoded": "develop_logs/test_runs/20261125_osim_opencap_optical/decoded_v2/receipt.json",
+  "calibration": "develop_logs/test_runs/20261125_osim_opencap_optical/calibration_v2/receipt.json",
+  "thorax_markers": ["C7", "R_Sternum", "L_Sternum", "R_Shoulder", "L_Shoulder"],
+  "moving_markers": {"right_girdle": "R_Shoulder", "left_girdle": "L_Shoulder"},
+  "numeric_model_precision": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "scope": "Test one common moving-shoulder surface arc per actor and side, replacing the refuted rigid-torso point hypothesis only in this explicit structural experiment. Source thorax placement and the original two calibration recordings are unchanged; all other records validate. Centres/radii are frozen across motions. These are not certified anatomical clavicles, scapulae, joint centres, physiological ROM, full actor models or K inputs.",
+  "observability": "One observed shoulder point gives direction and a fixed-radius invariant; it does not supply an independent full segment rotation. Direction is used for two nuisance pose angles, so validation claims only the remaining radial invariant. No K-derived reference and no full-position self-certification.",
+  "acceptance": "Only numerical OpenSim-to-analytic realization has a deterministic bound. No source accuracy or anatomical acceptance threshold is introduced; uncertainty remains missing. Raw observations, prior failures and all parts remain in the ledger.",
+  "iteration_basis": "Earlier complete-source evidence refuted rigid torso attachment. This is an explicit model-structure hypothesis, not a new solver candidate selector, source-quality repair or anatomical truth claim. Previously exposed source records remain development data."
+}

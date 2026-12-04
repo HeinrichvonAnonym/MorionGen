@@ -1,0 +1,27 @@
+{
+  "schema": "andy-optical-layout-screen-v1",
+  "quality_index": "develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+  "rigidity_index": "develop_logs/test_runs/20261126_osim_optical_independent/rigidity_v2/index.json",
+  "qtm_bindings": "develop_logs/test_runs/20261126_osim_andy_qtm/calibration_reference_bindings_v1.json",
+  "expected_actors": 13,
+  "expected_records": 195,
+  "expected_frames": 2621445,
+  "groups": {
+    "Head": {"markers": ["LFHD", "RFHD", "LBHD", "RBHD"], "interpretation": "headband local layout; rigidity not assumed as truth"},
+    "Pelvis": {"markers": ["LASI", "RASI", "LPSI", "RPSI"], "interpretation": "pelvic surface local layout; not bone geometry"},
+    "LForearm": {"markers": ["LFRA", "LWRA", "LWRB"], "interpretation": "forearm surface local layout"},
+    "RForearm": {"markers": ["RFRA", "RWRA", "RWRB"], "interpretation": "forearm surface local layout"},
+    "LFoot": {"markers": ["LHEE", "LTOA", "LTOB", "LTOE"], "interpretation": "foot surface local layout"},
+    "RFoot": {"markers": ["RHEE", "RTOA", "RTOB", "RTOE"], "interpretation": "foot surface local layout"},
+    "ThoraxPairs": {"markers": ["C7", "T10", "CLAV", "STRN"], "interpretation": "non-single-rigid-body surface pairs; not a rigid-fit failure test"}
+  },
+  "sample_rule": "Original coordinates with both endpoint quality_v4 reasons == 0; no repaired coordinates, no new 2274 mask, no IK or model fitting.",
+  "reference_rule": "Per-pair arithmetic mean of the two registered calibration-motion medians, equal motion weight; both must exist. Also report RMS against each calibration separately.",
+  "grouping_rule": "Keep actual source Seq numbers, optical Unix UTC dates and literal QTM calibration references. Descriptive grouping only; no inferred or split actor/session models.",
+  "clock_binding_bound_s": 0.000001,
+  "clock_bound_basis": "Only checks serialization agreement with the existing optical UTC binding (6 decimal digits); not a sensor synchronization tolerance.",
+  "threshold": null,
+  "automatic_disposition": false,
+  "A_qualified": false,
+  "k2_0_allowed": false
+}

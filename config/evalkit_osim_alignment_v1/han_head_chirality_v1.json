@@ -1,0 +1,12 @@
+{
+  "schema": "raw-optical-chirality-diagnostic-v1",
+  "registration": "develop_logs/test_runs/20261125_osim_han_optical_full/registration_v2.json",
+  "decoded_receipt": "develop_logs/test_runs/20261125_osim_han_optical_full/decoded_v2/receipt.json",
+  "calibration_receipt": "develop_logs/test_runs/20261125_osim_han_optical_full/calibration_v2/receipt.json",
+  "cluster": "head",
+  "target": "head_top",
+  "coverage": "All 415 original registered C3D recordings, all frames, including calibration and unqualified variants. No development window or new calibration.",
+  "independent_reference": "Original Intel float-point bytes and the scalar triple product of original named markers; no K states or fitted anatomical axes.",
+  "decision": "Diagnostic only. Preserve exact raw/decoded discrepancies and source parse failures. A source-plane sign reversal cannot alone identify the faulty marker or justify source repair/exclusion.",
+  "data_use": "Full previously exposed A development corpus; no new independent acceptance claim."
+}

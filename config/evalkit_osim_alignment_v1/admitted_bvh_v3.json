@@ -1,0 +1,16 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_source_admission/admission_v2.json",
+  "numerical_budget": {"dtype":"float64","operations":4096,"coordinate_scale_m":100.0},
+  "workers": 2,
+  "frames_per_recording": 64,
+  "known_states_seed": 20261125,
+  "known_random_states": 16,
+  "perturbation_rad": 0.017453292519943295,
+  "perturbation_m": 0.001,
+  "calibration": "Same first-two-recording rule as v2, applied to the newly frozen source admission. No validation-driven geometry optimization.",
+  "validation": "Every other admitted motion: all original frames for fixed geometry, 64 evenly spaced original frames for native/OpenSim absolute and joint-relative transforms, plus known states and each-DOF perturbation. All native nodes remain required.",
+  "coordinate_map": "Source CHANNELS -> intrinsic rotation -> frozen OSIM chart. Source and OSIM are right-handed Y-up; world basis identity; cm to m only. Verify gravity is negative Y; do not infer anatomical forward from world up.",
+  "iteration_change": "Keep v2 coordinate correction and full failure ledger. Admission v2 rejects invalid source scene coordinates by the already-frozen 100 m arithmetic domain, uniformly across all original files. No recentering or model repair.",
+  "scope": "Source-declared fixed geometry and mapping; approved physiological ROM, anatomical and complete A qualifications remain separate.",
+  "k2_0_allowed": false
+}

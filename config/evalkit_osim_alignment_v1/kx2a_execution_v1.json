@@ -1,0 +1,17 @@
+{
+  "schema": "kx2a-execution-v1",
+  "authorized_track": "A",
+  "workers": 2,
+  "calibration": "exact frozen S6 geometry calibration plus 24-iteration calibration-template readout; two original calibration records only",
+  "projection": "unchanged ContinuityProjector v3.3, 120 maximum iterations, one candidate, G1; all original certified frames",
+  "S6_projection_ID_audit": "all source-defined frames using frozen segmented_derivatives and NativeDynamicsProbe; audit-coverage extension only, q and numerical ID operator unchanged",
+  "S7_ID_audit": "unchanged frozen s7_metrics.dynamics 21 uniform + 10 largest scaled acceleration samples, defined segments only; both clocks; explicit sampled denominator",
+  "window_selection": "two distinct lexicographic validation motions with >=5s support, midpoint 5s; no historical Benchmark window index; insufficient coverage reported FAIL, no replacement after K2 results",
+  "expected_windows": 18,
+  "expected_exports": 144,
+  "expected_B_C_routes": 288,
+  "native_FK_target_m": 1e-12,
+  "native_frozen_engineering_gate_m": 1e-10,
+  "no_algorithm_or_hyperparameter_edits": true,
+  "all_failures_preserved": true
+}

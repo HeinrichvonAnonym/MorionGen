@@ -1,0 +1,7 @@
+{
+  "recording_registration": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_actual_recordings/registration_v1.json",
+  "scope": "Close SOMA native BVH rest-frame paths and physical CLoSD 69-DOF convention. Preserve each field and all failures. No ROM enlargement or K use.",
+  "kimodo_paths": ["standard_tpose=true", "standard_tpose=false"],
+  "kimodo_reference": "Native asset FK on preregistered known states and original real recording, independent raw BVH FK on readback",
+  "closd_reference": "Saved physical body transforms independent of saved DOF coordinates; use native exp-map semantics declared in humanoid.py"
+}

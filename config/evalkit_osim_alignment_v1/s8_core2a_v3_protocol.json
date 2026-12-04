@@ -1,0 +1,68 @@
+{
+  "schema": "s8-core2a-v3-protocol",
+  "baseline": "521a797d260834805705051f7fd0cb27d2c3127f",
+  "actors": [
+    "han/s001",
+    "han/s002",
+    "han/s004",
+    "han/s006"
+  ],
+  "external_lock": true,
+  "reuse": "Verify v1 SHA-256 for all 209 eligible native demand arrays and 128 FK native demand arrays; no production ID, K2 or model recomputation; preserve 253 source rows, 16 windows, 27 prediction records",
+  "primary": "Use cached required_lp10 and identically lowpass joint_moments within eligible source segments; match gold_lp10 directly; zero output filter passes",
+  "filter": "Unchanged fourth-order Butterworth, sosfiltfilt, 250 Hz, 10 Hz, odd pad min(15,N-1), N<3 identity logged; never cross unknown",
+  "output_semantics": "Cone-feasible output driven by 10 Hz demand; a nonlinear optimizer is not a guarantee of strict Fourier bandlimiting",
+  "prior_weights": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "balance": "Unit normalized physical-balance objective with the user-specified small-prior grid; not an exact lexicographic equality constraint; report measured equilibrium increment against zero-prior physics",
+  "temporal": {
+    "tau0_seconds": 0.02,
+    "factor": "sqrt(weight)*tau0/dt",
+    "implementation": "causal previous-frame penalty; reset at gaps/contact changes; physical derivative normalization exact, finite-step optimizer discretization tested and disclosed"
+  },
+  "static_gate": {
+    "vertical_force_BW": [
+      0.985,
+      1.015
+    ],
+    "force_residual_BW_max_exclusive": 0.015,
+    "constraint_numerical_tolerance": 1e-09,
+    "all_grid_configurations": true
+  },
+  "geometry": "Frozen optical shoe proxy, mu=0.8, same eight-ray distributed contact cone; legacy original four-ray objective; mu=0.5/1.2 and bare-bone sensitivity",
+  "CV": "Unchanged rank_records and nested train-three weight selection on 27 frozen rows. Five finite OOF ranks must be measured, not assumed. Legacy fallback is not a finite winner if undefined ranks persist",
+  "FK": "Project cached native demands, Cartesian joint moments and geometry to the unchanged v1 250 Hz common support, then apply the same segmented demand filter before prediction. No q interpolation or ID. First two gold chains retained exactly for paired comparison",
+  "defects": "Same six constant pelvis vertical translations and rigid shoe attachments. Existing native minimum heights interpolated to common grid retained for height contact and geometric judge; projected vertices only define cone shape. No defect label enters predictor",
+  "defect_unit": "actor x frozen window; pool six/two methods within window; 12 observable windows scored, all 16 retained",
+  "thresholds_unchanged": {
+    "contact": 0.06,
+    "transition": 0.42,
+    "flight": 0.5,
+    "transition_halfwidth_seconds": 0.04,
+    "penetration_m": 0.025
+  },
+  "workers_max": 2,
+  "force_eligible": false,
+  "X_qualified": false,
+  "freeze_status": "pending_user_signature",
+  "offset_cone": {
+    "f_floor": 0.005,
+    "sensitivity": [
+      0.001,
+      0.005,
+      0.01
+    ],
+    "formula": "min(f_floor*BW,max(0,0.25*required_y/n_active))",
+    "point": "arithmetic mean of support vertices projected to Y=0",
+    "wrench": "pure vertical base, world-origin moment p cross F; w=base+C delta_c, delta_c>=0",
+    "safety": "If no active foot or required_y<=0, return exactly zero total wrench",
+    "objectives": "All v2 objectives translated by base: rhs minus O*base. Legacy coefficient L2 retains total c_base+delta_c; fixed mean-value convex coordinates represent base on the original 4-ray hull",
+    "not_assumed": "A base on every active frame can alter other cone boundary solutions as well as zero-load frames. Report actual changes and equilibrium increments; do not assert identical nonzero-load frames"
+  },
+  "metrics": "s8_core2a_metrics.py remains byte-identical: TARGETS, score, rank_records, infinite COP penalty and strict pass untouched",
+  "comparison": "Paired per-configuration v2 outputs, full 50125 frame support, force and COM-moment balance, zero-load and base-binding counts, output-change magnitudes; no result-driven tuning",
+  "runtime": "OpenSim 4.6 fixed interpreter; OMP/OPENBLAS/MKL/NUMEXPR single-thread; at most two compute workers; access guard inherited in Python/node children and strace -f -s 4096 -yy"
+}

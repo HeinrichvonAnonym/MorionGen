@@ -1,0 +1,13 @@
+{
+  "schema": "osim-modality-object-registry-config-v3",
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+  "policy": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+  "previous_requirements": "develop_logs/test_runs/20261127_optical_articulated_reset/objects_v1/requirements.json",
+  "original_optical_inventory": "develop_logs/test_runs/20261126_osim_andy_all_marker_admission/admission_v1.json",
+  "optical_candidate_indexes": [
+    "develop_logs/test_runs/20261127_optical_articulated_reset/published_2274_v3/index.json"
+  ],
+  "scope": "Bind the frozen optical-only global articulated IK model and mapping for 2274. Preserve all original 13 actors/195 motions; other optical actors remain unbound. No A grant, no automatic source admission, and no engineering threshold inferred from residuals.",
+  "preserve_deterministic_precision": true,
+  "optical_workflow_policy": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v1.json"
+}

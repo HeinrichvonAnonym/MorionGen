@@ -1,0 +1,57 @@
+{
+  "methods": {
+    "motionlcm": {
+      "python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-motionlcm/bin/python",
+      "repository": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/baselines/MotionLCM",
+      "source_directory": "mld/data/humanml",
+      "decoder": "mld.data.humanml.scripts.motion_process",
+      "motion": "/home/heinrich/MorionGen/develop_logs/test_runs/20261109_024413_motionlcm_demo_ab0c550d/motion.npz",
+      "raw": "/home/heinrich/MorionGen/develop_logs/test_runs/20261109_024413_motionlcm_demo_ab0c550d/raw/joints.npy",
+      "collection": "/home/heinrich/MorionGen/develop_logs/test_runs/20261028_103145_motionlcm_t2m_native_generation_8abd974e",
+      "mean": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/assets/motionlcm/humanml3d/Mean.npy",
+      "std": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/assets/motionlcm/humanml3d/Std.npy"
+    },
+    "omnicontrol": {
+      "python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-omnicontrol/bin/python",
+      "repository": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/baselines/OmniControl",
+      "source_directory": "data_loaders/humanml",
+      "decoder": "data_loaders.humanml.scripts.motion_process",
+      "motion": "/home/heinrich/MorionGen/develop_logs/test_runs/20261109_024413_omnicontrol_demo_5d316f25/motion.npz",
+      "raw": "/home/heinrich/MorionGen/develop_logs/test_runs/20261109_024413_omnicontrol_demo_5d316f25/raw/features.npy",
+      "mean": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/assets/motionlcm/humanml3d/Mean.npy",
+      "std": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/assets/motionlcm/humanml3d/Std.npy"
+    }
+  },
+  "names": [
+    "pelvis",
+    "left_hip",
+    "right_hip",
+    "spine1",
+    "left_knee",
+    "right_knee",
+    "spine2",
+    "left_ankle",
+    "right_ankle",
+    "spine3",
+    "left_foot",
+    "right_foot",
+    "neck",
+    "left_collar",
+    "right_collar",
+    "head",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist"
+  ],
+  "required_motionlcm_cases": 16,
+  "seed": 20261125,
+  "known_numeric_states": 64,
+  "scope": "All 16 actual native text MotionLCM outputs with retained normalized features plus registered OmniControl raw263 output; original point-only MotionLCM demo stays point-only. Native feature rotation fidelity and OpenSim rotation operators, not a substituted physical actor.",
+  "precision": "Predeclared input-derived float32 normalization/chart and root integration roundoff; fixed float64 operator budget. No K threshold or error-derived allowance.",
+  "geometry_and_observability": "HumanML encoder uses joint positions and shortest-arc bone gauges. Rotation channels are retained but do not automatically inherit anatomical axial rotation. Actual RIC positions remain separately checked, not replaced by rotation FK.",
+  "no_GPU_or_regeneration": true,
+  "k2_0_allowed": false
+}

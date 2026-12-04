@@ -1,0 +1,14 @@
+{
+  "schema": "active-file-optical-source-admission-v1",
+  "source": "han_optical",
+  "registration": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_han_optical_admission/registration_v1.json",
+    "sha256": "26a24799993652927ff59e720b5c6570923a158aea73cfd4ccf85a7db60fc599"
+  },
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_han_optical_admission/admission_v1.json",
+    "sha256": "4b9c51a47b5e6f47ccd210ba076ebfb13ea399140e3594a7890c85713952dcf0"
+  },
+  "A_passed": false,
+  "k2_0_allowed": false
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "andy-optical-layout-and-causal120-closure-delivery-v1",
+  "report": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_optical_closure_checks.md",
+    "sha256": "46b5b3352a9fdaab2cf64feb2c92bd06cdefc826f9cb2938165a9e7619a659c6"
+  },
+  "artifacts": {
+    "layout_index": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/index.json",
+      "sha256": "441571c7297ddee206bfa092ab394bc28e3fd2d52d96d3f794e96bb7c140808f"
+    },
+    "layout_table": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_screen_v1/table.md",
+      "sha256": "0ab49267eb258c86e32ab02eda685c00e9ad0d7746b22ee3da057f430d586cb0"
+    },
+    "layout_associations": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_associations_v1/index.json",
+      "sha256": "433d7a095604be769ea9e2dcfd861d347eae9af8cda7b0bdb41f39eb6705050a"
+    },
+    "layout_association_table": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/layout_associations_v1/table.md",
+      "sha256": "7ede2338f9a78bf65f11ff6f1d68db4121153536635e29df71a5f03a02143b32"
+    },
+    "combined_solver": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/combined_solver_v1/index.json",
+      "sha256": "b8d54acb48fd1549339bb274d37d639aac7816d8265ea38c6775348be03d6efa"
+    },
+    "comparison_index": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/combined_comparison_v1/index.json",
+      "sha256": "62ab3c707a184b87cb5b1d72fec28b06f4e5a83389b3b4f1802f645112d5504c"
+    },
+    "comparison": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/combined_comparison_v1/comparison.json",
+      "sha256": "2fb35129a28c4ac88d44cd5d56a6a8e1733e920d19a27970002fb2b9fddfbc53"
+    },
+    "cohort_108": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/combined_comparison_v1/cohort_108.json",
+      "sha256": "fffd40b36f1062d9de0a86a2898c41f4753be1b40465ebffd6dde42a2ca68b46"
+    },
+    "closing_checks": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/combined_comparison_v1/closing_checks.json",
+      "sha256": "17cb8d72d73b39092253208f19011cd6354db4f3f15d3ad713adec7d781c88ea"
+    },
+    "preservation": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_closure/delivery_preservation_v1.json",
+      "sha256": "2f2c5d8eb0f7a2f560638b1d035806db61cb6a32f62b1d9fbf337ea864195454"
+    }
+  },
+  "implementation_commits": [
+    "42f3bd716cac5bd85fca4d231abcfd1849439101",
+    "2f5c45c74c2ab1fb8bb924031bf6dce3f0b6ea69"
+  ],
+  "frozen_model": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3/andy_2274/calibration/actor.osim",
+    "sha256": "7642a667d127690a31fc429bcb3b1e8f04df1a5d4786851f49fabd1c2df9f439"
+  },
+  "frozen_mapping": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_pig_kinematic/published_2274_v3/andy_2274/mapping.json",
+    "sha256": "b9ebf941d64abd1197d07a936ad9bc0893bbbe7508cb65c80c866dfe7eeb9599"
+  },
+  "old_quality_index": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261126_osim_optical_independent/quality_v4/index.json",
+    "sha256": "869e16519bd8b3492481fa188f12ef13337f157f7f9b0ae6be166697cf0492bf"
+  },
+  "source_scope": {
+    "actors": 13,
+    "records": 195,
+    "frames": 2621445,
+    "actor_groups": 91,
+    "uses_IK": false
+  },
+  "IK_scope": {
+    "actor": "andy/2274",
+    "frames": 171630,
+    "old_observations": 6815578,
+    "common_retained_observations": 6813865,
+    "old_mask_failed_frames": 117,
+    "source_mask_failed_frames": 92,
+    "cohort_108": {
+      "causal120_old_mask": {
+        "cohort_size": 108,
+        "resolved": 89,
+        "remaining": 19
+      },
+      "causal120_source_mask": {
+        "cohort_size": 108,
+        "resolved": 89,
+        "remaining": 19
+      }
+    }
+  },
+  "tests": {
+    "new_targeted_passed": 5,
+    "existing_regression_passed": 6,
+    "total_unique_passed": 11,
+    "files": [
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/tests/test_alignment_layout_screen.py",
+        "sha256": "0e19238ad9432f6ff7e52c5ee99781d81af95ae5d51de5986e3c402371952405"
+      },
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/tests/test_alignment_combined_review.py",
+        "sha256": "fb35d92bdb245e6e09521a527c96337c64bba8363b994e0cb3fcc6bd17de3a9f"
+      },
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/tests/test_alignment_ik_review.py",
+        "sha256": "cd88adaf774b4083f3fdb1a7791d5ae9cb2e540046c5d6ca878a70038d5fe6e7"
+      },
+      {
+        "path": "/home/heinrich/MorionGen-k5-actor-prior/python/tests/test_alignment_pig_review_accounting.py",
+        "sha256": "93da9feb345b125bc05ec756862737a4e8ffca44b3412fc76583a9c17f32124a"
+      }
+    ]
+  },
+  "registered_assets_verified": 1421,
+  "registered_python": "/home/heinrich/.local/share/opensim-api/bin/python",
+  "CPU_only": true,
+  "model_recalibrated": false,
+  "old_mask_overwritten": false,
+  "old_results_overwritten": false,
+  "session_models_created": false,
+  "source_disposition_changed": false,
+  "other_actor_IK_run": false,
+  "engineering_threshold_set": false,
+  "plans_or_main_X_modified": false,
+  "dashboard_modified": false,
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "next_source_rules_thresholds_and_expansion_require_user_review": true
+}

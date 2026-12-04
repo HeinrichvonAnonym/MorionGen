@@ -1,0 +1,12 @@
+{
+  "schema": "han17-auxiliary-node-aliases-v1",
+  "family": "han_native_17",
+  "aliases": {
+    "left_collar": "LShoulderGirdle",
+    "right_collar": "RShoulderGirdle",
+    "LeftShoulder": "LShoulderGirdle",
+    "RightShoulder": "RShoulderGirdle"
+  },
+  "independent_observations": false,
+  "numerical_changes": "names only; unchanged S7-v2 rest-node selection and retarget/codec functions"
+}

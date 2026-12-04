@@ -1,0 +1,12 @@
+{
+  "source_validation": "develop_logs/test_runs/20261125_osim_andy_xsens/validation_v3/index.json",
+  "extracted_originals": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/extracted",
+  "fixed_geometry_difference_limit_m": 0.005,
+  "maximum_tail_fraction": 0.1,
+  "geometry_metric": "Corresponding distances within the three predeclared rigid virtual landmark clusters (head, pelvis, thorax). Use the full minimum-to-maximum interval of every original frame, both within and across records. A median cannot hide intra-motion geometry change. No cross-joint distance or pose/K residual is used.",
+  "dominance_rule": "Exact largest mutually 5 mm compatible set of original motion records; more than the previously frozen 10 percent tail fraction outside the best core excludes the actor for this source.",
+  "scope": "Andy original Xsens source admission only. No optical or natural-person blacklist; no geometry repair or additional session-specific model. Checking these declared clusters cannot establish unobserved full actor geometry or anatomical accuracy.",
+  "authorization": "User 5 mm widespread same-actor source geometry rule and existing 10 percent tail policy. Other representations remain independently assessed.",
+  "qualification": "Source eligibility only. The 5 mm threshold is not an A mapping tolerance, sensor accuracy, numerical acceptance bound or K threshold.",
+  "data_use": "All 195 original records were exposed during A development before this source-quality decision. No new independent acceptance claim. All original data and failures remain unchanged."
+}

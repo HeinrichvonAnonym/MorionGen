@@ -1,0 +1,16 @@
+{
+  "schema": "official-dataset-asset-v1",
+  "record": "https://zenodo.org/records/3254403",
+  "metadata": "develop_logs/test_runs/20261125_osim_andy_mvnx/zenodo_record_v1.json",
+  "key": "qualisys_qtm.zip",
+  "download_url": "https://zenodo.org/records/3254403/files/qualisys_qtm.zip",
+  "destination": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_qtm.zip",
+  "expected_bytes": 6085755677,
+  "expected_md5": "1f956e05f0b3b5cd8c49899b121cfc60",
+  "range_transfer": {
+    "chunk_bytes": 33554432,
+    "workers": 16
+  },
+  "purpose": "Inspect original acquisition metadata, marker identities, calibration and clock evidence absent from CSV/C3D exports. Do not infer anatomical precision from current alignment residuals. All 13 actors / 195 original records retained; source-specific admission unchanged.",
+  "scope": "Official full archive, no new development window or selection by residual. Availability is not acceptance."
+}

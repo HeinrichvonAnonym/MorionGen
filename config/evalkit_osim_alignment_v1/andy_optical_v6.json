@@ -1,0 +1,96 @@
+{
+  "source_kind": "andy_zip_c3d",
+  "archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_c3d.zip",
+  "participant_table": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/participant_specifications.csv",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "actors": [
+    "541",
+    "909",
+    "2193",
+    "2274",
+    "3327",
+    "5124",
+    "5319",
+    "5521",
+    "5535",
+    "8410",
+    "8524",
+    "9266",
+    "9875"
+  ],
+  "selection": "Preserve all 13 original actors and 195 original records via source admission. Keep 179 admitted records, 24 calibration and 155 validation. Change only 5124 calibration to Seq 4 Trial 1/2. No new window, no source repair.",
+  "clusters": {
+    "head": {
+      "markers": [
+        "LFHD",
+        "RFHD",
+        "LBHD",
+        "RBHD"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface": {
+      "markers": [
+        "C7",
+        "CLAV",
+        "T10",
+        "STRN",
+        "RBAK"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pelvis_surface": {
+      "markers": [
+        "LASI",
+        "RASI",
+        "LPSI",
+        "RPSI"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "joint_hypotheses": {
+    "head_to_thorax_single_pivot": [
+      "thorax_surface",
+      "head"
+    ],
+    "thorax_to_pelvis_single_pivot": [
+      "pelvis_surface",
+      "thorax_surface"
+    ]
+  },
+  "unsupported_anatomical_frames": [
+    "clavicle",
+    "scapula",
+    "individual_cervical_vertebrae"
+  ],
+  "data_use": "All recordings previously exposed to A development. 5124 Seq 4 Trial 2 moves validation -> calibration; Seq 1 Trial 1 moves calibration -> development validation. Neither is declared untouched independent acceptance.",
+  "scope": "Raw surface-marker rigidity and fixed-pivot hypotheses only; no K fits, inferred marker noise threshold, full anatomical model, or anatomical rotation qualification.",
+  "sequence_semantics": "Three orders of the same six elementary activities, not disjoint activity types. Trials are recording-disjoint within one capture session.",
+  "primary_protocol": "https://docnum.univ-lorraine.fr/public/DDOC_T_2020_0055_MALAISE.pdf sections 3.2 and 3.5; 43 markers, Plug-In Gait plus four, 120 Hz, manually labeled; no independent measurement uncertainty specified in these sections.",
+  "previous_registration": "develop_logs/test_runs/20261125_osim_andy_admitted/registration_v1.json",
+  "iteration_change": "5124 originally lacks RBHD in every Seq 1 and Seq 5 recording. Choose the first two full-field Seq 4 trials by original member order, without any fit residual. Both contain the same six elementary activities; no independent activity-type claim. Other actors retain their calibration identities. Reuse frozen raw observations exactly, with newly registered roles and data-use history.",
+  "csv_archive": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/andydata_lab_oneperson_v1/files/qualisys_csv.zip",
+  "source_admission": "config/evalkit_osim_alignment_v1/active_optical_admission_v1.json",
+  "validation_coverage": "all_admitted_except_calibration",
+  "calibration_member_overrides": {
+    "5124": [
+      "qualisys_c3d/Participant_5124/Participant_5124_Setup_B_Seq_4_Trial_1.qualisys.c3d",
+      "qualisys_c3d/Participant_5124/Participant_5124_Setup_B_Seq_4_Trial_2.qualisys.c3d"
+    ]
+  },
+  "reuse_decoded_receipt": "develop_logs/test_runs/20261125_osim_andy_admitted/decoded_v1/receipt.json",
+  "calibration_availability_evidence": "develop_logs/test_runs/20261125_osim_andy_field_coverage/result_v1.json"
+}

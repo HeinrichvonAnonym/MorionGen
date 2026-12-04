@@ -1,0 +1,143 @@
+{
+  "schema": "s7-fixed-actor-preregistration-v1",
+  "baseline": "0605998ff368d57a1fbfc4fe072e5bfb7f5d9fa3",
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s7_v2_k2_core_fix",
+  "actors": [
+    "bvh/AirplaneRiveting/S01",
+    "bvh/AirplaneRiveting/S02",
+    "bvh/LAB/S2",
+    "bvh/LAB/S4",
+    "bvh/LAB/S5",
+    "bvh/LAB/S6",
+    "bvh/LAB/S9",
+    "bvh/LAB/S10",
+    "bvh/MasticCultivation/S01",
+    "bvh/MasticCultivation/S02",
+    "bvh/SlikWeaving/S01",
+    "andy/2274",
+    "andy/3327",
+    "andy/5319",
+    "andy/5521",
+    "andy/8410"
+  ],
+  "methods": [
+    "ardy",
+    "chois",
+    "closd",
+    "dart",
+    "kimodo",
+    "primal",
+    "motionlcm",
+    "omnicontrol"
+  ],
+  "windows": 32,
+  "routes": 256,
+  "workers": 4,
+  "contract": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_3.json",
+    "sha256": "af1bc4dda6f923ec21072874de867a4d181c3da6e01b8d5a56d9e23de5a914c0"
+  },
+  "registry": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/k_actor_registry_v3_3.json",
+    "sha256": "35a6103f4b2c7943cf39d8c527a347929250a27d99ac3953b7254e0a4ecc66d9"
+  },
+  "continuity_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s6_projection_v3_3.json",
+    "sha256": "e129d32379d7ac7125536037ed17307db45eeeae7fcfc4644041337428d7c3a6"
+  },
+  "causal_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+    "sha256": "4784a9f14d5a160742c0fcd60ec728dd59bb08d32e6f75c2806e5032a4072594"
+  },
+  "bindings": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/baseline_public_bindings_v1.json",
+    "sha256": "24949cf31776f40e139fbd708b5186a3026c07d2221b5fb562275e29b2e1e907"
+  },
+  "degradations": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/gold_k_20261115/degradations.json",
+    "sha256": "ae7f1b331c5ff47a46cd530f012a67c7315d2e7caadf73ca2c023846402f4e9f"
+  },
+  "model_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+    "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+  },
+  "base_model": {
+    "path": "/home/heinrich/.local/share/opensimcreator/resources/OpenSimCreator/models/RajagopalModel/RajagopalLaiUhlrich2023.osim",
+    "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec"
+  },
+  "group": "g1_locked_causal",
+  "fps": {
+    "ardy": 20,
+    "chois": 30,
+    "closd": 30,
+    "dart": 30,
+    "kimodo": 30,
+    "primal": 30,
+    "motionlcm": 20,
+    "omnicontrol": 20
+  },
+  "evaluation_clock": "native A timestamps inside the common closed support; interpolation only within source-continuous valid endpoints; no extrapolation/filtering",
+  "solver_clock": "D native timestamps; one current frame per sequence; no future D in initialization or selection",
+  "model_policy": "B one uncalibrated registered base geometry; C exact v3 frozen geometry/readout; no per-window model changes",
+  "head_policy": "independent frozen attachment; position-only head rotation remains unobservable; no axial rotation fabrication",
+  "template_head": {
+    "thorax_to_neck_m": [
+      0,
+      0.55,
+      0
+    ],
+    "neck_to_head_m": [
+      0,
+      0.1,
+      0
+    ],
+    "source": "fixed engineering template, no actor measurements"
+  },
+  "conversion_gates": {
+    "codec_position_max_m": 1e-10,
+    "codec_rotation_max_deg": 1e-08,
+    "missing_channel_fabrications": 0,
+    "all_routes_accounted": true,
+    "representation_loss": "reported without a tuned acceptance cutoff; missing and unobservable denominators explicit"
+  },
+  "native_fk_tolerance_m": 1e-10,
+  "standing": {
+    "knee_max_deg": 15,
+    "hip_abs_max_deg": 15,
+    "reference": "fixed R_K actor states, offline only"
+  },
+  "residual_ID": {
+    "samples_per_route": 21,
+    "additional_largest_scaled_acceleration": 10,
+    "segments_only": true,
+    "forces_disabled": true,
+    "gravity_retained": true,
+    "force_eligibility_granted": false
+  },
+  "comparison": "A on exact-hash historical overlap only; A has historical different solver/domain/budget, not a matched solver control. B/C share all solver settings.",
+  "stage_gates": [
+    "S7-1 synthetic tests plus all 256 conversion receipts before any experimental fit",
+    "S7-2 complete paired B/C failures and audits retained",
+    "S7-3 explicit entry and sealed-safe regression"
+  ],
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "version": "S7-v2",
+  "parent_protocol": {
+    "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v1.json",
+    "sha256": "0abe505521500598ed637c9787882f0487f9b59e2c33a32169d97956be0fed8c"
+  },
+  "position_initialization": "current_D_geometry_v2",
+  "evaluation_interpolation": "segment_PCHIP_C1_no_unwrap_no_extrapolation",
+  "conversion_new_window_position_RMS_gate_mm": 20.0,
+  "authorized_changes": [
+    "canonical_rig_basis_and_auxiliary_source_frames",
+    "position_only_current_D_3D_seed",
+    "evaluation_segment_PCHIP"
+  ],
+  "geometry_changes": 0,
+  "solver_weight_changes": 0,
+  "maximum_iterations": 120
+}

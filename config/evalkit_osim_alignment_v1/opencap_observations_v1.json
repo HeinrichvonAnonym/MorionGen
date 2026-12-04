@@ -1,0 +1,11 @@
+{
+  "provided_registration": "develop_logs/test_runs/20261125_osim_opencap/registration_v6.json",
+  "native_index": "develop_logs/test_runs/20261125_osim_opencap/native_v6/index.json",
+  "optical_registration": "develop_logs/test_runs/20261125_osim_opencap_optical/registration_v2.json",
+  "workers": 4,
+  "source_frame_policy": "all",
+  "negative_local_displacement_m": 0.01,
+  "precision_policy": "Direct attachment arithmetic uses the input-dependent gamma_7 bound. Independent body-FK point comparison propagates the previously registered source-FK budget; that upstream bound remains a diagnostic, not a completed A precision certificate.",
+  "scope": "Explicit original OSIM marker sites and original observation identifiers. No K/IK solve, fitted alignment, source point deletion, or mapping of unmatched observations to joint centres.",
+  "reference_independence": "Independent body FK checks the deterministic observation operator only. Original publisher IK coordinates were fitted to optical data and cannot independently validate optical anatomical accuracy."
+}

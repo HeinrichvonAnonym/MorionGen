@@ -1,0 +1,150 @@
+{
+  "raw_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/groundlink_v1/raw",
+  "decoder_python": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/envs/motiogen-x/bin/python",
+  "actors": [
+    "s001",
+    "s002",
+    "s003",
+    "s004",
+    "s005",
+    "s006",
+    "s007"
+  ],
+  "calibration_priority": [
+    "static",
+    "jumpingjack",
+    "walk",
+    "squat"
+  ],
+  "validation_priority": [
+    "sidestretch",
+    "dog",
+    "taichi",
+    "tree"
+  ],
+  "selection": "Keep original calibration choices. Every retained original C3D validates; source-excluded records remain explicitly listed, never repaired.",
+  "clusters": {
+    "head": {
+      "markers": [
+        "head_l_ant",
+        "head_r_ant",
+        "head_l_post",
+        "head_r_post",
+        "head_top"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "thorax_surface": {
+      "markers": [
+        "trunk_c7",
+        "trunk_manu",
+        "trunk_t12",
+        "trunk_xyph",
+        "trunk_t8"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "upper_arm_left": {
+      "markers": [
+        "l_sho_ant",
+        "l_sho_post",
+        "l_bicep",
+        "l_tricep"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "upper_arm_right": {
+      "markers": [
+        "r_sho_ant",
+        "r_sho_post",
+        "r_bicep",
+        "r_tricep"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "forearm_left": {
+      "markers": [
+        "l_farm_ant",
+        "l_farm_post",
+        "l_wri_lat",
+        "l_wri_med"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    },
+    "forearm_right": {
+      "markers": [
+        "r_farm_ant",
+        "r_farm_post",
+        "r_wri_lat",
+        "r_wri_med"
+      ],
+      "support": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "joint_hypotheses": {
+    "head_to_thorax_single_pivot": [
+      "thorax_surface",
+      "head"
+    ],
+    "left_shoulder_fixed_to_thorax": [
+      "thorax_surface",
+      "upper_arm_left"
+    ],
+    "right_shoulder_fixed_to_thorax": [
+      "thorax_surface",
+      "upper_arm_right"
+    ],
+    "left_elbow": [
+      "upper_arm_left",
+      "forearm_left"
+    ],
+    "right_elbow": [
+      "upper_arm_right",
+      "forearm_right"
+    ]
+  },
+  "scope": "Test shared surface templates and single-pivot assumptions, not anatomical identity. Shoulder surface clusters do not independently identify scapula or clavicle frames. No measurement uncertainty bound is invented; no K threshold is used.",
+  "calibration_overrides": {
+    "s006": [
+      "jumpingjack",
+      "walk"
+    ]
+  },
+  "retained_unqualified_variants": {
+    "s006": [
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/groundlink_v1/raw/s006/s006_20220614/s006_20220614_static_1.c3d",
+        "reason": "41-point s006_* source layout differs from the optical cluster labels. No unverified anatomical aliasing; original source variant remains unqualified."
+      }
+    ]
+  },
+  "previous_iteration": "develop_logs/test_runs/20261125_osim_han_optical_full/registration_v2.json",
+  "iteration_change": "Apply the registered source-quality ledger: six head-label-conflict motions and one original empty-point record excluded whole, with all 415 original identities preserved. Keep seven actors, the exact same 14 calibration recordings, and the unqualified 41-point static variant.",
+  "validation_coverage": "all_original_except_calibration",
+  "data_use": "All original records were already exposed to A development. Source admission is not independent acceptance, anatomical calibration or a measurement bound.",
+  "file_source_admission": "config/evalkit_osim_alignment_v1/active_han_optical_admission_v1.json"
+}

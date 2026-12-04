@@ -1,0 +1,20 @@
+{
+ "schema": "k5-dev-gate-v1",
+ "decision": "user 2026-11-24: the 600+ batch starts only after this gate passes on the development smoke",
+ "routes": {
+  "registration": "develop_logs/test_runs/20261122_actor_prior/smoke_gate/registration_gold_smoke.json",
+  "reference_screen": "outputs/evalkit_rom_v1/reference_screen/gold_v1_20261124/index.json",
+  "minus": "windows discarded by the gold reference screen: 32 -> 29 routes"
+ },
+ "criterion": "every route: the selected candidate is target_met under the frozen strict acceptance and passes the hard gates; feet are scored like every other target",
+ "selection": "every candidate is fitted from the input D only and the selection is frozen before R is read; R enters the independent review only",
+ "selector_check": "if any computed candidate of a route passes and the selected one does not, the selector failed and the gate fails",
+ "head_neck_relaxation": {
+  "metric": "head_relative_thorax_deg",
+  "target": 5.0,
+  "condition": "F-D p95 below F_D_NEGLIGIBLE (0.05 deg, actor_prior.attribution) and D-R p95 above the 5 deg target: the degradation itself misses R and K reproduces D",
+  "basis": "K5 S3 Han head-chain transport loss: H02 D-R 6.1 deg, H03 14.3 deg, F-D 0.000",
+  "scope": "this metric only; every other miss of the route still fails it; relaxed routes are reported separately"
+ },
+ "unreachable": "a window whose original reference is proven unreachable on the gold actor model is discarded by the reference screen (user 2026-11-24); a failed fit is not a proof"
+}

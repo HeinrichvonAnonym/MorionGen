@@ -51,13 +51,18 @@ def resample_native(times,labels,coordinates,rate=100.,clock_policy="uniform_end
     return new,np.stack([np.interp(new,times,c) for c in data.T],1)
 
 
-def fit(run,work,mass,floor,config):
+def fit(run,work,mass,floor,config,*,fixed_model=None):
     import biomech
     settings=json.loads(Path(config).read_text()) if not isinstance(config,dict) else dict(config)
     if settings.get('version')=='k4-candidate-pool-1':
+        if fixed_model is not None:raise ValueError('Fixed actor model requires a k5 candidate pool')
         from .candidate_pool import fit as fit_pool
         return fit_pool(run,work,mass,floor,settings)
-    if settings.get('version')!='k4-fit-1':raise ValueError('Unsupported K4 fit configuration')
+    expected='k4-fit-1' if fixed_model is None else 'k5-fit-1'
+    if settings.get('version')!=expected:raise ValueError('Unsupported K4 fit configuration')
+    if fixed_model is not None:
+        from .actor_prior.fitting import validate_settings
+        validate_settings(settings)
     if settings.get('solver') not in ('nominal_model_marker_IK','direction_position_refinement'):
         raise ValueError('Unsupported K4 solver')
     if settings.get('trajectory_refinement') and settings['solver']!='direction_position_refinement':
@@ -80,13 +85,28 @@ def fit(run,work,mass,floor,config):
          'model_sha256':digest(biomech.MODEL),'implementation':{str(p.relative_to(Path(__file__).parent)):digest(p) for p in sorted(Path(__file__).parent.rglob('*.py'))},
          'input_config_sha256':digest(ROOT/'config/evalkit_k4_20261117/input.json'),
          'biomech_sha256':digest(biomech.__file__)}
+    rom=None
+    if fixed_model is not None:
+        from .actor_prior.fitting import identity as actor_identity
+        key['actor_prior']=actor_identity(fixed_model,motion.method)
+        if fixed_model['contract'].get('rom'):
+            from ..rom.constraint import RomConstraint,implementation as rom_implementation
+            rom=RomConstraint.from_contract(fixed_model['contract'])
+            key['rom_implementation']=rom_implementation()
     receipt_path=out/'receipt.json'
     if receipt_path.exists():
         receipt=json.loads(receipt_path.read_text())
         if receipt['key']!=key:raise ValueError('K4 cache identity changed; use a new output directory')
         with np.load(out/'fit.npz') as z:return {**{k:z[k] for k in z.files},'receipt':receipt}
-    geometry=build(motion,out/'model.osim',mass,settings['independent_geometry'],settings.get('marker_registration','legacy'),settings.get('joint_centres','scaled_asset'),settings.get('shoulder_width_source','declared_or_observed'),settings.get('position_trunk_strategy','model_prior'),settings.get('foot_geometry','scaled_asset'))
+    if fixed_model is not None:
+        from .actor_prior.fitting import prepare_solve_model
+        geometry=prepare_solve_model(out/'model.osim',motion,fixed_model)
+    else:geometry=build(motion,out/'model.osim',mass,settings['independent_geometry'],settings.get('marker_registration','legacy'),settings.get('joint_centres','scaled_asset'),settings.get('shoulder_width_source','declared_or_observed'),settings.get('position_trunk_strategy','model_prior'),settings.get('foot_geometry','scaled_asset'))
     if settings.get('diagnostic_domain') and settings.get('kinematic_domain'):raise ValueError('Select one explicit model domain')
+    initialization_settings=settings.get('initialization');initialization_clipping=None
+    if fixed_model is not None and initialization_settings:
+        from .actor_prior.fitting import clip_search
+        initialization_settings,initialization_clipping=clip_search(initialization_settings,out/'model.osim')
     model_domain=settings.get('kinematic_domain',settings.get('diagnostic_domain'))
     if model_domain:
         from .diagnostic_domain import apply
@@ -117,7 +137,8 @@ def fit(run,work,mass,floor,config):
         import shutil
         from .initialization import run as initialize
         selected,initialization=initialize(out/'model.osim',out/'markers.trc',points,names,motion.times,
-                                           weights,out/'initialization',settings['initialization'])
+                                           weights,out/'initialization',initialization_settings)
+        if initialization_clipping is not None:initialization['actor_domain_clipping']=initialization_clipping
         for path in selected.iterdir():
             if path.is_file():shutil.copyfile(path,out/'ik'/path.name)
     else:
@@ -134,7 +155,7 @@ def fit(run,work,mass,floor,config):
         if settings['refinement'].get('native_frame_weight',0):
             from .body_frames import targets
             body_targets,body_target_receipt=targets(motion)
-        native,refinement=refine(out/'model.osim',labels,native,points,names,settings['refinement'],body_targets,times=motion.times)
+        native,refinement=refine(out/'model.osim',labels,native,points,names,settings['refinement'],body_targets,times=motion.times,rom=rom)
         refinement['body_target_source']=body_target_receipt
         if settings.get('trajectory_refinement'):
             if body_targets:raise ValueError('Trajectory objective has no native body-frame targets; select a compatible configuration')
@@ -155,7 +176,7 @@ def fit(run,work,mass,floor,config):
             observed=np.array(points,copy=True)
             for n in motion.legacy_prior_names():
                 if n in names:observed[:,names.index(n)]=np.nan
-            native,candidate,trajectory=refine_trajectory(out/'model.osim',labels,native,observed,names,motion.times,settings['trajectory_refinement'])
+            native,candidate,trajectory=refine_trajectory(out/'model.osim',labels,native,observed,names,motion.times,settings['trajectory_refinement'],rom=rom)
             write_coordinates(out/'coordinates_trajectory_candidate.mot',nt,labels,candidate)
             (out/'trajectory_refinement.json').write_text(json.dumps(trajectory,indent=2)+'\n')
         write_coordinates(out/'coordinates_refined_native.mot',nt,labels,native)
@@ -173,7 +194,8 @@ def fit(run,work,mass,floor,config):
             coordinates,rotation_resampling=hip_slerp(out/'model.osim',labels,native,nt,times,coordinates)
         elif settings.get('rotation_resampling')=='whole_body_so3':
             from .resampling import interpolate_rotations
-            coordinates,rotation_resampling=interpolate_rotations(out/'model.osim',labels,native,nt,times,coordinates)
+            coordinates,rotation_resampling=interpolate_rotations(out/'model.osim',labels,native,nt,times,coordinates,
+                                                                  settings.get('rotation_fallback','linear_coordinates'))
     else:
         if refinement is not None:raise ValueError('Refined coordinates require explicit native-preserving resampling')
         times,labels,coordinates=biomech.write_coordinates(out/'ik/ik.mot',out/'coordinates.mot')
@@ -185,14 +207,21 @@ def fit(run,work,mass,floor,config):
             raise ValueError('Coordinated path requires explicit direct couplers')
         from .resampling.coordinated import refine_path
         before_path=coordinates.copy()
-        coordinates,path_receipt=refine_path(out/'model.osim',labels,native,nt,coordinates,times,motion,settings['coordinated_path'])
+        coordinates,path_receipt=refine_path(out/'model.osim',labels,native,nt,coordinates,times,motion,settings['coordinated_path'],rom=rom)
         np.savez_compressed(out/'interpolation_before_coordination.npz',times=times,labels=labels,coords=before_path)
         (out/'coordinated_path.json').write_text(json.dumps(path_receipt,indent=2)+'\n')
     from .output import write_output
     values,head_definition,native_frames_result=write_output(motion,out,labels,coordinates,times,settings)
     consistent=values['coords']
-    from .original_domain import assess as assess_original_domain
-    original_domain=assess_original_domain(biomech.MODEL,labels,consistent)
+    actor_gate=None
+    if fixed_model is None:
+        from .original_domain import assess as assess_original_domain
+        original_domain=assess_original_domain(biomech.MODEL,labels,consistent)
+    else:
+        from .actor_prior.fitting import gate
+        original_domain={'status':'not_applicable','reason':'fixed actor model; contract gate replaces base-asset diagnostics'}
+        actor_gate=gate(out/'model.osim',labels,consistent,key['actor_prior'],fixed_model['receipt']['contract']['path'])
+        (out/'actor_prior_gate.json').write_text(json.dumps(actor_gate,indent=2,allow_nan=False)+'\n')
     (out/'original_domain_diagnostics.json').write_text(json.dumps(original_domain,indent=2)+'\n')
     receipt={'original_domain_diagnostics':original_domain,'key':key,'version':settings['version'],'geometry':geometry,
              'scope':'constraint-consistent body FK and optional attached head/neck FK; native rotations reported separately',
@@ -211,5 +240,6 @@ def fit(run,work,mass,floor,config):
              'native_clock':clock_receipt,
              'input_fidelity_scope':'Per-input-point engineering fidelity; separate from independent end-to-end accuracy',
              'native_head_thorax_scope':native_frames_result.get('scope',native_frames_result.get('reason'))}
+    if actor_gate is not None:receipt['actor_prior_gate']=actor_gate
     receipt_path.write_text(json.dumps(receipt,indent=2)+'\n')
     return {**values,'receipt':receipt}

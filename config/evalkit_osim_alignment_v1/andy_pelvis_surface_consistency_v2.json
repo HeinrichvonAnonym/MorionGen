@@ -1,0 +1,39 @@
+{
+  "source_registration": "develop_logs/test_runs/20261125_osim_andy_recalibration/registration_v2.json",
+  "decoded_receipt": "develop_logs/test_runs/20261125_osim_andy_recalibration/decoded_v2/receipt.json",
+  "calibration_receipt": "develop_logs/test_runs/20261125_osim_andy_recalibration/calibration_v2/receipt.json",
+  "cluster": "pelvis_surface",
+  "target": "RPSI",
+  "selection": "All 179 retained original recordings, including all 24 calibration recordings. No new small window or input-side selection.",
+  "reference": "Original named point coordinates and one frozen common surface template per actor. Relative named distances and oriented scalar products are independent of world up and scene placement.",
+  "interpretation": "Named source distances and label hypotheses only. Do not infer anatomical bone dimensions or measurement bounds from surface residuals. No repair, source exclusion, per-record calibration, K fit, or acceptance grant.",
+  "data_use": "All inputs previously exposed A development; no untouched acceptance claim. No recalibration, source repair, actor exclusion or K output.",
+  "progress_title": "Andy 全量骨盆左右语义核验",
+  "bilateral_pairs": {
+    "pelvis_front_rear": {
+      "markers": [
+        "LASI",
+        "RASI",
+        "LPSI",
+        "RPSI"
+      ],
+      "interpretation": "Two left-to-right vectors on the same declared pelvis; sign is rigid-transform invariant. Interval enclosure accounts for stored-coordinate arithmetic only."
+    },
+    "front_pelvis_to_shoulders": {
+      "markers": [
+        "LASI",
+        "RASI",
+        "LSHO",
+        "RSHO"
+      ],
+      "interpretation": "Cross-segment context only; relative trunk motion is allowed. No rejection rule."
+    }
+  },
+  "source_definition_files": [
+    "develop_logs/test_runs/20261125_osim_andy_bilateral/vicon_web_reference_v1.json",
+    "develop_logs/test_runs/20261125_osim_actor_reconciliation/Malaise_2020_thesis.pdf"
+  ],
+  "source_reference_history": "Vicon PDF HTTP download returned 403; no PDF content used. Official public Vicon documentation was read via web tool and its returned content frozen locally. Existing publisher thesis reused.",
+  "previous_iteration": "develop_logs/test_runs/20261125_osim_andy_pelvis_surface_consistency/registration_v1.json",
+  "scope": "Independent raw bilateral-label diagnosis. All 179 retained sources; preserve 16 prior source exclusions in the original 195-record ledger. No new admission decision until raw evidence is reviewed."
+}

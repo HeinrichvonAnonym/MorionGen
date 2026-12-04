@@ -1,0 +1,31 @@
+{
+  "schema": "osim-A-source-catalog-registration-v1",
+  "source": "collaborate_bvh",
+  "catalog": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_admitted_actors/catalog_v1.json",
+    "sha256": "ed882c4c2c80e797904d643bddd5089f990e023de69f65c6ee73d756f4f96ed7"
+  },
+  "admission": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_source_admission/admission_v2.json",
+    "sha256": "aed851423bbbffd510bee55d20c5758c4d04738eb8ce7b553c5fdad796973983"
+  },
+  "models": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_admitted_actors/models_v4/index.json",
+    "sha256": "5398863bb08d2f97683357e7f2ada85de7cc77c71d2da841c02c9f7bd87c4225"
+  },
+  "validation": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_admitted_actors/validation_v4/index.json",
+    "sha256": "d3de9e69730737ea01a529af50fe46e890a6c7910bdb4cf25ea33f792e4df461"
+  },
+  "routing_audit": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261125_osim_admitted_actors/catalog_audit_v1.json",
+    "sha256": "79ae6eb8bb872b4c1836c6ef07a750e1626986be9708153dc7a9d736a3fe295a"
+  },
+  "allowed_use": "A_alignment_only",
+  "legacy_candidates_are_references": false,
+  "source_world_up": "Y",
+  "OSIM_world_up": "Y",
+  "complete_A_passed": false,
+  "k2_0_allowed": false,
+  "remaining_program_scope": "All original gold-source and eight-baseline obligations remain. Only the user-authorized BVH actor/motion admission scope has changed; no complete actor/ROM or program certificate is issued here."
+}

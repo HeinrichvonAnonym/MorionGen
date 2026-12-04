@@ -1,0 +1,23 @@
+{
+  "schema": "andy-pig-solver-single-factor-review-v1",
+  "actor": "andy/2274",
+  "frozen_run": "develop_logs/test_runs/20261127_andy_pig_kinematic/actor_2274_v3",
+  "expected_frames": 171630,
+  "expected_observations": 6815578,
+  "workers": 4,
+  "history_max_age_s": 0.1,
+  "causal_block_frames": 8,
+  "initialization_basis": "8 native 120 Hz frames span less than 100 ms. Completed-block numerical states may seed the next block within 100 ms; otherwise bounded causal analytic/rest initialization. This is a registered initialization parameter, not a point repair or A threshold; no validation tuning.",
+  "trace_selection": "All original v3 failures, newly failed frames, known cases and frame maximum errors at or above the original v3 marker P99; logging only, never solver selection.",
+  "known_cases": {"S1T2": [4998, 5002], "S1T3": [8835], "S3T4": [9384], "S5T4": [8709], "S5T5": [4334, 6312]},
+  "arms": [
+    {"name": "legacy_replay", "final_gradient_check": false, "causal_history": false, "max_iterations": 60, "factor": "v3 mathematical replay with common instrumentation"},
+    {"name": "stop_fix", "final_gradient_check": true, "causal_history": false, "max_iterations": 60, "factor": "final gradient check only"},
+    {"name": "causal_init", "final_gradient_check": true, "causal_history": true, "max_iterations": 60, "factor": "initialization only versus stop_fix"},
+    {"name": "budget_120", "final_gradient_check": true, "causal_history": false, "max_iterations": 120, "factor": "budget only versus stop_fix; first registered doubling, not selected from outcomes"}
+  ],
+  "model_changed": false,
+  "mask_changed": false,
+  "A_threshold": null,
+  "ROM_bindings_changed": false
+}

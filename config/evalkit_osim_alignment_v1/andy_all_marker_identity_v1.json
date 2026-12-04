@@ -1,0 +1,15 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/admission_v1.json",
+  "calibration_registration": "develop_logs/test_runs/20261126_osim_andy_rotation_invariants/registration_v1.json",
+  "groups": {},
+  "distinct_marker_scope": "all_original_fields",
+  "semantic_evidence": [
+    "develop_logs/test_runs/20261126_osim_andy_primary/protocol_binding_v1.json"
+  ],
+  "source_basis": "The publisher declares 43 distinct physical optical markers. The existing literal-identical-finite-coordinate defect rule was previously evaluated only inside the head, thorax and pelvis groups. Complete coverage requires all original 43 named fields, including limbs, hands, feet and cross-body pairs.",
+  "criterion": "Reuse coincident_named_markers without numerical changes: exact finite triple equality for different source marker identities. No distance cutoff, sphere diameter, inferred measurement uncertainty, K output, fitted pose or time matching enters the boolean.",
+  "scope": "All current 11 actors /158 complete original CSV records; preserve all original 13/195 records and earlier exclusions. Keep original calibration roles even if a calibration itself has a defect. Do not relabel, fill, trim or replace an observation.",
+  "disposition_policy": "After the raw evidence is complete, apply the existing user-authorized whole-motion rejection and frozen 10% tail rule on the original per-actor denominator. No A qualification is implied; all prior artifacts keep their original values.",
+  "A_qualified": false,
+  "K_allowed": false
+}

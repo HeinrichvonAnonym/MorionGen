@@ -1,0 +1,56 @@
+{
+  "schema": "andy-bvh-closure-delivery-index-v1",
+  "summary": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/notes/20261127_andy_bvh_closure_summary.md",
+    "sha256": "84a5eaad2d2b1fb431429539b762348953f1fb7f4619c87fee653a4ddb7ab018"
+  },
+  "artifacts": {
+    "full_hash_handoff": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/handoff_v1.json",
+      "sha256": "b1a724752f230fab5829b1ed11e68f73903a289c158741795714e1e4d32f1cbb"
+    },
+    "complete_Andy_table": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/andy_publication_v2/table.md",
+      "sha256": "e1bb33ddd4ced7cc8ece0ad0d6e27fabd3cf8a8a7db2da10cccff98d0ea52d86"
+    },
+    "Andy_distribution_index": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/andy_distributions_v3/index.json",
+      "sha256": "2bbf2083db2ae94b2fd8d526a33a3a63fbfb1c5aaabe0a737c1b61efaa233e30"
+    },
+    "Andy_completion_audit": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/andy_publication_v2/audit.json",
+      "sha256": "88c0c340b6db2b53a8ac6a30682abce2411d0100d6a18ab5f0069ee13d1cfb9e"
+    },
+    "BVH_certificate_index": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/bvh_certificates_v1/index.json",
+      "sha256": "536bdeeb1843a7c4996f55df7f436098086c83b1e2518a16d255e93ce8fbc25a"
+    },
+    "prior_1421_assets": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/prior_1421_assets_preservation.json",
+      "sha256": "a27b901acfca7a83e532a6245ce3c698a057054b27ccd72d2189385bd8be7fff"
+    },
+    "verification": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/verification_v1.json",
+      "sha256": "bad8ee525567ef365f3e01581a4f58417d3e81688d771c1ad355fea2f4872518"
+    },
+    "dashboard_final": {
+      "path": "/home/heinrich/MorionGen-k5-actor-prior/develop_logs/test_runs/20261127_andy_bvh_closure/dashboard_final.json",
+      "sha256": "f6fbdc7cf86bd8c070baad2b72e567ba1857b67983f0c10628d166fdefe2a4ea"
+    }
+  },
+  "hash_handoff_indexed_commit": "54325f1f2e02b4d760bac0d06cb7a1c4334878b9",
+  "output_files": 2247,
+  "frozen_dependency_assets": 1235,
+  "actor_scope": {
+    "Andy": 13,
+    "Andy_motions": 195,
+    "BVH": 16
+  },
+  "A_qualified": false,
+  "k2_0_allowed": false,
+  "optical_threshold_set": false,
+  "optical_pass_certificate_issued": false,
+  "inertia_verified": false,
+  "force_eligible": false,
+  "anatomical_bone_truth": false
+}

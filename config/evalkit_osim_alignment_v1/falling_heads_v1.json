@@ -1,0 +1,19 @@
+{
+  "source_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/datasets/falling_heads_v1/trajectories/ExtractedTrajectories",
+  "conditions": ["supine", "prone"],
+  "markers": ["marker1", "marker2", "marker3", "marker_chin", "marker_neck"],
+  "actors": 17,
+  "trials_per_condition": 3,
+  "frames_per_trial": 150,
+  "calibration_trial": 1,
+  "source_axes": "Original camera x and gravity-down y; upper-left origin, SI metres. No camera extrinsics or depth inferred.",
+  "nominal_rate_hz_from_readme": 462,
+  "clock": "Preserve every original time.txt sample; do not replace it by the nominal rate or relabel serialization agreement as clock accuracy.",
+  "common_geometry": "One actor template from both conditions' first trials, equal record weighting; all frames of trials 2 and 3 validate. Markers 1 and 2 determine planar placement; marker 3 is withheld. Chin and neck extracted image points remain present but are not treated as physical head markers.",
+  "numerical_budget": {"dtype": "float64", "operations": 4096, "coordinate_scale_m": 100.0},
+  "scope": "Original 2D point channel decoding, common planar marker geometry and OSIM projection operator. No calibrated 3D camera, anatomical head/neck centre, axial rotation, full actor or physiological ROM qualification.",
+  "measurement_uncertainty": "Independent bound unavailable; source residuals must not supply their own acceptance tolerance.",
+  "data_use": "Entire original trajectory corpus exposed to this A development iteration; no untouched acceptance claim.",
+  "A_passed": false,
+  "k2_0_allowed": false
+}

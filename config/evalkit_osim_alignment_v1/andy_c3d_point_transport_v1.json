@@ -1,0 +1,14 @@
+{
+  "task": "quantized_point_transport",
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_common_observation_bundle/index.json",
+  "point_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "point_admission": "config/evalkit_osim_alignment_v1/active_andy_xsens_admission_v1.json",
+  "workers": 4,
+  "precision_basis": "Original int16 point words use full POINT:SCALE quantum per coordinate and exact float32 scale / 1000. Original MVNX decimal local coordinates use full last-written decimal quantum. Rational-to-binary endpoints enclose exact inputs. Every interval addition, subtraction, multiplication, square, square root, reciprocal and three-term sum rounds outward with binary64 nextafter. x=normalize(b-a), z=normalize(cross(b-a,c-a)), y=cross(z,x); prediction = observed_a + observed_basis * transpose(declared_basis) * (declared_target-declared_a). Zero lower norm cannot identify rotation. Target coordinates do not place their own triad. Bounds depend on source serialization only, never observed residual maxima. Intersecting point boxes is necessary consistency, not proof of a single shared latent pose or measured anatomical truth.",
+  "scope": "All 13 original actors and 195 records retained in the ledger; the independently excluded C3D actor receives no map. Evaluate every frame of 12 admitted actors / 180 records. All 64 fields preserved: 53 uniquely-owned fields and 11 unresolved ownership fields. Fixed native-to-OSIM body frames and local points, bound to the current shared actor model. No per-motion calibration, K solve, extra degree of freedom or temporal offset search.",
+  "support": "Maximum-area triple of uniquely-owned points selected only from the native source declaration before observed motion. No independent held-out point exists for a three-point body; report that explicitly. Bodies without a noncollinear unique triple keep their point observations and do not gain full rotation.",
+  "data_use": "Existing development exposure, not unseen independent acceptance. Known-state, unit, reflection, wrong-actor, withheld-point corruption and unobservable-rotation tests precede the full run.",
+  "A_qualified": false,
+  "K_allowed": false
+}

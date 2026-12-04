@@ -4,7 +4,7 @@ from scipy.optimize import least_squares
 from .trajectory_objective import TrajectoryObjective
 
 
-def problem(model_path, labels, coordinates, observed, names, times, settings, *, attached_targets=None):
+def problem(model_path, labels, coordinates, observed, names, times, settings, *, attached_targets=None, rom=None):
     if settings.get('version')!='joint_trajectory_v1':raise ValueError('Unknown trajectory policy')
     import opensim as osim
     import biomech
@@ -36,6 +36,10 @@ def problem(model_path, labels, coordinates, observed, names, times, settings, *
     scale_position=float(settings.get('position_scale_m',.05));scale_angle=np.deg2rad(float(settings.get('angle_scale_deg',5)))
     scales=np.r_[np.full(np_,scale_position),np.full(nd,2*np.sin(scale_angle/2)),np.full(4,scale_angle)]
     groups=[(i,i+3) for i in range(0,np_+nd,3)]+[(i,i+1) for i in range(np_+nd,np_+nd+4)]
+    secondary=list(settings.get('secondary_targets',[]))
+    if len(set(secondary))!=len(secondary) or not set(secondary)<=set(body_names):
+        raise ValueError('Secondary targets must be distinct body points')
+    robust=[i for i,n in enumerate(body_names) if n in secondary]+[len(body_names)+i for i,(_,b) in enumerate(edges) if b in secondary]
     body=None
     if attached_targets is not None:
         if not np.array_equal(attached_targets.times,np.asarray(times)):
@@ -62,22 +66,29 @@ def problem(model_path, labels, coordinates, observed, names, times, settings, *
             pelvis=(points[ni['left_hip']]+points[ni['right_hip']])/2
             values=np.r_[values,(attached_targets.positions(frame,origin,rotation)-pelvis).ravel()]
         return values
+    set_options={}
+    if rom is not None:
+        from ..rom.constraint import SDF_MARGIN_DEG,SDF_SCALE_DEG,SDF_WEIGHT
+        missing=[d for e in rom.features.values() for d in e['drivers'] if d not in active]
+        if missing:raise ValueError(f'Set constraint drivers are not active trajectory coordinates: {missing}')
+        set_options=dict(set_constraints=[([active.index(d) for d in e['drivers']],rom.fields[name]) for name,e in rom.features.items()],
+                         set_margin=SDF_MARGIN_DEG,set_weight=SDF_WEIGHT,set_scale=SDF_SCALE_DEG)
     objective=TrajectoryObjective(feature,goals,times,scales,np.arange(np_,np_+nd),
         np.deg2rad(float(settings.get('direction_rate_scale_deg_s',10))),float(settings.get('direction_rate_weight',1)),lower,upper,
         violation_groups=groups,
         violation_weight=float(settings.get('target_violation_weight',0)),
-        violation_margin=float(settings.get('target_margin_fraction',.8)))
+        violation_margin=float(settings.get('target_margin_fraction',.8)),robust_groups=robust,**set_options)
     x0=np.clip(np.deg2rad(seed[:,cols]),lower+1e-9,upper-1e-9).ravel()
     return objective,x0,seed,cols,active
 
 
-def refine(model_path, labels, coordinates, observed, names, times, settings, *, attached_targets=None):
+def refine(model_path, labels, coordinates, observed, names, times, settings, *, attached_targets=None, rom=None):
     chart=None
     if settings.get('equivalent_seed_chart'):
         if settings['equivalent_seed_chart']!='max_margin_v1':raise ValueError('Unknown equivalent seed chart')
         from .rotation_chart import rechart
         coordinates,chart=rechart(model_path,labels,coordinates)
-    objective,x0,seed,cols,active=problem(model_path,labels,coordinates,observed,names,times,settings,attached_targets=attached_targets)
+    objective,x0,seed,cols,active=problem(model_path,labels,coordinates,observed,names,times,settings,attached_targets=attached_targets,rom=rom)
     lower,upper=objective.lower,objective.upper
     r0=objective.residual(x0);initial=float(np.dot(r0,r0))
     solver=settings.get('solver','trf_lsmr')
@@ -97,4 +108,9 @@ def refine(model_path, labels, coordinates, observed, names, times, settings, *,
                  supported_features_per_frame=objective.mask.sum(1).tolist(),
                  scope='Fixed model; all native frames optimized jointly using D positions, directions and geometric angles. Rate is derivative of fitted-minus-input unit directions, never raw motion speed or Euler differences. R is absent. Cost acceptance is not accuracy qualification.')
     if attached_targets is not None:receipt['attached_node_targets']=attached_targets.receipt
+    if objective.sets:
+        receipt['rom_constraint']={'features':list(rom.features),'margin_deg':objective.set_margin,'weight':objective.set_weight,
+                                   'scale_deg':objective.set_scale,
+                                   'seed_frames_below_margin':int(sum((d<objective.set_margin).sum() for d,_ in objective.set_distances(x0))),
+                                   'candidate_frames_below_margin':int(sum((d<objective.set_margin).sum() for d,_ in objective.set_distances(fit.x)))}
     return candidate if accepted else seed, candidate, receipt

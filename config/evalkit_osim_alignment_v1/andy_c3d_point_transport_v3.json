@@ -1,0 +1,16 @@
+{
+  "task": "quantized_point_transport",
+  "corpus_index": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "candidate_index": "develop_logs/test_runs/20261126_osim_andy_marker_semantics/reused_models_v1/index.json",
+  "point_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v3.json",
+  "point_admission": "config/evalkit_osim_alignment_v1/active_andy_xsens_admission_v1.json",
+  "workers": 4,
+  "precision_basis": "Original int16 point words use full POINT:SCALE quantum per coordinate and exact float32 scale / 1000. Original MVNX decimal local coordinates use full last-written decimal quantum. Rational-to-binary endpoints enclose exact inputs. Every interval addition, subtraction, multiplication, square, square root, reciprocal and three-term sum rounds outward with binary64 nextafter. x=normalize(b-a), z=normalize(cross(b-a,c-a)), y=cross(z,x); prediction = observed_a + observed_basis * transpose(declared_basis) * (declared_target-declared_a). Zero lower norm cannot identify rotation. Target coordinates do not place their own triad. Bounds depend on source serialization only, never observed residual maxima. Intersecting point boxes is necessary consistency, not proof of a single shared latent pose or measured anatomical truth.",
+  "scope": "All 13 original actors and 195 records accounted; independently excluded native/C3D 909 receives no map. Re-evaluate all frames of 12 retained C3D actors /180 records. All 64 original fields remain: 53 literal unique and 11 conditional unique owners from the original two calibration actions. The conditional declaration assumption remains explicit; no measured-anatomy or full A grant. Fixed local points and native-to-OSIM body frames bind to the same unchanged common actor model. No per-motion calibration, K solve, extra freedom or time-offset search.",
+  "support": "Maximum-area triple chosen only from the original local source geometry after the frozen owner assignment. No observed residual ranks support triples. Every remaining point is withheld from placement. Bodies with fewer than three noncollinear assigned points retain only supported observations; unobserved bodies are explicitly listed. Three-point frames alone lack independent withheld-point validation.",
+  "data_use": "Existing development exposure, not unseen independent acceptance. Known-state, unit, reflection, wrong-actor, withheld-point corruption and unobservable-rotation tests precede the full run.",
+  "A_qualified": false,
+  "K_allowed": false,
+  "revision": "Consume frozen calibration-only singleton deductions with exact original input, declared-domain, actor, calibration and admission identity checks. Re-run only affected C3D conversion; original MVNX, clinical-angle and optical numeric evidence remains its previously recorded result. Keep old failures and denominators. C3D use roles derive from original native correspondence, never stale optical role labels.",
+  "ownership_index": "develop_logs/test_runs/20261126_osim_andy_ownership/validation_v2/index.json"
+}

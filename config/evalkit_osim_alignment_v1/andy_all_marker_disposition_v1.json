@@ -1,0 +1,10 @@
+{
+  "previous_admission": "config/evalkit_osim_alignment_v1/active_optical_admission_v2.json",
+  "raw_index": "develop_logs/test_runs/20261126_osim_andy_rotation_invariants/all_marker_validation_v1/index.json",
+  "maximum_tail_fraction": 0.1,
+  "defect_rule": "Use the existing literal identical finite triple rule for all 43 distinct original marker fields, including limb and cross-body pairs. Any such defect rejects the original entire motion. More than 10% defective original motions excludes the actor in this optical source only.",
+  "scope": "Complete all currently retained 158 original CSVs; preserve the original 13 actors /195 records and all previous exclusions. Never restore rejected data. Do not replace defective calibrations.",
+  "precision": "Exact finite stored coordinate identity, no new tolerance. Nominal spherical marker diameter and the separate 5 mm actor geometry policy do not enter this decision.",
+  "authorization": "User authorized whole-motion tail exclusions and whole-actor exclusions for widespread original defects, without data repair. This fixes detector coverage under the already frozen rule and tail fraction.",
+  "data_use": "Previously exposed development evidence; no new independent acceptance claim. Source eligibility grants no A certificate. Native MVNX and C3D source decisions remain unchanged."
+}

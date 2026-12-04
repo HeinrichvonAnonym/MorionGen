@@ -1,0 +1,9 @@
+{
+  "source_registration": "develop_logs/test_runs/20261126_osim_andy_qtm/registration_v1.json",
+  "verified_asset_receipt": "develop_logs/test_runs/20261126_osim_andy_qtm/asset_v1.json",
+  "original_corpus": "develop_logs/test_runs/20261125_osim_andy_mvnx/corpus_v3/index.json",
+  "vendor": "python/third_party/olefile_v0.47",
+  "scope": "All 13 original actors and 195 original QTM acquisitions. Preserve the source-specific exclusions independently. No residual-driven subset.",
+  "semantics": "Read CFB stream identities and literal strings only. QTM private field identifiers, timestamps, calibration residuals and synchronization flags remain uninterpreted. A metadata label is not an active setting. No measurement error bound is inferred from residuals or generic manufacturer defaults.",
+  "A_qualified": false
+}

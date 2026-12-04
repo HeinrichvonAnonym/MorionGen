@@ -26,7 +26,7 @@ def build(motion, source, output, policy):
         raise ValueError('Export variant must have an independent peer directory')
     original=json.loads((source/'receipt.json').read_text())
     settings=original['key']['config']
-    if (original['version']!='k4-fit-1' or settings.get('postprocess')!='native_preserving'
+    if (original['version'] not in ('k4-fit-1','k5-fit-1') or settings.get('postprocess')!='native_preserving'
             or settings.get('export_clock')!='native_multiple'
             or settings.get('constraint_policy')!='direct_couplers'
             or settings.get('rotation_resampling')!='whole_body_so3'):
@@ -39,6 +39,9 @@ def build(motion, source, output, policy):
         'version':'fixed_native_path_variant_v1','policy':policy,'source_sha256':fingerprints,
         'implementation':{str(p.relative_to(Path(__file__).parent)):digest(p)
                           for p in sorted(Path(__file__).parent.rglob('*.py'))}}}
+    if 'rom_implementation' in original['key']:
+        from ..rom.constraint import implementation as rom_implementation
+        key['export_variant']['rom_implementation']=rom_implementation()
     receipt_file=output/'receipt.json'
     if receipt_file.exists():
         receipt=json.loads(receipt_file.read_text())
@@ -53,8 +56,14 @@ def build(motion, source, output, policy):
     t,clock=native_clock(t,motion.times)
     times,initial=resample_native(t,labels,q,float(settings.get('resample_min_rate_hz',100.)),
                                   clock_policy='native_multiple')
-    initial,rotation_receipt=interpolate_rotations(output/'model.osim',labels,q,t,times,initial)
-    coordinates,path_receipt=refine_path(output/'model.osim',labels,q,t,initial,times,motion,policy)
+    initial,rotation_receipt=interpolate_rotations(output/'model.osim',labels,q,t,times,initial,
+                                                   settings.get('rotation_fallback','linear_coordinates'))
+    rom=None
+    if 'actor_prior' in original['key']:
+        from .actor_prior.contract import load as load_contract
+        from ..rom.constraint import RomConstraint
+        rom=RomConstraint.from_contract(load_contract(original['actor_prior_gate']['contract_path']))
+    coordinates,path_receipt=refine_path(output/'model.osim',labels,q,t,initial,times,motion,policy,rom=rom)
     np.savez_compressed(output/'interpolation_before_coordination.npz',times=times,labels=labels,coords=initial)
     (output/'coordinated_path.json').write_text(json.dumps(path_receipt,indent=2)+'\n')
     head=json.loads((source/'head_neck_model.json').read_text())
@@ -76,7 +85,13 @@ def build(motion, source, output, policy):
     # The rewritten definition may update descriptive fields; its geometry is fixed.
     for name in ('offsets_m','attachment_local_m','attachment_policy','source_frame_bases','body_to_source_transport'):
         if definition.get(name)!=head.get(name):raise ValueError('Export variant changed fixed head definition')
-    original_domain=assess_original_domain(biomech.MODEL,labels,values['coords'])
+    actor_gate=None
+    if 'actor_prior' in original['key']:
+        from .actor_prior.fitting import gate
+        original_domain={'status':'not_applicable','reason':'fixed actor model; contract gate replaces base-asset diagnostics'}
+        actor_gate=gate(output/'model.osim',labels,values['coords'],original['key']['actor_prior'],original['actor_prior_gate']['contract_path'])
+        (output/'actor_prior_gate.json').write_text(json.dumps(actor_gate,indent=2,allow_nan=False)+'\n')
+    else:original_domain=assess_original_domain(biomech.MODEL,labels,values['coords'])
     (output/'original_domain_diagnostics.json').write_text(json.dumps(original_domain,indent=2)+'\n')
     receipt={**original,'key':key,'version':'k4-export-variant-1','head_neck_model':definition,
              'original_domain_diagnostics':original_domain,'rotation_resampling':rotation_receipt,
@@ -85,5 +100,6 @@ def build(motion, source, output, policy):
                                'native_fk_max_abs_difference_m':delta,'native_clock':clock,
                                'native_fit_recomputed':False,'head_geometry_reestimated':False,
                                'scope':'Fixed native fit; inserted FK path only; independent R acceptance required'}}
+    if actor_gate is not None:receipt['actor_prior_gate']=actor_gate
     receipt_file.write_text(json.dumps(receipt,indent=2,allow_nan=False)+'\n')
     return {**values,'receipt':receipt}

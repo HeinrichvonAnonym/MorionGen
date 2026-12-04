@@ -1,0 +1,15 @@
+{
+  "schema": "kx1-execution-policy-v1",
+  "base_commit": "45aff89172a2e325f5233223675482d67b87f232",
+  "mode": "metadata_and_frozen_assets_only",
+  "scientific_recomputations": 0,
+  "production_raw_payload_reads": 0,
+  "heldout_reads_authorized": false,
+  "KX2_execution_authorized": false,
+  "benchmark_unsealing_authorized": false,
+  "historical_regression": "Run the unchanged 1200 approved assertions with relocated output and existing source fixtures; skip the same three Han KX-test cases. This exception does not authorize a production scientific rerun or any sealed payload.",
+  "native_logger": "remove OpenSim default file sink in process bootstrap before model construction",
+  "audit_scope": "All KX1 attempts and descendants; preserve the separately disclosed X5 historical incident without treating it as a KX1 event.",
+  "threads": {"OMP_NUM_THREADS": 1, "OPENBLAS_NUM_THREADS": 1, "MKL_NUM_THREADS": 1, "NUMEXPR_NUM_THREADS": 1},
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard"
+}

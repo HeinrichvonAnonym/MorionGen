@@ -31,7 +31,7 @@ def anchored_targets(native_times, native_points, output_times, support):
     return points,fixed
 
 
-def refine_path(model_path, labels, native, native_times, coordinates, output_times, motion, settings):
+def refine_path(model_path, labels, native, native_times, coordinates, output_times, motion, settings, rom=None):
     from ..k4_fitting import model_fk
     from ..refinement import refine
     if settings.get('version')!='fixed_native_anchors_v1':
@@ -47,7 +47,7 @@ def refine_path(model_path, labels, native, native_times, coordinates, output_ti
     starts=np.array(coordinates,copy=True);knots=np.flatnonzero(fixed)
     starts[knots]=native  # Exact native charts, not just equivalent SO(3) charts.
     result,receipt=refine(model_path,labels,starts,targets,names,settings['refinement'],
-                          times=output_times,fixed_frames=fixed)
+                          times=output_times,fixed_frames=fixed,rom=rom)
     if not np.array_equal(result[knots],native):
         raise ValueError('Coordinated path changed a native coordinate')
     receipt.update(version=settings['version'],native_knots=len(knots),inserted_frames=int((~fixed).sum()),

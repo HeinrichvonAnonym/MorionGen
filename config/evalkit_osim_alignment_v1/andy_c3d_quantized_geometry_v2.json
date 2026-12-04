@@ -1,0 +1,14 @@
+{
+  "c3d_registration": "develop_logs/test_runs/20261125_osim_andy_xsens/registration_v1.json",
+  "native_registration": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_registration_v2.json",
+  "native_directory": "develop_logs/test_runs/20261125_osim_andy_mvnx/common_v2",
+  "primary_specifications": [
+    "develop_logs/test_runs/20261125_osim_quantization/sources/manifest.json",
+    "develop_logs/test_runs/20261125_osim_quantization/sources/3dpointdata.htm",
+    "develop_logs/test_runs/20261125_osim_quantization/sources/3ddataintegerformat.htm",
+    "develop_logs/test_runs/20261125_osim_quantization/sources/pointscale1.htm"
+  ],
+  "maximum_wait_s": 28800,
+  "scope": "All 13 original actors and 195 original C3D records, including source-excluded records. The new evidence does not itself alter source admission. Each body-pair ownership hypothesis remains visible. Frozen numerical bounds do not imply measurement/anatomical accuracy or full A qualification.",
+  "iteration": "Separate frozen continuation after corpus v2 display-label identity failure; preserve earlier results. Identical numerical and geometry rules; no A or source-admission upgrade."
+}

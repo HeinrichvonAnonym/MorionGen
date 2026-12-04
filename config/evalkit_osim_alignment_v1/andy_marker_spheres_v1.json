@@ -1,0 +1,15 @@
+{
+  "admission": "develop_logs/test_runs/20261125_osim_andy_semantic_admission/admission_v1.json",
+  "calibration_registration": "develop_logs/test_runs/20261126_osim_andy_rotation_invariants/registration_v1.json",
+  "groups": {},
+  "spherical_marker_diameter_m": 0.0125,
+  "semantic_evidence": [
+    "develop_logs/test_runs/20261126_osim_andy_primary/protocol_binding_v1.json"
+  ],
+  "source_basis": "The publisher protocol explicitly declares 43 spherical reflective Qualisys markers of diameter 12.5 mm. Test all 903 distinct point pairs, including across different body parts, against that declared geometry. This is not a distance cutoff selected from the alignment residual.",
+  "numerical_basis": "Outward binary64 subtraction and squared-norm intervals on the recorded coordinates; the distance upper bound is compared strictly with the downward diameter enclosure. (diameter-distance_upper)/2 is a downward conditional lower bound on at least one endpoint correction. Touching/ambiguous intervals and missing observations are not marked as definite nominal overlap.",
+  "scope": "All 11 currently retained optical actors and 158 full original CSV records. Preserve original 13/195 denominator, prior source exclusions, calibration labels and masks. Do not relabel points or fit body/scene/time parameters.",
+  "interpretation": "Conditional self-consistency with the publisher's nominal physical description. The nominal sphere diameter is neither a measurement error bound nor an independently guaranteed manufactured lower diameter. This diagnostic does not apply the user's 5 mm actor-geometry rule to point-tracking errors and does not change admission or A qualification.",
+  "A_qualified": false,
+  "K_allowed": false
+}

@@ -1,0 +1,4022 @@
+{
+  "schema": "kx2-blind-unsealing-protocol-v1",
+  "status": "SEALED_PENDING_USER_SIGNATURE",
+  "execution_authorized": false,
+  "approval": {
+    "required": true,
+    "signature": null,
+    "requirement": "用户明确签署本文件 SHA-256 与 KX1 清单 SHA-256 后另起 KX2；KX1 不执行解锁"
+  },
+  "tracks": {
+    "A": {
+      "actors": [
+        "bvh/Television_AssemblyPackaging/Packaging/S01",
+        "bvh/Television_AssemblyPackaging/Packaging/S02",
+        "bvh/Television_AssemblyPackaging/Packaging/S03",
+        "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+        "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+        "andy/5535",
+        "andy/541",
+        "andy/9266",
+        "andy/9875"
+      ],
+      "arms": [
+        "B_fixed_template",
+        "C_frozen_actor"
+      ],
+      "degradation_methods": [
+        "ardy",
+        "chois",
+        "closd",
+        "dart",
+        "kimodo",
+        "primal",
+        "motionlcm",
+        "omnicontrol"
+      ],
+      "projection": "S6 v3.3 g1_locked_causal；黑屏/瞬移断口复位；每演员一次冻结 M_K_actor",
+      "solver": "S7-v2 K2.0 unchanged; zero tuning; original native clock + PCHIP evaluation clock",
+      "outputs": [
+        "F_minus_RK_RMS",
+        "standing_sole_height_RMS_P95",
+        "native_and_PCHIP_10kN_alert",
+        "OSIM_FK_roundtrip",
+        "convergence_and_failure_denominators"
+      ],
+      "alerts": {
+        "residual_N_greater_equal": 10000,
+        "no_clipping": true
+      },
+      "failure_policy": "所有演员/动作/帧/失败与无效区间分母入账；不得按误差重选"
+    },
+    "B": {
+      "actors": [
+        "han/s003",
+        "han/s005",
+        "han/s007"
+      ],
+      "steps": [
+        "MK_and_single_hop_MX",
+        "five_force_gates_fourway_ledger",
+        "RK_Xgold_closure_v2",
+        "frozen_J_and_L",
+        "FK_three_chains",
+        "floating_penetration_discrimination"
+      ],
+      "kernels": {
+        "J": {
+          "family": "minimum_joint_moment_temporal",
+          "weight": 0.0001
+        },
+        "L": {
+          "family": "legacy",
+          "weight": 0.0
+        }
+      },
+      "force_gates": [
+        "strict_unloaded_baseline_drift",
+        "static_DC_mass_ledger",
+        "sign_unit_axes",
+        "COP_bone_optical_hulls",
+        "complete_event_impulse_momentum"
+      ],
+      "ledger": [
+        "dirty_data",
+        "incomplete_observation",
+        "repaired_engineering",
+        "model_metadata_limits"
+      ],
+      "chains": [
+        "R_K+X_gold",
+        "F_K+X_gold",
+        "F_K+X_pred[J]",
+        "F_K+X_pred[L]"
+      ],
+      "defects_cm": [
+        2,
+        3,
+        5
+      ],
+      "geometry_penetration_threshold_m": 0.025,
+      "residual_thresholds_BW": [
+        0.06,
+        0.42,
+        0.5
+      ],
+      "output_tables": [
+        "residual_AUROC_empirical_cross_actor_FP_FN",
+        "joint_clean_FP_floating_penetration_FN"
+      ],
+      "mass": "Table 2 independently fixed; never infer or tune mass from GRF; single-hop M_X only",
+      "gate_rules": "X3 unchanged with X4.1 step non-flat prop reclassification; no relaxed rules",
+      "incomplete_support": "three-state unknown stays missing; chairs/steps/hand support excluded with reasons"
+    }
+  },
+  "single_attempt": {
+    "retune_from_blind_feedback": false,
+    "replace_failed_samples": false,
+    "honest_FAIL_preserved": true,
+    "execution": "Freeze input/source ledger once; deterministic actor/trial order; infrastructure retries only reuse identical hashes and keep every failed attempt; no scientific rerun for a better outcome",
+    "benchmark_degradations": "Apply eight frozen degradation definitions to Track A K heldout motions; NEVER read Benchmark heldout task rows"
+  },
+  "preserved_seals": {
+    "benchmark_eight_baseline_task_rows": "SEALED_AFTER_KX2",
+    "Grouvel": "SEALED",
+    "LAAS": "SEALED"
+  },
+  "scientific_invariants": {
+    "parameter_changes_after_unsealing": false,
+    "knee_max_degrees": 140,
+    "subtalar": "locked",
+    "head_neck": "independent attachment, no new inertial body",
+    "evaluation": "PCHIP",
+    "q_domain": "native legal domain before ID; do not clip filtered excursions",
+    "force_filter": "250 Hz, fourth-order 10 Hz sosfiltfilt; identical q/wrench operator within eligible continuous segments; no postfilter on cone output",
+    "f_floor_BW": 0.005,
+    "mu": 0.8,
+    "tau0_s": 0.02,
+    "Fn_nonpositive": "zero total output; missing COP retains infinite penalty",
+    "metrics": "TARGETS and strict pass unchanged; no finite-winner fallback promotion",
+    "ergo": "six rotation native unclipped readout; two position representations excluded",
+    "force_eligible": false,
+    "X_qualified": false
+  },
+  "prior_exposure_disclosure": "K heldout means held out from K development; Phase A admission metadata exists. Han 3 actors have historical Phase A calibration, but no KX force/propagation opening here. This is not a claim of never having observed any Phase A metadata.",
+  "frozen_dependencies": [
+    {
+      "path": "develop_logs/notes/20261127_andy_bvh_closure_summary.md",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "84a5eaad2d2b1fb431429539b762348953f1fb7f4619c87fee653a4ddb7ab018"
+    },
+    {
+      "path": "develop_logs/notes/20261127_andy_optical_certificates_and_policy.md",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9f81c04e8b8a2ae84c1936601ebdca60a8def6b3d7811246c7bb7dc34c44713c"
+    },
+    {
+      "path": "develop_logs/notes/20261128_opencap_subject11_closure_summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e0d001146af4b3af5e98780181dfac1579218d1c3ca0a6dd0ecb2cb3b5cbfee6"
+    },
+    {
+      "path": "develop_logs/notes/20261128_han_s005_budget200_closure_summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9130e855df37feab507b784828b3203f58940e49d2f53bd1dd3c313580c57e49"
+    },
+    {
+      "path": "develop_logs/notes/20261128_grand_challenge_lowerlimb_cert_v1_summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5d0f96ceada42e47d557893131a2316dd5296ffe3d45a0bf2cb342dcfda828f1"
+    },
+    {
+      "path": "develop_logs/notes/20261128_s6_v3_3_blackout_break_refresh.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "19751cd85dff3ab65d730e3e91fc67e2905633f61e26a946722ee194df88a322"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s7_v2_k2_core_fix.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4c4e12c758b44f83954f44c3d885758548326233ca46e16294a474604631f1c5"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s8_prep_han_kxdev_and_k2_stress.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8f965315470df66e97e5a26e82ae8d50281d90a0899a18618685d6b2cc0e9adc"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s8_prep_part2_han_k2_stress.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "91ec2e90db2769febd024a068ea6dd6c5cd8669dd9384e930f501f03b8c3f5f9"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s8_core1_han_force_audit_and_closure.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3176d9f23d617e1758d7b9b11f4af129355a288a6aa15ce4d00421994ca983e0"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s8_core2a_han_xpred_and_propagation.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0db2cf9ec6daea2adf2c5241c369d036b86c491dca191d40fd39034eac0e146e"
+    },
+    {
+      "path": "develop_logs/notes/20261129_s8_core2a_v2_han_xpred_and_propagation.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "270fa1894967c4b65315e971acd4cd3840c549581991819edf5cd1f7288d40a7"
+    },
+    {
+      "path": "develop_logs/notes/20261130_s8_core2a_v3_interior_cone_cv.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b2f7c210092c1d81c5424cfe7ed46bf4ba904fe965074a48b564ec183721199a"
+    },
+    {
+      "path": "develop_logs/notes/20261130_s8_core2b_opencap_confirmation.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b5f3295943bd6dcdcb84e04fc37b66006e1dfd1b3347549f8cb573c182ce5a07"
+    },
+    {
+      "path": "develop_logs/notes/20261130_s9_load_gc_orthoload.summary.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7709ef508a0f61169332311533a7b9e839da2cca0963e43d43ec79be50957c1b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6730f9dca6543696085b00267dbccdaa0807173eb393e864c4ff10b32a6fd91b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e743431125cab736eb91be0855184611fff049e87c7606821a057157ec4aa94"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "396629475cf3963f4dfc9b63c0cb4799142f73f656c18638b63393c1436ca138"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5279a493c5ab0fe2d7725e3fd88b4528aba52cd672ce0ecb9121e812aad664e3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1f5cbf440d301553403053828a073866b0aa97ecb0524b80f351920f4111afa3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/a_to_k_skeleton_contract_v3_3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "af1bc4dda6f923ec21072874de867a4d181c3da6e01b8d5a56d9e23de5a914c0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_andy_xsens_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2d0c28fc89212e15dbe1d2ba676a14cc7ff21f77883f6a9c65fbb50c89b8fbc5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_architecture_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bf220a831f161ee81c2f6c4dfcc7abf1431044ad4c921c0e9cd1455592e36c3d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_han_b3d_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a05b863f58773c5bfe06c4cb6e37046e46596fdc829147ca10fd4bc14b66004e"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_han_optical_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bd61647f904e3d775a61dd49be573a7626684fc8b37a99a5ff2f2edc507c3954"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f7c3c8ade666a5f52513de012fb9a2752ed8a081fe6e7f82a5e4829325e16bad"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a16a2d238fb52e8e345804bd6c79c066f80e3c08313fd89350e4f99ad64c5f80"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_optical_admission_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "25b4de4bf40d88149f17b277774584a86c232500cdc3b985fae310af0661a43d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/active_source_catalog_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bcc9b4c3ca933d5c975e7b81501e096f51b063611227d7efce0ddb77888be803"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/actor_correspondence_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "51dabc5f5a7214b2576fee3ecae1a7a18167ec7d55fc37f292ec7cc1ae40bf2f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/actual_recordings_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a5dabe37ee8eef501f8a727401915132d962ac97d637c2b2fcb30ba9b51562e5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e90dc45806b74e075dd134d6964495e0c09a651b65c3883665b211da220ecbd"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d2b1a9a7af2cca90a4edc9e3e6d610785fed6567ca1df99f269bc23934d3484b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c9f33fb8e97ab65edb51a571530b851a1f254f576ccc48567c3aca29894fce22"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/admitted_bvh_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "95cb87b508a49b283e2c43570edd913f9bbf87493f99390f9101c9f957c48808"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_acquisition_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "669d6fd6f8e38e5ff5632b669c71abcc20e9bd967b55faa95befa0d5af5b655f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_actor_features_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a38b0108734f641edc95f0131742394904db58354104f63b43807ebfb3a6de8f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_all_marker_disposition_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f7a8a5fe2835a9b64212e38d508cfc51e0ca996fc34a6ccf0ae39caca972903f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_all_marker_identity_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f1f97967ea9660bf06979774026c142779c8568775f6f0146ee1dee6ba37f0ca"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e45614ecb779c1f655b0e6cdcfd55245a31c0aefd2376e5001254bff520ea293"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b9482a4adec44706903630aad4e995b85327ba3beedb8d1d5c053abf6f72cb2d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "50be738b8224e30bd1425a4ca7bd52e1c26af528e3406377bf133c9f85de4db1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_anatomical_frames_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ff9da569ba7470071865606e9aa5e545273c8fa9439ff913ee516f1703a409b6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_ownership_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6622a7bfe50ed9f3ff711d920fc014c6265d7b0527dd6a245af1e68ce162563f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "51a5b35d5c5c426c25ba84408f3b0cc8ac341020126df559c77378f641115285"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "91b3b0dc58e35c109976ab9321604901ef2f6983994feca70e13de69a870c267"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "71f3a5cdc576a80f60553911db927e3a923a6117ebe34f0c5cbe3691bbd168b0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_point_transport_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9de347d5a42f59868210688e4ee1752353581f88ce58b8740c69d053a6c9ee09"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_quantized_geometry_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "847caa178d0bd95140df62f294308815f7bc66861ae79af2047d5deed9ecc69f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_c3d_quantized_geometry_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c81cdbd593db5b08f87ac41714425142ea3759b354e281d2d1f9bc6ec0dd1cd7"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_clocks_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8fabbb9819db60e1b6c6141e96370f583faae4d952bd56008ce2eabfcb797982"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_clocks_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bb1618dd0a51329d2b5082bf58dd162e1031d992895c348dc37f2bc1a0f60079"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_component_reuse_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0dae833d846e9e279f355f41fed804b081802e56a669027b0854f3d68bfe77f4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_component_reuse_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cc0209e58a058e25aca73afbce9a0d832f734b328e28b4aa006966fa444b0eb1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e26f1dda089897afd7aadad920a66ebded33a69cd1243274215d40f180ae88a0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a262efba30c7f60784f38474c63db24d8b3bbe70336a1242bc43223a4e95a82"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e2b1be4d7c6656995044b96a94bda8031c1d6bad315bf45496e5d9ab484e36e5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_cross_source_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "028813aa2d9dd37131af1be70b09233ba1d175a8e7128595d52be0b06458f78c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_full_roster_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0e6a36507a9c8b28567e94fb11ac788d5d032e29077cba52d40c8197e7ca79c4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_full_roster_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2bcd8502c3631afcac8f854894869f954cb6200cf16b3ddbd86f28ba78faae85"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_functional_frames_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5349bd50cad00b1519d58a348bc184152ae515875a32d08cf1fffb583e7facd6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_head_bilateral_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d5bc54ed392802bca3103c4e53a638141d54b3ca7c71d02c5842ea64216a7040"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_head_consistency_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c462371b0486044b0abbe1c703f2c326b72ca0927bfa3cb7dd1aed6e684c64f1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_marker_spheres_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "80a505de944a4360615f9273d4ef0cee5aa333d0baf04d4738a6aea01f6ba926"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4509d58b50fd0797410b9c8f2f4edb9872a73b8c526567b96db3e0b6e5d1ed0e"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6de99d62195678e796b319be8de8bb79675b0233ce146c5a5b6b1549f2c40b3b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c83865255032a33c75190134162741065752179e3af731e4c5e1d8529c369752"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cdeaf2407cc064597c793f7f9d40b9617bcfa2c2d2f7ea750f9855fc6b569642"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_asset_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6c9425b15cbb60f42ed11c4e5958e296285e1ca44193d99e28c909d9d9356e68"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_c3d_geometry_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a8133257b909ce834a022195faf0590295486d70e3722500fdd50bb02004d4e5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_c3d_geometry_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "65373e894562fa7a2306fe787b206ee821e121aac2aefa1efcb57cdd5e0d3ba5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_common_actors_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d5635a433a10a4cc73b9ee5523297ee83142b5f3bdcffc22bda160be5bedafad"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_common_actors_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5f404cc613f9643326518240c792fd19fe182082419ab019003a06202189a471"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8545845af70cc24e5b46a3c6c02fbee1e62273439c77300922422923d6b10472"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f32935fee11c5f5142f2b17051315b079db498a62b249af15996984fb6366d7d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_corpus_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a04204bd1fe11b5b7662dd8028ccf91ad833b5fa82a39aa387db511d1635c0b3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_first_member_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f6892c9b2aa098ac18b82f6b3e298a374cef0bac3e9dfb2887529e4aec2c8d1c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_model_audit_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47a88487e37bf8c49dd4f2f096c011522a0d9ed0caecba3aec9cd4c0b72aefc1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_model_audit_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2be2a6b2e8d92cd0e6105202b4369867539328b80b6f0daa1d5e2a8123801789"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_pose_replay_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e01f93bb083a93ba4a3ca42440f512294ba5e5274c5816f5909d1ca0bba889ea"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_mvnx_pose_replay_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "850ee1d0af271793e2263bf4ee7efbd7917c8a6e351bf4e04966ca594d43f895"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_native_entry_audit_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "05292c28608969a736654ef4f7ec7c27b8e653f38308e40a90a2dcc47ce92b76"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "61b823f003ff343524c34ad3e6eb13a2077a05a4e07861a6c857d73cf5ed1bbd"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "720ec4208a8968a72296574a3c904ce333d13126328bf31a25cabc6849c75e73"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "947b468fd4f8f6cf459a6f447bd39e8fa0a88cb3056d89b8693e46b8b8187b6c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_observation_transport_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a30099423d22e55e3aba0415ef9f410b29803361bfe9ca2718e002fe031d92c9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6471dcb64da5ecb054f8e0de5461598340578ac86c7add68dccf3c961d695791"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ffdc6e85945854eb438460e5b70fc23bb1c650fa23d5c522bfd0b64cf1a6e717"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "db60f3e6a9727683a4ec45b012a139cfaa6fa5749fc6495a3a66571e980a3b1e"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_actor_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b1229fc8d696da6e725405d379ee45539cbd510015d31fc96e883a6281ad2e4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "977c8bcc67c56211526cddaff29770b4f98f0bb61442b416c9737e28a59b3dc4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "44a591fe66da34c816da0da48eecc3edaa8b94222ce5ad5f98af68e8c1a0efd3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_articulated_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6b82d33b9eef423678993299d2f5362ca945d2467f4c4f40f726f1d31576e5ff"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_disposition_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "299014e90d736c1b52f88e55999280dbb4aed6c9cfeace9c42e6ee8d97d1707a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "70747906dd4ba8cd3fe06dec9f5056d751b34529c917dcb91c9ffff8a43613ef"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "819162f8764fa4ecfa0fcb411a85b524d2161264060f736d1492d37e50287718"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_independent_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "640300b9f741bf89ae157746d3e7d7bf4a386ed5de5926a59a9e649d832b29af"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_invariants_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ec31d577b6ae0168c2aaf32d9e3ea877b1ccd65aad5f574c5e3d6c7314ffffa4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_invariants_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f40c64e1943d7101df203cb46593fb3451815145396209ebacb2a3aab27c9cf3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_layout_screen_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c88b7032903d6388faee656c7c38a413b3b2f214339cdda399e1214fca0d62b4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_long_anomalies_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "734df34a6822931e4f15246b8a5ca6eeb9e3f55573253187ed64d4bcbf24d9e1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5d91129dbeff548e827a3384fcdff6b4d7ae5eb4ea1d82042f2da9f6173fa960"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dda1eba63848081328810779881ae9c439d64b532d7f55eef294b8b134436961"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_observations_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8651f980dd92e01798085a624359e21b8def94b7ab581c02f74cb9cc68079517"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0daac04c92cd22dc44cffa018e8dda03a3fe3c04e5cd541d1b38b06eda73f8f0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "64a6ee93bc3066180f1a5c8620e102bca2916387e4b67650dea02ef2d9bc87ff"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_pig_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "74baa0264369fec2513949fe3ba7ce02c89eafd51fa30be3cb9b8c55cffcb65b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_repair_benchmark_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2edb0c05e59103253f7e4cd87f6dc48a0e5ecbbe4411791772a454e80a66e0e3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_repair_benchmark_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7dda4ef7ca74697e9aee4b4a3bd1286209152d9f06e2ee8d813afe811593406d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "08c9b11d33223a607a1e85810f51085ec50edfd33aacd8eb5d99a029288fba30"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "458b6bd29e16482404c5139c9502321862358484df16af3b14cea93e82187e61"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5507e8adb7e52b2f667b37187303264982a609e28bd4e46847af9427e0a73b38"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a7dddeb465bf3eeed44d8fe387e5bb0b88cdc1406926006a6b1d592c87e411b9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v5.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3b5936883336c15e3093b5bfe17dfeccc2280e3fb701462016a1f179a5d01b04"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v6.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d9eeb6b17f554718786d3ff9e3496ebf33236957983eb16d245ba74fba43f5c8"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v7.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6e74ac2db1fb33608a0bd9f229e75afcd666dc960fb3c503069a9864b1c502fd"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_optical_v8.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ce9d507c0ec1ca264fa7e57cb5067be161b89d9ed91cd8dd124d6480f3388b94"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pelvis_surface_consistency_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "95f6506e7efaa84f148ad15a11141f8637d28b7a7998dfde972607739622d390"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pelvis_surface_consistency_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0b2a9b42e1ca777d04e932007d3d467e7b6bb9c537a2ed94436b0603c36dd105"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pig_combined_review_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "14d397debb46988507f2c92eb68b6f61455fc3fc6093fca5e6f2d09cf1263861"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_pig_solver_review_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cb74da782331c140e0692f1da4b1961ce25e7da9604d651839f85a2538be0278"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_qtm_asset_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f6ab016e8f314dc548a90ba4593635da8ae3a87048a114de8feb3a6746ee6f18"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_qtm_evidence_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "606e5adcc4f4ca967e63d1b51215c1901781f1d9d4bf3e1d2fba6760abf45103"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_rotation_invariants_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fed07f4722a8be3652efb5cc65d8c8f6c304d4032d7b04a6c0d07c6bb623268a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_rotation_invariants_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "de3f59490de67f1d1945a886331f36953d57e8308957bceb471fc5adb2a6ea02"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_scalar_features_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "aebbc5a6c0ba610a1429decdeb7730f1aacc024440d1889ccbb0ca86fa4ba728"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_chain_audit_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1ba66a069182f27d44c9a1eaecbdd16287cf9655b39ed01e37eb4fea1f6a8763"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_chain_audit_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fcc061c0fa05c7dd429bbbf49b9c4f87a75103222f2ac6c77986067de9b4142b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_views_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6295bf1f334c40b57ae2b07afae65dac71c43df8a046fab962dcfeea0f2f055f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_source_views_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ecf154a417ad42468fa25ef466ce2e0487ee42a035956bc1c289866640d46266"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_thorax_surface_consistency_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8ce142b25ec22f507dcec07913595479ef0407406d72ea03cf94462044840ed3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_timecode_audit_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f533ffbcc43fb9d9242e3ad05589bf84ef220a1d5be7af8da5b42bb300628731"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "af5fffd2e93e29207a25dfdeb44a5ffad63dbd82858a6fcfc7a08d436d73e460"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "628a219af14898cda15a6b4b5da7abb48ba7f295990fabac14d568534e9503e9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/andy_xsens_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "36512dcbce1447a297f1afebfaaa089214a0ed184e7a6ba61fef857fa3e9fd7c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/articulated_bvh_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4da5a9bd8d331a81684ae198c7efac71922dc20d9f23740807b33c285c7395b1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/articulated_bvh_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8ab6dff4083ae224b98eb129327290b43f4c9616ae5c95e7f84f0784ae773db6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/baseline_public_binding_acceptance_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7f7d540b7464434c7ed54740778ee8abded6c6783f2b161ff95b1391a2f91b7d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/baseline_public_bindings_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "24949cf31776f40e139fbd708b5186a3026c07d2221b5fb562275e29b2e1e907"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/bvh_public_binding_acceptance_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a6e33c748e9fc85dfd67ec90ecfe663e96b5c9f9e0cea8ba4cf0916befc107d9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/causal_temporal_pilot_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4784a9f14d5a160742c0fcd60ec728dd59bb08d32e6f75c2806e5032a4072594"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/conclusion_audit_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "85823c1ee44b1443706c7ca5c160460973d4da53613c2e28808292df24c3e710"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6e2c3daaa1461069e8a07ca85620af7b4f3d55416376f26f2ecd07fc1416a501"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v10.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8189131c478821cbad76f4938e29a67edbf82d7c70f74431f0cbff14b66ac8b8"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v11.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6fb5b2e7b434424c17088209516a852e6de20b0f18d7f802b6bc1391c307d49a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v12.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "253b4d53ecdac16c878b1f87b21f3b41a850e4b4f2302462de0337d8c526d599"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v13.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eb42f2bd595df0f2eb033a7084bce1c93b9da3ee3fa32b24194d5e29e986b463"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v14.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d941682d0f8950243b61524e018400d99d4b151f03ac95bd93253698e6b20ef4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v15.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0e31137b7611e39c0a8995f74d2250f6e166b4668415a61ed39626bda7f45398"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v16.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9fb6d94e164ddee2eb073de29a7f09be4403dd3c051f927369200b227bb179ff"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v17.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "40f2ff951460d54bdff716cad2f1ce42b28e85f77b7aeaff305e8bcb9693db30"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v18.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "93f53431cacdaddb56af617b3ba7638f0c02629a96544c6436ef9fcc2f460495"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2045d34a89ca10b1c633492886abcd9de3e88d40acf4c1c2d9bb53cbf7b33bac"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "39fe646902d46e86973b52e4861498f87480626d778c0b3918ee66eb676a99c1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f95c94820d93af07f5222f6eb8715fb5eab21be0089e3a78fe9d7e91596aab13"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v5.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "61f1ac3a404dfefff225cadfb22e30e61ca7043f3b0a5e818c1d5c8df286efb1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v6.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e02f005e521f8eec500164b21e7a3b0c352466e7841dd1d6761e9308a96a9bab"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v7.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "902bcc65e2e212dd4c3173d6cbad4211e1488b383f542059e92bc72852fe7e62"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v8.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bef91f447189698c2cd09591adbe3d2a56d6f2b88a7ab6c02ee47b653ea6e2cf"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/current_requirements_v9.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f2320bf7b65ab972bd8ebcf35e36974877fe0616b51d847e1d41eeb4dd0fba0f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/dashboard_closure_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1657a9193003cc34d29f267aa61c86a97790a1d72bf32231bf1588e2b4d3b9ad"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/dashboard_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "815ae36fc5f2dda52ef369eaa19340ed3e70d580b00f16c84551d7495c4145dd"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/falling_heads_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bbe6bb2c90bb08ed5c3d08001402fab635fd0f8595e09ffaf90756e8a530a0d5"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/falling_heads_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8f25c192ebad30cf9bdb824a843db3dafad646b2bac9845496343e262f95702c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/fixed_skeleton_public_features_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "741742b861a1bb322c20d8763ce28d4f34049920983ee8a7fb0e2f8163f9dbdc"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_alignment_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c764d8c945d54521a993d6b35b86b52ecf5f10f858b8a4042b915242bdfb5627"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_alignment_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7d98eb7db7aad385fb95731801cee66a7136820c2bbc5543b4e96033f0523e5f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_execution_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c366d7551a143e636c008508323dd869d8ddfd58ee35d9d3267b5a2449bdab0c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_features_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "42a916dd799eec9e123dc32aa3e8715376d9681c35a4fb88504e1fa3c9baeb69"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_lowerlimb_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b6dd59d8f78f39066b9b31f2ad45f11f3353071c4eae2308f8de05abe4fdf581"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "26370810e36006b3b12f1086c3ae5d284b5a4e6f42dc365853ce0b61c0e73910"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_optical_disposition_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ff5637f8911c648446468f36ce89330ca7cd08ff07c0f4933fd6b54c21e8b7a8"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_prescreen_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c410d87b1fea47cc4104d2cd061cd04313b9bbb3701fdc9b9d7e69ffc01d26fe"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grand_challenge_sources_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7096cc31b44c54ce21ae206a4206c9ca822d110fd7ff92a561ced7392c2d84b4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/grouvel_optical_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f69c76aafa3195991df206fb3738b7408979cf9a02d49c65d86c9eaafabcb2ec"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han17_auxiliary_nodes_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eaec69f398b5bde47a6dd8e4550cc55dacbd1e3030b38338c163801da76fa755"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_b3d_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "56519aae17286393a99f4929d1fdac57cf959621687d30c970e394b6da4a10fa"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_full_source_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e8f67e624aa67c6f6870cd1f9405271c38e0aab1fd179f4ed7151f09209c7866"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "13944e0668dbc722edbc6d82b22cfb4edb8fc5366d4ef87f5d284b44471e533a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b99559a7da757245e216349b2998b955c4cfa768e7e8d061b3b1c222d84c4b7c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_head_chirality_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d624ce7ca148571d8769b458eafe74a7d736a426ac0e88ae09f977e7452a1043"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_kxdev_k_actor_registry_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b946d3884bcfd76bf7f57a9e73484634c22a5442f72aff75a5671e12becee398"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "af1f8f55e98aefcdd81add51088e18fa0b42a5f07b54a7756724fc15fbee7deb"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_disposition_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "93e5b567a47e5477860d45c938f24e620cd02479ce4d45a797001224896c03cc"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8ba71277629d5a79806d3e4ef5c069f6b3fc43126d20fc35bde9d1179cc767c6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_protocol_v2_1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5bd3389ae69da00c4d64f14486c96df4f3406d130c173fee8bd6d0ba57aa9792"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "69f24361132b318028ac332546d44bde72ead54cf0ada19a12f26edd4828b199"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7e11cd71f20c97df7ee8ff581409fcb2c1a6c1753fe59a712796ef826e70c1e1"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3e0c1520b57ed3f8554f31b543a2cd5fd168fd621c1aa8048ca72c8b2e497792"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_optical_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "daac88837af3721db7b8bb1a50581b258293f4a50bf5e3a5703bfcef4172e850"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/han_s001_s006_ablation_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f1ffa27bfcbdc0f01f78eb5a415d447acb192a4bfcda4078d56b5be00b8db2f2"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_actor_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "134e0f6032056c9d3a47be1705a76f23f3a73a486ccca62e17a00e4de3eb7523"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_points_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4442551119f3f1a4d9952ab57a41045da32f55699642ee7c7bf7ed0357f7dd87"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_rotations_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b7ce327d701d727de1d31bb2c14011623f0c7191543495338a19412ccf96449"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_rotations_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cb42dbaaaf29543ed8d8b4dd6b97d7a0fcd30fd9df24a2bf42e9917ee28aef63"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/humanml_semantics_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ed0e59a98ad1e46e76c083ea2f4dbe5b00092dc1c54e432b00eafa138a6e981b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dace78cf9759d5543008b801d244aaacc258998594f2c11fbc689815fdd19c31"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "edf762c7aaa1c9ae61e4dffdb780d2c52482d1845ddcc64dac96a2b7914e416d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fecaa55140117cd0584b705961b2118bf997d4dd56d9e649ff316ead1c7b9b01"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "952ff001c26969ef5185ae2262bf878708a6dcf246cad41ec4b3d5a6c848eccd"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "31a03486e0adb81e5abf986786fe5e4ce08944fe61b8e487d2bbf1b51c1114af"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/k_actor_registry_v3_3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "35a6103f4b2c7943cf39d8c527a347929250a27d99ac3953b7254e0a4ecc66d9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/laas_optical_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2dfe4ea13288b719fcd4f29a04f607225c939c92f0aad3081fe13a0ac4c0db7f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/mastic_frame_repair_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a6e5219b2b6dda5c2607e2b5906a452fc686aeedfe289379ffe633aa9fcb666f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/modality_policy_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "510928a44ede74c3ffd09d5e957c6986b1349cddec6a885c87941c8f3d494c84"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/native_assets_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "06f028be9342df4bf95f561464af20eb3cf1cf2915fe0e2cf1ad45fad11721aa"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/native_formats_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e0fd507e4d5acf81e2fd4be90362ec751d6185cb57a05a97510c1c74e74b80ca"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/neck_points_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4602891b1aca0910e27eed3fca5c89c4ab6cee952d794941b7cb526aa19340ff"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_girdle_arc_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5cd5ed02351a59dabfcb43e8828c5e60f7ac718bdb1f1740a3180de967f3ba18"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_native_public_features_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "892d457edc60df847a025e9a493d17d01544c98222682d4ddece6da55e5c1ae2"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_observations_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2dacd176239d8a1374e7ce0daa628b8b5f5c03a40141b656905d11c58c78248c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f2b9bb1aea41b8877cec0e7f33d0f3657c61dcc8a47e347af9f9ebdf2cdf74f7"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_disposition_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "afd9198e3b3b18213a71f0a737e78e9f98f707fb8ac6ad59440d25d04dcf6dfe"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_optical_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d5d17a12c66fec22e3ecaabc5b8ac80c4925c9cba96dc52884c7afa7a7e17347"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/opencap_provided_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fd33dd3c2e4db7bd62bd9ee6f93f27be1af269948743d82247956677d2116ea7"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b2c0574baf1ab6ea32b8c991557c1a20854ec12a4b0012594f021c3081b7a0d0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1c41cd4e37e7c832b00977729a3fa1dc09dfd7ed3ea3496b17b502d03a83aac4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_articulated_policy_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "894b35be610faa3b1d7749e46922c6f64cb25f803082481d8c38eb09ff7e9e29"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_bilateral_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7e2e9b403c8b5d08872ad95ee8fcd6282d1aca80b6be46f723f83fb12659d860"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_public_binding_acceptance_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c459951942cad0469aa0bcee32500e23ba31fe8ae0fedae1900a8f654270176a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/optical_rigidity_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d8f082e4defa35691b8e900969a3f5fc5588a4e32fb038c3b3a56898d48b7df3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/orthoload_scope_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e703b1ac26c601fe78dfdaf0057b43ed1f3150bb90a3107bc23dca69257f90c9"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "aa2493510fa6fc4635a2eeacbaec80451cc1214949415a702e841e2ab51bd1a0"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f094854d9fb5d89e7f0e83d6248823e4959b9dd6409945f569fa8018c2ef1ff6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d4519cb4413dc0db6380ab56253c3dce680d4b9badbf68cd7da8bb1d9223e669"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9c3feb2017ac2a4f518bfad62524da16000f60853b9e3c2651c598d25ff95a88"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v5.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "faf81fc62109d1452453357dba8920a4f23bec9bef6d79def92d45552b5e1f5d"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/protocol_v6.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4ca22a25c037c0b1f2a596eeb67221a87f572ea0241bd2e410a5904aba04291b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rajagopal_subtalar_experiment_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cf96abd4668dd7fa7084ae8f880371fd0940a5133ea5d7343e9f9e5ada752a92"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rom_rotation_acceptance_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "359080967cd0428bf68eff771a32d592bbe6c7e379400aa18c60a7cc669b400f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/rom_rotation_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "067196ddac2dcd32c31a4ab80c243b24b62cdcc0db1bfe303b5016e72d8e5dac"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dbba93a3f844204a7dec2c6e4020817b87cfbd4c745c5bb43c574dcebf03bc13"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "465a573c5e2f97a06a88015bd7be15e218459ecd1ac765558b48054fa96b31e3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/round_scope_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f6033d67eb64b00a2f43c9537113617b150089139df4252102b9606b30e91e7b"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1c09484f02547e1a8d621b446c3573430a33eb8ee181a1694f5530b30089761f"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9c8977d996434a95f8696a49857652fecb19f2e6af2b847e63c5a86e730c2a9a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "02062fec505111afbff0ff6beebb822b23e5e155484433478455c75c542833df"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s6_projection_v3_3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e129d32379d7ac7125536037ed17307db45eeeae7fcfc4644041337428d7c3a6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "713f773de954c6135e33dd760415c5531b2df48e438bbc3ce1dccbc15ffd7dcb"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_development_panel_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6ee1fa24ae14e7a70f0b64e03cdf3800c4bef378ab24ce7bc90a909d5ff337bf"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0abe505521500598ed637c9787882f0487f9b59e2c33a32169d97956be0fed8c"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s7_k2_fixed_actor_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c833ab66a6b87d3e07017cfd2ec703499f0ce0f16553265a450558b02da5b520"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core1_mx_registry_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dd1d7940286ae97d98ee305cd19e5ecec3aac1a83537ca981b384253290b46bc"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core1_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4df545cf051ea05a39bc4e1c77a6e068ce6864ded8d0f0e37ce4f8f9e4e847ab"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "71e61974d32ddcce0c7204b246e65d0636ecad2d4b6bdeef71d758dcab68fe56"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v2_protocol.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d4eda4610ed9b96cc6d4774fa62e4ad1f661f61005bacd5fcb51d764fcdc37ca"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v3_diagnostic_addendum.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8f8f9caa999dd16bc197e7f3577fc4aa44cbe96d007ff4122e5d8fd477350e8e"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_v3_protocol.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "db40759da7f19b75cd043f1762b04898ce4d7d2e358c95fc10ac742e4923d798"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fb11d2c26235f449e855cb794f19a6ff06ed66c369d5e19f9c3da63ee98a7992"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2a_xpred_freeze_candidate_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a7646803941c0ce957ca3f9c39597e44f43adfe67bc102e2be58a27854429abb"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_original_mask_addendum_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b34d064569ae581ef56d13f95706c59edfcc4cadfaa85ec4e27ea7a5b6d8dc93"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_source_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b097365b8974004aef667ff830d94420617a3b7c61d9ad665f9f872a7e4c8776"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_core2b_xpred_frozen_manifest_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1db509aa873b1d6d54b86b868842f30ddf080614db98023873b3550df99b8ab8"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5756d8383295fa79910d30ba5c10de8e6bd94969d79fef3102687be446a8f0f6"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_han_stress_panel_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cb65e70575dfd45167f86a76d1dd66e2ce07a1c16e068af736a01621d5289823"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s8_prep_part2_han_k2_stress_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5496904899b0c71a2da3c90b82613f67cad79ab8792e241e8c8c80cd4481eb0a"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s9_load_antialias_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "da8589d4f489dda3a70776b559b16546d97a584b63dd9821ed9e9a38f5dcfe03"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/s9_load_protocol_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0be955adcd5c3e2f6fb1b384cc6c4e44e6343b24221c9fb720ab17569dfffc26"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/scalar_rom_alignment_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "38b73dfce17fc4d728ed7b601d9f7a6437799a7f7d4fc1dad0bb3fd336b1d890"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/segment_frames_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f0ad5b767604b5121d15250662becd904332db2797a00552798be400125329a8"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_admission_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1ee53d3804f767054d9facdc7af1163d1900f9b1311eb449e9b9d2582ebb6bdf"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_admission_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a5435fc015cd045db42e6b865772093c9ee5e3892c1be8d863c6d8422cdaa151"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7f0a5d9dab72c1b1b79c6add7558aad021263021bc8ff17c1276647bed4bc6e3"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v2.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b99b721d5bbd35d43bad10ce331fdfdf613b412e8680ce56e685dc64bc4fd7e"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v3.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "22a4d75960f6a69e0423e045997b92b2dae1f25f274c13f1e2115d5e8b10f6ea"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/source_consistency_v4.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7f70a94bacb7d0ed5673adec815a9e98b8eb40b392e0b0f4081a00326a5c51d4"
+    },
+    {
+      "path": "config/evalkit_osim_alignment_v1/world_v1.json",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dab02575b8f76aca2d8058203bb1126fa8040fae7bc822bb26e59e3ea47ff720"
+    },
+    {
+      "path": "python/scripts/osim_actor_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d19d8ca1c46a5e0c9e01fe4f84215ffaf21dab8d1057b959092b3d1a97bec527"
+    },
+    {
+      "path": "python/scripts/osim_actor_correspondence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6daa0f40d65d8c34c16643c959030e29c76a4b6cbf06b12bfeff4e82bd5f77fd"
+    },
+    {
+      "path": "python/scripts/osim_actor_projection_pilot.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c70785cf55f223af5a8022d5b7074f8d230fc61ef452192c3fc7eba7a3fae4c8"
+    },
+    {
+      "path": "python/scripts/osim_actor_projection_pilot_v2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "65edde307d9a48c971abd1984115c5770bdb80175159d965ef2872b4221d3dfc"
+    },
+    {
+      "path": "python/scripts/osim_admitted_actor_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6ecedae3fc4f97f44e766ebbe8a8591567a22b879116ce406af22e26ae1f4824"
+    },
+    {
+      "path": "python/scripts/osim_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "356ef5f96f4803023fb86e6fc87c2cc8d1ca735355b475a7df282a89a3056414"
+    },
+    {
+      "path": "python/scripts/osim_alignment_dashboard.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d8b949debb0b882b00aad3db57c550f9c9a31e7c6fcdec02c8b1d0504751928b"
+    },
+    {
+      "path": "python/scripts/osim_alignment_dashboard_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e9dc941b668476f2e0d9578403794388308d838f217aedf2934799325670a4f5"
+    },
+    {
+      "path": "python/scripts/osim_andy_clocks.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "20e7378a1450a94db878efdbb766028a5425b5646d121c8ecca9d867171034dc"
+    },
+    {
+      "path": "python/scripts/osim_andy_cross_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a1aca383f2bdfabbfdf428efc1d0dca36e19240588d9343e698f05cc5d09a8e"
+    },
+    {
+      "path": "python/scripts/osim_b3d_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0acd511eaf7e9a9dc110709cbffd9437baf8bc661c215d2bb0d45990895f06c0"
+    },
+    {
+      "path": "python/scripts/osim_b3d_source_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9900f454627db78a9d06b51ad8a59319fbdf123358194723ad89570d4db6b4bf"
+    },
+    {
+      "path": "python/scripts/osim_bvh_public_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1d6bfb8030934f9d98c678816dcdc0894ded9efaa18198a00851056ac94c0a64"
+    },
+    {
+      "path": "python/scripts/osim_closure_completion_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1a2e035e48a7ce04f52a5dd194d93df1145907b27480e4b394bd88b233e9ab61"
+    },
+    {
+      "path": "python/scripts/osim_closure_delivery.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3d6e1a803449333128506e6a990d382c54d849449888126c34df36e8305b25ae"
+    },
+    {
+      "path": "python/scripts/osim_closure_distributions.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8c72f8888c44d41b36ee8cc8c2a42682bae9820cd015ab13353cdbbe5af8c93a"
+    },
+    {
+      "path": "python/scripts/osim_component_reuse.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b781dc684d89195ae2a077975d2447e162f138d53200ccf631e9b0b012eb8800"
+    },
+    {
+      "path": "python/scripts/osim_conclusion_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c90802c50f54bb5210ea5d367f767531720b1b8f0eba2f3b841a9749248c93c1"
+    },
+    {
+      "path": "python/scripts/osim_declared_observation_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1f180100fbbe4e9c003d6bcaaf7a9779a49573eaf04cab23ee4dc04c45bc5d52"
+    },
+    {
+      "path": "python/scripts/osim_format_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "edb95d18d7a41f7247ff67a8d2ae83669d0c49e30d6b6ab9c3ee4093e78f4f54"
+    },
+    {
+      "path": "python/scripts/osim_format_conclusion_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1e3e31f5d149e00e9e8ff5a201dd104f466f1231762824474e8b29d50750b10e"
+    },
+    {
+      "path": "python/scripts/osim_functional_frame_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ecd58fd7e90074cf0085d415240c4466a7e5afe14effd3dd3ce3caa9f9626593"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bd84c17959e21a0a2da5b87d1cb2277c7f7f95dd291d64d58d1c3699ebfabfa2"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_delivery.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "26409ccc6314c4300ffc172167ebe8d6ca82e06bc5d41a04efd0cc900de78c30"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_lowerlimb_cert.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "90ccc58ec8d6bc91ebb82cf3753614eecbfb92423c3903cdc282bcbca3714d35"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_lowerlimb_delivery.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "96d46e6bf4e6ef97df4c5c6f5c1e1403d168c8a7dd838149bff0a4f35987fe29"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_lowerlimb_freeze.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5cc801d624d19be038bcd9577ae8e769de600ecb83f2b1af0792f59a0f1e63c7"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_lowerlimb_prep.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4311d738d59ecafbce076726e1e37c34a4af32eb17040016d3e93b519d9c4e5d"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_lowerlimb_register.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "14f78b3eb12d39837698126d16da051e139ac6f2b511e9060aacb489f7a4be6f"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_pairing_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b745b33197729bccefc5f321b872bfbc73c95fedd718ae0227e22c37b10c55d8"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_prescreen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "79c3b32c644c42ecd967f41a8dacd3c428a629733e70d3d72e7cbada14005971"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "795bbb8b463d1d2d6bff7ec5be012290c11c07e89bca2a258e30537f11e0f0b9"
+    },
+    {
+      "path": "python/scripts/osim_grand_challenge_topology_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "60c7c1e9f660f537a36d3b82973bc14588ff86230a7bba81d8b818a47df770fe"
+    },
+    {
+      "path": "python/scripts/osim_han_anchor_pilot.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "052efff3c6de12290d1074226ac9b9d897d045d9fb3719230e8913da125ac3e3"
+    },
+    {
+      "path": "python/scripts/osim_han_fail_correspondence_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "66668cdf89a947b1f2ea7da294398698a0368fabd8a305e3d5e663a0e3e5278a"
+    },
+    {
+      "path": "python/scripts/osim_han_opencap_fail_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e568400d077e46f68ae6a3fc51c18bbd6ce96d3c09e0e47478dbd2ec2a195f9"
+    },
+    {
+      "path": "python/scripts/osim_han_opencap_prescreen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9d595fba23f9308be940e2f5f1b61f8d8d29e3d4faa25d866481b4bdcabca75e"
+    },
+    {
+      "path": "python/scripts/osim_han_optical_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ff897f5dcb28d72c3a9c1ac85a10efe23a5a9ebc180cdf0080630dce4410bb5d"
+    },
+    {
+      "path": "python/scripts/osim_han_optical_certificates_v2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ab810e8cfff67eb11ebaea25acb3f78c68ddd2ebc0f8583b0accc2eafbe1d383"
+    },
+    {
+      "path": "python/scripts/osim_han_pelvis_controls_cd.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cf0ca19535e24d6596fde7f2f250392bb356d376c2195785a9766b2d5c1d4094"
+    },
+    {
+      "path": "python/scripts/osim_han_pelvis_tug_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "35620d6db66cfc00ec17ee43806dfa88dbde75137000079258536ba8a0174902"
+    },
+    {
+      "path": "python/scripts/osim_han_s005_budget200_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a76c8417842088b2308e732ad2e5f3ff498b73a76eb984cabf0be3ee313efe9b"
+    },
+    {
+      "path": "python/scripts/osim_handoff_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "86e8f4458eba678230fc9aa1e2850a05169bd8876cadf885df663eb972624c26"
+    },
+    {
+      "path": "python/scripts/osim_handoff_baselines.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dff83d7eb73b0e29a1268e5358f9c2af645574a0a404c935e25fba54f74e7d23"
+    },
+    {
+      "path": "python/scripts/osim_handoff_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0ba47c51b73a1434157111a8867935d599236efec09c17f066d09caf11bc4a1b"
+    },
+    {
+      "path": "python/scripts/osim_handoff_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5da64aecc78c012e59984a4032401e66b5bf764dbd06fe48851fbb2e42175e1b"
+    },
+    {
+      "path": "python/scripts/osim_humanml_actor_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8f4e680d1c34f00a1a7eaf1e388728bf01e3b4e7ba23b6e40fdb854ad4636ca8"
+    },
+    {
+      "path": "python/scripts/osim_humanml_adapter_replay.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fa936694c8cc2bfca4da80b8e60a409e7720cfa4529fc043d12a47a55cca1616"
+    },
+    {
+      "path": "python/scripts/osim_humanml_rotation_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7c500753dc040d9410895ff54b6cee1c27e82d4c83f5e03bdef73bd1cc42d64b"
+    },
+    {
+      "path": "python/scripts/osim_humanml_semantics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7cfe05dc752a2473ba49b2e80a6025f75f24d778f7dd9582a49d672c84065889"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_c3d_geometry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6694ed7ac5a96a57b0b83cf383a8ab5810756e10bf3747bd4ec666e43674d500"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_common_actors.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eb2aa480d5817f8665407cbba7e766bc5763120f63d7e8ce320d9ab937b69394"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_corpus.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "97d28bebef8341fb2b461c1fc632d12d85a988dd40b86c4ab57c3c719d9b2115"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_model_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bb5247e70e85281d5ce311454e1b4a9e4c7a8e23bbd1bf4dc6d85d7cc9638131"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_native_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "61f1429c8dcec88aed5c90884613c3452248c8d77cbb4375536635c6c7134241"
+    },
+    {
+      "path": "python/scripts/osim_mvnx_pose_replay.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5944605e49a014ffff7384b5922ce4d5b26ae1fd36a958e2cf04832f664b7952"
+    },
+    {
+      "path": "python/scripts/osim_native_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "51795e82fbdc7469a37e3be9d6a9cf6d09e2f493cb9ec729939bfa300c0e7c3b"
+    },
+    {
+      "path": "python/scripts/osim_native_fixture.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "da86a2ffcfce42fbd74da52052ad2a82d6dd64fae7becbc5c177b8416821752f"
+    },
+    {
+      "path": "python/scripts/osim_native_optical_certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "793ccc397a8c6910e2def1b293bb5f0355015c47ca25581da075668deec8a8c4"
+    },
+    {
+      "path": "python/scripts/osim_neck_source_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dbc8b72310fb0fb3ef4e37da7b27f3f05be7b39c5ed62ee3eac02fc66146873a"
+    },
+    {
+      "path": "python/scripts/osim_opencap_optical_certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "69787159301cca33c80aa285a59a5ba530dc16259412bc710ce53ec413af1dc0"
+    },
+    {
+      "path": "python/scripts/osim_opencap_subject11_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "19c6f5e938836ef075e5e3689a35926924f736cf9fae5e39026379c03eb4d44b"
+    },
+    {
+      "path": "python/scripts/osim_optical_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f38ef17738345c6a48055038158e6bea2efe51bcd046d60a54990e575db44965"
+    },
+    {
+      "path": "python/scripts/osim_optical_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5b4dbc9166323aeb22cca792d2abdd2ede392acb28057f94ea36861b2e69e33b"
+    },
+    {
+      "path": "python/scripts/osim_optical_articulated.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1283c2ebf737c94dd0c66ad6e501ab016465a6980cb3516fdb182a76d8a601ef"
+    },
+    {
+      "path": "python/scripts/osim_optical_articulated_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "351d6cf24578b9a7d68989d88e3733030db607f01fa6b9c6935254b4a986b6eb"
+    },
+    {
+      "path": "python/scripts/osim_optical_calibration.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "14c21fc3a791b329ce9ab22aeff79bfc5072f888c3e40db7ffcde2af358c44cd"
+    },
+    {
+      "path": "python/scripts/osim_optical_chirality.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8f116682daf57ae9c7d63de59d1ccb5cae5e21a4acd40fd06fdd24b7dcffa5cc"
+    },
+    {
+      "path": "python/scripts/osim_optical_closure_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "558db0a9773eed701acfc2da5f371d980d92539467eca8a02c4a3e2d08c4edaa"
+    },
+    {
+      "path": "python/scripts/osim_optical_cluster_consistency.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "36b55c35ce39bb55b70e195ccfcdbb86f3d42f17c1830cda4b45b4649b3cc1e9"
+    },
+    {
+      "path": "python/scripts/osim_optical_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a9152ddd544aecbb60301a630b4f7d66f1d0ac324f02ca092dfa07530f4e3562"
+    },
+    {
+      "path": "python/scripts/osim_optical_field_coverage.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a3c23086e4634499e7c74988dc97f2e3d77eb51c8821153a39a8dae28e256f3"
+    },
+    {
+      "path": "python/scripts/osim_optical_full_roster.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7200ae26d8d19f4acd737ab9ad65917ee5428ff4559dbea7cb938fb67736b8a1"
+    },
+    {
+      "path": "python/scripts/osim_optical_full_roster_resume.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fd56a6a1e751a8114a203c08e9fcfb838ab18a371a29376dd8a480146b374dff"
+    },
+    {
+      "path": "python/scripts/osim_optical_girdle_calibration.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2972f13f91be882c63e831efca77bc24d5a0d56e296d2d055b5e0fad80f4a639"
+    },
+    {
+      "path": "python/scripts/osim_optical_layout_screen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "636a02d96159c37cf4191f37788438ce739d668ce6918633f0f5fb1ca3d22f53"
+    },
+    {
+      "path": "python/scripts/osim_optical_long_anomalies.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8b696bd5f86597ee67b0f8f6f9190aeb9c453756555d4a9501a604f313cf0afc"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4a6ba3c9baf5680cdbaf2d518265ffb8d6fbff4703b5fbefbd79b377228b6a19"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_combined_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5b99cf7f23f52944ad9a5c1b18c06f0b3bb1445c734890e8e53118c10bb68028"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0176c7e9d18cd0dfcba5c2e2a1a1001f642f27174ef4f2f044299a9926ed5015"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47ff9503e48f6aa686f95f50addbe1110012877d3b4f343c90164a1ac1a42940"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f80f0d08c0262323b53c90915e0d1679d28b453b043f16f189fb73c1269d21f8"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a9d3af90fade3d7853645d716ffd38361c53f809405a2e1250f1f698b308d10d"
+    },
+    {
+      "path": "python/scripts/osim_optical_pig_review_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dbab8311b686578ad9a061a65a5b9c788b6af2c83e6307046d9487488e66909d"
+    },
+    {
+      "path": "python/scripts/osim_optical_pilot_support.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3aa532c7906908eab331e494b7dd410912816f9954e79b9b00ce561cde34489e"
+    },
+    {
+      "path": "python/scripts/osim_optical_quality_update.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4b0741fe1fbb00f60de977ea7ba7da7083f66c58d019b437117dcb681e35bb96"
+    },
+    {
+      "path": "python/scripts/osim_optical_rigidity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "682e9fba0a0a262135263bd8d3829231ac5fe9deb46611e6a9ea482302f959d7"
+    },
+    {
+      "path": "python/scripts/osim_optical_scoped_certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "37d5d16a79d46174e2c43432fc2d03f1fc15b2494ce026f19db70bb6c29b5686"
+    },
+    {
+      "path": "python/scripts/osim_optical_semantic_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2e5286237a16befbd0ba6b37c37a6b4eea20426a1f5e198795ca5d6af92fe939"
+    },
+    {
+      "path": "python/scripts/osim_orthoload_scope.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bb61add19ab8b0e351ba85d964d7879a57944f271adba0139e0aba3632476969"
+    },
+    {
+      "path": "python/scripts/osim_pilot_projection_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3f0a94d80d073ab4daeea8328fc5123351d714c5eb16085c1fd717007f5974be"
+    },
+    {
+      "path": "python/scripts/osim_pilot_subtalar.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fa347c5f460d611bc75fc7fa69e38e45030be91e9ae89cc092cefe707b899a6a"
+    },
+    {
+      "path": "python/scripts/osim_pilot_temporal.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3c4d419e5d8e042cae9422a6654ad35afc826aada679c20b0a9f9a3ff2f87b8c"
+    },
+    {
+      "path": "python/scripts/osim_planar_source_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "08b2282d317c337a2f53c385e6e81f3a09b12bb4036e0d17335d959010a2eed3"
+    },
+    {
+      "path": "python/scripts/osim_point_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "98dbac522e95a9163eace2c7e2252473f7e0359e57273c42a9926ef86961ef7b"
+    },
+    {
+      "path": "python/scripts/osim_projection_final_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d0f5bdcc44bf998254ac08f2c9df8b6d3c8cda78029c0183c2bf43d65c071861"
+    },
+    {
+      "path": "python/scripts/osim_projection_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "056d1e7f65f30770dda1b21af01374d5ff44a9e049e78e6154cc0df9f94d9898"
+    },
+    {
+      "path": "python/scripts/osim_projection_publish.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "03e470ea7500a75b95eba04b4b5514ad2d81bfb12275ce7e4e28e21e540903fb"
+    },
+    {
+      "path": "python/scripts/osim_projection_v2_finalize.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a6b38274b8bcc95190f50712bbd121f312822a6a98559ae8f4763127baf4633"
+    },
+    {
+      "path": "python/scripts/osim_projection_v2_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47c3fb684f24297259f3367b1ad0fb1242defb3d675af0a4051075b0e7e625ee"
+    },
+    {
+      "path": "python/scripts/osim_projection_v2_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "26d70875c1a86a76b0aebdd5ecd037233bc6c928316d231850ef339d3f736965"
+    },
+    {
+      "path": "python/scripts/osim_provided_source_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c8a49eeefde1f46a1b1a7ead8085516103398f01444ad5eff6c3326f5f4e2c3e"
+    },
+    {
+      "path": "python/scripts/osim_qtm_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bf909ab21559bd02f1e1c26a852984402e5765d60263db63e8456bac5ce77518"
+    },
+    {
+      "path": "python/scripts/osim_quantized_source_geometry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f5fa5fca42f86bb2fc75a01935ed863d0b3cb75f38b5d2a473e67b2200459002"
+    },
+    {
+      "path": "python/scripts/osim_rebind_grand_decoding.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "df0297bf65e6f4b83351bd256156cc4c9ff734641880b747cf41c525a899e9a8"
+    },
+    {
+      "path": "python/scripts/osim_reconcile_requirements.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "812f6e2b09b449df0f1a45ef515c385f31eff473da331068610d4904303cfc19"
+    },
+    {
+      "path": "python/scripts/osim_recording_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3e59ece18a39bf6537e5256dfe1e6207d38696025a9a8d1b934dc67b2055c26d"
+    },
+    {
+      "path": "python/scripts/osim_rig_frame_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "02427d3ae6d1bf1b7a76c782005279705afc3cf13897f258bd09807605f3d153"
+    },
+    {
+      "path": "python/scripts/osim_rom_rotation_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "03b74fcbc9e253fe392deb73ba1f8683945ea41de9f9a21da23ea8dcd5c329e0"
+    },
+    {
+      "path": "python/scripts/osim_round_qualification.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a9823768c8afb3ad58c33985e76ccc7abef3af340cc9910abe637995d968da1"
+    },
+    {
+      "path": "python/scripts/osim_s6_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0b4a63c6926b37b321e742ced3634dc20d00ca55e071f39768f66f4c460bc9e1"
+    },
+    {
+      "path": "python/scripts/osim_s6_outlier_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e51c2c4b2f7665222da1c64c420ffaeca758f7005ec0fc8e97d1316177d77ab"
+    },
+    {
+      "path": "python/scripts/osim_s6_projection.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "90e16f66d9394a65319c8b9ec747718be91292403694e75e2d4ee9a4c9257fee"
+    },
+    {
+      "path": "python/scripts/osim_s6_publication.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3e4860a4b747eaa450ea1eeb17ad9df77e048aeb5e100d58fca87bb09aa48c5f"
+    },
+    {
+      "path": "python/scripts/osim_s6_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bdef6885a4381be54fedb2677c0541d7304ba78981770c85e74cdbbb68fe5154"
+    },
+    {
+      "path": "python/scripts/osim_s6_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "714544c3fe5e0ac6b31bfe85de10e1bd7c0de8180a7e61fd7bbcf6de09c2b7b3"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_1_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "30b48ecebb112b6e2e49e6984cd618f42297e345bc1fa3ee906ee1b3c593939d"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_1_publication.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c61bd43b426a3b68f83d06cd4316e103bfb2528e2c8ea49f74eb917a43044b7f"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_1_refresh.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "60b775c74e0da6e9e2790a4b10b6833be21e875868008fb7dd14450a9e213d7a"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_1_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7940ea81789952043027c3fd63e7548b2826fb175067afcfb6c3cce650845c30"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_1_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "64c0d3d09a78364a2b88a413bbc968bc99a5256028a0b535536e6ab08e777122"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_2_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "82c7f28bb4a087154dec7f0ca7a6e20e349a7f7f98f24b18dc9f35124d571eb4"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_2_publication.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "039a21f6d4b0f0fb48fe2e2df36e7c50e3e96f4aeba82b9625bbd72169566f64"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_2_refresh.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7dceb8b164e21823e7fea551b7f2720a748327602960c72bd6e000082cbe5b58"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_2_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3e2cee2ae08e4210ec06338692b7692746eec1214f88d5d8ebb49bbf635830e0"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_2_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "67ca5e7ec17c6dd498e7df54c6dc8e46dae69426c9d96314021440e9c5711043"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_http_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9674cc22bae26dc094b29812a9f42ae753ee42056580c37c1f5c04c9c4000b36"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_preflight.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "53df8ef8905c7c697922bda8c77fed5770dd8625c177a25dcb45a117265d3a03"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_publication.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1bed57862e7691e7a31118146b04beb888126d576f0a1bd935935cfda3369e00"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_refresh.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ec6ac12822cdb2c2210864a56ffc5dc5ab11b08d3273a29c5ebffa7c010e413e"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5d48f11dbde004ab6dbe07b04081d1b094b3d623b8f4b0b897e1fdbc14fc550f"
+    },
+    {
+      "path": "python/scripts/osim_s6_v3_3_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4fc6d5148303f83f0b12f473f36e35276e858a415555795c8459b8033091cebf"
+    },
+    {
+      "path": "python/scripts/osim_scalar_rom_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6c9efa633a0d0ac03385f85497b956a4afccdf964ad1a0bf2f8df76a3a1be97c"
+    },
+    {
+      "path": "python/scripts/osim_segment_frame_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8d8bd89f8605c4d0230b52151c577f6dafd93e18d6d8efa4e51aafa5970a1492"
+    },
+    {
+      "path": "python/scripts/osim_source_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "de989015a1b48a5e09310c4caa8060aa3b59cee1d86401690fd15ad2cd6c41f3"
+    },
+    {
+      "path": "python/scripts/osim_source_catalog.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f6fb6b6424990ba76ecb88afc583b9c51ca764e06db6400c5a3cf33adb1ddcbd"
+    },
+    {
+      "path": "python/scripts/osim_source_chain_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b40f1814a04be818fea417f5ef78f493b7120e46e7bb094aad48433c10f349f1"
+    },
+    {
+      "path": "python/scripts/osim_source_consistency.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "95e6a42a48adec4b1b61d5372b4b3e30450778a21e54ab2b1bc6624bd8019531"
+    },
+    {
+      "path": "python/scripts/osim_source_views.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "572857cb6d83a0a567cdca5c3d1d7a1cf7260ae7df771d41bd7d14aa4e981ff1"
+    },
+    {
+      "path": "python/scripts/osim_stage_source_asset.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cc469291e295e257c3d2f37c15812c1864a86f86f6b9c4f98834edd73a3b183b"
+    },
+    {
+      "path": "python/scripts/osim_subtalar_dynamics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2f19b8658851e24c4bf26d516ea18f754aff6ccba820448cd1b8a6ed13743b28"
+    },
+    {
+      "path": "python/scripts/osim_subtalar_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d118cb5b3d207cd60157136f8e952aa26d729b5b617d20ab118f39855eeca99d"
+    },
+    {
+      "path": "python/scripts/osim_subtalar_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6469cb9554a6933e6440bef03c7684ac55656c3fe2f84c246257b5335d2a742f"
+    },
+    {
+      "path": "python/scripts/osim_task_development_domain.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47423ad86cfb736532987ee6742621c328255b7acfe8633342003e23eb0d16e9"
+    },
+    {
+      "path": "python/scripts/osim_temporal_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a259bb8b319531dda2434c35c070b3a8607bff981998a717a4c1423f7c0627d8"
+    },
+    {
+      "path": "python/scripts/osim_temporal_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "532d1705a2de351538a681b289a35ca3611aa162fc3e123b9ac762eed491fdb9"
+    },
+    {
+      "path": "python/scripts/osim_temporal_reporting.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "88609002e62dbe6a7854bfd75244f7742828091486dd093df72a39207fd47891"
+    },
+    {
+      "path": "python/scripts/osim_world_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1a8a30f9c8fd16604b0aabdd1e20d78201c30740df55e614bea72cef00673262"
+    },
+    {
+      "path": "python/scripts/osim_xsens_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8e528d16cb19876f8a0ac4653ff94a6d8c710c5c3325794607657d901006480e"
+    },
+    {
+      "path": "python/scripts/osim_xsens_source_alignment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ecdad04180f702b59d17bf627746abe4ca17f7d5337e89a87911aa263cd74899"
+    },
+    {
+      "path": "python/scripts/s7_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "43c0e3e847b2cfce0b8123001ff8637bf0513749eb234f1fdf1b675f854b24e2"
+    },
+    {
+      "path": "python/scripts/s7_audit_launch.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c75984745ea46ef8acab26520186d697464c69876c8c0dc5a6511b022a2eb556"
+    },
+    {
+      "path": "python/scripts/s7_codec_equations_probe.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "494d6a723ae0d0ba01db355f2644ac90b3ea2f54e14a5ec7127dc2caf4017c32"
+    },
+    {
+      "path": "python/scripts/s7_complete_formats.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7d14457f39e52f5291cc6c62ac7b96fbc43e079016c40d70bd3c70b8b944ef3a"
+    },
+    {
+      "path": "python/scripts/s7_conversion_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "341fd8a617173d5be02a747877e0afc481caba8cd7643b231742db40d6dfb82a"
+    },
+    {
+      "path": "python/scripts/s7_correct_rig.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6898da32fa7dde0805e1da6ec51303281efbfd8bc739dc846c511e7d0852bb9a"
+    },
+    {
+      "path": "python/scripts/s7_evaluate.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "766a180a25b3f027706a4acc4114ae7abe5cf97cd2231213f64ed5027ffdade8"
+    },
+    {
+      "path": "python/scripts/s7_evaluate_k4.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3b2fcd314c596efbde16e4eebafe45a1ceec3ff257659cea41dce242e5ed3c03"
+    },
+    {
+      "path": "python/scripts/s7_evaluation_status.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a6cba256303243814208cae80b7aa681b9a9b294f293213f6a048378f36a5147"
+    },
+    {
+      "path": "python/scripts/s7_export_panel.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3490efc877c55a5af12bd2b0ce804405cb15b9a84e7ebdf516a28128a3f7c9d5"
+    },
+    {
+      "path": "python/scripts/s7_finalize_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "81725487ddbc0705040a17735604f4633066071249ccba3a2cb24e42d5c44c77"
+    },
+    {
+      "path": "python/scripts/s7_fit_worker.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c608e64adc8587a59d4c3f7e5d0a26823429ffb025502f21af9ff7eaac8a2de4"
+    },
+    {
+      "path": "python/scripts/s7_launch.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8e244347d505293b85e034ebb4604ec2d225234c34fbf9709b36fc5be6523505"
+    },
+    {
+      "path": "python/scripts/s7_preregister.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9b6d85caad46f3a7e2db7080ecea419b4bdcd5f34b281b64115fecbe43d551c2"
+    },
+    {
+      "path": "python/scripts/s7_preservation_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ff064f9e3883f0c60cb87e68c4006bd9e122d95d54b009a2e8a30239102b832d"
+    },
+    {
+      "path": "python/scripts/s7_publish_assets.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9156f001f399a3833ff02c7bddbd00fe1ce516dad71c821ffbc01e117c18fc8d"
+    },
+    {
+      "path": "python/scripts/s7_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5a06c07179faee3aedc8d8c393efb63234ad65c7cbf1e1457dc6e27efb02a506"
+    },
+    {
+      "path": "python/scripts/s7_rerun_codec.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "70bbc69ba019c3fddb84c60c64e82db94152dda024e88808c39ed61e0d78f401"
+    },
+    {
+      "path": "python/scripts/s7_summarize.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "93f0181e6292d81b28d565066a2c2a59dbef56423032ea188b6422b234d2865b"
+    },
+    {
+      "path": "python/scripts/s7_v2_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "358a3b0e6894165424246c6e8393bd8b01c1becc515f76fa4cec42b31b8cc5b3"
+    },
+    {
+      "path": "python/scripts/s7_v2_export.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ca406f886d1022afbfd66a1688bf05c59e21b5f22c4fdfb8a532ca0ee9ac1be0"
+    },
+    {
+      "path": "python/scripts/s7_v2_jumps.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c6f11554ad4bd57353738346a48fd8b11ae2f4816d5cdadcdf4e1137b6b7066e"
+    },
+    {
+      "path": "python/scripts/s7_v2_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1167ffbb1afdee8606f7371965ee77580b53ed2e935cac6bd93585226b05eaed"
+    },
+    {
+      "path": "python/scripts/s7_v2_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f48434a52a215b2961e745452b60cbd48e82e8f8ba8a0ca7fa3ec45c7f717b35"
+    },
+    {
+      "path": "python/scripts/s7_v2_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d00cf1c895f2215cab525795dcdaa64182cc7358ff0cea7512bf6183e411e43c"
+    },
+    {
+      "path": "python/scripts/s7_v2_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f7e36b07ac6027c4d793973361dd22b827ce7566d8db5a15b544bbbce8ca444d"
+    },
+    {
+      "path": "python/scripts/s8_core1_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c9a866fe67ff63ec30bf1cb10c2bdd04e0bc536cbea1d1946495561b0a6e7c8b"
+    },
+    {
+      "path": "python/scripts/s8_core1_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2b68082b2f7c3fb991f5cad2dafff460dfb2739b200f7365a8dced8b10183741"
+    },
+    {
+      "path": "python/scripts/s8_core1_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b0a2f22492b0bf5e94aed8c2ef73998f57cdd0279395c1b191a2091b6e9f9e9a"
+    },
+    {
+      "path": "python/scripts/s8_core1_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "192306732e7cdacf374779f3fc39e732ee3db542fe3f0e4895c966fcbde6782e"
+    },
+    {
+      "path": "python/scripts/s8_core1_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7a7fcff6b8ec12c36f8ad3d82a594dfdc9db23568d0f68da8cae106ec553aa4b"
+    },
+    {
+      "path": "python/scripts/s8_core1_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "52e11c8d885e841c4bd8d03f7a232cd44bdab0d7558a50a44836b35fd64052dc"
+    },
+    {
+      "path": "python/scripts/s8_core1_manifest.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6fe034d946756feb4999bcc711a28c6953dab3b15f0b46b9fcce1e5cd21dbd62"
+    },
+    {
+      "path": "python/scripts/s8_core1_models.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "74171a35eafde7ec0d9bfb8bf52046004e7912ee79ba98151b7d8d7e81df8912"
+    },
+    {
+      "path": "python/scripts/s8_core1_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c732743d3d83f546b4720f768aa5a2f5d5674ef59a63628e716dee110eeea90e"
+    },
+    {
+      "path": "python/scripts/s8_core1_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6cfa1fe74235fbc731096a7b53a381a158f548a1fb14f3a5b2623162797fa351"
+    },
+    {
+      "path": "python/scripts/s8_core1_replay.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eef624da6491cc1530498641b3e8b445fe1f769fd973dd040bfb6e0c2a48572b"
+    },
+    {
+      "path": "python/scripts/s8_core1_schedule.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "999b7a9ac9f2c6c898623f8f0af80218fb3a4c762132e5c527a5dacf4529af14"
+    },
+    {
+      "path": "python/scripts/s8_core1_stationarity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3b2c38c36f2df77d3b1f67b0e6e171b603ecd1380f63351b6b0c10ae07b4cd61"
+    },
+    {
+      "path": "python/scripts/s8_core1_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0c25fac205f13000c90c30c5592aaecf92c68f2f0391f86740c52f06302db092"
+    },
+    {
+      "path": "python/scripts/s8_core1_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1d08a40e388ca18e254b24a26dc60e66008f510efa776358279660d1ef861b23"
+    },
+    {
+      "path": "python/scripts/s8_core2a_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c17d0689b400c928435e3ea06aaf7fbdac35dd3ecab637105442b994015e5397"
+    },
+    {
+      "path": "python/scripts/s8_core2a_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "80811e5537f61cc80207cc8f2d6d2332761d0e2aa67877fbf115772bf014cc80"
+    },
+    {
+      "path": "python/scripts/s8_core2a_attachments.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5919ecb2907ee23a89e54b562daa0d46191ad02a5700f227518faaa70fe1d5f4"
+    },
+    {
+      "path": "python/scripts/s8_core2a_cv.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fa8e68a653d29dcb7b3788f389a83ab9cc60414589266a2ec6e3f2b5c0164b6b"
+    },
+    {
+      "path": "python/scripts/s8_core2a_freeze.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9eaab6130204758e68298f555c4d2ab9f380c9d52c0750b175aedf785d8c3567"
+    },
+    {
+      "path": "python/scripts/s8_core2a_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c50e9c770d7e6017f34b40a1accc7af91e03f79a73ab620cbe96c5390518e3bc"
+    },
+    {
+      "path": "python/scripts/s8_core2a_interface.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "709f0649353b2c55a68c3e49ec0af4158c9add5cf93edd0d6b5ee4695b928b79"
+    },
+    {
+      "path": "python/scripts/s8_core2a_manifest.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ee6381eadfa8e7932bb9b5a2b28218128842e90ff994e89275774e1a17a8a965"
+    },
+    {
+      "path": "python/scripts/s8_core2a_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6337b7f36f0bea1bec352af43140b8f5edcd3364aad55e3481a7431552fa9c3f"
+    },
+    {
+      "path": "python/scripts/s8_core2a_physics_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "352e4c918c32d740d742f2014e5873b1e6689440663618ae952ae673fe749225"
+    },
+    {
+      "path": "python/scripts/s8_core2a_plots.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6ce4e0a075480c85f3fc4da5da2d2eb539bca7a74c3de8a475ebeaa382cef54f"
+    },
+    {
+      "path": "python/scripts/s8_core2a_plots3d.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eae3b0d9ac3bd8ee4f48290e6f33c2cc3a6b528e6fae2e844e5c303aacb1c40b"
+    },
+    {
+      "path": "python/scripts/s8_core2a_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "49e8586f4dc69f54d79fee5ae2d0b7a250c13f58f12e94bae7b935f1e9956d17"
+    },
+    {
+      "path": "python/scripts/s8_core2a_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "853cea3643ef638a090dfbd71581ea868e76bea85ba3165e8f69b91ea80a5b8e"
+    },
+    {
+      "path": "python/scripts/s8_core2a_propagation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cf7c6d07e02d67d99ddda3bd208160f43b4f8f681acf688485523e1aa1549456"
+    },
+    {
+      "path": "python/scripts/s8_core2a_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "426d586aa32ce120196cd2620ab11363f35b86f1a07fbfb6cb8fdc69f499c4e4"
+    },
+    {
+      "path": "python/scripts/s8_core2a_rescore.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c478f4e8eb21137b7dc5810d617e2d13aefaac69c06f883b41a9e8936d236c50"
+    },
+    {
+      "path": "python/scripts/s8_core2a_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3a6241af4ee1e7c56fd7903beabd44d30f7e2cfc3327de0f5e81522322f15954"
+    },
+    {
+      "path": "python/scripts/s8_core2a_schedule.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e286e9b367648e2fb762460ad839e30286517079ce4901f512c1a6ce317ff6a"
+    },
+    {
+      "path": "python/scripts/s8_core2a_science_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c7ec7ddb70c8722e518d2a38b0009a4ade0912b37a2ea9cb44ab394b8d3a396a"
+    },
+    {
+      "path": "python/scripts/s8_core2a_sensitivity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4a5f0fefe4e0ad9b8d1c856b6d1b17db622592b45fcfdeb248469b57230ed586"
+    },
+    {
+      "path": "python/scripts/s8_core2a_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9d7185d7cb58c75ad183010f7fe667293ebd8d3fa6149ebd7b7ab2b80cc4ddb9"
+    },
+    {
+      "path": "python/scripts/s8_core2a_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "94733018f8c701c6fed94c0decf5fe3895c49857fd147656672717d35d5120ef"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e71963ec1679dc2d8733b68c4f9a5e43d7f0d558b83ee2bb5aab5807b822575d"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bf649a1dbb8ea2e788ab50050379aacfb19307bf1933f4435d484915f5c0b9f6"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_cv.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8eec2a4c3c11c70f6e65bd28b0dd45c28b0de44e180e16070a67d76c66e76ded"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7a65cdd62d5f9284aad22c986a1251b4937c78e1165eb6560d7812239afde99f"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_freeze.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "74317ef81b83f20840582878fdc72df90ba2a6ab42c0116bc127e03e2550604a"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "556151eab69b95db20edc362feca1d26a5820fc36014a20fa5d678ab1de8f1e2"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_manifest.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "038ef00bb74854311ad3469faf695669d95ebc89b7bf025a1ed263cc2ce0eb80"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a96fa86282981f91ebe5ad1770966f6a7af839a13ccb1c96ce18e7960deee140"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f6305d368f25684539c3bdba18ce8adc4a586f6e36bb11840020027a0f5a1464"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_propagation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "60359cabcb39f746f73fd6a339f6f8b1ba6683dd4196c3927690977565bc3566"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9a6b448ae9baee2c04ef6931cf18f1ca03496959d7440256df6eac07866a4874"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "81e42539b435f76214d4962a03fa63831e22110cb24136f6fb40a1c53d8a9650"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_science.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c6527f23ca537f940692d9c787f3f6693b863794b3c50ac7c8ea35543ac9f393"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_sensitivity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "49e43725747556f08a1c7b8a713a81cc6f3620e6490d2ce81ff433624a1eefc4"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "772a50617c5eb7dfd0d07e47d44bb35b758894998ab1625f7927e5c1e68ccbae"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v2_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4c2505abfb19960978617ed02bf7c75d19ed840d8feaeaeb88f09dcd63540a06"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2c675c959a4c0a522b9fd70cef81dc97ea6681da7d6d836a2c23ff3bcf8e12ce"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "41f98561c7b9d5533a9c04845c2974fb5cecd220a01944bf5ecc97729e37fd19"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_balance_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1e4bc334be1a8759fea62ba0b1024467732057171c29a8562314e14b3f598903"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_conflicts.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7caf52372bc0e26a8346bca627d98780c250e27749dec0592831fd773f7e2341"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_cv.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ca63ec927fb72c9099867571ca37b63749b5e4ecaaea9f41fc640419cb3bc448"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "76a4d4ca0f3c5e63a7b3d227656183bc47b900c4d1da725368bb781e71a0c2d5"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_freeze.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1cf413ba61378fa3781d9781a53d2a7ba126cfacdadaa4948500eaaa50f17269"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d8e90693adf8a79e90f5ceb94bc3cdc54d1d508899719f80d0633662e93810d8"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_manifest.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6b039f689e83290552392254c98dc96a1e5464d491c014b650d022a1d34485e0"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_positive_diagnostic.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "900ad3f2cd199ab51c06f0e9f7c6fa7e94aed01b364a14fd00ba359ffb057285"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c8fe7a188ef8668fb81722e862e36605ce09fdfc17740e9043203430bc885541"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2edd0916f24a3c9a95e9f9bd00cf4da966b843a601351f205e8a3ed5e2128250"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_propagation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a9825f55f029dab8558e6aed9123b197ee8ca3e861cfd57e5b24b55b046306e4"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2937a90446fe63e0424ac20e345e1859fae507af2d81cce14045e136b4f7119f"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1c5d6ad2ed97657920687b71f7ae3a54a70e1e3dfb85b99b0cecc03afdf5056f"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_science.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "382d14006bf6c3e008950becc197c4912404799969dfecb39958b2ad7d92dc6a"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_sensitivity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c467951566ab8420c44e4dcbfdab2a72882ec478ed3173d9dbd3900f1275fc37"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a049eb17e0dad54803c065564e7bc8f937be9f967e7fb24e18052202b8117e7e"
+    },
+    {
+      "path": "python/scripts/s8_core2a_v3_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9cf61d5f0a26bf1bea7dcc69df973c5edfe261a7043708630dcfc898b5ddc276"
+    },
+    {
+      "path": "python/scripts/s8_core2b_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "78bef3aa27d685a5d9a904f673985e2bbfa673e9cec0e897e11e6bdee90c196d"
+    },
+    {
+      "path": "python/scripts/s8_core2b_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1ec55d289683aae31de51d9abc3bc47855fef9a4acfdab4f36aa9f80dff174c1"
+    },
+    {
+      "path": "python/scripts/s8_core2b_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "82a8e9ef4010e841ce10728fb6e527e811daa1726201b1dc9ef13c1a593e388c"
+    },
+    {
+      "path": "python/scripts/s8_core2b_finalize.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6ab2261cbdaa85cd158e14c75cccb7e87665291a9f2372b0fea97a089b22e4de"
+    },
+    {
+      "path": "python/scripts/s8_core2b_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "be012341b030ece0aea1bd438a69b6b84994769c6b7c64b1246401fe6687dee2"
+    },
+    {
+      "path": "python/scripts/s8_core2b_loaded_id_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5ff76806e0c76061d303ca7d4d4f93006217fd1c21b0c3198be65c24f5295626"
+    },
+    {
+      "path": "python/scripts/s8_core2b_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1bd5956d41b69cb8c23cb2377c6e6d8f3c1290d6c26848f54aadd237df24012a"
+    },
+    {
+      "path": "python/scripts/s8_core2b_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4308d9fe2de2e8f38416148f51de492ea58b90a946778f8645e17922eed50ee0"
+    },
+    {
+      "path": "python/scripts/s8_core2b_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "72bc7d77f6939bed384a73246302790c6f904ddb3482ff4ead816e0a1eefa9a9"
+    },
+    {
+      "path": "python/scripts/s8_core2b_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5d19e88ac0093efb9a3439ff83cb03bf0bde1a48a0058cd17dcc7bd787ce9c5c"
+    },
+    {
+      "path": "python/scripts/s8_core2b_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a0588d934029aa5a68c0aa0351be876c08568046f1c96f16503fabc718e64ebc"
+    },
+    {
+      "path": "python/scripts/s8_core2b_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ef7c88fff15a46099dc542698aa761187b97bd265ec8d89c8f5d04e2e3ad650e"
+    },
+    {
+      "path": "python/scripts/s8_core2b_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c6930ca52cc2e26be906a8fa26be1b32466bff0fca44acc0e956f819f354f577"
+    },
+    {
+      "path": "python/scripts/s8_core2b_source_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0457cddc510ff80d24cce36af5224b675b77d6eab7fa1b0c2cc4d0aeb5f3468b"
+    },
+    {
+      "path": "python/scripts/s8_core2b_source_context.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ca8719638ab94ea0f6dc50a6493e82fcda6b91ff02c415f2e8e6632552e7b6d9"
+    },
+    {
+      "path": "python/scripts/s8_core2b_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1830ae549c454973d9b990580c32574c87bdf1a87880d480ed527630a36b397b"
+    },
+    {
+      "path": "python/scripts/s8_han_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "148599355d92286aef08e2f533b2c32890135b0e19a2dc8fb39649a8f685b585"
+    },
+    {
+      "path": "python/scripts/s8_han_conversion_diagnosis.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "aa9a1370fe0ab3e0500ebe42ad533a6566185680f8f4ccad364b2e6d7d5197dc"
+    },
+    {
+      "path": "python/scripts/s8_han_evaluate.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "169a25c3f5aedd7d31cb866fe16565c7d2a1ee2fe279d881457b13d676c1901f"
+    },
+    {
+      "path": "python/scripts/s8_han_export.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bbcfb524d62bbf8726f554ce421c43a7f7ba888f121c26d1217f2a80a05cc975"
+    },
+    {
+      "path": "python/scripts/s8_han_fit_worker.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6dceedfb75b26faeba577368f586a2287c0c616d3ede83a631f9ec8fd5d2a57d"
+    },
+    {
+      "path": "python/scripts/s8_han_launch.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b8ffdcd7177950784d1025e86d02700237da1e88066acb4c74181deb01854ca5"
+    },
+    {
+      "path": "python/scripts/s8_han_panel.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "718ed4339fbbbbdd8b0f43f9db18be8900e052e65e8d8a405e40d9eb26c49504"
+    },
+    {
+      "path": "python/scripts/s8_han_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c2dda296cd11142695f9f1f5b0078f312055837a0ee32c4c47acb06e1eaefad6"
+    },
+    {
+      "path": "python/scripts/s8_han_projection.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "864223a5ca9aeb1ec78293013329d564cb555e18c0fb7e8a7a3c6116d6869a37"
+    },
+    {
+      "path": "python/scripts/s8_han_publish.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "10d9bf425aeba38bd9cd9b3fa9a66f2f042e8066f0c178348026b12e1377a773"
+    },
+    {
+      "path": "python/scripts/s8_han_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0989bc3a2518efd1c12ac280052a985ebcf923cffb694b7b75b4769bd41e19a2"
+    },
+    {
+      "path": "python/scripts/s8_han_stress_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b4252e7d01297422a185711939eb3e16e173e0174a0864301847d99bc2b8993"
+    },
+    {
+      "path": "python/scripts/s8_han_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "abb675e73032d17b83e330542dfc3059b4b2e67226904f650bfeeab60c45d732"
+    },
+    {
+      "path": "python/scripts/s8_part2_acceptance.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9be53ea3f3b4197c57f323fc35467c9434227d8e349df4064b34ee291ac6a273"
+    },
+    {
+      "path": "python/scripts/s8_part2_export.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "46371ce98d5b070d9db87815e656bad5712d2e5a0db4196305245ccbc820bfad"
+    },
+    {
+      "path": "python/scripts/s8_part2_prepare.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "30902563a8d8abbad3e94b3c135f7323ac3a8e70a7362b62788110445d90e7a5"
+    },
+    {
+      "path": "python/scripts/s8_part2_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "09415554b2b8f4b4febf63afff752bfea6ac1b0ba8c33a37dbccc3ff2aa85071"
+    },
+    {
+      "path": "python/scripts/s8_part2_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "925f099370bc9d9d438e3840ffc89f29cbdd037c2139364ba0e3366abcfa675a"
+    },
+    {
+      "path": "python/scripts/s8_part2_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7105debd06b6f29a466b51c9232882578a4d965d9d0249ba1481b13e14d58870"
+    },
+    {
+      "path": "python/scripts/s9_load_accept_tests.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1ded932a054873ca37bc7c4c79c0ddcf67f998ffeabe1c4186ac50ddb8f26efc"
+    },
+    {
+      "path": "python/scripts/s9_load_access_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "535f6ee481260d8e44fd123ac156bbdeb74c26891c9c740e70329188dc4f610a"
+    },
+    {
+      "path": "python/scripts/s9_load_antialias.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f885ee71e7174fe124ef32f19da09632f1c15082b40aaad660842249beb30568"
+    },
+    {
+      "path": "python/scripts/s9_load_antialias_panel.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c050fa04bb0f974ffc7e185aed7a3a1ff294997c3908a4e259a3ad1c3375e97e"
+    },
+    {
+      "path": "python/scripts/s9_load_docs.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7cc29603c340d691dba52696555a03284315ec415de257fa680f5df49fe9a33a"
+    },
+    {
+      "path": "python/scripts/s9_load_frontend.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "de7c8cd0ec159bd63d50c2b2f3089ac250fecbabfa9a262296f647437403d886"
+    },
+    {
+      "path": "python/scripts/s9_load_gc_observe.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b6add765b167506852bc54b000b56ba15861accebddfbd0ba4dbb8a90f20a60b"
+    },
+    {
+      "path": "python/scripts/s9_load_gc_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d84cebdc91ef4a55b045156acb65f4f187fb652aba54a1329747594d5658593f"
+    },
+    {
+      "path": "python/scripts/s9_load_manifest.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3422a2b72c9e1f418c12b5ca0f32cd799793f820de6cca5dba20fbfceeba2f4b"
+    },
+    {
+      "path": "python/scripts/s9_load_model.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "aeb85f659a2252e06f542395fae27c3f19a9cee085a3de6819fa2258a7664865"
+    },
+    {
+      "path": "python/scripts/s9_load_orthoload.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "27f3ba228795428fd2f1462be1a82b0f5366e663a3269b698003070d7b04b94d"
+    },
+    {
+      "path": "python/scripts/s9_load_panel.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cd4c58ab10d09c96b5d486fb59e13a8a61a30562938a2597e9444e02c8578d2f"
+    },
+    {
+      "path": "python/scripts/s9_load_raw_units.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3b5afd2a93331a16eeca5f4742250538128dd7ef407b7bbd4abbf621b0dd0ed7"
+    },
+    {
+      "path": "python/scripts/s9_load_regression.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e4d6752632615b3e5e0979d21cef8d17ac97c899f77b286bd1b9b4ef90e3eaab"
+    },
+    {
+      "path": "python/scripts/s9_load_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bd77d9bed7b60e57ad484561120b084b8e97b15d56d1112a69708a3954e6968f"
+    },
+    {
+      "path": "python/scripts/s9_load_restore_gc.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d56432cbb8b8515704faa195eeaabeb34d0a8d7e1f0b3ad4df271bbd589920e2"
+    },
+    {
+      "path": "python/scripts/s9_load_score.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c0323e8f4e452960fc7d2fc0f1225aca918dbb39b6e45dc2f0b6cd5ae133f098"
+    },
+    {
+      "path": "python/scripts/s9_load_summary.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b8b76b45ccf6f326e1a3285a72e7ef0966484e8946123529faf46413d033d1e1"
+    },
+    {
+      "path": "python/scripts/s9_load_trial.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bd90dc892cca3cb849ba6161a68156dd88ce4515cfcbb30ccf62157ed614f147"
+    },
+    {
+      "path": "python/scripts/s9_load_unit_check.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b04f0b6d06499c669870093eca55c83fe30dba59139cf9ea010ca954b6e175c8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/__init__.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "16ba7aeaf8c68951b9b90de1d40cded2dc5640ba92ce3bd2bd965ea02b1399c8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_correspondence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d1cd8a8106c1f35109f01342e3e6a10283255587d26f4dfa98023b559da1bbd7"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_feature_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a75074ad29442579fa89aa05362623006807605ea519def92ab9a94458c4d8d3"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_features.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3d8de7d868d143662d05bc3ef19ca38311f74575e3d411a65403e57590dad63d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/actor_shape.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a341181659ce495c339e8421f6cbb40d14c661d7e6d40a5a809889ed23cb8caf"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ef853744eac65eb7715fdc55bc09225cee1114749877378da120d5d4e781ae0c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/articulated.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bcb0c5cbf024ceb50a0ac7d261faee43ea276c56dcd814de8ccbad555740eafd"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/articulated_ik.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4a7953457fdee447013e5a74dc4811a644bf46cb33a2ac3a49e0a10c7e19cee4"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/artifacts.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3ff18ff09cc88c96c21dcc7a21986b9d965c30d4d710f6233c1f0dab8d110802"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2186ef5714e4ba51f242daf51f9a84de17661512ba09c707a2e2b104bcec30ae"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/baseline_binding.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b7ef1b8efadc98d0af43a1f618a8bb9872dfc0314515cff95e066366e38d4e85"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/bilateral.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "13e0c5fb0057fbe573812b3540e8a00c87b760400f19c6048477ce6be2bf6b91"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/bvh_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b10f080dc7ac004c2750a742f63f4841ef96f19ec6cacd34a778ee5b284fcb7"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/c3d_points.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "58caedad81d1cd131e452c395d0f7cda0644c148f08fa28faa1b7b916fa22375"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1a69af3b39b600cfb2dce9cb1aa1ce93706187248ad3a58e66d89b4cb5ef426d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/clinical_angles.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8ee68b77ff41be471a569152028ae7e8b2abe1b2a9538a1a58ad9553eb1946ce"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_completion_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1c5c4b989000eb919a74cfea8c65bd4b20b2f0edf4dff7ce72bfb67e5944c56a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_delivery.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d13533a7f3e7d261291d1e6148fd85459a9acc2f4dd7837353b192fa22065413"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/closure_distributions.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47ad7858ca98d28eea14d192432f86ef2bfa30cfa78fff42848ef110541133d7"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/component_reuse.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a272406a28f8431781515fb6c79167bb93398823a956dcf7d5b53dee199a53c0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/__init__.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "00694b8c4874b9d9f5c1c4515ec7f516df50859d74d464542f9a109b629c1102"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/_io.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "938e06a040bac049181e1bcd0aee3d5af1cd438b0d6c8447aa66316157ef08c0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "348b1cf7f87d108fafa74b0a4380153eef098590bfd4756f15837193c17a6406"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ba002063ab310e5ab81aabf0a5faa35016b4253c4b5451bad0cb3e698c789cc8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/actor_projection_v2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "080dea74eaec8ccf12fd98f535f43fea45ecedcec4249e28d9870f6cd0bbb6a5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/canonical_features.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4d82b084dce49a11ab3aff1897d0fd30e5735fe64f9d86b0de78aafab7963dc1"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/causal_projection.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "05ec46b7e3863788a0c000dc8e1b053f6c285e4106673757a793f9d40ef42cf9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/certification.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0478f6f52ba09c34bb490412c526a637670f06d7121a013dd16f9536df8937e9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_audit_v3_1.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8877f30646f11b6b644b38f7d450013124e124473002cd0a7d7f1ca33d3f3b43"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_1.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "82a73b437efa015bbbcb6183d984d264fbbb977de0254c5099ee1fec974e4162"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7e335f7e84fe9157b704b53983b5e14472f1e0f3c55dcc17c26891f4ac108b35"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/continuity_projection_v3_3.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bbe1bef92e39cc43945721be986424477a275146d4847ffd6e2b66b098564e52"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/development_projection_v3.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "625d6516d54fe8d71bad219f02ccd1635c1081585b45712635d50ec4eb651e9c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/feature_geometry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e4a014e6f16629d339794467831a64904dc7251d6922afbfea93c3b019f8d1cf"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/fixed_tree_solver.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5869ba6ded6079f8445cb283b8253cf4b93f2b93e4c3babd355e6cf4dac1e01e"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_actor_projection.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7b7b0b3692c490a34e093c510806a4e04ec437e28b3ef8fa51ea87acbd3e3c6e"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_fixed_actor.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3c1473f25e5d7382a2802ab0d17ae0450e75a5007ba5f77bad28db6e0a1f903a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/han_kxdev_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ab5ac67e540639f28229b25787acde3ffc8caeb8857a0b179ee087396c7181ce"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/handoff_contract.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fe28a9b5719aa6c0c442a75b63a0750e6ac1d02fbdac9aa65c7c2658846ab54d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/k2_fixed_actor.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9d525eac68da4377e84478e44058063e404c637f7b172eb1841c31c13e9d04c4"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/k2_position_initialization.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6b87d6c85c8c4438a11405bd19ea26bf0ec0e94954110a68f12e917265a8586b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/optical_prescreen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fd8edc9ab4f493d9755537ffc43f79bbc4291487dc52b09bbfa5a27cc0596c3a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/osim_compiler.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "52e832b0f6a7ebbf79d31058c87324264a42a28239f20daccd5ab7054d2fcaa0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/partitions.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8cad33a01910ebfd10ff63eb577baddb9bf17c366186cea11b8b6ed15748a362"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/pilot_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "52fe4e156f467e53fa85e12a3d1d85fca2b11affd91dcdfab8b56fbc6e571b4a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s7_metrics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b0bce4aab94490d263642f994f877b310ed1c7df7f6ad93819578fa4011665e3"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core1_math.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "57b5de4bcbe51dcf97527542e36960433cebd11cec8299f6f5a1dfcd7362d2fd"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core1_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "af3654623b6958ad5c8c45699bc21895cb7a858ab80fda7551f08fc1f1d1435c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_math.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "48e632d61417bbd4fb6d93c932f3f49fe6c0d93db214849869a1eb95b90bf5b0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_metrics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2889442563894c889364751ce3ae2a999aaf2c68fdfaf36273d4de9ea02229a1"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3889151a4f0f14e42f2b279781aa5ab757db9ddb431793db42a73fb5595d8ff2"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7345e64685b9b98281f32d28d5ac037d2814b420db49e1c586c92ea725b36e00"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_propagation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "503630f26ef637aba37b9a5544acb0cff379b801ec75bc02044164e0a7d59050"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v2_inputs.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fb67d3aa361aac11fb121b1f74e7b8db277c4e3efa936a1ad8c5546f2f276053"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v2_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6e84e1a711b4dddab97a815d0809c51f0497d54a5df25fd49334816c01d474e9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2a_v3_predict.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "20a7afaf46422e699c0ff1cf2bccabbc40e57fc92d58576ed51796f5b03f52f5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s8_core2b_frozen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a3deeabfb6c5eb846b16d6dc627668f6693be3dcb5e73ddd6ccee4c451803d98"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s9_load_metrics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "edd35f520951c1e8afa1057605c2e8b2241f74ae77feb4e457f45c39b4761868"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/s9_load_resampling.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "576e6d5dd8c600bc8935433987a16bff09f4767a41dd4d6f9138855add67b7ec"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/selected_anchor_calibration.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2f2d24c9b2dc7f11a0fd64b06d816e436dd0fcb9664c24db9799ba613cba79fb"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/subtalar_dynamics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b63e859ffbe8cf6dcb2c77b2b216c545e4b543f4e7de47f1f90a78f50985e6fd"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/subtalar_experiment.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ad87ac738036591068a73423a175c8e0545282b64110e91805bb8861c4677f75"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/target_kinematics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a5b54ba0f187110b6a37e726133cf4d9da1da3e0ab13108960bb9999498ae570"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/task_domain.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e141bf5b8769b0591e112afde75fb625e5a296cc12ab4dd7a71344b8ac2ebe02"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/core/temporal_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "151f32bc055ee65abbb1cadd272d29639d075e6aac5eea4ebab4257ca1a7f4b9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/cross_source_observations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8b05fe4a2900b08d6be1f6fdebfa006d6c8f45a35e9c5d58a4442a562ec4ace6"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard.html",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "715fa4d32e89ae2a88b35c504b8cde6c6ab28a1106bc682c2f7e80f6b7425bd6"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "67e6fedde7c26e2a346b42de7dd64799a6aedd796c630137b8c59b208acb9849"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard_closure.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "61ea103c57a98c8ab88701325ea76eff4b7ee8b5afdaa20f21b10d5e23abe9ce"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/dashboard_comparisons.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4ccc2a386a6f4e6f4f25008793ca3e12a1d47d5da73b030cca2c9280ae79f961"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_geometry_admission.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e7d6509a9a9b0dd43dcc0e5a07e03c7a0e8301d44168ba97da6bda6e9ffe802"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_observations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "077e2481de97f6b86c88ff41bff651b7504f011941c5a52ada7c1283fd104c02"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/declared_validation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "20903b6d51d3360ddf870b905c49c8f8549f415d99f6deda4cdec2b132e75930"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/eeglab_points.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ccab5bc60469b880fe921ccb0e888cdd8027e77ded407349f4f4f3059d12e036"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_feature_validation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0931ef6924d2fae6d229c48a6698d273ec1630b2102e4f127a335c88cd6452ed"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_skeleton_features.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2d74a4f497e49904a525d66d53167fd08cc62ef5d52884e810c7aa02ca96afd7"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_tree_ik.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "66505be49e2c7c344bfc950b899037fcf397ebda70f5922107d9fc20dcba1839"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/fixed_tree_ik_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b132cff84741c9425e8edb2cc67e767ddc184590e5aa93f0a034c61a8ceb1f60"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/forensic_fk.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bb3c90d46754d7e6f0ba85d24c30c94f126a374a55150d2b7514afd69328e97f"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3add4513da9584f551d7eba3fc58d17873552459053115bdcf249de2fe019b89"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_lowerlimb.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "33f0e2a61987c2a943ca18c0896bc3e0df10b315b1880873be79388b06ef7ce9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_prescreen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "500acdde9a7e54180d16d95adc988b6c2120bc0e9ce64c4533fb66b9c48710a2"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/grand_challenge_tracking.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1ac0a5c489401bb6e1f88c385706227afde6a3c195b457c09d140c3871e1a03a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_anchor_pilot.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5a6a7c75f7fae6b71cf5e76897b132d9380e53473135dd32aab0f87d76d99323"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_degradation_v1.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8a60dc629ed4f82a2eb74e071d223444e007b56e2babfb4748d06bbd9f2fa80b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_optical_protocol_v2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cdd95789be4d110b7ddb9f3e14a7f612ec145843f40b9fb8cc32a47ade8b1a03"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/han_projection_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8cebcaab7779002f3fa13f9af368e5c5f7f3162a19559e52bd19ac2aff891f1a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_actor.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "39ca835c35f44c13151a7367d6e3a74947187ff87296a92901dd819662c8a613"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_observations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b3d70f95eaefe5a671e9bb595f853083689ffe729fbf3722d5e3e1ae4b039296"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/humanml_rotations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0dcf83e706252ed0217a12e5d1ec50702aba47cbcec2019b4c2ac6df2eccc93c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/joint_calibration.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "47fd615379c60601a25a9d810a15fab5bdc1209b252c9d228639580952df0325"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/k2_entry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "de0770c006e38fa933184a11e999aac8e465c319cdbc3acb85be082e479106ab"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/live_jobs.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1b57b5e5e7c38fc833352c9cfbd2b856b4008c8dba76e9cde0b6f2293ae2453b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/load_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5c200b5d50386807b23ab0fd2eaf984d4e109e3eee517b7808ba83f1695aa415"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/marker_chirality.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1594015611d545852167294e4b1bc233598c827131b5193ff528e2acc91e3f97"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/marker_clusters.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3faf43a0ade17b80b9d9edee31120a352f16e48d3619c694d84238528cdb778c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/modality_registry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c1231b853117027bcbebd56dcab6232ff6b02f48dd595dd2bf1a384d6f661260"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_anatomical.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a865f2341a01be1e75c9af653fd5884ef8544d2403ac2bb1ed5e46c5ea1c0057"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_identity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dd1124bcc279a93951ee7b2d05946f715783662b4e4834d53b197b0c0d36aa26"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_kinematics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "92514f069e854f51f67d7eea989cd7b8c2186b24a1cf0afa9e0be35b32b6afee"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_pose_replay.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7358372d2ff935bbccdccdc774ffaf67fb630148797e21928f796889c015e7ef"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/mvnx_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f92fccb706479122404d972e7fd3f2cef7a676a036470c572a17f7bba6e8b0c5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "19e080780f5d4bbbc6c4e0b455982dadf447c44f54fda66cfd806af3e768ebd0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_model_audit.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4524d2d3bbda7626366f9079254ff7f46f73838b27b80a939928cba8854f925c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_optical_tracking.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "73a97b13fec9a0b7d3f35193e666b859c50c178dc90611e8c1b15b826fd32d9c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/native_point_mapping.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "28cc62cb1fdf3dfda315aaa90e567b9b6d68a369d82dbee4b4e594c422370069"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/object_registry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8ae7e761649fdea225c964060be432aec3b134a26e6ab7241f5a1618a38ad013"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/observation_mapping.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "227a8b8f03720bdfac9144fb05f9f07a71e16688fd645a1295382192e6143b04"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/opencap_native_features.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9ffba66bfa83950c027c04e2668a8b6883ee92c85d4e873533d9f8fad25ceeb1"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/opencap_native_tracking.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fc175d07901dfbd0ce6b51e1d4a8469078a87dab0d30a53a934c8c8cee2052c7"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_actor.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "5f3eedb613d2533bc723d5e8ac1851351ea2de9ad90fbfe3a00ea110a1e74f6b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "94fee343844d57086b323c990f461874ad9f1c3106376ef33133082b25daf0fc"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_model.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "50e5afecc5f0e05f730278941eca1f98a4c6793843dd4531dfdc54bcc4f73e8f"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "be68332c9fcb5c571a84894c1ccb0951a1bab3cfecb7c677e536d6a770a07a32"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_articulated_view.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4acd1d375b217fad1a44d4c0904179660fe9fd60706e0230b7fff2f78255494b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_calibration_seed.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c38e32d6bb2d6fd5d2938b28cbefea40b0338f128cb6d374ad2f6b706e3def3c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_catalog.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "156b9729961b4f16ecc9568d7e5b80436d46c526b4dfaf7339c12c827c045bc0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_closure_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c4a02fd2ebdcefcbf29593a6ae3377d4e769a783dbb1b05f76e71c45cce61f75"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_cluster_mapping.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dd7774f7f3b80b2401b906908f9131f6f4c3ba6d3d20dee3b3e10bc8b08ce35a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "06984cbd60b59f42ceb71be728275396417be04a5423f1188de8ca8be139bb76"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_full_roster.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "37e04c23e33207d0391bb957e0cd14fffeb794284c68306fb305b69bb213296f"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_invariants.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9a7abe44cd1b5cdba7dedc695c172ee2a20a5d4e6c108082b8d993243cb4f374"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_layout_screen.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a76801d81c612e20c2286b986a8f1423b3156523d0276a416f193264e366c3f6"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_long_anomalies.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "21ba555b118747f54ffc4c0c68539b71f218e7e8e977ea2036f1cc795f0760f1"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_long_anomaly_run.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dfe71be59d4a3acfcc9af7579667c0874830547e221349c0c2c3bc8350d3f236"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_metrics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "99917e927f6ec6185846e97bb9b3fd090bce6dbaeaaa3be5ea8f3c7f75dbd2ac"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_observations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "85ede87a45692ff2a4c4fa24b39db6888625ee19b331750bd9c052ca4acfff3b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8b5b66e20a40c55bcbfb40db4ded97619dbac6eab4ce9a68c7aa585555f7966c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_combined_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "227e1e8eecbbe3530f5696a5f594c5a29adc9f467b44e335f80641db44296365"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_diagnostics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b72859ac9de018b5c2a7f06de265eecfbcb0c7a2c0e908b05ba924763d9dd426"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_forensics.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "d6259c85810ebfe002013847b0e146c9840cf5fd05f8e91012cc479dd8550bea"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "115a5c80392e331dc6e40ebd9d9e98282b5df8c70f7f7b9ea69c38e957185fd6"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_review.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "54bb016962d3ef325e0e08aec059062c177859e082ec18535184b1dbe038ff4a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pig_review_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "81b6ab8fbf9916f191ffbcd636f9d43fa8fc37f953488ab26a251dedd841e2bd"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_pipeline.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fc8b3186930009ee609015beecef0d9db2aa8244fb47376f09ab3da3a7cb1d6c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_prior_composition.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "26f8defe90e7eba9b7952779ea89173b97ab9b33166dcce268d18debb580d05b"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_quality.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "775ce6514f24cd79652b7f321148438f38c018b885c420b52eb85f68d1bcb85a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_quality_update.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "890301b87aac3aed3a2da3909ffb62425de173d49cff3e95ea60a2a21c62bbe5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_records.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c90c4ee2ab0d22c9c1322a2ee6dd7314c08f1af0a75c3fd287f5c4e06b3674f5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_registry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "fc3384bd0dbee03df48d333d0e7698de36d04af65ecc48ef776598c32263c061"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_repair_benchmark.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e612ab19f3e0c16459782fcf7ac0d3995eaff48a09fc52124e639835a39ed981"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_report.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "297dbd8f9a557e6c2d78dcbea8079408aa38e8c3065b333ffa71e5f7641c1364"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_rigid.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "15f3061b295c8951776111cceb7d96d99175f0a80aabc9b0a208870e05200ceb"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_rom_binding.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f9161c3bbc0a33f8070c50745bb26ecfcb563198c5787427985c19d5fcf51436"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_roster_resume.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f8cc3d4129bdd0f84941e4203ae0422dcc87a0a5d2fc90299e5e55f3183825fe"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/optical_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "961670302097d4caab1fddb936a8ff1e17b220d2f1ca7b88d43e2377f26588f8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/pig_tracking.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e5c2aa395d4e7d58f61a3f1a21a434f6ff1e9b0fde0049c7f27179c76267c872"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/planar_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "75acd1fad2c13d2749e7b2542e4f89ae90ce58fa42ab1e27cd4e22c015c379ce"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/point_ownership.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6543e18fbf4e9ecfd16d0241a57ae47b106e162c020af48cdbe2d66bb96f84ba"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/point_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "655f5f3b5e0fcdb69846f9311a9415d81e91a93eefd1060f48e627e728faaf13"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/probes.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "24fc3a3512fa208f78ce55afcf48df9f6b2d4afcdaf5296c9ceb36e26d6cb2e4"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2c2a9bf9abb0155b04fc7cf2df0dfb823299605ac1b3ac49e8147ff901f13120"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_temporal.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4e1a1b999b69cac988613df904ccfef64df9833df494c4b5973931698c5fb710"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bb2fdf96db974e4d655a1623605523bfd99e322121e27f0493c31722d2583036"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f2072abaff9cbac64e7b1952ab405338b9fbccc9baedbaa1a4f26b6d7f07315e"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_1.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "87c0fce62c097c9d80824e73d457c05b0d0363950b2ff27ffc8e4b5837c37ed8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e1678350dbd6fea7be972d1b287f7c29697c3b969c9914bb90a366e591c7fbbc"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/projection_sources_v3_3.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7b0886d53c1ed943dfe4bc5d4d0d110d5be4c8f98018dbe0813d408f73a0cd0c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_joint.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0e28792fe3705f72d81b6128587429fc25179d4988eb3b6c7ff821edb35eec43"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_motion.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2a63fabf095c593541be34fbc7d37e0e15545c85a36fec8e51a1209b7883e6ee"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/provided_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1475f92fd68adbc9d1c28c5655ca675c33a4cc174e79a19c245aa574235f0c40"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/qtm_evidence.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "b980096ace4de2f931e46e00df0f03e275b2f9d2d178c4f6bc8020cacc664ef9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/quantized_frames.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2421d2d1fe6be6cfd9cf17a70fef4c4e6306621114e31919d03794fd363d69c0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/quantized_geometry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3269cd90c3bdf42f07856cc5449b69a6f81f9de0e211e4746eeb7b99d487e379"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/requirements.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "61560e37537cee88fd3e7ae5f1d8d723773e759220bab5e8dddb38dd4fc3bb46"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rig_frames.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "2aad556866c19e5460574da1b331fa7e261e370ec23036732c169a095642d5f1"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rigidity.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "9cc99d18835708465d238ea29e2002d7434f26c0c4ed4f601860bf53da11fe45"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/rotation_invariants.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8c06e6cd6a8822d16a3519014a9437b3077efb1f1c04701e4a48c759ac2ebe29"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/round_gate.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "7421eada39093b0871053b3447a752d8c2b6dca93a83c635c2dd2df8cc46d9e9"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_degradation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6b5412def9d69abde9164ae302b873bd5a2844d4e7a302e205ae7cf81fb3be4c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_formats.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "aa754378f89b0b36e315d57f7e0ed15bb106a56219f3cfaa142addf6bd55ba5c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s7_humanml_codec.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "52fec5ff0cdd1d5ae568dce25e00062f9709454e873d0aa2b1dddf8c10b44268"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "8b1c39ad6d85e23d07352a12fff30592460ef5794a8b54a8b4f87f6298e86753"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_c3d.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e76cb577494597f1d7f6e755f95cb47f7385a63f14aa6743bd93581b7e423eda"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_interface.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "ee1381e14ef48375e69584a7f4e4160d187580adea8296e2a2d2414445656ce8"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_models.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "f3db4edf3b6c5978923bb0e022841e25f14d2f370d491bc8b12abd2429a83930"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core1_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0ed439e805964fb18433e781a1c77589599034a576c762a9cf895ed691e04b6a"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "a66624fa77287c98503f40111b35d64dda2a87779aa8365fad53123f726affee"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "53b2873d371be6d5232f415f087ebca18c75648f0e9e0a8ced36a0c2b95909be"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_v2_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "c0a01260956402ec4a8570475b2a63c3da7f718a383c0ece32164bfe8ee8e6cf"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2a_v3_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e810e83cc51c47b232c50f8b44b55c5edf67d3c128921503e0a514d8d9854178"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6bffcca88712ca03e8612621bdd8b585c20a75d394403fd51e05c0e0c956c6f3"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_observation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4206b4428faf07aec97551ee2b77d04bd82bde3b0194d0f2e51dff0211a5142e"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s8_core2b_source.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "cd3a9a874eadd8c33a4ea3e4ee22c8bd382a790d4c39de0925e9282f26c1a26d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_access.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "dd8a39772efe1c48a75fb185d00297219d3476b58f7d3519c50ca154a15e74fb"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_k2.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "bc10e8febfd8b6d89110ca8faa20228c30183463231ce11a3fb3da0eb1f5e5e0"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_native.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "193dc59d52a737d324979f142b1c1e13f51904b64d87dff367e62b238160c8bb"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/s9_load_observation.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "e2c74d52900c5b28185322141204071cfa23d4b604a179a33b23f4385008c43c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scalar_features.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "eff7ce879dbbdbed2080abbf17f4b64f5e9a74a607f8d83b504ad503658e0109"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scoped_bvh_certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "48fcd134056772d83d6f106152251b41b9810ab39c67d052684a21b4ec1d28e5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/scoped_optical_certificates.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "72677d2f780973bb67a57f4ecbfc8f1768e4d5f4f9e705ee70b9713765b696f5"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/segment_frames.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "731dabfe1900d41c1ac0443aab4852a10b466517bb20848b588dfb2db601923d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_catalog.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "3b141aef628153e4a4395bec1470d9d243d4a698e7c40fc52db69a706fc5165d"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_chain_geometry.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "6c5acf42413f4d0341568741a2784b2a6245b49514872999205ab10f2f2bd4ef"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_clocks.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "828c0867139c13eff522f8fcb2e45af32c06a3d15f1eb1c960ecbac105494e90"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_consistency.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "467d0fa822282ba88df43453c1db5d98530ec9b99ef9a8a8419a67fe7b4bc364"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_disposition.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "027e03672c304e016ad90a76e7859ed2bd2c5cd2df44821070d1262cc68c8c55"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_observations.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "1d1c7b23986bcd1061bffaca8d842582ff691ffcf28a0a6415ff55b0d5b405cc"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/source_views.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0c7ac5e73c31fda897a67f94ceb2ad5fb8e0b61b88e634571e76db53ea286b22"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/spherical_arc.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "12c52d85d58f98193363ff688e478a4e1c690e8c04900c833cf00bea9b282b42"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/surface_frame_calibration.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "0f05e9409eb5201dfceb6d637134d55a1e0045dae7c6524ebd58f6ef04ebc8de"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/task_domain_sources.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "4b8c576db4b3c040095b24b4ae08a5dbb542017b25e71c3f9c0498a88d417b2e"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/transforms.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "65f517a9285317338741d667bc78bb63598baf82df6d16ec93f09637717bc95c"
+    },
+    {
+      "path": "utils/motiogen/evalkit/alignment/world.py",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "sha256": "310191294c2ae36de2b4fa996fea0eaaee2c7fc1d49dd9e431abca32c3bfcd41"
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "protocol": "config/evalkit_osim_alignment_v1/protocol_v3.json",
+  "gold_catalog": "develop_logs/test_runs/20261125_osim_admitted_actors/catalog_v1.json",
+  "expected_gold_actors": 16,
+  "gold_joint_centres": {
+    "left_thigh": [
+      "LeftUpLeg",
+      "LeftLeg"
+    ],
+    "left_shank": [
+      "LeftLeg",
+      "LeftFoot"
+    ],
+    "left_upper_arm": [
+      "LeftArm",
+      "LeftForeArm"
+    ],
+    "left_forearm": [
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "right_thigh": [
+      "RightUpLeg",
+      "RightLeg"
+    ],
+    "right_shank": [
+      "RightLeg",
+      "RightFoot"
+    ],
+    "right_upper_arm": [
+      "RightArm",
+      "RightForeArm"
+    ],
+    "right_forearm": [
+      "RightForeArm",
+      "RightHand"
+    ]
+  },
+  "baselines": {
+    "ardy": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_ardy/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "LeftUpLeg",
+          "LeftLeg"
+        ],
+        "left_shank": [
+          "LeftLeg",
+          "LeftFoot"
+        ],
+        "left_upper_arm": [
+          "LeftArm",
+          "LeftForeArm"
+        ],
+        "left_forearm": [
+          "LeftForeArm",
+          "LeftHand"
+        ],
+        "right_thigh": [
+          "RightUpLeg",
+          "RightLeg"
+        ],
+        "right_shank": [
+          "RightLeg",
+          "RightFoot"
+        ],
+        "right_upper_arm": [
+          "RightArm",
+          "RightForeArm"
+        ],
+        "right_forearm": [
+          "RightForeArm",
+          "RightHand"
+        ]
+      }
+    },
+    "kimodo": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v2_kimodo/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "LeftLeg",
+          "LeftShin"
+        ],
+        "left_shank": [
+          "LeftShin",
+          "LeftFoot"
+        ],
+        "left_upper_arm": [
+          "LeftArm",
+          "LeftForeArm"
+        ],
+        "left_forearm": [
+          "LeftForeArm",
+          "LeftHand"
+        ],
+        "right_thigh": [
+          "RightLeg",
+          "RightShin"
+        ],
+        "right_shank": [
+          "RightShin",
+          "RightFoot"
+        ],
+        "right_upper_arm": [
+          "RightArm",
+          "RightForeArm"
+        ],
+        "right_forearm": [
+          "RightForeArm",
+          "RightHand"
+        ]
+      }
+    },
+    "chois": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_chois/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "left_hip",
+          "left_knee"
+        ],
+        "left_shank": [
+          "left_knee",
+          "left_ankle"
+        ],
+        "left_upper_arm": [
+          "left_shoulder",
+          "left_elbow"
+        ],
+        "left_forearm": [
+          "left_elbow",
+          "left_wrist"
+        ],
+        "right_thigh": [
+          "right_hip",
+          "right_knee"
+        ],
+        "right_shank": [
+          "right_knee",
+          "right_ankle"
+        ],
+        "right_upper_arm": [
+          "right_shoulder",
+          "right_elbow"
+        ],
+        "right_forearm": [
+          "right_elbow",
+          "right_wrist"
+        ]
+      }
+    },
+    "closd": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_closd/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "L_Hip",
+          "L_Knee"
+        ],
+        "left_shank": [
+          "L_Knee",
+          "L_Ankle"
+        ],
+        "left_upper_arm": [
+          "L_Shoulder",
+          "L_Elbow"
+        ],
+        "left_forearm": [
+          "L_Elbow",
+          "L_Wrist"
+        ],
+        "right_thigh": [
+          "R_Hip",
+          "R_Knee"
+        ],
+        "right_shank": [
+          "R_Knee",
+          "R_Ankle"
+        ],
+        "right_upper_arm": [
+          "R_Shoulder",
+          "R_Elbow"
+        ],
+        "right_forearm": [
+          "R_Elbow",
+          "R_Wrist"
+        ]
+      }
+    },
+    "dart": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_dart/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "left_hip",
+          "left_knee"
+        ],
+        "left_shank": [
+          "left_knee",
+          "left_ankle"
+        ],
+        "left_upper_arm": [
+          "left_shoulder",
+          "left_elbow"
+        ],
+        "left_forearm": [
+          "left_elbow",
+          "left_wrist"
+        ],
+        "right_thigh": [
+          "right_hip",
+          "right_knee"
+        ],
+        "right_shank": [
+          "right_knee",
+          "right_ankle"
+        ],
+        "right_upper_arm": [
+          "right_shoulder",
+          "right_elbow"
+        ],
+        "right_forearm": [
+          "right_elbow",
+          "right_wrist"
+        ]
+      }
+    },
+    "primal": {
+      "actor": "develop_logs/test_runs/20261125_osim_native_alignment/osim_v1_primal/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "left_hip",
+          "left_knee"
+        ],
+        "left_shank": [
+          "left_knee",
+          "left_ankle"
+        ],
+        "left_upper_arm": [
+          "left_shoulder",
+          "left_elbow"
+        ],
+        "left_forearm": [
+          "left_elbow",
+          "left_wrist"
+        ],
+        "right_thigh": [
+          "right_hip",
+          "right_knee"
+        ],
+        "right_shank": [
+          "right_knee",
+          "right_ankle"
+        ],
+        "right_upper_arm": [
+          "right_shoulder",
+          "right_elbow"
+        ],
+        "right_forearm": [
+          "right_elbow",
+          "right_wrist"
+        ]
+      }
+    },
+    "motionlcm": {
+      "actor": "develop_logs/test_runs/20261125_osim_humanml_target_source/model_v1/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "left_hip",
+          "left_knee"
+        ],
+        "left_shank": [
+          "left_knee",
+          "left_ankle"
+        ],
+        "left_upper_arm": [
+          "left_shoulder",
+          "left_elbow"
+        ],
+        "left_forearm": [
+          "left_elbow",
+          "left_wrist"
+        ],
+        "right_thigh": [
+          "right_hip",
+          "right_knee"
+        ],
+        "right_shank": [
+          "right_knee",
+          "right_ankle"
+        ],
+        "right_upper_arm": [
+          "right_shoulder",
+          "right_elbow"
+        ],
+        "right_forearm": [
+          "right_elbow",
+          "right_wrist"
+        ]
+      }
+    },
+    "omnicontrol": {
+      "actor": "develop_logs/test_runs/20261125_osim_humanml_target_source/model_v1/actor.actor.json",
+      "joint_centres": {
+        "left_thigh": [
+          "left_hip",
+          "left_knee"
+        ],
+        "left_shank": [
+          "left_knee",
+          "left_ankle"
+        ],
+        "left_upper_arm": [
+          "left_shoulder",
+          "left_elbow"
+        ],
+        "left_forearm": [
+          "left_elbow",
+          "left_wrist"
+        ],
+        "right_thigh": [
+          "right_hip",
+          "right_knee"
+        ],
+        "right_shank": [
+          "right_knee",
+          "right_ankle"
+        ],
+        "right_upper_arm": [
+          "right_shoulder",
+          "right_elbow"
+        ],
+        "right_forearm": [
+          "right_elbow",
+          "right_wrist"
+        ]
+      }
+    }
+  },
+  "other_gold_scope": "Han B3D is explicitly source-excluded by the user 5 mm rule; Han optical and other measured gold actor models remain separate unresolved mappings. This table cannot stand in for those required sources. OrthoLoad alone is deferred for this round by the user.",
+  "scope": "Every admitted BVH actor paired with every actual baseline virtual body. Refute joint-centre congruence where fixed lengths differ, retain virtual identities, do not perform a hidden body change or retargeting."
+}

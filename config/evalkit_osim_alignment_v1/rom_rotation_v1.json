@@ -1,0 +1,16 @@
+{
+  "gold": "config/evalkit_rom_v1/gold.json",
+  "signoff": "config/evalkit_rom_v1/signoff.json",
+  "objects": [
+    {"feature":"shoulder", "side":"r", "gold_model":"mobl_arms", "proximal":"thorax", "distal":"humerus"},
+    {"feature":"hip", "side":"r", "gold_model":"rajagopal2023_literature_hip", "proximal":"pelvis", "distal":"femur_r"},
+    {"feature":"hip", "side":"l", "gold_model":"rajagopal2023_literature_hip", "proximal":"pelvis", "distal":"femur_l"}
+  ],
+  "random_states": 512,
+  "seed": 2026112507,
+  "boundary_step_rad": 0.00001,
+  "perturbation_rad": 0.0001,
+  "numerical_budget": {"dtype":"float64", "operations":4096, "coordinate_scale_m":10.0},
+  "scope": "Algebraic reference-model rotational set. Native joint translations and anatomical feature-frame binding remain required. This experiment does not grant actor A or substitute body rotation for previously approved ball-feature semantics.",
+  "unknown_policy": "No outside verdict from singularity, numerical ambiguity or a missing witness; no sampled envelope, 5-degree allowance or optimizer failure is used."
+}

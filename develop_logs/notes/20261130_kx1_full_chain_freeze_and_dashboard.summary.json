@@ -1,0 +1,781 @@
+{
+  "schema": "kx1-full-chain-freeze-summary-v1",
+  "accepted_base_commit": "45aff89172a2e325f5233223675482d67b87f232",
+  "freeze_manifest_sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617",
+  "protocol_sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565",
+  "assets": {
+    "total": 946,
+    "kinds": {
+      "git": 789,
+      "frozen_asset": 157
+    },
+    "asset_set_sha256": "84a5b06d75a94319ecb2a4bd56d5b91aae82a8711e4d773891855885eea6f393",
+    "model_denominators": {
+      "M_K_dev": 16,
+      "M_K_Han_dev": 4,
+      "M_X_Han_dev": 4,
+      "OpenCap_confirmation": 6,
+      "GC_load_proxy": 5
+    },
+    "source_bytes_verified": true,
+    "heldout_asset_references_followed": 0,
+    "raw_arrays_reopened_for_production": 0
+  },
+  "stages": [
+    {
+      "id": "A_BVH",
+      "commit": "54325f1f2e02b4d760bac0d06cb7a1c4334878b9",
+      "accepted_evidence": "g0000",
+      "display_evidence": "g0001",
+      "label": "BVH 16/16 scoped A",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "A_Andy",
+      "commit": "5af3fb8a28217b638e201b36f68c250badfe3fee",
+      "accepted_evidence": "g0002",
+      "display_evidence": "g0003",
+      "label": "Andy 9/10；5124 保留 FAIL",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "A_OpenCap",
+      "commit": "87ad256f897d0a250dd4eb774fb930fe84574bb7",
+      "accepted_evidence": "g0004",
+      "display_evidence": "g0005",
+      "label": "OpenCap 6/7；6 是通过人数",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "A_Han",
+      "commit": "181e1adb941b55309016edc5e0b74fe18870a12d",
+      "accepted_evidence": "g0006",
+      "display_evidence": "g0007",
+      "label": "Han 7/7 历史 scoped A；本轮不打开 KX-test",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "A_GC",
+      "commit": "a536466922111569eeed267eee03a991c2553a7e",
+      "accepted_evidence": "g0008",
+      "display_evidence": "g0009",
+      "label": "GC 下肢 7 段 5/6；C2 FAIL",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "S6_16dev",
+      "commit": "caa0b5266507b53feaf5a4bb4e216cffc9319344",
+      "accepted_evidence": "g0010",
+      "display_evidence": "g0011",
+      "label": "S6 v3.3 16/16 Dev；9 Held-Out 封存",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "S7_v2",
+      "commit": "f02211c1c239f169a063e789ea4ba14a36ffccaa",
+      "accepted_evidence": "g0012",
+      "display_evidence": "g0013",
+      "label": "S7-v2 Arm C 六旋转 F−R_K 1.00 mm；B/C 零 ≥10 kN 告警",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "S8_prep",
+      "commit": "26fd9873067302108f7b9735a6b6c613a4385a8a",
+      "accepted_evidence": "g0014",
+      "display_evidence": "g0015",
+      "label": "Han KX-dev 4 人冻结",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "S8_stress",
+      "commit": "73a617ca8bd1087b303dd2ba91762b81621dba3e",
+      "accepted_evidence": "g0016",
+      "display_evidence": "g0017",
+      "label": "256 路压测；C 六旋转足底高度 3.93 mm / 位置 8.33 mm；C 零告警，B 保留 12 告警",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X3",
+      "commit": "bcff4e50a2cc7a5fb7f7802479ea2098d12e2788",
+      "accepted_evidence": "g0018",
+      "display_evidence": "g0019",
+      "label": "X3 五门禁、四分流、单跳 M_X 与闭合账本完成",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X4_1",
+      "commit": "ce86a76b266a9a92cc15f076c3131be48418b856",
+      "accepted_evidence": "g0020",
+      "display_evidence": "g0021",
+      "label": "X4.1 闭合 v2；step 属非平地道具",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X4_v2",
+      "commit": "521a797d260834805705051f7fd0cb27d2c3127f",
+      "accepted_evidence": "g0022",
+      "display_evidence": "g0023",
+      "label": "需求先做 10 Hz 匹配滤波；保留历史 L 传播数字",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X4_v3",
+      "commit": "2cd76632216256c0e010dbe2d0975837dd5c6d8e",
+      "accepted_evidence": "g0024",
+      "display_evidence": "g0025",
+      "label": "内接偏置锥；官方 CV 无有限赢家的结论保留",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X4_2",
+      "commit": "7d816ebeb2207e50c26b17cb1407fcd70054ad01",
+      "accepted_evidence": "g0026",
+      "display_evidence": "g0027",
+      "label": "OpenCap 独立实验室确认；J 主力优先，非全指标合格赢家",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    },
+    {
+      "id": "X5",
+      "commit": "45aff89172a2e325f5233223675482d67b87f232",
+      "accepted_evidence": "g0028",
+      "display_evidence": "g0028",
+      "label": "负荷定档为 evalkit 代理测得量；未获真实负荷资格",
+      "status": "DEVELOPMENT_CONFIRMATION_COMPLETE_NOT_GLOBAL_QUALIFICATION"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "S7_C_rotation_F_minus_RK",
+      "source": "S7_v2",
+      "evidence": "g0013",
+      "pointer": [
+        "v2",
+        "actor_clusters",
+        4,
+        "actor_median_metrics",
+        "R_K",
+        "position_mm",
+        "rms"
+      ],
+      "value": 1.004666839422654,
+      "unit": "mm",
+      "scope": "16 演员、192 路；演员中位聚合，非全帧池化"
+    },
+    {
+      "id": "S7_C_rotation_alerts",
+      "source": "S7_v2",
+      "evidence": "g0013",
+      "pointer": [
+        "v2",
+        "actor_clusters",
+        4,
+        "residual_alarm_routes"
+      ],
+      "value": 0,
+      "unit": "routes",
+      "scope": "Arm C 六旋转；≥10 kN"
+    },
+    {
+      "id": "S8_C_rotation_sole_height",
+      "source": "S8_stress",
+      "evidence": "g0017",
+      "pointer": [
+        "clusters",
+        10,
+        "metrics",
+        "R_A",
+        "standing_foot_height_mm",
+        "rms"
+      ],
+      "value": 3.9338136010542573,
+      "unit": "mm",
+      "scope": "4 演员、96 路；62,084 有效足高值；相对 R_A"
+    },
+    {
+      "id": "S8_C_rotation_F_minus_RK",
+      "source": "S8_stress",
+      "evidence": "g0017",
+      "pointer": [
+        "clusters",
+        10,
+        "metrics",
+        "R_K",
+        "position_mm",
+        "rms"
+      ],
+      "value": 8.32794760119804,
+      "unit": "mm",
+      "scope": "4 演员、96 路；1,693,170 有效位置值"
+    },
+    {
+      "id": "OpenCap_walking_closure",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "closure",
+        "walking",
+        "lp10",
+        "force_rms_bw",
+        "mean"
+      ],
+      "value": 0.09678095048742544,
+      "unit": "BW",
+      "scope": "原试次等权均值；10 Hz；n=18"
+    },
+    {
+      "id": "OpenCap_squats_closure",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "closure",
+        "squats",
+        "lp10",
+        "force_rms_bw",
+        "mean"
+      ],
+      "value": 0.05225076427567996,
+      "unit": "BW",
+      "scope": "原试次等权均值；10 Hz；n=6"
+    },
+    {
+      "id": "OpenCap_DJ_closure",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "closure",
+        "DJ",
+        "lp10",
+        "force_rms_bw",
+        "mean"
+      ],
+      "value": 0.6866708522156216,
+      "unit": "BW",
+      "scope": "原试次等权均值；10 Hz；n=36"
+    },
+    {
+      "id": "OpenCap_legacy_0_foot_force_vector_rmse_bw",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "prediction",
+        "legacy_0",
+        "all",
+        "five_metrics",
+        "foot_force_vector_rmse_bw",
+        "mean"
+      ],
+      "value": 0.2697834439654515,
+      "unit": "BW",
+      "scope": "94 原试次；有效记录 n=94；缺失保留"
+    },
+    {
+      "id": "OpenCap_legacy_0_foot_cop_planar_rmse_m",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "prediction",
+        "legacy_0",
+        "all",
+        "five_metrics",
+        "foot_cop_planar_rmse_m",
+        "mean"
+      ],
+      "value": 0.06797067716673229,
+      "unit": "m",
+      "scope": "94 原试次；有效记录 n=79；缺失保留"
+    },
+    {
+      "id": "OpenCap_minimum_joint_moment_temporal_0.0001_foot_force_vector_rmse_bw",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "prediction",
+        "minimum_joint_moment_temporal_0.0001",
+        "all",
+        "five_metrics",
+        "foot_force_vector_rmse_bw",
+        "mean"
+      ],
+      "value": 0.26255155291051224,
+      "unit": "BW",
+      "scope": "94 原试次；有效记录 n=94；缺失保留"
+    },
+    {
+      "id": "OpenCap_minimum_joint_moment_temporal_0.0001_foot_cop_planar_rmse_m",
+      "source": "X4_2",
+      "evidence": "g0027",
+      "pointer": [
+        "prediction",
+        "minimum_joint_moment_temporal_0.0001",
+        "all",
+        "five_metrics",
+        "foot_cop_planar_rmse_m",
+        "mean"
+      ],
+      "value": 0.0745960972178999,
+      "unit": "m",
+      "scope": "94 原试次；有效记录 n=79；缺失保留"
+    },
+    {
+      "id": "JW_squat_reference_gold_pearson_r",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        4,
+        "successful_common",
+        "axial",
+        "pearson_r",
+        "mean"
+      ],
+      "value": 0.9559209756595854,
+      "unit": "r",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_reference_gold_rmse_bw",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        4,
+        "successful_common",
+        "axial",
+        "rmse_bw",
+        "mean"
+      ],
+      "value": 3.568147003616181,
+      "unit": "BW",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_gold_pearson_r",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        5,
+        "successful_common",
+        "axial",
+        "pearson_r",
+        "mean"
+      ],
+      "value": 0.9641159878324738,
+      "unit": "r",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_gold_rmse_bw",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        5,
+        "successful_common",
+        "axial",
+        "rmse_bw",
+        "mean"
+      ],
+      "value": 2.726100880093173,
+      "unit": "BW",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_J_pearson_r",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        6,
+        "successful_common",
+        "axial",
+        "pearson_r",
+        "mean"
+      ],
+      "value": 0.9346520949001375,
+      "unit": "r",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_J_rmse_bw",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        6,
+        "successful_common",
+        "axial",
+        "rmse_bw",
+        "mean"
+      ],
+      "value": 3.117406315821814,
+      "unit": "BW",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_L_pearson_r",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        7,
+        "successful_common",
+        "axial",
+        "pearson_r",
+        "mean"
+      ],
+      "value": 0.9313585507876385,
+      "unit": "r",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "JW_squat_degraded_L_rmse_bw",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "knee_by_subject_family",
+        7,
+        "successful_common",
+        "axial",
+        "rmse_bw",
+        "mean"
+      ],
+      "value": 3.0644113500179078,
+      "unit": "BW",
+      "scope": "JW 单条深蹲，四链共同成功样本；轴向代理"
+    },
+    {
+      "id": "Ortho_patient_days",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "OrthoLoad",
+        "patient_days"
+      ],
+      "value": 72,
+      "unit": "count",
+      "scope": "869 VBR / 1,221 元记录；352 fixator 未使用"
+    },
+    {
+      "id": "Ortho_qualified_baselines",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "OrthoLoad",
+        "qualified_baselines"
+      ],
+      "value": 0,
+      "unit": "count",
+      "scope": "869 VBR / 1,221 元记录；352 fixator 未使用"
+    },
+    {
+      "id": "Ortho_scorable",
+      "source": "X5",
+      "evidence": "g0028",
+      "pointer": [
+        "OrthoLoad",
+        "scorable"
+      ],
+      "value": 0,
+      "unit": "count",
+      "scope": "869 VBR / 1,221 元记录；352 fixator 未使用"
+    }
+  ],
+  "claims": {
+    "physics": {
+      "wording": "双实验室真人测力台支撑的残余力/接触外力开发与确认证据；最终留出盲测待签发",
+      "authorities": [
+        "Han 2000 Hz 五块 Type-4 板",
+        "OpenCap 独立实验室 6/7 scoped A；认证 subject3/4/5/9/10/11"
+      ],
+      "PHC_UHC": {
+        "status": "REMOVED_AS_HUMAN_PHYSICS_JUDGE",
+        "reason": "SMPL 方块/胶囊碰撞几何、质量/惯量分布、关节与接触模型和控制器奖励均是模拟器假设；策略稳定或无穿透不构成人体牛顿—欧拉/测力台真值，不能替代双实验室实测外力。"
+      },
+      "limits": [
+        "双支撑总 wrench 存在六维脚间分配零空间",
+        "恒定穿地主要依靠 0.025 m 几何判据；不可声称残余力检出全部穿地",
+        "DJ 高冲击受 10 Hz 带宽限制；36 条均值残余 0.687 BW",
+        "Han v3 官方 CV 无有限赢家；OpenCap 严格全指标通过 0；J 是用户冻结研究优先内核",
+        "历史 v2 0.0211/0.0177 BW 为 L 的六旋转/两位置传播结果，不转称 J 实测结果"
+      ]
+    },
+    "load": {
+      "wording": "基于标准 Rajagopal2023 模型的 evalkit 代理测得量",
+      "scope": "膝接触力/腿部肌肉用力/L5-S1 均为标准模型代理；无个人真实负荷资格",
+      "limits": [
+        "JW 深蹲轴向波形 r≈0.93–0.96，仅单记录共同成功样本；不代表绝对幅度准确",
+        "误差三段：reference+gold 基础模型/测量适配；degraded+gold 的 K 增量；degraded+J/L 的外力增量。增量不是因果识别，不把全部基线误差归于共收缩或 X_pred",
+        "四受试者七试次面板中仅 JW/PS 两记录提供 2,043 评分样本；没有窗口通过全部预登记界限",
+        "OrthoLoad 72 患者日、0 合格同日安静站立基线；ρ 不可评分，不声称 L5/S1 绝对真值",
+        "保留 X5 初次安装目录 opensim.log write-open 历史事件；KX1 不抹除旧审计"
+      ]
+    },
+    "ergonomics": {
+      "wording": "架构②：六旋转原生无截断角度校验；两位置投影 excluded",
+      "limits": [
+        "自动角度/公式/FK 校验不等于人工专家 RULA/REBA 打分验证",
+        "膝≤140°与 subtalar 锁定及躯干/头部惯性近似不变；不授予解剖骨真值"
+      ]
+    }
+  },
+  "kernels": {
+    "primary": {
+      "id": "J",
+      "family": "minimum_joint_moment_temporal",
+      "weight": 0.0001
+    },
+    "control": {
+      "id": "L",
+      "family": "legacy",
+      "weight": 0.0
+    },
+    "f_floor_BW": 0.005,
+    "mu": 0.8,
+    "tau0_s": 0.02,
+    "output_postfilter_passes": 0,
+    "decision": "User final KX1 decision after X4.2; preserves original pre-confirmation manifest bytes and historical official CV conclusions"
+  },
+  "tests": {
+    "unique_passed": 1249,
+    "historical_passed": 1200,
+    "new_passed": 49,
+    "skipped": [
+      "test_native_optical_tracking::test_all_original_han_calibrations_have_finite_seeds_and_valid_feature_formula[han/s003]",
+      "test_native_optical_tracking::test_all_original_han_calibrations_have_finite_seeds_and_valid_feature_formula[han/s005]",
+      "test_native_optical_tracking::test_all_original_han_calibrations_have_finite_seeds_and_valid_feature_formula[han/s007]"
+    ],
+    "frontend_passed": 25,
+    "frontend_optional_live_snapshot_skipped": 2,
+    "no_historical_assertions_weakened": true,
+    "receipts": [
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/joint_regression/pytest_results.xml",
+        "sha256": "d9746d7ab4ad002e55e1f8907d3f8f3cbcafcd2ff441929abd34b63d2d9d6ae7"
+      },
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/joint_regression/pytest_results_dependency.xml",
+        "sha256": "e1bd6942201bd07c5de36dc745f442efcfdfeeaae4dfcc71fb1c92cc634afede"
+      },
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/kx1_final.xml",
+        "sha256": "5c93fbb9a880fafc07278aa49d1109a634e74e329f0fb1b3eec73f1376c9302a"
+      },
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/dashboard_acceptance.xml",
+        "sha256": "23fcf388da47aff03ed9594bec1d3a1fd6a985aa08b0a0a2e1565d11a933503c"
+      },
+      {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/catalog_final.xml",
+        "sha256": "a3d8377b1179ded964d5e18e4aecfa5d01b3fa38f6e96d23808097203700c80c"
+      }
+    ],
+    "attempts": [
+      {
+        "receipt": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/joint_regression/pytest_results.xml",
+        "counts": {
+          "passed": 1211,
+          "skipped": 3,
+          "failed": 7
+        }
+      },
+      {
+        "receipt": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/joint_regression/pytest_results_dependency.xml",
+        "counts": {
+          "passed": 31
+        }
+      },
+      {
+        "receipt": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/kx1_final.xml",
+        "counts": {
+          "passed": 49
+        }
+      },
+      {
+        "receipt": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/dashboard_acceptance.xml",
+        "counts": {
+          "passed": 8
+        }
+      },
+      {
+        "receipt": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/catalog_final.xml",
+        "counts": {
+          "passed": 2
+        }
+      }
+    ],
+    "scope": "Approved historical 1200 identities, explicit same three Han skips; regression fixture reads only; no scientific production reruns",
+    "superseded_new_test_failures": "The long historical suite loaded the earlier KX1 validator before the confirmation-model inventory was appended; seven KX1-only failures are retained in its XML. The fresh-process complete 49-test KX1 run passed against the final inventory. No historical scientific assertion failed or was weakened.",
+    "initial_fixture_attempt": {
+      "receipt": {
+        "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/kx1.xml",
+        "sha256": "e93167d6a48db565ce6da49c9db8d1eb785a0710df65b741ef216cabab853048"
+      },
+      "counts": {
+        "passed": 41,
+        "failed": 8
+      },
+      "reason": "Synthetic copied summary filename contained sealed actor token; guard rejected before IO. Fixed neutral fixture alias; no guard relaxation."
+    }
+  },
+  "access": {
+    "trace_count": 35,
+    "sealed_payload_accesses": 0,
+    "production_raw_payload_accesses": 0,
+    "main_tree_scope_violations": 0,
+    "outside_output_writes": 0,
+    "shared_actor_root_enumerations": 0,
+    "actual_path_truncations": 0,
+    "unresolved_syscalls": 0,
+    "total_violations": 0,
+    "attempts_filtered_out": 0,
+    "audit_scope": "All 35 closed KX1 traces including the terminal auditor, checked by final tool-side trace-text review. No target path was probed by this review. Authorized source edits and Git operations are outside computational launchers.",
+    "X5_historical_incident": "Preserved in 45aff891 summary; not removed or counted as a KX1 event",
+    "traced_acceptance_cutoff_count": 31,
+    "terminal_auditor_trace_included": true
+  },
+  "scientific_recomputations": {
+    "Phase_A": 0,
+    "S6": 0,
+    "S7": 0,
+    "S8": 0,
+    "X3": 0,
+    "X4": 0,
+    "X5": 0
+  },
+  "dashboard": {
+    "config": "config/evalkit_osim_alignment_v1/dashboard_closure_v2.json",
+    "entry": "python/scripts/osim_alignment_dashboard_closure_v2.py",
+    "old_architecture_retained": true,
+    "old_8768_untouched": true,
+    "validation": "offline metadata-only snapshot and tamper/concurrency/refresh tests; optional live legacy snapshots not run",
+    "dependency_cycle_note": "Dashboard config pins this Git-committed summary; this summary does not hash its downstream config. Git commits bind both."
+  },
+  "KX2": {
+    "status": "SEALED_PENDING_USER_SIGNATURE",
+    "execution_authorized": false,
+    "track_A": [
+      "bvh/Television_AssemblyPackaging/Packaging/S01",
+      "bvh/Television_AssemblyPackaging/Packaging/S02",
+      "bvh/Television_AssemblyPackaging/Packaging/S03",
+      "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+      "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+      "andy/5535",
+      "andy/541",
+      "andy/9266",
+      "andy/9875"
+    ],
+    "track_B": [
+      "han/s003",
+      "han/s005",
+      "han/s007"
+    ],
+    "Benchmark": "SEALED_AFTER_KX2",
+    "prior_exposure": "K heldout means held out from K development; Phase A admission metadata exists. Han 3 actors have historical Phase A calibration, but no KX force/propagation opening here. This is not a claim of never having observed any Phase A metadata."
+  },
+  "flags": {
+    "force_eligible": false,
+    "X_qualified": false
+  },
+  "runtime_controls": [
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/scripts/run_kx1.sh",
+      "sha256": "09fd754d5dafe870c5a459b2c3cf0d6766428bc6ba708b7bd98eca3d9d238608"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/scripts/kx1_node_guard.cjs",
+      "sha256": "9b1ef9d39183efc2b39dd39bbd63835f5385bbcbb70f55c126496a1a02526e03"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/kx1_bootstrap/sitecustomize.py",
+      "sha256": "82c1d169bed6c2b33a975249542f3c0bd4ae29a498f71532dce659e6077b56d3"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/kx1_access.py",
+      "sha256": "f248e277e4e779c19072d1b693e0cda464f56065f93f87a5693fb9e778fb3617"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/core/kx1_freeze.py",
+      "sha256": "aae8c9978c0e72a9756ea3d6979ed10856faa03591b4e70154b1cce0bce1c119"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/dashboard_closure_v2.py",
+      "sha256": "520e7d1c7a48c8254f5a99705920d7129c962caffe29c0fb957df7ad20749c79"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/utils/motiogen/evalkit/alignment/dashboard.html",
+      "sha256": "eb6b776ee034ae6dff06b43582eac7553dfe94263b0cedc32170d369e0edd3c4"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/kx1_freeze.py",
+      "sha256": "6fdfb95aa6995d4545bacb03e39305b6219d750cc518d4ea209f3339fe676b21"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/kx1_access_audit.py",
+      "sha256": "4db7132420a578acb1333bce53dd3cd00509347745b862462ae64d71a6cc3fdf"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/kx1_regression.py",
+      "sha256": "739bb09d8ae605bd0b045445d79dd1e3c499f31b389cd8522d09b3fd6165892d"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/kx1_frontend.py",
+      "sha256": "744132810b6ee72dbbfe2ec19f917e0738a91a7f7a3c8d1e0f55d47460f40b6d"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/kx1_report.py",
+      "sha256": "82ac0ebd9cf76aafa4f6c3e0e857dadc6c86dd4be86988cfd8b7098239cb683c"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/scripts/osim_alignment_dashboard_closure_v2.py",
+      "sha256": "248831e1c52e5463314b35e819445c2583770fe42443ab8101afce0d3ec8cdc8"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/kx1_execution_policy_v1.json",
+      "sha256": "83b435dbe7976400daa4cdd30dacba05c61b9d2deaa38ed7f2084f02dcc5a07b"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/tests/test_kx1.py",
+      "sha256": "1521427b41779e572a338de5ca2d5eae9397d5b00b017df7f76cf1e91ea3c316"
+    },
+    {
+      "path": "/home/heinrich/MorionGen-k2-handoff/python/tests/test_alignment_dashboard_refresh.cjs",
+      "sha256": "eddeb0e0cfee858ef26bb4d40a79a657f8f44aace265ead97df5b5e3ce4fbfe5"
+    }
+  ],
+  "receipts": {
+    "manifest": {
+      "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/kx1_full_chain_freeze_manifest_v1.json",
+      "sha256": "45bfea62b4b16e491b062e43755ec1cfbb58f5c6fd371205301036b416c2f617"
+    },
+    "protocol": {
+      "path": "/home/heinrich/MorionGen-k2-handoff/config/evalkit_osim_alignment_v1/kx2_blind_unsealing_protocol_v1.json",
+      "sha256": "bfc723e5beb59e6e7bc2b3366a57082e3eb0fc290a94605ad439e2d9a5aa5565"
+    },
+    "build_proof": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/build_02/verification.json",
+      "sha256": "8586ee4fe9fa5a884c32b33011de886af94569b7efb359134d00b04c7d392265"
+    },
+    "access": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/access_acceptance_final.json",
+      "sha256": "398978b3b5a33acf6ccafe329b08f3cb606c112edf72de5577340e0d69245127"
+    },
+    "frontend": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/tests/frontend_result.json",
+      "sha256": "ae94e937654cd3fd8cfcedeecc582f9cab9ba34c6ecb69cfbc479a4d1c566ee3"
+    },
+    "terminal_closed_trace_review": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/access_acceptance_closed_terminal.json",
+      "sha256": "f03874be97f7b2c8494786de596667b6ebb12fa9a9cbdcaee3bcc6b389232903"
+    }
+  },
+  "deterministic_replay": {
+    "receipt": {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261130_kx1_full_chain_freeze_and_dashboard/build_03/verification.json",
+      "sha256": "402d03348a992fe4152befdf46b4a8545a0dee47391a020c391ae065bec72bf8"
+    },
+    "identical_manifest": true,
+    "inventory": "git ls-tree at accepted BASE, independent of later KX1 additions"
+  },
+  "terminal_binding": "Append-only metadata binding of the final closed-trace receipt after traced report generation; scientific values and test identities unchanged."
+}

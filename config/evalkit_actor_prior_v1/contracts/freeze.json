@@ -1,0 +1,22 @@
+{
+ "schema": "k5-contract-freeze-v1",
+ "date": "2026-11-22",
+ "contracts": {
+  "han_native": {
+   "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/han_native.json",
+   "file_sha256": "0c43927af0a5c2783bb155bfd4147d9356c741851ff1053d47534ea0846cf2b4",
+   "contract_sha256": "b587ba2955e61774c780dc46d2476b8eccce1792eeaa5d1719d06cc143a646c5"
+  },
+  "rajagopal_base": {
+   "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+   "file_sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d",
+   "contract_sha256": "e481f70d20382c5c4050e2ae0e84e44f2ef1937f0bd989d488eaa7b46c0c26ca"
+  }
+ },
+ "generator": {
+  "script": "python/scripts/actor_prior_contracts.py",
+  "sha256": "19ebebba9d0fd71185b2f65a2945b0711b0003d843f5558fa1a23bc45ee97e4e",
+  "contract_module_sha256": "1d0198a58ed3beb4976a7b159627bb4b3cf275b9dc8067199377fb7432ff6072"
+ },
+ "rule": "Contracts are read-only inputs; any change requires a new contract name and a new registration"
+}
