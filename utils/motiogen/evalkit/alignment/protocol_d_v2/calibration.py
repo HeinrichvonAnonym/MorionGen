@@ -361,7 +361,17 @@ class AnatomicalProjector(Projector):
         corrected=dict(record);T=record['frames'].copy()
         for name,spec in self.segments.items():
             j=IDS[name];L=np.asarray(spec['local_frame'])
-            T[:,j]=T[:,j]@np.linalg.inv(L)
+            inverse = np.linalg.inv(L)
+            source = record['frames'][:, j]
+            finite = np.isfinite(source).all(axis=(1, 2))
+            # Keep the original GEMM accumulation order on ordinary samples.
+            T[finite, j] = source[finite] @ inverse
+            partial = source[~finite]
+            rotation = partial[:, :3, :3]
+            T[~finite, j, :3, :3] = rotation @ inverse[:3, :3]
+            offset = inverse[:3, 3]
+            if np.any(offset):
+                T[~finite, j, :3, 3] = partial[:, :3, 3] + rotation @ offset
         corrected['frames']=T
         return super().initialize(corrected)
 

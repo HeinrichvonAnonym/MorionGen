@@ -170,23 +170,32 @@ class Projector:
     def initialize(self,record):
         R=record['frames'][...,:3,:3];P=record['frames'][...,:3,3];fk=self.fk
         x=np.array([[fk.defaults[fk.index[n]] for n in fk.free]]*len(P))
-        def put(names,v):
-            for k,n in enumerate(names):x[:,fk.fi[n]]=v[:,k]
+        # Finite frames include historical seeds from finite, masked placeholders.
+        # Keep those seeds exactly; on partial frames seed only observable DOFs.
+        finite_frame = np.isfinite(record['frames']).all(axis=(1, 2, 3))[:, None]
+        rv = (finite_frame | record['rotation_valid']) & np.isfinite(R).all(axis=(2, 3))
+        pv = (finite_frame | record['position_valid']) & np.isfinite(P).all(axis=2)
+        R = np.where(rv[..., None, None], R, np.eye(3))
+
+        def put(names, values, valid):
+            for k, name in enumerate(names):
+                x[valid, fk.fi[name]] = values[valid, k]
         with warnings.catch_warnings():
             warnings.simplefilter('ignore',UserWarning)
-            put(['pelvis_tilt','pelvis_list','pelvis_rotation'],Rotation.from_matrix(R[:,0]).as_euler('ZXY'))
-            put(['lumbar_extension','lumbar_bending','lumbar_rotation'],Rotation.from_matrix(R[:,0].transpose(0,2,1)@R[:,1]).as_euler('ZXY'))
-            put(['pelvis_tx','pelvis_ty','pelvis_tz'],P[:,0])
+            put(['pelvis_tilt','pelvis_list','pelvis_rotation'],Rotation.from_matrix(R[:,0]).as_euler('ZXY'), rv[:,0])
+            put(['lumbar_extension','lumbar_bending','lumbar_rotation'],Rotation.from_matrix(R[:,0].transpose(0,2,1)@R[:,1]).as_euler('ZXY'), rv[:,0] & rv[:,1])
+            put(['pelvis_tx','pelvis_ty','pelvis_tz'],P[:,0],pv[:,0])
             for s,label in [('l','L'),('r','R')]:
                 for prefix,body,prox,names in [('hip',label+'Thigh','Pelvis',['flexion','adduction','rotation']),
                         ('arm',label+'UpperArm','Thorax',['flex','add','rot'])]:
                     e=Rotation.from_matrix(R[:,IDS[prox]].transpose(0,2,1)@R[:,IDS[body]]).as_euler('ZXY')
                     if s=='l':e[:,1:]*=-1
-                    put([prefix+'_'+n+'_'+s for n in names],e)
+                    put([prefix+'_'+n+'_'+s for n in names],e,rv[:, IDS[prox]] & rv[:, IDS[body]])
                 for joint,chain in [('knee',['Thigh','Shank','Foot']),('elbow',['UpperArm','Forearm','Hand'])]:
                     a,b,c=[P[:,IDS[label+n]] for n in chain];u=b-a;v=c-b
                     angle=np.arctan2(np.linalg.norm(np.cross(u,v),axis=1),np.sum(u*v,axis=1))
-                    x[:,fk.fi[('knee_angle_' if joint=='knee' else 'elbow_flex_')+s]]=angle
+                    valid = pv[:, [IDS[label+n] for n in chain]].all(axis=1)
+                    x[valid,fk.fi[('knee_angle_' if joint=='knee' else 'elbow_flex_')+s]]=angle[valid]
         return np.clip(x,fk.lo,fk.hi)  # initialization only, not an acceptance operation
 
     def residual(self,x,record,jacobian=False):
@@ -198,13 +207,17 @@ class Projector:
         # contribute positions, not an invented long-axis measurement.
         rm=record['rotation_valid'].copy();rm[:,2]=False
         lever=self.reg['solver']['orientation_lever_m']/np.sqrt(2)
-        ep=(p-ap)*pm[...,None];er=(r-ar)*rm[...,None,None]*lever
+        def masked(values, valid):
+            # Finite discarded residuals historically carried signed zero.
+            return np.where(valid, values, np.copysign(0., values))
+
+        ep=masked(p-ap, pm[...,None]);er=masked(r-ar, rm[...,None,None])*lever
         residual=np.concatenate((ep.reshape(len(x),-1),er.reshape(len(x),-1)),axis=1)
         if not jacobian:return residual
-        w,j=der;jp=j.transpose(0,1,3,2)*pm[...,None,None]
+        w,j=der;jp=masked(j.transpose(0,1,3,2), pm[...,None,None])
         # cross(world angular velocity, each rotated matrix column)
         jr=np.cross(w[:,:,:,None,:],r.transpose(0,1,3,2)[:,:,None,:,:]).transpose(0,1,4,3,2)
-        jr*=rm[...,None,None,None]*lever
+        jr=masked(jr, rm[...,None,None,None])*lever
         J=np.concatenate((jp.reshape(len(x),-1,x.shape[1]),jr.reshape(len(x),-1,x.shape[1])),axis=1)
         return residual,J
 
@@ -233,7 +246,10 @@ class Projector:
         pg=np.max(abs(x-np.clip(x-g,fk.lo,fk.hi)),axis=1)
         observed=record['position_valid'].any(1)|record['rotation_valid'].any(1)
         status=np.where(~observed,-1,np.where(pg<=cfg['projected_gradient_tolerance'],1,0))
-        r,p=self.canonical(x,record['frames'][:,2,:3,:3]);T=np.broadcast_to(np.eye(4),(n,15,4,4)).copy()
+        head = record['frames'][:, 2, :3, :3]
+        missing_head = ~record['rotation_valid'][:, 2] & ~np.isfinite(head).all(axis=(1, 2))
+        head = np.where(missing_head[:, None, None], np.eye(3), head)
+        r,p=self.canonical(x,head);T=np.broadcast_to(np.eye(4),(n,15,4,4)).copy()
         T[...,:3,:3]=r;T[...,:3,3]=p
         return x,T,status,iterations,pg
 
