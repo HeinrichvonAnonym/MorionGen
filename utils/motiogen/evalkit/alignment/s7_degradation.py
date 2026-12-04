@@ -122,7 +122,7 @@ def retarget(record,rig):
         while c is not None and c not in lookup:
             cs=[i for i,par in enumerate(parents) if par==c];c=cs[0] if len(cs)==1 else None
         if c is not None:
-            l=lookup[c];good=record['position_valid'][:,l]
+            l=lookup[c];good=record['position_valid'][:,l].copy()
             if j in lookup:good &= record['position_valid'][:,lookup[j]]
             origin=T[:,lookup[j],:3,3] if j in lookup else P[:,j]
             moved=align_direction(R[:,j],rest[c]-rest[j],T[:,l,:3,3]-origin)

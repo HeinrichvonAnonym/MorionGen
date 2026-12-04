@@ -87,7 +87,7 @@
     "packages/kineload/src/kineload/backends/pelvis.py": "765e04203274fd796337b9f9b12263ad72ee962d7368e7f3f3083d4d10e86fbb",
     "packages/kineload/src/kineload/cli.py": "7fbc0fe5a822447c76aed0693064db7f991cccb82e998da4619fdf0106c964f7",
     "packages/kineload/src/kineload/config.py": "09e0adc9deb4bf0cad2e65c53c92b255515397d3610a898b25a5419f5cad8aea",
-    "packages/kineload/src/kineload/data/frozen_assets.json": "bdf5986bbd1d49bca73ef3b4df79c504980dd8ece0547ce18b692c42bbeff74d",
+    "packages/kineload/src/kineload/data/frozen_assets.json": "4ae2dcc459378f2801e40f063d2b4329fadad9ae338583a10ed992f1ba8a2d72",
     "packages/kineload/src/kineload/data/noise_floors.json": "5b6511b7a6146c8c46f9859c141311662730e3b7e2fdfd2eacbc39a08059ed41",
     "packages/kineload/src/kineload/io.py": "75a8ecf0219884681bae11228d8f8ca155b733e8cf7dba78734178014f807e47",
     "packages/kineload/src/kineload/ledger.py": "2553509ef29c6563d63c6049a690b56dcf656cc0ef50a98a18710dfba08b58ee",
@@ -256,7 +256,7 @@
     "utils/motiogen/evalkit/alignment/protocol_d_v2_phase2/xtip.py": "a61f18b736276fcf00ab9b1d2dc0fa6480cb2057ddc82737fa7cb11b29cc5307",
     "utils/motiogen/evalkit/alignment/protocol_d_v2_phase2/xtip_registration.py": "a4a2d1c5e94c56d6ee2c48bc8dd30236fb9e3063c446fde5d381561184ba93ef",
     "utils/motiogen/evalkit/alignment/protocol_d_v2_phase2/xtip_statistics.py": "f7396fc9767a2ddbae718f1ef7b701c5c27129a8e852be7e1264a9b3ab654377",
-    "utils/motiogen/evalkit/alignment/s7_degradation.py": "6b5412def9d69abde9164ae302b873bd5a2844d4e7a302e205ae7cf81fb3be4c",
+    "utils/motiogen/evalkit/alignment/s7_degradation.py": "a29c5f7e3bc62a90c0fc1506fea36f3ad967e1ac59ec4f1bb5141c775ff88a05",
     "utils/motiogen/evalkit/alignment/s7_formats.py": "aa754378f89b0b36e315d57f7e0ed15bb106a56219f3cfaa142addf6bd55ba5c",
     "utils/motiogen/evalkit/alignment/s7_humanml_codec.py": "52fec5ff0cdd1d5ae568dce25e00062f9709454e873d0aa2b1dddf8c10b44268",
     "utils/motiogen/evalkit/alignment/s8_core1_access.py": "8b1c39ad6d85e23d07352a12fff30592460ef5794a8b54a8b4f87f6298e86753",
@@ -275,7 +275,8 @@
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/fbls/FBLSmodel.osim": "d9b00516805c9221663c4e971fe7ec53d537293f39f02fbab7c6f324283a1ce4",
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/mortensen2018/Mortensen2018.osim": "f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b",
     "python/scripts/external_blind/policy.json": "1a30b014b88d67235692b448115d8791efe9ffc3612dfdf662eec8b1071c6be6",
-    "python/scripts/external_blind/test_projector_nan.py": "fb878dffb9b64b0d1955d478f8beb31dd1881bdcb6a5d6a0dcb0da18edc3b2db"
+    "python/scripts/external_blind/test_projector_nan.py": "fb878dffb9b64b0d1955d478f8beb31dd1881bdcb6a5d6a0dcb0da18edc3b2db",
+    "python/scripts/external_blind/test_s7_source_masks.py": "43450b1f7ffcbc6eb024045f422e8c7a5b643ad7061a3fd12590832e99c7973d"
   },
   "evidence": {
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/metadata_final/records.json": "3fe9c9227a0e8f4db9e418b3b613b5f556456c04f2606f4f8ca30d8c8c4cbb84",
@@ -297,7 +298,12 @@
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/patch_regression/regression.json": "08c3c67a5492ce19a1852c0ad695d75245abcca347a9c46a1265be87edc30671",
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/access_receipt.json": "c35c085b0c92af522c25d2980496c9486ec82be5c6f74ae09ff992455dc0b5a7",
     "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/patch_regression/source_verification.json": "145f8dd50894a7a35ce51a93ddc0d61b73368ccf26f883fac75b33f648789243",
-    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/patch_regression/mask_audit.md": "44130b11b9dac2c22dfa8375cceda4778a27bc4eb5098d3621a3286fe5a6cee3"
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/patch_regression/mask_audit.md": "44130b11b9dac2c22dfa8375cceda4778a27bc4eb5098d3621a3286fe5a6cee3",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/s7_postfix_suite/receipt.json": "90baa3dedd3471f26c46e69b1d6dbb7decf18b0ac724161a1caf0baf4a892e23",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/s7_masks_verified/receipt.json": "74627320bb6b68dc9a2fa26ccf8fa0ec2aa7cc855a45fbbc5f5ae4104f54e653",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/p1_s7_postfix_check/receipt.json": "d013c785d01afc94202e35d38189ee62dd9766d2609a5bb8ff9503f2d38fab2c",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/p1_s7_postfix_check/encoder_check.json": "ef219ad5a1c0b4ff6132298c65f00f8875a67953880f174d1fc44d449e8ab0e5",
+    "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/phase1/stage1a_v011/checkpoint.json": "e619841c4e34f25f58449f43cf3a3ce59d4074ea0e3d278f04dd53a1ddd64d6c"
   },
   "metadata_profiles": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261204_external_blind_grouvel_laas/audit/metadata_final/profiles.json",
   "historical_whole_source_hash_policy": "Copied from the November inventory. Independently verify all 402 complete files after approval before numerical evaluation; Phase 0 verifies size and current header/parameter SHA only.",
@@ -11042,5 +11048,20 @@
       "laas/kv",
       "laas/sv"
     ]
+  },
+  "s7_pre_evaluation_amendment": {
+    "tag": "v0.1.2-pre-eval-s7-maskfix",
+    "parent_commit": "a6fbc1ebc7470de7eb69efbcf5d61b26994eac62",
+    "parent_manifest_sha256": "b8333dd603cc251de08e5eaccbfcdc758d07423b14a2132355a92c844336c655",
+    "change": "Copy the source position mask before intersecting it with the parent mask in retarget.",
+    "external_evaluation_recordings_decoded": 0,
+    "external_evaluation_denominator": 374,
+    "fully_observed_max_abs_diff": 0.0,
+    "source_mask_mutations": 0,
+    "decoded_right_foot_valid_at_20hz": 41,
+    "tests": {
+      "kineload": 119,
+      "adapter_and_regression": 25
+    }
   }
 }
