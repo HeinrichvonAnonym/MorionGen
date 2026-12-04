@@ -1,0 +1,50 @@
+{
+  "schema": "protocol-d-v2",
+  "base_commit": "d48872d26ea7d2869aa14a50afc2c98256b9cd39",
+  "phase0_actors": [
+    "han/s006",
+    "bvh/AirplaneRiveting/S01",
+    "andy/2274"
+  ],
+  "phase1_requires_written_gate1_approval": false,
+  "heldout_execution_supported": false,
+  "calibration_motion_weighting": "equal motion, equal valid frames within motion",
+  "scale_prior": "geometric mean of four bilateral mean long-bone ratios; no stature input",
+  "physical_joint_frames": "native scaled template only; no source anchor overwrites",
+  "mass_distribution": "preserve template fractions; MK geometry scaling once, MX mass normalization only",
+  "height_audit": {
+    "fit_input": false,
+    "relative_error_limit": 0.05,
+    "measurement": "neutral actual mesh crown minus bilateral foot mesh sole"
+  },
+  "phase0_validation": {
+    "bvh_andy": "lexicographic first registered validation motion, complete record",
+    "han": "lexicographic first registered validation motion in each of static, walk, jumpingjack; no replacement by residual"
+  },
+  "workers_max": 2,
+  "blas_threads": 1,
+  "qualification_promotion": false,
+  "revision": "r3-shared-trunk-y",
+  "scale_method": "positive cross-joint rulers; symmetric isotropic long bones; pelvis_y=torso_y=H_obs/template_hip_to_acromial_height; independent hip/shoulder widths z; x=sqrt(y*z) for both pelvis and torso; isotropic heel-to-toe or tibia fallback",
+  "readout": "v3 calibrate_nonfoot_frames once using complete equal-motion calibration, 24 iteration template fits; refit Pelvis and Thorax translation from bilateral joint proxy centroids; v1 feet unchanged",
+  "phase1_conditional_authorization": "User authorizes all 20 Dev only after r3 Gate 1 conditions all pass; never held-out.",
+  "automatic_gate1": {
+    "structural_pass_required": 3,
+    "bvh_shared_y_range": [
+      0.75,
+      1.15
+    ],
+    "bvh_pelvis_list_median_delta_deg_strict_max": 8.0,
+    "bvh_K_relative_RMS_max": 1.2,
+    "han_lp10_torque_RMS_reduction_min": 0.5,
+    "comparison_policy": "Both common-frame paired and original per-model valid-frame lp10 torque summaries must improve by at least 50%; K position and rotation RMS no more than 20% above old. Conservative operational criteria, no parameter tuning.",
+    "visual_inspection_required": true,
+    "source_coordinate_exemption_automatic": {
+      "fixed_calibration_matrices_only": true,
+      "unexplained_median_delta_abs_max_deg": 1.0,
+      "old_readout_reexpressed_delta_abs_strict_max_deg": 8.0,
+      "canonical_pelvis_old_new_RMS_max_deg": 5.0,
+      "independent_anatomical_orientation_claim": false
+    }
+  }
+}

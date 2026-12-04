@@ -1,0 +1,1364 @@
+{
+  "schema": "protocol-d-v2-phase2-delivered-awaiting-review",
+  "label": "Post-bugfix Zero-tuning Regression Re-verification",
+  "status": "AWAIT_FINAL_REVIEW",
+  "scientific_freeze_commit": "29636538",
+  "execution_commit": "0279b9412fa7f0c9ea0af8c223411b80bc830045",
+  "parameter_changes": 0,
+  "second_blind_test_claim": false,
+  "qualification_promoted": false,
+  "external_benchmarks_authorized": false,
+  "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL",
+  "authorization": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/authorization.json",
+    "sha256": "1a72e4b63c537469573c7586700024112d2235054eb45069568d25b4d7fcf8cb"
+  },
+  "delivery": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/delivery.json",
+    "sha256": "470c4bcf67812afe9d032987467f71ea2038bb50de86faca1219c11a0dab7b37"
+  },
+  "summary": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/phase2_summary.json",
+    "sha256": "70b4f4c1f73942d6fbfd533946271856c96fcca4b9a9ac0316d8b5764c44087f"
+  },
+  "report": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/phase2_report.html",
+    "sha256": "ae2c0598126cdb82e58b3eadfd9a42cde513845b48e7f71d4f834a582b7f0b52"
+  },
+  "visual_walls": [
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/visual_wall/front.png",
+      "sha256": "4024067f2caae901f44c0966c9a79e4f99cf0687160151ac12fee054c2e3cb28"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/visual_wall/side.png",
+      "sha256": "4b9ba5cee2112bda4ee689ae787e1a09129afe6f698baabb367585e6adfc2356"
+    },
+    {
+      "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/visual_wall/back.png",
+      "sha256": "e2b6726339ffcce871821909be95ebcfe286c94e5f156dc03a1d15e3c85e902a"
+    }
+  ],
+  "access_audit": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/access_audit_final.json",
+    "sha256": "9e137dc7a793222f86e811ae0514e213dca47def8819f182c286b7ea730d04c8"
+  },
+  "resources": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/resource_audit.json",
+    "sha256": "21f94aaaa4e5e38815c22c2f4035689a467fb0b6c9fc343a6a55122db3cb9604"
+  },
+  "delivery_verification": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/delivery_verification_1796304869477352075.json",
+    "sha256": "9cdc423652c06c12c2d419922a7640ef8ee9cdb5ad340defcb8b69b1c3e9b3dc"
+  },
+  "fsync_receipt": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase2_2Ccz45GL/final_fsync_receipt_1796304925966850852.json",
+    "sha256": "a6999c00edf03541fbd5f63b5a69f20958933e58417dd31e33498416a5645102"
+  },
+  "fresh_adapter_tests_passed": 31,
+  "historical_Dev_tests_not_rerun": 45,
+  "denominators": {
+    "actors_total": 12,
+    "structural_passed": 12,
+    "anatomical_passed": 10,
+    "validation_records": 708,
+    "validation_frames": 1841777,
+    "planned_K_fits": 720,
+    "completed_K_fits": 669
+  },
+  "X_Tip_denominators": {
+    "planned_cases": 1458,
+    "completed_case_receipts": 1134,
+    "unavailable_original_cases": 324
+  },
+  "X_Tip_failed_cases": 0,
+  "actors": [
+    {
+      "actor_id": "han/s003",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": false,
+      "height": {
+        "measured_m": 1.5029545307244845,
+        "true_m": 1.59,
+        "signed_relative_error": -0.05474557816070158,
+        "status": "FAIL",
+        "used_in_fit": false
+      },
+      "validation_records": 64,
+      "validation_frames": 282863,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 4242945,
+            "rms": 0.0439186908429324,
+            "records": 64,
+            "scorable_records": 64,
+            "motion_equal_rms": 0.040424422130768065
+          },
+          "rotation_deg": {
+            "values": 3393585,
+            "rms": 14.718724154840354,
+            "records": 64,
+            "scorable_records": 64,
+            "motion_equal_rms": 14.048574792696815
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.3322676295501878e-15,
+          "native_rotation_matrix_max": 2.220446049250313e-15,
+          "engineering_diagnostics": {
+            "records": 64,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 12,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 4242945,
+            "rms": 0.044791444811264125,
+            "records": 64,
+            "scorable_records": 64,
+            "motion_equal_rms": 0.04153454532729614
+          },
+          "rotation_deg": {
+            "values": 3393585,
+            "rms": 15.171959278375239,
+            "records": 64,
+            "scorable_records": 64,
+            "motion_equal_rms": 14.48580689942996
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.3322676295501878e-15,
+          "native_rotation_matrix_max": 2.1094237467877974e-15,
+          "engineering_diagnostics": {
+            "records": 64,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "independent_registered",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 3.3306690738754696e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "han/s005",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.9388613548373945,
+        "true_m": 1.95,
+        "signed_relative_error": -0.005712125724413042,
+        "status": "PASS",
+        "used_in_fit": false
+      },
+      "validation_records": 58,
+      "validation_frames": 221795,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 3326925,
+            "rms": 0.03439895004253977,
+            "records": 58,
+            "scorable_records": 58,
+            "motion_equal_rms": 0.034032209897251496
+          },
+          "rotation_deg": {
+            "values": 2661536,
+            "rms": 11.269450542313658,
+            "records": 58,
+            "scorable_records": 58,
+            "motion_equal_rms": 11.41672937738574
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.9984014443252818e-15,
+          "native_rotation_matrix_max": 2.220446049250313e-15,
+          "engineering_diagnostics": {
+            "records": 58,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 26,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 3326925,
+            "rms": 0.03561520680716888,
+            "records": 58,
+            "scorable_records": 58,
+            "motion_equal_rms": 0.034441884254364
+          },
+          "rotation_deg": {
+            "values": 2661536,
+            "rms": 12.595838520878099,
+            "records": 58,
+            "scorable_records": 58,
+            "motion_equal_rms": 12.456523713552992
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.3808398868775384e-15,
+          "native_rotation_matrix_max": 2.220446049250313e-15,
+          "engineering_diagnostics": {
+            "records": 58,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 15,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "independent_registered",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 3.3306690738754696e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "han/s007",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": false,
+      "height": {
+        "measured_m": 1.6514477327588415,
+        "true_m": 1.75,
+        "signed_relative_error": -0.05631558128066205,
+        "status": "FAIL",
+        "used_in_fit": false
+      },
+      "validation_records": 27,
+      "validation_frames": 118342,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 1775130,
+            "rms": 0.03647195794701685,
+            "records": 27,
+            "scorable_records": 27,
+            "motion_equal_rms": 0.0377438931628215
+          },
+          "rotation_deg": {
+            "values": 1419914,
+            "rms": 13.898205420904155,
+            "records": 27,
+            "scorable_records": 27,
+            "motion_equal_rms": 14.193475342984907
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.3322676295501878e-15,
+          "native_rotation_matrix_max": 2.1094237467877974e-15,
+          "engineering_diagnostics": {
+            "records": 27,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 15,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 1775130,
+            "rms": 0.041755350980820706,
+            "records": 27,
+            "scorable_records": 27,
+            "motion_equal_rms": 0.04248933830276495
+          },
+          "rotation_deg": {
+            "values": 1419914,
+            "rms": 14.177757711677064,
+            "records": 27,
+            "scorable_records": 27,
+            "motion_equal_rms": 14.403766376161494
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.2212453270876722e-15,
+          "native_rotation_matrix_max": 2.1094237467877974e-15,
+          "engineering_diagnostics": {
+            "records": 27,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 15,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "independent_registered",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "andy/541",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6697628771325017,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 13,
+      "validation_frames": 161423,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 2388184,
+            "rms": 0.027235213431889446,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.02723801289597786
+          },
+          "rotation_deg": {
+            "values": 865072,
+            "rms": 12.935771335434504,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 12.937975906112689
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 12,
+          "native_position_max_m": 2.220446049250313e-15,
+          "native_rotation_matrix_max": 2.1094237467877974e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 2388184,
+            "rms": 0.027240771018214316,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.02724264447639262
+          },
+          "rotation_deg": {
+            "values": 865072,
+            "rms": 13.219954765634197,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 13.2211614525075
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 12,
+          "native_position_max_m": 2.220446049250313e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 2.914335439641036e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "andy/5535",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.5093006745857391,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 13,
+      "validation_frames": 181041,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 2699695,
+            "rms": 0.031252154168668625,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.030861640639715922
+          },
+          "rotation_deg": {
+            "values": 969521,
+            "rms": 9.515635521056568,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 9.455203978596002
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 2,
+          "native_position_max_m": 1.7763568394002505e-15,
+          "native_rotation_matrix_max": 2.220446049250313e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 2699695,
+            "rms": 0.030795041820361073,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.03041595411768076
+          },
+          "rotation_deg": {
+            "values": 969521,
+            "rms": 9.523737083546253,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 9.463516728934481
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 2,
+          "native_position_max_m": 1.7763568394002505e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "andy/9266",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.7337447451603283,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 13,
+      "validation_frames": 185090,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 2709955,
+            "rms": 0.026998968755951442,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.02694527290563338
+          },
+          "rotation_deg": {
+            "values": 814463,
+            "rms": 9.954579219400594,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 9.969920422608787
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 2709955,
+            "rms": 0.026212180488905903,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.02616321441692094
+          },
+          "rotation_deg": {
+            "values": 814463,
+            "rms": 9.637204532448305,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 9.653166805602005
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 3.1086244689504383e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 0,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "andy/9875",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6945611548899562,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 13,
+      "validation_frames": 147711,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 2166079,
+            "rms": 0.02402764499254517,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.024019878903598666
+          },
+          "rotation_deg": {
+            "values": 681057,
+            "rms": 11.502501442996147,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 11.64624246322859
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 1,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 2166079,
+            "rms": 0.023806466490800964,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.023816955800185054
+          },
+          "rotation_deg": {
+            "values": 681057,
+            "rms": 11.258531547826376,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 11.410035539826447
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 1,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S01",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6492730899541717,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 5,
+      "validation_frames": 19879,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 298185,
+            "rms": 0.019482092990075896,
+            "records": 5,
+            "scorable_records": 5,
+            "motion_equal_rms": 0.018595977346166356
+          },
+          "rotation_deg": {
+            "values": 278306,
+            "rms": 18.81616613225137,
+            "records": 5,
+            "scorable_records": 5,
+            "motion_equal_rms": 18.580774662763066
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 5.329070518200751e-15,
+          "native_rotation_matrix_max": 2.1094237467877974e-15,
+          "engineering_diagnostics": {
+            "records": 5,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 3,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 298185,
+            "rms": 0.020405564456132945,
+            "records": 5,
+            "scorable_records": 5,
+            "motion_equal_rms": 0.019268815238053686
+          },
+          "rotation_deg": {
+            "values": 278306,
+            "rms": 18.653211915891735,
+            "records": 5,
+            "scorable_records": 5,
+            "motion_equal_rms": 18.39904981232297
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 3.552713678800501e-15,
+          "native_rotation_matrix_max": 1.887379141862766e-15,
+          "engineering_diagnostics": {
+            "records": 5,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 4,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S02",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6586674057954947,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 23,
+      "validation_frames": 91746,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 1376190,
+            "rms": 0.020574568870804708,
+            "records": 23,
+            "scorable_records": 23,
+            "motion_equal_rms": 0.02063706471385929
+          },
+          "rotation_deg": {
+            "values": 1284444,
+            "rms": 18.46451718232439,
+            "records": 23,
+            "scorable_records": 23,
+            "motion_equal_rms": 18.61406496392561
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 7.105427357601002e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 23,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 16,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 1376190,
+            "rms": 0.024414272274297866,
+            "records": 23,
+            "scorable_records": 23,
+            "motion_equal_rms": 0.024553366937470945
+          },
+          "rotation_deg": {
+            "values": 1284444,
+            "rms": 18.519906969458408,
+            "records": 23,
+            "scorable_records": 23,
+            "motion_equal_rms": 18.66851430742353
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 7.105427357601002e-15,
+          "native_rotation_matrix_max": 1.887379141862766e-15,
+          "engineering_diagnostics": {
+            "records": 23,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 16,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "bvh/Television_AssemblyPackaging/Packaging/S03",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6600954220202884,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 13,
+      "validation_frames": 56108,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 841620,
+            "rms": 0.02069195753422787,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.023692411919584017
+          },
+          "rotation_deg": {
+            "values": 785512,
+            "rms": 14.942439066956936,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 15.70327393136992
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 9,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 841620,
+            "rms": 0.025250533541589,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 0.029251300980933332
+          },
+          "rotation_deg": {
+            "values": 785512,
+            "rms": 15.174864172490874,
+            "records": 13,
+            "scorable_records": 13,
+            "motion_equal_rms": 16.014009122154413
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 13,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 7,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S01",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6753448975747314,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 341,
+      "validation_frames": 254797,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 3821955,
+            "rms": 0.014496225395292384,
+            "records": 341,
+            "scorable_records": 341,
+            "motion_equal_rms": 0.014115402830621753
+          },
+          "rotation_deg": {
+            "values": 3567158,
+            "rms": 22.05861735651773,
+            "records": 341,
+            "scorable_records": 341,
+            "motion_equal_rms": 20.627883248765013
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 341,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 333,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 3821955,
+            "rms": 0.01523828606976437,
+            "records": 341,
+            "scorable_records": 341,
+            "motion_equal_rms": 0.014915932789468237
+          },
+          "rotation_deg": {
+            "values": 3567158,
+            "rms": 22.071216240945652,
+            "records": 341,
+            "scorable_records": 341,
+            "motion_equal_rms": 20.660153997307567
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 2.6645352591003757e-15,
+          "native_rotation_matrix_max": 2.220446049250313e-15,
+          "engineering_diagnostics": {
+            "records": 341,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 328,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 6.661338147750939e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "actor_id": "bvh/Television_AssemblyPackaging/Television_Assembly/S02",
+      "structural_gate_passed": true,
+      "anatomical_gate_passed": true,
+      "height": {
+        "measured_m": 1.6733225988012537,
+        "true_m": null,
+        "signed_relative_error": null,
+        "status": "NOT_AVAILABLE",
+        "used_in_fit": false
+      },
+      "validation_records": 125,
+      "validation_frames": 120982,
+      "K": {
+        "old": {
+          "position_m": {
+            "values": 1814730,
+            "rms": 0.014837568277337608,
+            "records": 125,
+            "scorable_records": 125,
+            "motion_equal_rms": 0.014395140494347779
+          },
+          "rotation_deg": {
+            "values": 1693748,
+            "rms": 25.412877286259853,
+            "records": 125,
+            "scorable_records": 125,
+            "motion_equal_rms": 24.05302316475086
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.7763568394002505e-15,
+          "native_rotation_matrix_max": 1.887379141862766e-15,
+          "engineering_diagnostics": {
+            "records": 125,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 125,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        },
+        "new": {
+          "position_m": {
+            "values": 1814730,
+            "rms": 0.01569358107187134,
+            "records": 125,
+            "scorable_records": 125,
+            "motion_equal_rms": 0.01525941389359083
+          },
+          "rotation_deg": {
+            "values": 1693748,
+            "rms": 25.513657666039272,
+            "records": 125,
+            "scorable_records": 125,
+            "motion_equal_rms": 24.151495162818012
+          },
+          "unresolved_frames": 0,
+          "unobserved_frames": 0,
+          "native_position_max_m": 1.7763568394002505e-15,
+          "native_rotation_matrix_max": 1.9984014443252818e-15,
+          "engineering_diagnostics": {
+            "records": 125,
+            "position_RMS_threshold_m": 0.02,
+            "rotation_RMS_threshold_deg": 5.0,
+            "position_below_threshold": 125,
+            "rotation_below_threshold": 0,
+            "both_below_threshold": 0,
+            "interpretation": "unchanged engineering diagnostic lines; not independent anatomical or dynamic qualification"
+          }
+        }
+      },
+      "mass_status": "no_independent_mass_in_registered_metadata_template_proxy",
+      "native_agreement": {
+        "poses": 53,
+        "native_bodies": 22,
+        "vectorized_bodies": 20,
+        "position_max_m": 4.440892098500626e-16,
+        "rotation_matrix_max": 7.771561172376096e-16,
+        "MK_MX_native_max": 0.0,
+        "passed": true
+      }
+    }
+  ],
+  "Han_regression": [
+    {
+      "actor_id": "han/s003",
+      "source_records": 69,
+      "unknown_source_frame_records": 1,
+      "lp10_common_frame_pairs": 53,
+      "lp10_common_frames": 128656,
+      "lp10_lower_torque_pairs": 53,
+      "lp10": {
+        "old": {
+          "force_norm_bw": {
+            "values": 128656,
+            "rms": 0.05974080061252211
+          },
+          "torque_norm_bwh": {
+            "values": 128656,
+            "rms": 0.024388618860502278
+          }
+        },
+        "new": {
+          "force_norm_bw": {
+            "values": 128656,
+            "rms": 0.056023845537354636
+          },
+          "torque_norm_bwh": {
+            "values": 128656,
+            "rms": 0.015289219094944708
+          }
+        }
+      },
+      "X4_1_native": {
+        "old": {
+          "records": 56,
+          "scored_frames": 194870,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.25153763342413904,
+            "L": 0.36159567614873744
+          }
+        },
+        "new": {
+          "records": 56,
+          "scored_frames": 194870,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.2521467803867894,
+            "L": 0.31800801016889807
+          }
+        }
+      },
+      "X4_1_paired_propagation_force_bw": {
+        "J": {
+          "old": {
+            "values": 15579,
+            "rms": 0.2019032533882706
+          },
+          "new": {
+            "values": 15579,
+            "rms": 0.19545337761015086
+          }
+        },
+        "L": {
+          "old": {
+            "values": 15579,
+            "rms": 0.579358535904108
+          },
+          "new": {
+            "values": 15579,
+            "rms": 0.5312888512973661
+          }
+        }
+      }
+    },
+    {
+      "actor_id": "han/s005",
+      "source_records": 63,
+      "unknown_source_frame_records": 0,
+      "lp10_common_frame_pairs": 48,
+      "lp10_common_frames": 104522,
+      "lp10_lower_torque_pairs": 48,
+      "lp10": {
+        "old": {
+          "force_norm_bw": {
+            "values": 104522,
+            "rms": 0.11783936885118643
+          },
+          "torque_norm_bwh": {
+            "values": 104522,
+            "rms": 0.029133323084305687
+          }
+        },
+        "new": {
+          "force_norm_bw": {
+            "values": 104522,
+            "rms": 0.11142425726043631
+          },
+          "torque_norm_bwh": {
+            "values": 104522,
+            "rms": 0.008836858698082787
+          }
+        }
+      },
+      "X4_1_native": {
+        "old": {
+          "records": 52,
+          "scored_frames": 153175,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.1801929996110609,
+            "L": 0.18617061723219602
+          }
+        },
+        "new": {
+          "records": 52,
+          "scored_frames": 153175,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.14325415082945012,
+            "L": 0.14873379558659644
+          }
+        }
+      },
+      "X4_1_paired_propagation_force_bw": {
+        "J": {
+          "old": {
+            "values": 19449,
+            "rms": 0.006283054929217616
+          },
+          "new": {
+            "values": 19449,
+            "rms": 0.0021358453257117305
+          }
+        },
+        "L": {
+          "old": {
+            "values": 19449,
+            "rms": 0.024102699125968213
+          },
+          "new": {
+            "values": 19449,
+            "rms": 0.009847455448667245
+          }
+        }
+      }
+    },
+    {
+      "actor_id": "han/s007",
+      "source_records": 30,
+      "unknown_source_frame_records": 0,
+      "lp10_common_frame_pairs": 26,
+      "lp10_common_frames": 60526,
+      "lp10_lower_torque_pairs": 26,
+      "lp10": {
+        "old": {
+          "force_norm_bw": {
+            "values": 60526,
+            "rms": 0.044454119025390565
+          },
+          "torque_norm_bwh": {
+            "values": 60526,
+            "rms": 0.04402475833682286
+          }
+        },
+        "new": {
+          "force_norm_bw": {
+            "values": 60526,
+            "rms": 0.04274616189815401
+          },
+          "torque_norm_bwh": {
+            "values": 60526,
+            "rms": 0.012786936556408134
+          }
+        }
+      },
+      "X4_1_native": {
+        "old": {
+          "records": 26,
+          "scored_frames": 85830,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.17826508052797038,
+            "L": 0.19370516420354764
+          }
+        },
+        "new": {
+          "records": 26,
+          "scored_frames": 85830,
+          "foot_force_vector_rmse_bw": {
+            "J": 0.1488515825131287,
+            "L": 0.1582614052400743
+          }
+        }
+      },
+      "X4_1_paired_propagation_force_bw": {
+        "J": {
+          "old": {
+            "values": 6678,
+            "rms": 0.048030951483737795
+          },
+          "new": {
+            "values": 6678,
+            "rms": 0.04179244167627997
+          }
+        },
+        "L": {
+          "old": {
+            "values": 6678,
+            "rms": 0.0949693809254089
+          },
+          "new": {
+            "values": 6678,
+            "rms": 0.11243338740003771
+          }
+        }
+      }
+    }
+  ],
+  "X_Tip_J_joint6": [
+    {
+      "cohort": "R_K",
+      "kernel": "J",
+      "metric": "joint6",
+      "windows_per_case": 7,
+      "cases": 8,
+      "AUROC_improved": 0,
+      "AUROC_tied": 2,
+      "AUROC_degraded": 6,
+      "mean_FN": {
+        "old": 0.9285714285714286,
+        "new": 0.6964285714285714
+      },
+      "mean_FN_definition": "Unweighted mean over eight defect types using exact frozen Dev thresholds; no regression refit"
+    },
+    {
+      "cohort": "position_only",
+      "kernel": "J",
+      "metric": "joint6",
+      "windows_per_case": 7,
+      "cases": 8,
+      "AUROC_improved": 8,
+      "AUROC_tied": 0,
+      "AUROC_degraded": 0,
+      "mean_FN": {
+        "old": 0.5178571428571428,
+        "new": 0.9821428571428571
+      },
+      "mean_FN_definition": "Unweighted mean over eight defect types using exact frozen Dev thresholds; no regression refit"
+    },
+    {
+      "cohort": "six_rotation",
+      "kernel": "J",
+      "metric": "joint6",
+      "windows_per_case": 7,
+      "cases": 8,
+      "AUROC_improved": 0,
+      "AUROC_tied": 0,
+      "AUROC_degraded": 8,
+      "mean_FN": {
+        "old": 0.07142857142857142,
+        "new": 0.9642857142857143
+      },
+      "mean_FN_definition": "Unweighted mean over eight defect types using exact frozen Dev thresholds; no regression refit"
+    }
+  ],
+  "access_summary": {
+    "syscall_lines": 6791378,
+    "traces": 18,
+    "forbidden_path_syscalls": 0,
+    "writes_outside_task_output": 0,
+    "validation_before_freeze": 0,
+    "blocked_legacy_config_entries": 1,
+    "unexpected_denials": 0,
+    "current_sealing_trace_excluded_to_avoid_self_reference": true
+  },
+  "resource_summary": {
+    "hard_cap_bytes": 6000000000,
+    "workers_max": 2,
+    "BLAS_threads": 1,
+    "swap_max_bytes": 0,
+    "numerical_sampled_peak_bytes": 5500252160,
+    "oom": 0,
+    "oom_kill": 0
+  },
+  "interpretation": "Computation and access auditing complete. Two raw stature FAILs, K residual increases and frozen-threshold X-Tip regressions are retained without tuning; final human review is pending."
+}
