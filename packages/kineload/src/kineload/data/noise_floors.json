@@ -1,0 +1,69 @@
+{
+  "m2_lumbar324_v1": {
+    "source": {
+      "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/notes/20261202_m2_m3_dev_pilot.summary.json",
+      "sha256": "c0995b8b2f3dca9b23c9843e6e904c97282db1caaba0ca0d10d65d9a0f5433c3"
+    },
+    "values": {
+      "ground_only/rot6": {
+        "sigma_conv": 0.1771997247472451,
+        "mdd_95": 0.49117257781321344,
+        "unit": "BW",
+        "metric": "L5_S1.compression_p95_bw",
+        "source_field": "/m2_fbls_lumbar_324/exp2_k2_propagation/force_supported_12w/rot6_summary"
+      },
+      "ground_only/pos2": {
+        "sigma_conv": 0.017277014687319545,
+        "mdd_95": 0.04788944143672786,
+        "unit": "BW",
+        "metric": "L5_S1.compression_p95_bw",
+        "source_field": "/m2_fbls_lumbar_324/exp2_k2_propagation/force_supported_12w/pos2_summary"
+      },
+      "unmeasured_external_support/rot6": {
+        "sigma_conv": 0.05979818781754128,
+        "mdd_95": 0.1657521201051249,
+        "unit": "BW",
+        "metric": "L5_S1.compression_p95_bw",
+        "source_field": "/m2_fbls_lumbar_324/exp2_k2_propagation/unmeasured_chair_4w/rot6_summary"
+      },
+      "unmeasured_external_support/pos2": {
+        "sigma_conv": 0.16183681750088014,
+        "mdd_95": 0.4485887715140465,
+        "unit": "BW",
+        "metric": "L5_S1.compression_p95_bw",
+        "source_field": "/m2_fbls_lumbar_324/exp2_k2_propagation/unmeasured_chair_4w/pos2_summary"
+      }
+    },
+    "stratify_by": "support_regime"
+  },
+  "m3_cervical72_v1": {
+    "source": {
+      "path": "/home/heinrich/MorionGen-k2-handoff/develop_logs/notes/20261202_m2_m3_dev_pilot.summary.json",
+      "sha256": "c0995b8b2f3dca9b23c9843e6e904c97282db1caaba0ca0d10d65d9a0f5433c3"
+    },
+    "values": {
+      "han_optical/rot6": {
+        "sigma_conv": 0.0023808720497624962,
+        "mdd_95": 0.006599440624376339,
+        "unit": "BW",
+        "metric": "C7_T1.compression_p95_bw",
+        "source_field": "/m3_hyoid_neck_72/exp2_k2_propagation_and_contract_l4/han_optical_16w/rot6_dispersion"
+      },
+      "industrial_bvh/rot6": {
+        "sigma_conv": 0.0010480041909317903,
+        "mdd_95": 0.0029049194108695777,
+        "unit": "BW",
+        "metric": "C7_T1.compression_p95_bw",
+        "source_field": "/m3_hyoid_neck_72/exp2_k2_propagation_and_contract_l4/industrial_bvh_22w/rot6_dispersion"
+      },
+      "andy_optical/rot6": {
+        "sigma_conv": 0.0035173231524000263,
+        "mdd_95": 0.009749522366531092,
+        "unit": "BW",
+        "metric": "C7_T1.compression_p95_bw",
+        "source_field": "/m3_hyoid_neck_72/exp2_k2_propagation_and_contract_l4/andy_optical_10w/rot6_dispersion"
+      }
+    },
+    "stratify_by": "cohort"
+  }
+}

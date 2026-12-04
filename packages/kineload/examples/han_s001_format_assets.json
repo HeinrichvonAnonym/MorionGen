@@ -1,0 +1,27 @@
+{
+  "schema": "kineload-actor-assets-v1",
+  "actor_id": "han/s001",
+  "freeze": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/freeze.json",
+    "sha256": "4482e1dc0cb81b1247169fe4420e243ae382c2c9b0742acaa1f84df099e8e0f8"
+  },
+  "mx_receipt": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/model_x/receipt.json",
+    "sha256": "57c37aab3e4db2743366dc2a2c65534255db397ef1e6ea9c6fbf835065418d06"
+  },
+  "model_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+    "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+  },
+  "head_neck_attachment": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/head_neck_attachment.json",
+    "sha256": "5a84c0f33b63cc7d6ff26b1db550ba2f94f22f118327b84dd011bad64d155720"
+  },
+  "shoe_geometry": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/X_Tip/new/shoe_attachment.json",
+    "sha256": "02b4e974ac6ab36c4fc2a941875359b902d72c4b8c0ab06989366a613b46a795"
+  },
+  "receipts": {
+    "source": "frozen Protocol D v2 Phase 1; no recalibration"
+  }
+}

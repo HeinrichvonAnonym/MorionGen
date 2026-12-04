@@ -1,0 +1,154 @@
+{
+  "actor": {
+    "actor_id": "han/s001",
+    "mass_kg": 69.86,
+    "mass_source": "measured",
+    "height_m": 1.68,
+    "height_source": "Han force registration",
+    "sex": null,
+    "segment_lengths_override": null,
+    "model_mode": "prebuilt_assets",
+    "mk_osim": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/M_K_actor.osim",
+    "mx_osim": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/model_x/M_X.osim",
+    "canonical_mapping": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/canonical_mapping.json",
+    "scaled_fbls_osim": null,
+    "calibration_motions": [],
+    "asset_manifest": "/home/heinrich/MorionGen-kineload/packages/kineload/examples/han_s001_format_assets.json",
+    "muscle_strength_scale": 1.0,
+    "extensions": {
+      "cohort": "han_optical"
+    }
+  },
+  "motion": {
+    "motion_id": "h001_motionlcm",
+    "source_path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_part2_han_k2_stress/panel/h001_motionlcm/native/motion.npz",
+    "source_format": "pos2",
+    "has_head_rotation": false,
+    "fps": 20.0,
+    "up_axis": "Y",
+    "support_regime": "ground_only",
+    "impact_regime": "routine",
+    "extensions": {
+      "input": {
+        "adapter": "motionlcm",
+        "files": [
+          {
+            "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_part2_han_k2_stress/panel/h001_motionlcm/native/motion.npz",
+            "sha256": "575a9570410b71b9f9edcacf1b69e4aec6fcc4476dc8da331acfe23e1093457a"
+          }
+        ]
+      },
+      "source_provenance": {
+        "kind": "existing_Dev_optical_observation_format_export",
+        "is_model_inference_sample": false,
+        "panel": {
+          "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/panel.json",
+          "sha256": "bc00bfae7d8f974aedc9c48fde2c0f8cf3fe9aac63b9c91fe6ef7ef2de320198"
+        },
+        "conversion": {
+          "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_part2_han_k2_stress/panel/h001_motionlcm/conversion.json",
+          "sha256": "88417d95ec792cda72c8a57042289ab1fb76c397ad7903f3ac88d1c3e8ee5463"
+        },
+        "window": {
+          "actor_id": "han/s001",
+          "window_id": "h001",
+          "motion_id": "s001_20220513_walk_1",
+          "role": "validation",
+          "bounds_s": [
+            12.74,
+            16.948
+          ],
+          "family": "walk"
+        },
+        "frames": 85
+      }
+    }
+  },
+  "x": {
+    "kernel": "x_j_v1",
+    "version": "1",
+    "enabled": true,
+    "edge_trim_seconds": 0.2,
+    "params": {},
+    "external_loads": [],
+    "extensions": {}
+  },
+  "modules": [
+    {
+      "module_id": "m1_lower80_v1",
+      "family": "M1",
+      "version": "1",
+      "enabled": true,
+      "config_path": null,
+      "config_sha256": null,
+      "params_override": {},
+      "depends_on": [],
+      "extensions": {}
+    },
+    {
+      "module_id": "m2_lumbar324_v1",
+      "family": "M2",
+      "version": "1",
+      "enabled": true,
+      "config_path": null,
+      "config_sha256": null,
+      "params_override": {},
+      "depends_on": [],
+      "extensions": {}
+    },
+    {
+      "module_id": "m3_cervical72_v1",
+      "family": "M3",
+      "version": "1",
+      "enabled": true,
+      "config_path": "/kineload-l4-unavailable/m3-config.json",
+      "config_sha256": null,
+      "params_override": {},
+      "depends_on": [],
+      "extensions": {}
+    },
+    {
+      "module_id": "ergo_rula_reba_v1",
+      "family": "ERGO",
+      "version": "1",
+      "enabled": true,
+      "config_path": null,
+      "config_sha256": null,
+      "params_override": {},
+      "depends_on": [],
+      "extensions": {}
+    }
+  ],
+  "runtime": {
+    "workers": 1,
+    "python": "/home/heinrich/.local/share/opensim-api/bin/python",
+    "akx_root": "/home/heinrich/MorionGen-protocold-v2",
+    "m_root": "/home/heinrich/MorionGen-k2-handoff",
+    "unsupported_load_policy": "error",
+    "timeout_seconds": 21600.0,
+    "read_paths": [
+      "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+      "/home/heinrich/MorionGen-kineload/packages/kineload/examples/han_s001_format_assets.json",
+      "/home/heinrich/MorionGen-protocold-v2/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_outlier_forensics/audit_registration.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261129_s8_prep_part2_han_k2_stress/panel/h001_motionlcm/native/motion.npz",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/X_Tip/new/shoe_attachment.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/model_x/M_X.osim",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/model_x/receipt.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/M_K_actor.osim",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/calibration_template_0.npz",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/calibration_template_1.npz",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/calibration_template_2.npz",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/canonical_mapping.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/freeze.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/geometry_freeze.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/head_neck_attachment.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/initial_mapping.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/local_frame_conventions.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/parameter_sources.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/target/scale_estimation.json",
+      "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/fbls/FBLSmodel.osim"
+    ]
+  },
+  "extensions": {}
+}

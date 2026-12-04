@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "kineload"
+version = "0.1.0"
+description = "Immutable, versioned biomechanics evaluation orchestration"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6"]
+[project.scripts]
+kineload = "kineload.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+kineload = ["data/*.json"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

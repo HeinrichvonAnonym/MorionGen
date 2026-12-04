@@ -1,0 +1,16 @@
+{
+  "schema": "kineload-actor-assets-v1",
+  "actor_id": "han/s001",
+  "source_registration": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han_registration.json",
+    "sha256": "599bc23afa198a846f18331a19c0eff3020a580ff77661d2917ab6b9f02bafea"
+  },
+  "model_contract": {
+    "path": "/home/heinrich/MorionGen-k5-actor-prior/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+    "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+  },
+  "shoe_geometry": {
+    "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261202_protocol_d_v2/phase1_JlUWVZtJ/han__s001/X_Tip/new/shoe_attachment.json",
+    "sha256": "02b4e974ac6ab36c4fc2a941875359b902d72c4b8c0ab06989366a613b46a795"
+  }
+}

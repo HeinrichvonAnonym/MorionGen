@@ -1,0 +1,213 @@
+{
+  "schema": "kineload-pelvis-unwrap-validation-v1",
+  "status": "COMPLETE_VALIDATED",
+  "base_commit": "f4683a77",
+  "implementation_commits": [
+    "64c452a3",
+    "084a746e",
+    "fa88a875"
+  ],
+  "execution_code_commit": "fa88a875",
+  "frozen_commits": [
+    "29636538",
+    "320c7d42"
+  ],
+  "conditional_policy_authorization": {
+    "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/conditional_policy_authorization.json",
+    "sha256": "d4288eeb99e764edd4eb2836cf9061f55c70f345288ffbfa721aaf2a7e504495"
+  },
+  "policy": {
+    "X": "Segmented three-axis unwrap, run-local wide/unclamped model",
+    "M1": "Segmented unwrap; wide/unclamped model only for an actual wrap or root angle outside original bounds, checking native/resampled/frozen-filtered coordinates; otherwise byte-identical frozen-range run-local copy",
+    "patellofemoral_lookup": "Original frozen model; solver code and module globals unchanged",
+    "K_output_modified": false,
+    "M2_M3_kernel_modified": false
+  },
+  "tests": {
+    "passed": 119,
+    "original": 92,
+    "added": 27,
+    "junit": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/full_conditional.xml",
+      "sha256": "1d3a366d827900c0f9346b62e225db6f60805e9bf8c429c2a9fd69fdbe284823"
+    },
+    "new_test_source": {
+      "path": "/home/heinrich/MorionGen-kineload/packages/kineload/tests/test_pelvis_unwrap.py",
+      "sha256": "91a90b3eb1da25d476d6fc0d78f0196d607f3085c7f2aa090d84e9bd7a664db0"
+    },
+    "asserted_velocity_and_acceleration_error_limit": 1e-10,
+    "uncorrected_cut_crossing_spike_gt_rad_s2": 3000,
+    "no_crossing_max_abs_diff": 0.0
+  },
+  "smoke": {
+    "baseline": "demo_dev_006_rot6_retry1",
+    "run": "smoke_unwrap_rot6_retry2",
+    "verification": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/smoke_verification_conditional.json",
+      "sha256": "70d877b0ea60004b1a13f86d15347b2d4684c72768ca28d4afdda4b918f71b44"
+    },
+    "run_ledger": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/smoke_unwrap_rot6_retry2/run_ledger.json",
+      "sha256": "4971c0b24cb306bb90cd48d93041773d3d112b79935c2314f1f25a8f767d8010"
+    },
+    "baseline_ledger": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/demo_dev_006_rot6_retry1/run_ledger.json",
+      "sha256": "8e6b760ec79478b77256e235c9133572737efafa9704916b6ab7e5dd346e6d1b"
+    },
+    "checks": {
+      "identical_fixed_config_except_build_provenance": true,
+      "frozen_dependency_hashes_unchanged": true,
+      "K_npz_sha256_identical": true,
+      "all_core_arrays_bit_identical": true,
+      "all_core_metrics_identical": true,
+      "four_gates_green_and_identical": true,
+      "M1_coordinates_mot_bytes_identical": true,
+      "X_M1_unwrap_disclosed_zero_jumps": true,
+      "M1_module_metadata_disclosed": true,
+      "runtime_model_policy_and_no_other_changes": true,
+      "strace_access_audit_passed": true,
+      "peak_memory_below_500_MB": true
+    },
+    "four_gates": {
+      "m1_lower80_v1": true,
+      "m2_lumbar324_v1": true,
+      "m3_cervical72_v1": true,
+      "ergo_rula_reba_v1": true
+    },
+    "core_metric_equality": {
+      "K": true,
+      "X_J": true,
+      "m1_lower80_v1": true,
+      "m2_lumbar324_v1": true,
+      "m3_cervical72_v1": true,
+      "ergo_rula_reba_v1": true,
+      "ERGO_per_frame": true
+    },
+    "array_groups": {
+      "K": {
+        "arrays": 24,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "dc2df98ebda634773997158a1074a4e21972d4a2dd99129edd472562b8508512"
+      },
+      "X_J": {
+        "arrays": 13,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "0302b1e07e0b1ae8fad627ecc2d294f079b5aae166263da1eb6b562e4b764037"
+      },
+      "m1_lower80_v1": {
+        "arrays": 22,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "4e209045eb3791ed3450a0171ae28e3fda3c038f0778a159168bf4573571f160"
+      },
+      "m2_lumbar324_v1": {
+        "arrays": 12,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "a1aca0f28bfdd76ae07e4913a84360fc9ae1bd558b096ea12971dbcca56e50c3"
+      },
+      "m3_cervical72_v1": {
+        "arrays": 6,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "811b7ffc0c9343243fc31afa5215cfeea101f2c7aa66dc84a6140326ce934c29"
+      },
+      "ergo_rula_reba_v1": {
+        "arrays": 9,
+        "bit_identical": true,
+        "npz_sha256_identical": true,
+        "sha256": "09e9304d952e66847cff90393395fc967d97aff83db23ec6b039253cff54854b"
+      }
+    },
+    "total_bit_identical_arrays": 86,
+    "pelvis_unwrap_jump_count": {
+      "x": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0
+      },
+      "m1_lower80_v1.prepare": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0
+      }
+    },
+    "M1_model_relaxation_applied": false,
+    "max_core_abs_diff": 0.0
+  },
+  "audit": {
+    "receipt": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/smoke_unwrap_rot6_retry2/access_audit.json",
+      "sha256": "7e08a319d0d3995b7f95a5394408cebdd90ff9f5ac3c89c9733102c4c76e04ec"
+    },
+    "passed": true,
+    "trace_files": 9,
+    "open_syscalls": 21108,
+    "sealed_path_syscalls": 0,
+    "writes_outside_run": 0
+  },
+  "runtime": {
+    "peak_memory_bytes": 328060928,
+    "peak_limit_bytes": 500000000,
+    "wall_seconds": 351.0548709870018,
+    "workers": 1,
+    "final_cgroup": {
+      "memory_current": "59002880",
+      "memory_peak": "328060928",
+      "memory_max": "5999996928",
+      "memory_swap_current": "0",
+      "memory_swap_max": "0",
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "frozen_boundary_verification": {
+    "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/frozen_boundary_verification_conditional.json",
+    "sha256": "80b03e53907ddb94cdf412f938cef8b7bcc376fe745ce1abad62a044a8b3eeae"
+  },
+  "additional_read_only_pinned_filter_imports": [
+    {
+      "path": "/home/heinrich/MorionGen-protocold-v2/utils/motiogen/evalkit/alignment/m1_opencap_metrics.py",
+      "sha256": "8fc3c7d25a00695a522fb62d108906ac9692233ff44fd9c5a5c8f5211e333387"
+    }
+  ],
+  "wheel": {
+    "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/dist_conditional/kineload-0.1.0-py3-none-any.whl",
+    "sha256": "3b0637447b4fa2cfa9678aff36ca97640c6e50b7bed01d84c32345009c34ce3e"
+  },
+  "wheel_verification": {
+    "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/wheel_verification_conditional.json",
+    "sha256": "1ad338ebb7bf513a6f218c35b3bbeee0de348cba57f01a47e9ed9110582a7d5a"
+  },
+  "wheel_source_assets_verified": 27,
+  "wheel_RECORD_rows_verified": 32,
+  "wheel_validation_passed": true,
+  "history": {
+    "unconditional_model_attempt": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/smoke_verification.json",
+      "sha256": "137e9538497f324302f659adad51c40c5b94c5e61167666e299924de4ad0a81b"
+    },
+    "original_coupler_binding_attempt": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/smoke_verification_retry1.json",
+      "sha256": "453453f364c65215a629336ec1e70a7126d10524f2debbfd9370fc05339f4510"
+    },
+    "original_wheel_control": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/original_control_verification.json",
+      "sha256": "a5c96e5acdf861e8466a3aa4f6a0dca940abbb70fdfaad622c2f443d8e0c5c21"
+    },
+    "policy_conflict_resolved_by_user": {
+      "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/range_conflict_review.json",
+      "sha256": "f1674cdc6add681d55bbfb6a0eced3c7e84a0aa315bafa49764c83e8679ef2e0"
+    },
+    "old_outputs_overwritten": false
+  },
+  "verification_script": {
+    "path": "/home/heinrich/MorionGen-kineload/packages/kineload/examples/verify_unwrap_smoke.py",
+    "sha256": "f153d3888d9f982cc3d8d9a7795e9793ce4343f3233ea62da8992b14378f9224"
+  },
+  "delivery_receipt": {
+    "path": "/home/heinrich/MorionGen-kineload-runs/unwrap_validation_1796307905137844331/delivery_conditional.json",
+    "sha256": "f58c504bb0bcc0f09f6fdcd1d209ee0619e1ae21b9dee34075ced0dcbbcd2311"
+  }
+}
