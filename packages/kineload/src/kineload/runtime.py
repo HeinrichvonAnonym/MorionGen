@@ -163,6 +163,17 @@ def sandbox_command(job, job_path, out):
             p = srcroot / folder
             if p.exists():
                 cmd += ["--ro-bind", str(p), str(p)]
+    if cfg.get("extensions", {}).get("evaluation"):
+        # Frozen continuity configs contain absolute references to these earlier versions.
+        from .evaluation import ROOT
+        from .io import verify
+        folder = "config/evalkit_osim_alignment_v1"
+        current = read_json(ROOT / folder / "s6_projection_v3_3.json")
+        for reference in (current["v3_2_protocol"], current["v3_1_protocol"], current["causal_protocol"]):
+            name = Path(reference["path"]).name
+            src = ROOT / folder / name
+            verify(dict(path=str(src), sha256=reference["sha256"]))
+            cmd += ["--ro-bind", str(src), reference["path"]]
     for path in r["read_paths"]:
         p = checked_path(path)
         if not p.is_file():

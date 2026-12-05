@@ -38,7 +38,14 @@ def audit_run(out):
                 continue
             path = strings[0]
             try:
-                deny_name(path)
+                audit_path = path
+                if not worker_started:
+                    # bwrap setup uses temporary root prefixes for the same mount endpoints.
+                    for prefix in ("/oldroot/", "/newroot/"):
+                        if path.startswith(prefix):
+                            audit_path = path[len(prefix)-1:]
+                            break
+                deny_name(audit_path)
             except ForbiddenPath:
                 violations.append(
                     {
