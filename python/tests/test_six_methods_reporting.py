@@ -21,6 +21,7 @@ def test_gate_failure_retained_and_empty_strata():
         roster_n=3,
         finite_n=2,
         missing_n=1,
+        missing_by_reason={"no_finite_value": 1},
         p25=2.5,
         median=3,
         p75=3.5,

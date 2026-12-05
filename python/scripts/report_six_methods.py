@@ -66,6 +66,9 @@ def clip_metrics(ledger, run, floor):
     x = ledger["stages"].get("x", {}).get("data", {})
     collect(values, "X", x.get("x_tip", {}).get("metrics", {}))
     collect(values, "X.constraints", x.get("constraints", {}))
+    collect(values, "X.eligibility", x.get("eligibility", {}))
+    if isinstance(x.get("native_failures"), list):
+        values["X.native_failure_count"] = len(x["native_failures"])
     for field in ("eligible_frames", "total_frames", "native_failures"):
         if field in x:
             collect(values, "X." + field, x[field])
@@ -154,8 +157,28 @@ def distribution(rows, name):
     quantiles = (
         np.percentile(finite, [25, 50, 75, 95]).tolist() if finite else [None] * 4
     )
+    missing_reasons = Counter()
+    layer = name.split(".", 1)[0]
+    for row in rows:
+        if row["values"].get(name) is not None:
+            continue
+        status = row["stages"].get(layer, {}).get("status")
+        if name.startswith("unavailable."):
+            reason = "no_frozen_definition"
+        elif status not in (None, "ok"):
+            reason = status
+        elif row.get("modality") == "pos2" and name.startswith("K.rotation_deg."):
+            reason = "rotation_unobserved"
+        elif row.get("contact") == "no_declared_floor" and name.startswith(
+            ("K.penetration", "X.sole_height", "X.com_support_distance")
+        ):
+            reason = "floor_undeclared"
+        else:
+            reason = "no_finite_value"
+        missing_reasons[reason] += 1
     return dict(
         roster_n=len(rows),
+        missing_by_reason=dict(missing_reasons),
         finite_n=len(finite),
         missing_n=len(rows) - len(finite),
         **dict(zip(("p25", "median", "p75", "p95"), quantiles)),
@@ -277,7 +300,12 @@ def analyze(doc, digest):
     save(path, receipt)
     if receipt["forbidden_opens"]:
         raise ValueError(f"forbidden opens require review: {path}")
-    fields = sorted(set().union(*(r["values"] for r in rows)))
+    unavailable = {
+        f"unavailable.{m['layer']}.{m['id']}"
+        for m in doc["metrics"]
+        if m["availability"] == "unavailable"
+    }
+    fields = sorted(unavailable.union(*(r["values"] for r in rows)))
     strata = defaultdict(list)
     for r in rows:
         strata[(r["method"], r["scenario"], r["contact"], r["modality"])].append(r)
