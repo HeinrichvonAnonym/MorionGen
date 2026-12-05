@@ -1,0 +1,146 @@
+"""Run one authorized batch under a delegated, memory-limited systemd user service."""
+import argparse
+import concurrent.futures
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from kineload.evaluation import MANIFEST, OUT, configuration, manifest
+from kineload.runtime import THREAD_ENV
+from kineload.runner import run
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".pending")
+    tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
+    os.replace(tmp,path)
+
+
+def group():
+    return Path("/sys/fs/cgroup") / Path("/proc/self/cgroup").read_text().strip().split("::",1)[1].lstrip("/")
+
+
+def prepare_group():
+    parent=group()
+    limits={name:(parent/name).read_text().strip() for name in ("memory.high","memory.max","memory.swap.max")}
+    if list(limits.values()) != [str(16<<30),str(18<<30),"0"]:
+        raise RuntimeError(f"unexpected batch limits {limits}")
+    control=parent/"controller"
+    control.mkdir()
+    (control/"cgroup.procs").write_text("0")
+    (parent/"cgroup.subtree_control").write_text("+memory")
+    return parent,limits
+
+
+def clip_worker(args):
+    cgroup=Path(args.group)
+    if cgroup.parent != group().parent:
+        raise RuntimeError("clip cgroup belongs to another batch")
+    (cgroup/"cgroup.procs").write_text("0")
+    token=dict(manifest=str(MANIFEST), sha256=args.sha256,id=args.clip,attempt=args.attempt)
+    doc=manifest(token["manifest"],token["sha256"])
+    cfg=configuration(doc,token)
+    run(cfg,OUT/"runs"/args.clip/args.attempt)
+
+
+def has_receipt(clip_id, sha):
+    p=OUT/"checkpoints"/(clip_id+".json")
+    if not p.exists():
+        return False
+    rec=json.loads(p.read_text())
+    ledger=OUT/"runs"/clip_id/rec["attempt"]/"run_ledger.json"
+    if rec["manifest"]!=sha or hashlib.sha256(ledger.read_bytes()).hexdigest()!=rec["ledger_sha256"]:
+        raise ValueError(f"checkpoint drift {clip_id}")
+    return True
+
+
+def one(clip_id,parent,sha):
+    if has_receipt(clip_id,sha):
+        return
+    base=OUT/"runs"/clip_id
+    base.mkdir(parents=True,exist_ok=True)
+    num=max((int(p.name) for p in base.iterdir() if p.name.isdigit()),default=0)+1
+    attempt=f"{num:03d}"
+    leaf=parent/clip_id
+    leaf.mkdir()
+    (leaf/"memory.max").write_text("6000000000")
+    (leaf/"memory.swap.max").write_text("0")
+    log=OUT/"logs"/f"{clip_id}-{attempt}.log"
+    log.parent.mkdir(exist_ok=True)
+    try:
+        with log.open("x") as f:
+            r=subprocess.run([sys.executable,"-B",__file__,"--sha256",sha,"--clip",clip_id,
+                              "--attempt",attempt,"--group",str(leaf)],stdout=f,stderr=subprocess.STDOUT)
+        if r.returncode:
+            raise RuntimeError(f"clip supervisor failed {clip_id} (see {log})")
+        dest=base/attempt
+        data=(dest/"run_ledger.json").read_bytes()
+        ledger=json.loads(data)
+        audit=json.loads((dest/"access_audit.json").read_text())
+        if not audit["passed"]:
+            raise RuntimeError(f"access receipt failed {clip_id}")
+        jobs=list((dest/"jobs").glob("*.json"))
+        jobs=[p for p in jobs if not p.name.endswith(".result.json")]
+        if not jobs or len(jobs)!=audit["trace_files"]:
+            raise RuntimeError(f"incomplete trace cover {clip_id}")
+        for job in jobs:
+            trace=dest/"logs"/(job.stem+".trace")
+            with trace.open("rb") as f:
+                f.seek(max(0,trace.stat().st_size-1024))
+                if not f.read().rstrip().endswith(b"+++ exited with 0 +++"):
+                    raise RuntimeError(f"incomplete or unsuccessful native process {trace}")
+        failed=[(k,v.get("reason")) for k,v in {**ledger["stages"],**ledger["modules"]}.items() if v["status"]=="failed"]
+        if failed:
+            raise RuntimeError(f"stage failure for review {clip_id}: {failed}")
+        save(OUT/"checkpoints"/(clip_id+".json"),dict(attempt=attempt,manifest=sha,ledger_sha256=hashlib.sha256(data).hexdigest(),
+             clip_id=clip_id,trace_files=audit["trace_files"],peak_bytes=int((leaf/"memory.peak").read_text()),
+             cgroup=str(leaf),parent_max=(parent/"memory.max").read_text().strip()))
+        print("checkpoint",clip_id,flush=True)
+    finally:
+        if (leaf/"cgroup.procs").read_text().strip()=="":
+            leaf.rmdir()
+
+
+def batch(args):
+    doc=manifest(str(MANIFEST),args.sha256)
+    for prior in doc["batches"][:args.batch-1]:
+        if any(not has_receipt(k,args.sha256) for k,c in doc["clips"].items() if c["method"] in prior):
+            raise RuntimeError("earlier batch incomplete")
+    methods=doc["batches"][args.batch-1]
+    ids=[k for m in methods for k,c in doc["clips"].items() if c["method"]==m and not has_receipt(k,args.sha256)]
+    parent, limits=prepare_group()
+    save(OUT/f"batch_{args.batch}_resources.json",dict(parent=str(parent),limits=limits,workers=10,threads=THREAD_ENV))
+    # Submit at most ten clips. On a boundary failure, no new work is dispatched.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        pending=set()
+        it=iter(ids)
+        while True:
+            while len(pending)<10:
+                k=next(it,None)
+                if k is None:break
+                pending.add(pool.submit(one,k,parent,args.sha256))
+            if not pending:break
+            done,pending=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
+            for f in done:f.result()
+    save(OUT/f"batch_{args.batch}_complete.json",dict(manifest=args.sha256,methods=methods,
+              clips=sum(doc["methods"][m] for m in methods),peak_bytes=int((parent/"memory.peak").read_text())))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--sha256",required=True)
+    p.add_argument("--batch",type=int,choices=range(1,5))
+    p.add_argument("--clip");p.add_argument("--attempt");p.add_argument("--group")
+    args=p.parse_args()
+    if args.clip:
+        clip_worker(args)
+    else:
+        if not args.batch:p.error("choose a batch")
+        with (OUT/"batch.lock").open("a") as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            batch(args)

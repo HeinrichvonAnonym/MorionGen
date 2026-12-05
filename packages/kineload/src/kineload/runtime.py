@@ -69,6 +69,15 @@ def require_budget():
     return s
 
 
+def require_evaluation_budget():
+    require_budget()
+    leaf = Path("/sys/fs/cgroup") / Path("/proc/self/cgroup").read_text().strip().split("::", 1)[1].lstrip("/")
+    parent = leaf.parent
+    limits = [(parent / name).read_text().strip() for name in ("memory.high", "memory.max", "memory.swap.max")]
+    if limits != [str(16 << 30), str(18 << 30), "0"]:
+        raise RuntimeError("missing authorized aggregate evaluation cgroup")
+
+
 def launch_supervisor(config_path, out, python):
     unit = "kineload-" + out.name.replace("_", "-") + "-" + str(time.time_ns())
     cmd = [

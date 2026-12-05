@@ -10,6 +10,19 @@ def run(config, out_dir):
         config if isinstance(config, dict) else config.to_dict()
     )
     config.validate()
+    evaluation = config.extensions.get("evaluation")
+    if evaluation is not None:
+        from .security import authorize_evaluation
+        from .runtime import require_evaluation_budget
+
+        require_evaluation_budget()
+        authorize_evaluation(evaluation, out_dir, config.to_dict())
+        from .evaluation import manifest
+        from .io import verify
+
+        doc = manifest(evaluation["manifest"], evaluation["sha256"])
+        for record in doc["clips"][evaluation["id"]]["files"] + doc["shared"]:
+            verify(record)
     deny_name(config.actor.actor_id)
     deny_name(config.motion.motion_id)
     out = checked_path(out_dir)
@@ -36,7 +49,13 @@ def run(config, out_dir):
     }
     path = out / "run_config.json"
     write_json(path, config.to_dict())
-    rc = launch_supervisor(path, out, config.runtime.python)
+    if evaluation is None:
+        rc = launch_supervisor(path, out, config.runtime.python)
+    else:
+        from .runtime import environment
+
+        rc = subprocess.run([config.runtime.python, "-B", "-m", "kineload.supervisor",
+                             str(path), str(out)], env=environment(out), check=False).returncode
     ledger = out / "run_ledger.json"
     if ledger.exists():
         return read_json(ledger)

@@ -11,6 +11,39 @@ class ForbiddenPath(PermissionError):
     pass
 
 
+# One supervisor (or sandbox process) is dedicated to one registered clip.
+_EVAL_FILES = frozenset()
+_EVAL_RUN = None
+_EVAL_PARENTS = frozenset()
+_EVAL_ALIASES = ()
+
+
+def authorize_evaluation(token, out, config):
+    from .evaluation import permit
+
+    global _EVAL_FILES, _EVAL_RUN, _EVAL_PARENTS
+    if _EVAL_RUN is not None:
+        raise ForbiddenPath("evaluation authorization already installed")
+    files = permit(token, out, config)
+    for filename in files:
+        normalized = filename.lower().replace("__", "/")
+        if re.search(r"(?:andy[/_]+|participant[/_]+)(?:5124|909|2193|8524)(?:\D|$)|subject[/_]?4[/_].*stsweaklegs1|subject[/_]?11[/_].*squatsasym1|5319[/_].*s2t2|grouvel|laas|orthoload|grand[ _-]?challenge", normalized):
+            raise ForbiddenPath("excluded input named in authorization")
+    _EVAL_FILES = frozenset(files)
+    _EVAL_RUN = str(out)
+    _EVAL_PARENTS = frozenset(str(parent) for f in (*files, str(out)) for parent in Path(f).parents)
+
+
+def _check_evaluation_data(path):
+    if _EVAL_RUN is None or not path.startswith("/media/"):
+        return
+    if path in _EVAL_FILES or path in _EVAL_PARENTS or path == _EVAL_RUN or path.startswith(_EVAL_RUN + "/"):
+        return
+    if any(path == alias or path.startswith(alias + "/") or alias.startswith(path + "/") for alias in _EVAL_ALIASES):
+        return
+    raise ForbiddenPath("data outside authorized clip: " + path)
+
+
 def deny_name(path):
     s = os.fsdecode(path).replace("\\", "/")
     normalized = s.replace("__", "/").lower()
@@ -31,6 +64,10 @@ def deny_name(path):
         or "/home/heinrich/moriongen/" in normalized
         or normalized == "/home/heinrich/moriongen"
     )
+    if "/moriongen/batch_runs/" in normalized and not (
+        s in _EVAL_FILES or any(f.startswith(s.rstrip("/") + "/") for f in _EVAL_FILES)
+    ):
+        bad = True
     if bad:
         raise ForbiddenPath("sealed path denied before metadata: " + s)
     return s
@@ -42,6 +79,10 @@ _READLINK = os.readlink
 
 def checked_path(path):
     s = deny_name(path)
+    if "/moriongen/batch_runs/" in os.path.abspath(s).lower():
+        if s not in _EVAL_FILES or os.path.normpath(s) != s:
+            raise ForbiddenPath("unregistered batch input")
+    _check_evaluation_data(os.path.abspath(s))
     # Check raw spelling too: normpath must never erase a sealed component.
     pending = os.path.abspath(s).split("/")
     resolved = "/"
@@ -75,10 +116,26 @@ def checked_path(path):
             resolved = "/"
         else:
             resolved = candidate
+    if "/moriongen/batch_runs/" in resolved.lower() and resolved not in _EVAL_FILES:
+        raise ForbiddenPath("unregistered resolved batch input")
+    _check_evaluation_data(resolved)
     return Path(resolved)
 
 
 def install_guard(output, audit_path, aliases=()):
+    global _EVAL_ALIASES
+    if _EVAL_RUN is not None and str(output) != _EVAL_RUN:
+        raise ForbiddenPath("evaluation writes outside registered run")
+    if _EVAL_RUN is not None:
+        from .evaluation import MEDIA
+        allowed = {str(MEDIA / "outputs" / rel) for rel in (
+            "20261130_s8_core2b_opencap_confirmation",
+            "20261129_s8_core1_han_force_audit_and_closure/registration.json",
+            "20261202_m2_m3_upper_validation/m3_hyoid/model_cache")}
+        for entry in aliases:
+            if entry["target"] not in allowed or not Path(entry["source"]).resolve().is_relative_to(output):
+                raise ForbiddenPath("invalid run-local compatibility mount")
+        _EVAL_ALIASES = tuple(entry["target"] for entry in aliases)
     output = str(checked_path(output))
     audit_path = str(checked_path(audit_path))
     log = open(audit_path, "x", buffering=1)

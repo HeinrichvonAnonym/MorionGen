@@ -25,6 +25,10 @@ def main():
         try:
             from .security import install_guard
 
+            evaluation = job["config"].get("extensions", {}).get("evaluation")
+            if evaluation is not None:
+                from .security import authorize_evaluation
+                authorize_evaluation(evaluation, out, job["config"])
             state = install_guard(
                 out,
                 out / "logs" / (job["name"] + ".access.jsonl"),

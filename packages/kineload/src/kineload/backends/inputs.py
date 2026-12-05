@@ -83,6 +83,11 @@ def decode(motion, source=None):
             raise ValueError("source_path must be in declared files")
         for ref in refs:
             verify(ref)
+        if method == "primal" and motion["extensions"].get("paired_primal_clock"):
+            from pathlib import Path
+            from kineload.evaluation import pair_primal
+
+            refs = [pair_primal(refs, Path.cwd())]
         record, _ = frozen_decode(method, refs)
         # Frozen S7 decoder already emits the canonical Y-up chart.
         return validate(record, motion)

@@ -84,6 +84,10 @@ def noise_ref(plugin, cfg):
 
 def execute(config, out):
     start = time.monotonic()
+    evaluation = config.get("extensions", {}).get("evaluation")
+    if evaluation is not None:
+        from .security import authorize_evaluation
+        authorize_evaluation(evaluation, out, config)
     budget = require_budget()
     obj = RunConfig.from_dict(config)
     cfg = obj.to_dict()
