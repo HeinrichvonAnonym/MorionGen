@@ -114,8 +114,8 @@ def clip_metrics(ledger, run, floor):
                         finite.max()
                     )
     for field, value in list(values.items()):
-        if field.endswith(".compression_max_bw") and value is not None:
-            values[field.removesuffix("_bw") + "_n"] = value * 69.86 * 9.80665
+        if field.endswith(".compression_max_bw") and value is not None and k.get("mass_kg") is not None:
+            values[field.removesuffix("_bw") + "_n"] = value * k["mass_kg"] * 9.80665
     for layer, field in (
         ("M1", "so_convergence.SO_failure_fraction"),
         ("M3", "numerical_self_consistency.so_failure_fraction"),
@@ -367,7 +367,7 @@ def render(data):
         "",
         "The November registration contains 644 generation rows across six methods. Expanding the eight registered PRIMAL switches gives 840 evaluation clips. Each clip has equal weight within its stratum. Different task families and contact regimes have separate rows.",
         "",
-        "All methods use the prebuilt Protocol D v2 han/s001 actor at 69.86 kg and 1.68 m, the registered shoes, conditional pelvis unwrap and 0.20 s edge trim.",
+        f"All methods use the registered Protocol D v2 {data['actor']['actor_id']} actor at {data['actor']['mass_kg']} kg and {data['actor']['height_m']} m, the registered shoes, conditional pelvis unwrap and 0.20 s edge trim.",
         "",
         "## Completion and scientific gates",
         "",
@@ -516,4 +516,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smoke", action="store_true")
+    if parser.parse_args().smoke:
+        from six_methods_smoke_report import publish
+        publish()
+    else:
+        main()

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from benchmark_8baselines_phase0 import FORBIDDEN
-from kineload.evaluation import MANIFEST, PIN, ROOT, manifest
+from kineload.evaluation import MANIFEST, PIN, ROOT, inputs_for, manifest
 
 OPEN = re.compile(r"^(\d+)\s+(openat2?|open|creat)\((.*)")
 RESUMED = re.compile(r"^(\d+)\s+<\.\.\. (openat2?|open|creat) resumed>(.*)")
@@ -167,7 +167,7 @@ def inspect_trace(path, permitted, run, aliases):
 
 
 def audit_attempt(doc, clip_id, run):
-    allowed = {r["path"] for r in doc["clips"][clip_id]["files"] + doc["shared"]}
+    allowed = {r["path"] for r in inputs_for(doc, doc["clips"][clip_id])}
     jobs = {
         p.stem: p
         for p in (run / "jobs").glob("*.json")

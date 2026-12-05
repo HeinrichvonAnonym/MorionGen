@@ -17,11 +17,11 @@ def run(config, out_dir):
 
         require_evaluation_budget()
         authorize_evaluation(evaluation, out_dir, config.to_dict())
-        from .evaluation import manifest
+        from .evaluation import inputs_for, manifest
         from .io import verify
 
         doc = manifest(evaluation["manifest"], evaluation["sha256"])
-        for record in doc["clips"][evaluation["id"]]["files"] + doc["shared"]:
+        for record in inputs_for(doc, doc["clips"][evaluation["id"]]):
             verify(record)
     deny_name(config.actor.actor_id)
     deny_name(config.motion.motion_id)

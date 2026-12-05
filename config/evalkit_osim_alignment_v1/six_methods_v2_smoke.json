@@ -1,0 +1,1013 @@
+{
+ "aggregate": "Equal weight per registered clip within method \u00d7 task family \u00d7 contact regime \u00d7 modality. Continuous values: finite clip median, p25/p75 and p95 with finite count and roster N; keep failed-gate values; no across-task ordinal ranking, zero imputation or composite. Publish separate eligible-frame counts and unavailable data. Zero registered clips means rate null.",
+ "batches": [
+  [
+   "closd",
+   "dart",
+   "chois",
+   "primal",
+   "motionlcm",
+   "omnicontrol"
+  ]
+ ],
+ "clips": {
+  "chois_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/assets.json",
+     "sha256": "d57b66b7fc1543748301d2dde835db3b70f0613168911c478c2d3199ba893031"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/freeze.json",
+     "sha256": "2f1c596eda4ce44fd25d826dc4cfbd02fd428a24d6cc5d529a47d41a6d3dda6f"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/model_x/receipt.json",
+     "sha256": "5beece2fb5080902ea5a07312c05ff683e46e2aa1816f7f7c4935488a896c518"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/M_K_actor.osim",
+     "sha256": "62910ae045c0a6fa76579f1c8d9e7bada8199500755295f6852149df7518ccbb"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/mapping.json",
+     "sha256": "ecf4afd8d8072aec7373e39a7459f2c0ac11ef697590ac66b4bd3c33febbcbb9"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/head_neck_attachment.json",
+     "sha256": "0e98d71a29375adf67d21a7685e0de866d723b2c89b885e0eda934243f138097"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/sources.json",
+     "sha256": "3d026d6971f26f73c975e68b30260e880d55f0528703d5ef3e69cf9925ffd371"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/shoe.json",
+     "sha256": "6d88aef6c416e9f3f9bf7aac902b16b6510771c174d02a6a0f488fb6a0948b56"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/model_x/M_X.osim",
+     "sha256": "99c66d3f01bc1a688a9407d130d91cf39182fd201d276510f47bcd6b130b2a3d"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/chois_sub17",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "template_default",
+     "static_identity": "chois_sub17"
+    },
+    "mass_kg": 75.337,
+    "mass_source": "template_default",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/chois_sub17/frozen/anatomy.json",
+    "sha256": "d0bb2431a1b0af59a3be1704a7646aa6d0c1bf263300b43025f3b8a4b19cd717"
+   },
+   "clip_id": "chois/12/24/0/None/None/None",
+   "condition": 0,
+   "condition_settings": {
+    "guidance": 0
+   },
+   "contact_regime": "object_carry",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_145659_chois_demo_f5d73f0c/motion.npz",
+     "sha256": "f710a1bd992156c74238914afa01eb24e06835230b4a18cc2208020eabf72dc2"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_145659_chois_demo_f5d73f0c/raw/native_prediction.npz",
+     "sha256": "38953621d45c98c10dc66e1d9e040a28fc7384b9663e0c74633511f232f2ba2c"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/native/chois_sub17/input_rig.json",
+     "sha256": "60e047087cb1ed2fd3c7c705446a7e9ed0d95538e448f58509685e7c9ba2b532"
+    }
+   ],
+   "fps": 30.0,
+   "frames": 120,
+   "has_head_rotation": true,
+   "method": "chois",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_145659_chois_demo_f5d73f0c/motion.npz",
+     "sha256": "f710a1bd992156c74238914afa01eb24e06835230b4a18cc2208020eabf72dc2"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_145659_chois_demo_f5d73f0c/raw/native_prediction.npz",
+     "sha256": "38953621d45c98c10dc66e1d9e040a28fc7384b9663e0c74633511f232f2ba2c"
+    }
+   ],
+   "paraphrase": null,
+   "representation": "rot6",
+   "scenario": "carry",
+   "seed": 24,
+   "static_identity": "chois_sub17",
+   "task": 12,
+   "text_level": null,
+   "variant": null
+  },
+  "closd_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/assets.json",
+     "sha256": "336dbd74b6ba3256b5e75c13ae5b9d13c1b0a1f8d48e2ca3cd2da8a037b02bc8"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/freeze.json",
+     "sha256": "f21cfa7fd72890953dd298e7004923cf2f64e93700aea7e485d04d99f21b75f8"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/model_x/receipt.json",
+     "sha256": "a0cabf2b0df1ae10b1dc8480e69e06e0b6952ea4d1e331f6744141de733b55d7"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/M_K_actor.osim",
+     "sha256": "0dcb52e9ea44492f3fc1be139a0a976873f506fef9cc7b7558ce134bfc91cf2b"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/mapping.json",
+     "sha256": "405cc33677aac978f39cf9c5f1c24935af65757637a6c83b2316dd487b85920a"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/head_neck_attachment.json",
+     "sha256": "305d567bc0060b028ffd0d3333704d72be134ee4b074aa4ff7e16dcc7c2f7e0e"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/sources.json",
+     "sha256": "6e6061cb3dab6cb4686c32f1707e518f5b0ba0660b873cf3747adae8297098e9"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/shoe.json",
+     "sha256": "83638de3cce1a83f591914dbc0f8d4cba7e51243454b9a2704b4003ec583ac0e"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/model_x/M_X.osim",
+     "sha256": "c368b10fd14bea98290de9fab0dd4e7de9425ddd4b66a512ae64c8c6b83104f1"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/closd",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "IsaacGym rigid-body mass sum",
+     "static_identity": "closd"
+    },
+    "mass_kg": 71.80548098683357,
+    "mass_source": "estimated",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/closd/frozen/anatomy.json",
+    "sha256": "53c02829d9e7fd4cde85163de09217a9254533b3cb546cce12cffccd2d8382e8"
+   },
+   "clip_id": "closd/12/20/0/None/None/None",
+   "condition": 0,
+   "condition_settings": {
+    "execution_context": 0
+   },
+   "contact_regime": "floor_only",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_123408_closd_demo_e197c54b/motion.npz",
+     "sha256": "f4ce8f7ac9e54449538274de8b97269ae349d5b9579a0d71da4a613d57a32d6d"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_123408_closd_demo_e197c54b/native_physics.npz",
+     "sha256": "4804adb5525b2fde24558556904c8286cccef35e364e40ca501cc7c5fcb42da6"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/native/closd/input_rig.json",
+     "sha256": "1c63f6bc481fbee310362c87f147603fe202169fbac6730c4c0946e6a20449d7"
+    }
+   ],
+   "fps": 30.0,
+   "frames": 600,
+   "has_head_rotation": true,
+   "method": "closd",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_123408_closd_demo_e197c54b/motion.npz",
+     "sha256": "f4ce8f7ac9e54449538274de8b97269ae349d5b9579a0d71da4a613d57a32d6d"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_123408_closd_demo_e197c54b/native_physics.npz",
+     "sha256": "4804adb5525b2fde24558556904c8286cccef35e364e40ca501cc7c5fcb42da6"
+    }
+   ],
+   "paraphrase": null,
+   "representation": "rot6",
+   "scenario": "native_physics_root_goal_change",
+   "seed": 20,
+   "static_identity": "closd",
+   "task": 12,
+   "text_level": null,
+   "variant": null
+  },
+  "dart_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/assets.json",
+     "sha256": "bf2a058eb6854767152ebeb416daa077199068de897d10336757427dd71b053e"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/freeze.json",
+     "sha256": "2a7a24ff31ffcd2320f83647d40b51a2be1e8782985e6dfa75759fe6aa339b53"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/model_x/receipt.json",
+     "sha256": "dd7fe4dd58a83aa541a1c52789b810fef6c4c95b21f18b4a9e388f883fb092b7"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/M_K_actor.osim",
+     "sha256": "0f3245f1b50740dc9e4cb9a9099a4430c2da12bd85c4d1a64187bbc20e95a906"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/mapping.json",
+     "sha256": "7ac5c5079c7eed1f2f513e322aa067aad557f1c30cae5a706a723b770c20b24d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/head_neck_attachment.json",
+     "sha256": "6cf7a989093deb8e99f5ea8dbe0e38cdce33f6087b0ec943f61bc5006609a20d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/sources.json",
+     "sha256": "c420810fac455ed81b4109b93f659ba8cd2beb4c6a71a7b32fcea7e81bb9392a"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/shoe.json",
+     "sha256": "4499898f5d467e3876cdf27db3fad116654887a5bf5f35696137b4b2ddeaf49b"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/model_x/M_X.osim",
+     "sha256": "63f4131292c9e558a0004cd5c1c18dc5b155890d3962921f44e4a30f35fb6ca1"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/dart",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "template_default",
+     "static_identity": "dart"
+    },
+    "mass_kg": 75.337,
+    "mass_source": "template_default",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/dart/frozen/anatomy.json",
+    "sha256": "3817d797858c3bdd989494ee01a877ad6732f8695062c0e90f9f038a6c288862"
+   },
+   "clip_id": "dart/12/20/0/None/None/None",
+   "condition": 0,
+   "condition_settings": {
+    "goal_update": 0
+   },
+   "contact_regime": "floor_only",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_133742_dart_demo_14282d0c/motion.npz",
+     "sha256": "816c86ccb7cd531e76b603614d152ffb51892f24dc6dc88028d19c5ff30e2115"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_133742_dart_demo_14282d0c/smplx_params.npz",
+     "sha256": "4af7af50a311a0eca13260e6857fc150d1a6a65f17c7199db02a65a70ba09efb"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/native/dart/input_rig.json",
+     "sha256": "1431038c9450b2105c0afb80eb7cc67502273cf6471aa2d508daa1d1ac357821"
+    }
+   ],
+   "fps": 30.0,
+   "frames": 600,
+   "has_head_rotation": true,
+   "method": "dart",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_133742_dart_demo_14282d0c/motion.npz",
+     "sha256": "816c86ccb7cd531e76b603614d152ffb51892f24dc6dc88028d19c5ff30e2115"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_133742_dart_demo_14282d0c/smplx_params.npz",
+     "sha256": "4af7af50a311a0eca13260e6857fc150d1a6a65f17c7199db02a65a70ba09efb"
+    }
+   ],
+   "paraphrase": null,
+   "representation": "rot6",
+   "scenario": "native_goal_change",
+   "seed": 20,
+   "static_identity": "dart",
+   "task": 12,
+   "text_level": null,
+   "variant": null
+  },
+  "motionlcm_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/assets.json",
+     "sha256": "0965875f1d407047f137d300b2cf5f1029ae84356411f5f08567fcc8987a5a62"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/freeze.json",
+     "sha256": "f5bae4ddc46afb1c7b6728f794a4570bd92917f828a5890591166e8f49735fe8"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/receipt.json",
+     "sha256": "e3761681da75e0c51c0c64e9a4e0526f2939ed5dd724fff5661cfa04188e1984"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/M_K_actor.osim",
+     "sha256": "f06b37507be3548e9721e7a2a719f0873581820766696614f44a9bd5a64eea37"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/mapping.json",
+     "sha256": "b2d8e2c4183ff2331c94dd3fd41a3a2751a55841cd592227e8738acb1499b144"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/head_neck_attachment.json",
+     "sha256": "e254763d3d6aba891500789c1d6e62faeb1f3b8b5c06b84b11bb51e8fa288589"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/sources.json",
+     "sha256": "e2ae6ae5c5d691ffba7d23d1c8e085e3a4f97b69171335565ceff780a4aa96f1"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/shoe.json",
+     "sha256": "046830178bcdfbc9d7311da3d32b28e3752334b3bc1d2a9e941f4ad2bc09ebb9"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/M_X.osim",
+     "sha256": "1b9f413ccc76935d324fb0e1cd07a068d2c02bf036dbe5a38c5845a7ace26b32"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/humanml",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "template_default",
+     "static_identity": "humanml"
+    },
+    "mass_kg": 75.337,
+    "mass_source": "template_default",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/anatomy.json",
+    "sha256": "5c09d794e5fab70864a2155f228106b7a4ddbb0e94042ab027d7e1fda7f32236"
+   },
+   "clip_id": "motionlcm/0/24/0/neutral/4/None",
+   "condition": 0,
+   "condition_settings": {
+    "control_residual": 0
+   },
+   "contact_regime": "floor_only",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_004157_motionlcm_demo_6502b806/motion.npz",
+     "sha256": "f4318f2f925dd55b33ed89aafa81274c72cae35cc1fe9d473e260c78889c22d9"
+    }
+   ],
+   "fps": 20.0,
+   "frames": 100,
+   "has_head_rotation": false,
+   "method": "motionlcm",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_004157_motionlcm_demo_6502b806/motion.npz",
+     "sha256": "f4318f2f925dd55b33ed89aafa81274c72cae35cc1fe9d473e260c78889c22d9"
+    }
+   ],
+   "paraphrase": 4,
+   "representation": "pos2",
+   "scenario": "reach",
+   "seed": 24,
+   "static_identity": "humanml",
+   "task": 0,
+   "text_level": "neutral",
+   "variant": null
+  },
+  "omnicontrol_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/assets.json",
+     "sha256": "0965875f1d407047f137d300b2cf5f1029ae84356411f5f08567fcc8987a5a62"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/freeze.json",
+     "sha256": "f5bae4ddc46afb1c7b6728f794a4570bd92917f828a5890591166e8f49735fe8"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/receipt.json",
+     "sha256": "e3761681da75e0c51c0c64e9a4e0526f2939ed5dd724fff5661cfa04188e1984"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/M_K_actor.osim",
+     "sha256": "f06b37507be3548e9721e7a2a719f0873581820766696614f44a9bd5a64eea37"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/mapping.json",
+     "sha256": "b2d8e2c4183ff2331c94dd3fd41a3a2751a55841cd592227e8738acb1499b144"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/head_neck_attachment.json",
+     "sha256": "e254763d3d6aba891500789c1d6e62faeb1f3b8b5c06b84b11bb51e8fa288589"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/sources.json",
+     "sha256": "e2ae6ae5c5d691ffba7d23d1c8e085e3a4f97b69171335565ceff780a4aa96f1"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/shoe.json",
+     "sha256": "046830178bcdfbc9d7311da3d32b28e3752334b3bc1d2a9e941f4ad2bc09ebb9"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/M_X.osim",
+     "sha256": "1b9f413ccc76935d324fb0e1cd07a068d2c02bf036dbe5a38c5845a7ace26b32"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/humanml",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "template_default",
+     "static_identity": "humanml"
+    },
+    "mass_kg": 75.337,
+    "mass_source": "template_default",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/humanml/frozen/anatomy.json",
+    "sha256": "5c09d794e5fab70864a2155f228106b7a4ddbb0e94042ab027d7e1fda7f32236"
+   },
+   "clip_id": "omnicontrol/0/24/0/neutral/4/None",
+   "condition": 0,
+   "condition_settings": {
+    "realism": 0,
+    "spatial": 0
+   },
+   "contact_regime": "floor_only",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_014509_omnicontrol_demo_4997f7df/motion.npz",
+     "sha256": "a764d5ef6f2f6a21c1b5e82637cf1c3c68dd70bf3e9334f97026cb3c11d30100"
+    }
+   ],
+   "fps": 20.0,
+   "frames": 196,
+   "has_head_rotation": false,
+   "method": "omnicontrol",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_014509_omnicontrol_demo_4997f7df/motion.npz",
+     "sha256": "a764d5ef6f2f6a21c1b5e82637cf1c3c68dd70bf3e9334f97026cb3c11d30100"
+    }
+   ],
+   "paraphrase": 4,
+   "representation": "pos2",
+   "scenario": "reach",
+   "seed": 24,
+   "static_identity": "humanml",
+   "task": 0,
+   "text_level": "neutral",
+   "variant": null
+  },
+  "primal_0001": {
+   "actor_files": [
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/assets.json",
+     "sha256": "3fb618d975c6a2c1ae9477aa2f5aec488d3086dfbdc3afd4b6b23022375533c2"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/freeze.json",
+     "sha256": "64a48d605b6ae4871ad8c4de0cf86f836ebe84a26d4cbb37cd5436168aa09e61"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/model_x/receipt.json",
+     "sha256": "4a7cfa1a10fba4e18c3f0278a92a7f54227b832c587dd99a6b9f0b152f7407cf"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_actor_prior_v1/contracts/rajagopal_base.json",
+     "sha256": "2da864d74107faf4a4cd414bde7b60013036eb04b5971c03496505bbdf6a459d"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/M_K_actor.osim",
+     "sha256": "990f829fec263e7e17b08d1d74b8b3544d7d65b914ec2f10f280f9d403fadfb7"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/mapping.json",
+     "sha256": "5bafb23131d4909c0183e1f9b69050f8d01d5baa55d04b8e01a8c86b73c0cece"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/head_neck_attachment.json",
+     "sha256": "cbeb7e5ba2cf7b639923d69ce6b228e8e0812c2cc954b1b76da04789ee25c376"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/sources.json",
+     "sha256": "bb74ed97cf4964ef465a4ee7613c52bb149b7c3afa1260ffadbd5d52b300f5f9"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/shoe.json",
+     "sha256": "09ea97a66cf95b2d35dafe55713e84cc4525c5203e7a6f14cc8bd696fcb163b0"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/protocol_d_v2.json",
+     "sha256": "4af15ae0982f327f606a6f8fb24ddcb4bd9943d4a254bda922ac51996fb47990"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/model_x/M_X.osim",
+     "sha256": "f52584623f0b74d155d38d44f58ac1db14459f199a58b78541bae2a0c184d378"
+    }
+   ],
+   "actor_spec": {
+    "actor_id": "baseline/primal",
+    "asset_manifest": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/assets.json",
+    "canonical_mapping": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/mapping.json",
+    "extensions": {
+     "source_mass": "template_default",
+     "static_identity": "primal"
+    },
+    "mass_kg": 75.337,
+    "mass_source": "template_default",
+    "mk_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/M_K_actor.osim",
+    "model_mode": "prebuilt_assets",
+    "mx_osim": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/model_x/M_X.osim"
+   },
+   "anatomy": {
+    "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/actors/primal/frozen/anatomy.json",
+    "sha256": "874388fb7b28e93a18b73b7f98385436dceefba37c2876a25716bce23944bb0b"
+   },
+   "clip_id": "primal/12/24/0/None/None/ground0_reproject0_inertialize0",
+   "condition": 0,
+   "condition_settings": {
+    "ground_snap": 0,
+    "inertialization": 0,
+    "reprojection": 0
+   },
+   "contact_regime": "no_declared_floor",
+   "files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_141307_primal_demo_0fe6f57c/factorial/ground0_reproject0_inertialize0.npz",
+     "sha256": "f9f3c843412076a6c148159339a41a70a4134636a36467ad7c79f446f6d3e760"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_141307_primal_demo_0fe6f57c/factorial/ground0_reproject0_inertialize0_canonical.npz",
+     "sha256": "7c154185c5b1ab3933c422709595b07bd682feaad070da365b9d24f4da5dcf16"
+    },
+    {
+     "path": "/home/heinrich/MorionGen-eval-v1/outputs/six_methods_v2_setup/native/primal/input_rig.json",
+     "sha256": "64e5e0091ae48ca0c7e852315c83c3e0b7cad62f298014a12435a284f9421655"
+    }
+   ],
+   "fps": 30.0,
+   "frames": 600,
+   "has_head_rotation": true,
+   "method": "primal",
+   "original_files": [
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_141307_primal_demo_0fe6f57c/factorial/ground0_reproject0_inertialize0.npz",
+     "sha256": "f9f3c843412076a6c148159339a41a70a4134636a36467ad7c79f446f6d3e760"
+    },
+    {
+     "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/batch_runs/20261110_batch_main/runs/20261110_141307_primal_demo_0fe6f57c/factorial/ground0_reproject0_inertialize0_canonical.npz",
+     "sha256": "7c154185c5b1ab3933c422709595b07bd682feaad070da365b9d24f4da5dcf16"
+    }
+   ],
+   "paraphrase": null,
+   "representation": "rot6",
+   "scenario": "native_continuation",
+   "seed": 24,
+   "static_identity": "primal",
+   "task": 12,
+   "text_level": null,
+   "variant": "ground0_reproject0_inertialize0"
+  }
+ },
+ "ergo_rules": {
+  "path": "/home/heinrich/MorionGen-eval-v1/config/ergo_rula_reba_20261105.json",
+  "sha256": "c807553bc3a867af5fe3557c790f6b3acbbc75f53cc893b35e06c94f18c60cbd"
+ },
+ "gate_policy": "Existing module status and gate.passed only; continuous distributions on all eligible receipts; unregistered gates null.",
+ "methods": {
+  "chois": 1,
+  "closd": 1,
+  "dart": 1,
+  "motionlcm": 1,
+  "omnicontrol": 1,
+  "primal": 1
+ },
+ "metrics": [
+  {
+   "availability": "ledger",
+   "id": "alignment_position_rms",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "stages.kinematics.data.metrics.position_m.rms \u00d7 1000",
+   "units": "mm",
+   "within_clip_reduction": "frozen RMS",
+   "within_clip_support": "Protocol D valid position mask, head requires observed rotation"
+  },
+  {
+   "availability": "ledger",
+   "id": "alignment_rotation_rms",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "stages.kinematics.data.metrics.rotation_deg.rms",
+   "units": "deg",
+   "within_clip_reduction": "frozen RMS",
+   "within_clip_support": "observed rotations excluding head; pos2 has zero rotation support"
+  },
+  {
+   "availability": "derived_geometry",
+   "id": "shoe_penetration",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "external_loads.npz polygons[...,1], actor shoe vertices; floor at Y=0. Freeze 25 mm penetration registration from X-Tip v2.",
+   "units": "mm and %",
+   "within_clip_reduction": "per frame max(0,-min Y)*1000; median/p95/peak depth, percentage exceeding 25 mm",
+   "within_clip_support": "X eligible frames with a declared floor; geometry belongs to K but requires saved X grid"
+  },
+  {
+   "availability": "unavailable",
+   "id": "foot_skating",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "Published frozen S7/X full-clip ledger has no skating readout for this shoe envelope; historical paired slip uses a matched reference trajectory.",
+   "units": "m or m/s",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "unavailable",
+   "id": "joint_rom_violation_rate",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "No frozen full-joint ROM violation classifier on generated K trajectories. Input knee-domain diagnostic is narrower.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "diagnostic",
+   "id": "input_knee_domain",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "kinematics.npz outside_musculoskeletal_domain",
+   "units": "%",
+   "within_clip_reduction": "100 \u00d7 flagged / complete frames; report coverage",
+   "within_clip_support": "domain_diagnostic_complete frames"
+  },
+  {
+   "availability": "unavailable",
+   "id": "gate_pass_rate",
+   "layer": "K",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "The 20 mm / 5 deg K engineering diagnostics and actor structural checks do not emit a frozen scientific clip gate.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "ledger",
+   "id": "force_residual",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "stages.x.data.x_tip.metrics.force and external_loads.npz xtip_force",
+   "units": "BW",
+   "within_clip_reduction": "RMS, p95, continuous distribution",
+   "within_clip_support": "250 Hz eligible frames"
+  },
+  {
+   "availability": "ledger",
+   "id": "moment_residual_com",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "stages.x.data.x_tip.metrics.moment_com and external_loads.npz xtip_moment_com",
+   "units": "BW\u00b7H",
+   "within_clip_reduction": "RMS, p95, continuous distribution",
+   "within_clip_support": "250 Hz eligible frames"
+  },
+  {
+   "availability": "ledger",
+   "id": "combined_residual",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "stages.x.data.x_tip.metrics.joint6 and external_loads.npz xtip_joint6",
+   "units": "dimensionless",
+   "within_clip_reduction": "RMS, p95, continuous distribution",
+   "within_clip_support": "250 Hz eligible frames"
+  },
+  {
+   "availability": "derived_geometry",
+   "id": "tipping_geometry_continuous",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "external_loads.npz outside; projected CoM signed distance to active support polygon",
+   "units": "mm",
+   "within_clip_reduction": "signed median, p95 and maximum \u00d7 1000; positive outside",
+   "within_clip_support": "eligible, finite outside values with active contact"
+  },
+  {
+   "availability": "derived_geometry",
+   "id": "floating_geometry_continuous",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "external_loads.npz polygons[...,1].min across feet and vertices",
+   "units": "mm",
+   "within_clip_reduction": "median/p95/peak lowest-sole signed height \u00d7 1000; positive heights may include flight",
+   "within_clip_support": "eligible frames with declared floor"
+  },
+  {
+   "availability": "unavailable",
+   "id": "tipping_violation_rate",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "No matching frozen score/window registration for these generated clips. Keep continuous diagnostics; no transfer of paired-injection FPR operating points.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "unavailable",
+   "id": "floating_violation_rate",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "No matching frozen score/window registration for these generated clips. Keep continuous diagnostics; no transfer of paired-injection FPR operating points.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "unavailable",
+   "id": "zmp_stability_margin",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "No frozen ZMP support-margin readout in J. The saved outside array uses projected CoM.",
+   "units": "m",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "unavailable",
+   "id": "gate_pass_rate",
+   "layer": "X",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "Physical wrench-constraint audit numerical_zero_at_1e_9 is available; no whole-clip scientific X gate is emitted.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "ledger",
+   "id": "SO_failure_and_convergence",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "so_convergence.SO_failure_fraction",
+   "units": "%",
+   "within_clip_reduction": "100*f and 100*(1-f)",
+   "within_clip_support": "50 Hz elig50 including failed frames"
+  },
+  {
+   "availability": "ledger_and_derived",
+   "id": "activation_peak_p95",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "consistency.muscle_saturation_and_effort.muscle_activation_peak; series_50hz.npz so_acts_50, act_labels, muscle_names",
+   "units": "fraction",
+   "within_clip_reduction": "frozen peak and pooled finite muscle-entry p95; report finite/expected counts",
+   "within_clip_support": "elig50; columns for registered 80 muscle names only"
+  },
+  {
+   "availability": "ledger",
+   "id": "reserve_ratio",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "consistency.lower_dof10.reserve_to_ID_ratio",
+   "units": "dimensionless",
+   "within_clip_reduction": "frozen RMS reserve / RMS ID; null for undefined denominator",
+   "within_clip_support": "frozen 50 Hz eligible frames and active lower DOF10"
+  },
+  {
+   "availability": "unavailable",
+   "id": "reserve_ratio_peak_p95",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "Frozen ratio is pooled RMS/RMS; framewise peak and p95 ratios have no frozen zero-ID rule.",
+   "units": "dimensionless",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "ledger",
+   "id": "lower_limb_JRF",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "jrf_summary_bw.{hip_l,hip_r,walker_knee_l,walker_knee_r}",
+   "units": "BW",
+   "within_clip_reduction": "report mean_bw, rms_bw and peak_bw per joint and side",
+   "within_clip_support": "M1 scored frames"
+  },
+  {
+   "availability": "ledger_and_derived",
+   "id": "L5_S1_compression",
+   "layer": "M2",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "ivd_loads.L5_S1.compression_p95_n, compression_p95_bw, compression_max_bw",
+   "units": "N, BW",
+   "within_clip_reduction": "p95 and peak; peak N = compression_max_bw \u00d7 69.86 \u00d7 9.80665",
+   "within_clip_support": "frozen 10 Hz scored series"
+  },
+  {
+   "availability": "ledger_and_derived",
+   "id": "L5_S1_shear",
+   "layer": "M2",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "ivd_loads.L5_S1.total_shear_p95_n; scored_series.npz l5s1_shear_n",
+   "units": "N",
+   "within_clip_reduction": "p95 and maximum total shear",
+   "within_clip_support": "frozen 10 Hz scored series"
+  },
+  {
+   "availability": "ledger",
+   "id": "gate_pass_rate",
+   "layer": "M1",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "modules.<registered module_id>.gate.passed",
+   "units": "%",
+   "within_clip_reduction": "pass / applicable roster, also pass / evaluated gates and counts for unknown, skipped and failed",
+   "within_clip_support": "one outcome per applicable registered clip"
+  },
+  {
+   "availability": "ledger",
+   "id": "gate_pass_rate",
+   "layer": "M2",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "modules.<registered module_id>.gate.passed",
+   "units": "%",
+   "within_clip_reduction": "pass / applicable roster, also pass / evaluated gates and counts for unknown, skipped and failed",
+   "within_clip_support": "one outcome per applicable registered clip"
+  },
+  {
+   "availability": "ledger",
+   "id": "gate_pass_rate",
+   "layer": "M3",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "modules.<registered module_id>.gate.passed",
+   "units": "%",
+   "within_clip_reduction": "pass / applicable roster, also pass / evaluated gates and counts for unknown, skipped and failed",
+   "within_clip_support": "one outcome per applicable registered clip"
+  },
+  {
+   "availability": "ledger",
+   "id": "cervical_compression_shear",
+   "layer": "M3",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "cervical_loads.{C7_T1,C0_C1}.{compression_p95_n,compression_p95_bw,compression_max_bw,total_shear_p95_n,total_shear_p95_bw}",
+   "units": "N, BW",
+   "within_clip_reduction": "report each level separately; peak compression N via BW \u00d7 69.86 \u00d7 9.80665",
+   "within_clip_support": "25 Hz frozen M3 scored frames; rot6 only"
+  },
+  {
+   "availability": "ledger",
+   "id": "SO_failure_rate",
+   "layer": "M3",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "numerical_self_consistency.so_failure_fraction",
+   "units": "%",
+   "within_clip_reduction": "100 \u00d7 fraction",
+   "within_clip_support": "frozen 25 Hz scored SO frames, rot6 only"
+  },
+  {
+   "availability": "derived",
+   "id": "completion",
+   "layer": "end_to_end",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "kinematics and X stage statuses plus applicable module statuses and complete clean audit",
+   "units": "%",
+   "within_clip_reduction": "100 \u00d7 count(all applicable stages ok and audit passed) / registered clips; disclose unsupported and missing",
+   "within_clip_support": "all registered clips; pos2 M3 must return not_applicable"
+  },
+  {
+   "availability": "unavailable",
+   "id": "full_chain_scientific_gate_pass_rate",
+   "layer": "end_to_end",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "Full K/X scientific clip gates unavailable. Count observed muscle gates separately; preserve null for the requested full-chain rate.",
+   "units": "%",
+   "within_clip_reduction": "null; count unavailable",
+   "within_clip_support": "no matching frozen full-clip definition"
+  },
+  {
+   "availability": "ledger",
+   "id": "runtime",
+   "layer": "end_to_end",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "runtime.wall_seconds and runtime.memory_peak_bytes",
+   "units": "s, bytes",
+   "within_clip_reduction": "per clip actual; median, p95 and max by stratum",
+   "within_clip_support": "all attempted clips with resource receipts; display missing counts"
+  },
+  {
+   "availability": "derived",
+   "id": "coverage",
+   "layer": "end_to_end",
+   "reporting": "coverage and equal-clip distribution by method, task family, contact regime and modality",
+   "source_or_reason": "roster left joined to clip and stage receipts by immutable clip ID",
+   "units": "counts and %",
+   "within_clip_reduction": "report available, missing, failed, unsupported, dependency-skipped, unknown, inapplicable and gate-passed counts",
+   "within_clip_support": "all expected clips, for each field and stage"
+  }
+ ],
+ "output_root": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/eval_runs/20261205_six_methods_v2_smoke",
+ "parent_manifest": {
+  "path": "/home/heinrich/MorionGen-eval-v1/config/evalkit_osim_alignment_v1/six_methods_phase1_v1.json",
+  "sha256": "ab162723af32b3dd30942f59a32402c84c46710350da85e53d396f4ca9e2a0c8"
+ },
+ "python": "/home/heinrich/.local/share/opensim-api/bin/python",
+ "resource_limits": {
+  "memory_high": 17179869184,
+  "memory_max": 19327352832,
+  "swap_max": 0,
+  "threads": 1,
+  "workers": 10
+ },
+ "roster": {
+  "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261205_benchmark_8baselines_v1/roster.json",
+  "sha256": "59dde5ddcee190265f630d03a2af15d6417c8e02a0ea2f0e069c1aa6d0ea3e53"
+ },
+ "schema": "kineload-six-methods-v2-smoke",
+ "shared": [
+  {
+   "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/fbls/FBLSmodel.osim",
+   "sha256": "d9b00516805c9221663c4e971fe7ec53d537293f39f02fbab7c6f324283a1ce4"
+  },
+  {
+   "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/third_party_models/mortensen2018/Mortensen2018.osim",
+   "sha256": "f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b"
+  },
+  {
+   "path": "/media/heinrich/9bbdd73e-4410-4279-9639-6161f0c958391/MorionGen/outputs/20261128_s6_outlier_forensics/audit_registration.json",
+   "sha256": "592014fd03fd7237607f763a92c1e1b58f062cd287204ade2ba18ca4a88ddb6f"
+  },
+  {
+   "path": "/home/heinrich/MorionGen-eval-v1/config/ergo_rula_reba_20261105.json",
+   "sha256": "c807553bc3a867af5fe3557c790f6b3acbbc75f53cc893b35e06c94f18c60cbd"
+  }
+ ]
+}

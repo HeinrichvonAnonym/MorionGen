@@ -136,7 +136,11 @@ def prepare(job):
         (motion["motion_id"],),
     )
     method = "ardy" if motion["source_format"] != "pos2" else "motionlcm"
-    solver = AnatomicalFixedActorSolver(cap, method)
+    if motion["source_format"] == "pos2" and a["extensions"].get("static_identity") == "humanml":
+        from .static_positions import StaticPositionSolver
+        solver = StaticPositionSolver(cap, method)
+    else:
+        solver = AnatomicalFixedActorSolver(cap, method)
     arr = solve_routes(
         solver, [record], [motion["motion_id"]], actor=a["actor_id"], label="kineload K"
     )[0]

@@ -229,7 +229,8 @@ def test_head_composition_jacobian_and_physical_root_initializer(scaled,tmp_path
         numerical=(p.canonical(a,Rhead)[1][:,2]-p.canonical(b,Rhead)[1][:,2])/2e-6
         np.testing.assert_allclose(numerical,j[:,2,k],atol=2e-9)
     T=np.broadcast_to(np.eye(4),(1,15,4,4)).copy();T[...,:3,:3]=r;T[...,:3,3]=v
-    seed=p.initialize(dict(frames=T))
+    visible=np.ones(T.shape[:2],dtype=bool)
+    seed=p.initialize(dict(frames=T,position_valid=visible,rotation_valid=visible))
     for n in ('pelvis_tx','pelvis_ty','pelvis_tz','pelvis_tilt','pelvis_list','pelvis_rotation','lumbar_extension'):
         np.testing.assert_allclose(seed[:,p.fk.fi[n]],x[:,p.fk.fi[n]],atol=1e-12)
 

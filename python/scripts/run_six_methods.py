@@ -5,11 +5,15 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
 
-from kineload.evaluation import MANIFEST, OUT, configuration, manifest
+from kineload.evaluation import (
+    FULL_MANIFEST, FULL_OUT, MANIFEST, OUT, SMOKE_IDS, SMOKE_MANIFEST,
+    SMOKE_OUT, configuration, manifest,
+)
 from kineload.runtime import THREAD_ENV
 from kineload.runner import run
 
@@ -38,12 +42,22 @@ def prepare_group():
 
 
 def clip_worker(args):
+    if args.smoke and args.clip not in SMOKE_IDS:
+        raise PermissionError("clip outside six-method smoke")
     cgroup=Path(args.group)
-    if cgroup.parent != group().parent:
+    if cgroup.parent != group().parent or cgroup.name != args.clip:
         raise RuntimeError("clip cgroup belongs to another batch")
     (cgroup/"cgroup.procs").write_text("0")
     token=dict(manifest=str(MANIFEST), sha256=args.sha256,id=args.clip,attempt=args.attempt)
     doc=manifest(token["manifest"],token["sha256"])
+    if MANIFEST == FULL_MANIFEST:
+        method = doc["clips"][args.clip]["method"]
+        for number, methods in enumerate(doc["batches"], start=1):
+            if method in methods:
+                break
+            marker = json.loads((OUT/f"batch_{number}_complete.json").read_text())
+            if marker["manifest"] != args.sha256 or marker["methods"] != methods:
+                raise RuntimeError(f"invalid prior batch marker {number}")
     cfg=configuration(doc,token)
     run(cfg,OUT/"runs"/args.clip/args.attempt)
 
@@ -53,10 +67,25 @@ def has_receipt(clip_id, sha):
     if not p.exists():
         return False
     rec=json.loads(p.read_text())
-    ledger=OUT/"runs"/clip_id/rec["attempt"]/"run_ledger.json"
+    if rec["clip_id"] != clip_id or not re.fullmatch(r"[0-9]{3}", rec["attempt"]):
+        raise ValueError(f"invalid checkpoint identity {clip_id}")
+    run_dir = OUT/"runs"/clip_id/rec["attempt"]
+    ledger=run_dir/"run_ledger.json"
     if rec["manifest"]!=sha or hashlib.sha256(ledger.read_bytes()).hexdigest()!=rec["ledger_sha256"]:
         raise ValueError(f"checkpoint drift {clip_id}")
+    if MANIFEST == FULL_MANIFEST:
+        actual = hashlib.sha256((run_dir/"trace_reconciliation.json").read_bytes()).hexdigest()
+        if actual != rec["trace_reconciliation_sha256"]:
+            raise ValueError(f"trace receipt drift {clip_id}")
     return True
+
+
+def mode_args():
+    if MANIFEST == FULL_MANIFEST:
+        return ["--full"]
+    if MANIFEST == SMOKE_MANIFEST:
+        return ["--smoke"]
+    return []
 
 
 def one(clip_id,parent,sha):
@@ -85,7 +114,7 @@ def one(clip_id,parent,sha):
     try:
         with log.open("x") as f:
             r=subprocess.run([sys.executable,"-B",__file__,"--sha256",sha,"--clip",clip_id,
-                              "--attempt",attempt,"--group",str(leaf)],stdout=f,stderr=subprocess.STDOUT)
+                              "--attempt",attempt,"--group",str(leaf), *mode_args()],stdout=f,stderr=subprocess.STDOUT)
         if r.returncode:
             raise RuntimeError(f"clip supervisor failed {clip_id} (see {log})")
         dest=base/attempt
@@ -102,13 +131,24 @@ def one(clip_id,parent,sha):
             trace=dest/"logs"/(job.stem+".trace")
             with trace.open("rb") as f:
                 f.seek(max(0,trace.stat().st_size-1024))
-                if not f.read().rstrip().endswith(b"+++ exited with 0 +++"):
+                end = f.read().rstrip()
+                terminal = re.search(rb"\+\+\+ (?:exited with \d+|killed by [^+]+) \+\+\+$", end)
+                if not terminal or (MANIFEST != SMOKE_MANIFEST and not end.endswith(b"+++ exited with 0 +++")):
                     raise RuntimeError(f"incomplete or unsuccessful native process {trace}")
         failed=[(k,v.get("reason")) for k,v in {**ledger["stages"],**ledger["modules"]}.items() if v["status"]=="failed"]
-        if failed:
+        if failed and MANIFEST != SMOKE_MANIFEST:
             raise RuntimeError(f"stage failure for review {clip_id}: {failed}")
+        trace_receipt = {}
+        if MANIFEST == FULL_MANIFEST:
+            from audit_six_methods import audit_attempt
+            result = audit_attempt(manifest(str(MANIFEST),sha),clip_id,dest)
+            record = dest/"trace_reconciliation.json"
+            save(record,result)
+            trace_receipt["trace_reconciliation_sha256"] = hashlib.sha256(record.read_bytes()).hexdigest()
+            if result["forbidden_opens"]:
+                raise RuntimeError(f"trace reconciliation failed {clip_id}")
         save(OUT/"checkpoints"/(clip_id+".json"),dict(attempt=attempt,manifest=sha,ledger_sha256=hashlib.sha256(data).hexdigest(),
-             clip_id=clip_id,trace_files=audit["trace_files"],peak_bytes=int((leaf/"memory.peak").read_text()),
+             clip_id=clip_id,**trace_receipt,**({"failed_stages":failed} if MANIFEST==SMOKE_MANIFEST else {}),trace_files=audit["trace_files"],peak_bytes=int((leaf/"memory.peak").read_text()),
              cgroup=str(leaf),parent_max=(parent/"memory.max").read_text().strip()))
         print("checkpoint",clip_id,flush=True)
     finally:
@@ -116,15 +156,14 @@ def one(clip_id,parent,sha):
             leaf.rmdir()
 
 
-def batch(args):
-    doc=manifest(str(MANIFEST),args.sha256)
-    for prior in doc["batches"][:args.batch-1]:
-        if any(not has_receipt(k,args.sha256) for k,c in doc["clips"].items() if c["method"] in prior):
+def batch(number, sha, doc, parent, limits):
+    for prior in doc["batches"][:number-1]:
+        if any(not has_receipt(k,sha) for k,c in doc["clips"].items() if c["method"] in prior):
             raise RuntimeError("earlier batch incomplete")
-    methods=doc["batches"][args.batch-1]
-    ids=[k for m in methods for k,c in doc["clips"].items() if c["method"]==m and not has_receipt(k,args.sha256)]
-    parent, limits=prepare_group()
-    save(OUT/f"batch_{args.batch}_resources.json",dict(parent=str(parent),limits=limits,workers=10,threads=THREAD_ENV))
+    methods=doc["batches"][number-1]
+    ids=[k for m in methods for k,c in doc["clips"].items() if c["method"]==m and not has_receipt(k,sha)]
+    print(f"batch {number}: {len(ids)} clips pending", flush=True)
+    save(OUT/f"batch_{number}_resources.json",dict(parent=str(parent),limits=limits,workers=10,threads=THREAD_ENV))
     # Submit at most ten clips. On a boundary failure, no new work is dispatched.
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         pending=set()
@@ -133,24 +172,46 @@ def batch(args):
             while len(pending)<10:
                 k=next(it,None)
                 if k is None:break
-                pending.add(pool.submit(one,k,parent,args.sha256))
+                pending.add(pool.submit(one,k,parent,sha))
             if not pending:break
             done,pending=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
             for f in done:f.result()
-    save(OUT/f"batch_{args.batch}_complete.json",dict(manifest=args.sha256,methods=methods,
+    expected = [k for k,c in doc["clips"].items() if c["method"] in methods]
+    if not all(has_receipt(k,sha) for k in expected):
+        raise RuntimeError(f"batch {number} checkpoints incomplete")
+    save(OUT/f"batch_{number}_complete.json",dict(manifest=sha,methods=methods,
               clips=sum(doc["methods"][m] for m in methods),peak_bytes=int((parent/"memory.peak").read_text())))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--smoke",action="store_true")
+    mode.add_argument("--full",action="store_true",help="run all four registered v2 batches in sequence")
     p.add_argument("--sha256",required=True)
     p.add_argument("--batch",type=int,choices=range(1,5))
     p.add_argument("--clip");p.add_argument("--attempt");p.add_argument("--group")
     args=p.parse_args()
+    if args.smoke:
+        MANIFEST, OUT = SMOKE_MANIFEST, SMOKE_OUT
+        if args.batch not in (None, 1):
+            p.error("smoke permits a single group")
+        args.batch = 1
+        manifest(str(MANIFEST), args.sha256)
+        OUT.mkdir(exist_ok=True)
+    elif args.full:
+        MANIFEST, OUT = FULL_MANIFEST, FULL_OUT
+        manifest(str(MANIFEST), args.sha256)
+        OUT.mkdir(exist_ok=True)
     if args.clip:
         clip_worker(args)
     else:
-        if not args.batch:p.error("choose a batch")
+        if not args.batch and not args.full:
+            p.error("choose a batch")
+        doc=manifest(str(MANIFEST),args.sha256)
+        numbers=[args.batch] if args.batch else range(1,len(doc["batches"])+1)
         with (OUT/"batch.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            batch(args)
+            parent, limits=prepare_group()
+            for number in numbers:
+                batch(number,args.sha256,doc,parent,limits)
