@@ -151,7 +151,7 @@ def test_denied_before_stat(path):
 
 
 def test_three_type2_plate_channels():
-    from adapter import grouvel_reaction
+    from adapter import grouvel_reaction, type2_plate_to_lab
 
     def values(v):
         return {"values": v}
@@ -161,11 +161,18 @@ def test_three_type2_plate_channels():
         for i in range(1, 4)
         for axis in ("Fx", "Fy", "Fz", "Mx", "My", "Mz")
     ]
+    # Registered Grouvel CORNERS, in laboratory mm and C3D quadrant order.
+    corners = np.array([
+        [[lo, 496, 0], [hi, 496, 0], [hi, 0, 0], [lo, 0, 0]]
+        for lo, hi in [(-501, -4), (0, 496), (500, 998)]
+    ])
+    for plate in corners:
+        np.testing.assert_array_equal(type2_plate_to_lab(plate), np.diag([-1, 1, -1]))
     profile = {
         "FORCE_PLATFORM": {
             "TYPE": values([2] * 3),
             "ORIGIN": values([0] * 9),
-            "CORNERS": values([1000, 0, 0] * 12),
+            "CORNERS": values(corners.ravel().tolist()),
             "CHANNEL": values(list(range(1, 19))),
         },
         "ANALOG": {
@@ -174,10 +181,24 @@ def test_three_type2_plate_channels():
         },
     }
     a = np.zeros((1, 18))
-    a[0, 2] = -10
+    a[0, :6] = [2, 3, -10, 1000, 2000, 3000]
     w = grouvel_reaction(a, profile)
-    np.testing.assert_allclose(w[0, 0], [0, 10, 0, 0, 0, 10])
+    # Plate 1 center is (-0.2525, 0, -0.248) world m. Add center x force
+    # to the rotated center moment (-1, -3, -2) Nm.
+    np.testing.assert_allclose(w[0, 0], [-2, 10, -3, 1.48, -3.2615, -4.525])
     assert not w[:, 1:].any()
     profile["FORCE_PLATFORM"]["CHANNEL"]["values"][0] = 2
     with pytest.raises(ValueError, match="ambiguous"):
         grouvel_reaction(a, profile)
+
+
+def test_type2_plate_basis_follows_corners():
+    from adapter import type2_plate_to_lab
+
+    # A translated, vertical plate with local X along lab Y and Y along lab Z.
+    corners = np.array([[2, 5, 7], [2, 1, 7], [2, 1, 5], [2, 5, 5]])
+    np.testing.assert_array_equal(
+        type2_plate_to_lab(corners), [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+    )
+    with pytest.raises(ValueError, match="degenerate"):
+        type2_plate_to_lab(np.zeros((4, 3)))

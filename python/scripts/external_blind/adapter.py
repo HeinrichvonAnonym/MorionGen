@@ -364,8 +364,20 @@ def calibration_hips(study, calibration, leg_length_m=None):
     return hip_offsets(length, np.mean(widths), 0.007 if study == "grouvel" else 0.0)
 
 
+def type2_plate_to_lab(corners):
+    """Return the plate basis in lab coordinates from ordered C3D corners."""
+    c0, c1, c2, c3 = np.asarray(corners, dtype=float)
+    px = (c0 - c1) + (c3 - c2)
+    py = (c0 - c3) + (c1 - c2)
+    nx, ny = np.linalg.norm(px), np.linalg.norm(py)
+    if not np.isfinite([nx, ny]).all() or min(nx, ny) == 0:
+        raise ValueError("degenerate Type-2 plate corners")
+    px, py = px / nx, py / ny
+    return proper_rotation(np.column_stack((px, py, np.cross(px, py))))
+
+
 def grouvel_reaction(analogs, profile):
-    """Publisher Table 4 foot-on-plate lab components, ezc3d-scaled N and Nmm.
+    """Rotate ezc3d-scaled Type-2 plate components (N and Nmm) into world axes.
 
     Return three ground-on-subject wrenches about the canonical world origin.
     Type-2 moments refer to the sensor origin. The registered Grouvel sources
@@ -390,13 +402,13 @@ def grouvel_reaction(analogs, profile):
             or units[i].tolist() != ["N"] * 3 + ["Nmm"] * 3
         ):
             raise ValueError("unexpected plate channel names/units")
-        components = -np.asarray(analogs)[:, ix]
+        components = np.asarray(analogs)[:, ix]
         out.append(
             ground_wrench(
                 components[:, :3],
                 components[:, 3:],
                 "Nmm",
-                WORLD,
+                WORLD @ type2_plate_to_lab(corners[i]),
                 WORLD @ corners[i].mean(axis=0) / 1000,
             )
         )
