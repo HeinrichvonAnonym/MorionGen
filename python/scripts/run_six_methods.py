@@ -64,7 +64,17 @@ def one(clip_id,parent,sha):
         return
     base=OUT/"runs"/clip_id
     base.mkdir(parents=True,exist_ok=True)
-    num=max((int(p.name) for p in base.iterdir() if p.name.isdigit()),default=0)+1
+    attempts = sorted(p for p in base.iterdir() if p.name.isdigit())
+    for prior in attempts:
+        for path in (prior / "jobs").glob("*.result.json"):
+            if path.name.endswith("_prepare.result.json"):
+                continue
+            if json.loads(path.read_bytes()).get("status") != "failed":
+                raise RuntimeError(
+                    f"{clip_id} already has a scientific receipt at {path}. "
+                    "Recover its checkpoint or resume the unfinished stages before dispatch."
+                )
+    num = max((int(p.name) for p in attempts), default=0) + 1
     attempt=f"{num:03d}"
     leaf=parent/clip_id
     leaf.mkdir()
