@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from benchmark_8baselines_phase0 import FORBIDDEN
-from kineload.evaluation import MANIFEST, PIN, manifest
+from kineload.evaluation import MANIFEST, PIN, ROOT, manifest
 
 OPEN = re.compile(r"^(\d+)\s+(openat2?|open|creat)\((.*)")
 RESUMED = re.compile(r"^(\d+)\s+<\.\.\. (openat2?|open|creat) resumed>(.*)")
@@ -42,10 +42,38 @@ def inspect_trace(path, permitted, run, aliases):
     ancestors.update(str(p) for p in run.parents)
     for root in aliases:
         ancestors.update(str(p) for p in Path(root).parents)
+    pids = set()
+    exited = set()
+    frozen_continuity = read(
+        ROOT / "config/evalkit_osim_alignment_v1/s6_projection_v3_3.json"
+    )
+    configs = {
+        frozen_continuity[k]["path"]
+        for k in ("v3_1_protocol", "v3_2_protocol", "causal_protocol")
+    }
+    homes = [
+        str(ROOT / p)
+        for p in ("utils", "python/scripts", "config", "packages/kineload/src")
+    ]
+    runtimes = [
+        "/home/heinrich/.local/share/" + p
+        for p in (
+            "opensim-api",
+            "uv/python",
+            "opensimcreator/resources/OpenSimCreator/geometry",
+        )
+    ]
+    for item in configs | set(homes + runtimes):
+        ancestors.update(str(parent) for parent in Path(item).parents)
     for raw in path.open("rb"):
         sha.update(raw)
         line = raw.decode(errors="replace").rstrip()
         ends = line
+        pid = line.partition(" ")[0]
+        if pid.isdecimal():
+            pids.add(pid)
+            if re.search(r"\+\+\+ (exited with \d+|killed by .+) \+\+\+$", line):
+                exited.add(pid)
         if (
             re.search(r'execve\("[^"]*/python[0-9.]*"', line)
             and '"kineload.worker"' in line
@@ -73,7 +101,9 @@ def inspect_trace(path, permitted, run, aliases):
         if not requested.startswith("/"):
             directory = re.search(r"<([^>]+)>", args[: quoted.start()])
             if not directory:
-                raise ValueError(f"unresolved relative pathname in {path}: {line[:200]}")
+                raise ValueError(
+                    f"unresolved relative pathname in {path}: {line[:200]}"
+                )
             requested = os.path.join(directory[1], requested)
         actual = result[2]
         success += int(int(result[1]) >= 0)
@@ -84,7 +114,13 @@ def inspect_trace(path, permitted, run, aliases):
             if FORBIDDEN.search(name.replace("__", "/")) or EXTERNAL.search(name):
                 violations.append([op, name, "excluded"])
                 continue
-            if not name.startswith("/media/"):
+            if name.startswith("/home/"):
+                if name in configs or any(
+                    name == root or name.startswith(root + "/")
+                    for root in homes + runtimes
+                ):
+                    continue
+            elif not name.startswith("/media/"):
                 continue
             if name in permitted or name == str(run) or name.startswith(str(run) + "/"):
                 continue
@@ -113,6 +149,8 @@ def inspect_trace(path, permitted, run, aliases):
             violations.append([op, name, "unregistered data"])
     if (
         pending
+        or not worker_started
+        or pids != exited
         or not calls
         or not re.search(r"\+\+\+ (exited with \d+|killed by .+) \+\+\+$", ends)
     ):
@@ -120,6 +158,7 @@ def inspect_trace(path, permitted, run, aliases):
     return dict(
         path=str(path),
         sha256=sha.hexdigest(),
+        traced_pids=len(pids),
         open_calls=calls,
         successful_opens=success,
         missing_model_mesh_probes=missing_meshes,
