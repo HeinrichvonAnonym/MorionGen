@@ -202,6 +202,7 @@ def analyze(doc, digest):
     if {d.name for d in (OUT / "runs").iterdir()} != set(doc["clips"]):
         raise ValueError("attempt directories do not match registration")
     all_audits, rows = [], []
+    builds = Counter()
     for key, lock in doc["clips"].items():
         if not has_receipt(key, digest):
             raise ValueError("missing checkpoint " + key)
@@ -219,6 +220,25 @@ def analyze(doc, digest):
             raise ValueError("clip identity mismatch " + key)
         if not json.loads(verified(ledger["access_audit"], run).read_bytes())["passed"]:
             raise ValueError("unsuccessful native audit " + key)
+        prep = ledger["stages"].get("kinematics", {}).get("data", {})
+        if prep and (
+            prep["frames"] != lock["frames"]
+            or prep["input_sha256"] != lock["files"][0]["sha256"]
+            or prep["effective_height_m"] != doc["actor_spec"]["height_m"]
+            or prep["mass_kg"] != doc["actor_spec"]["mass_kg"]
+        ):
+            raise ValueError("kinematic input or actor drift " + key)
+        if (
+            ledger["motion"]["fps"] != lock["fps"]
+            or ledger["motion"]["has_head_rotation"] != lock["has_head_rotation"]
+        ):
+            raise ValueError("motion registration drift " + key)
+        if (
+            cp["parent_max"] != str(18 << 30)
+            or ledger["runtime"]["budget"]["memory_swap_max"] != "0"
+        ):
+            raise ValueError("containment drift " + key)
+        builds[ledger["provenance"]["wrapper_commit"]] += 1
         stages = stage_outcomes(ledger, row)
         values = clip_metrics(ledger, run, row["contact_regime"] == "floor_only")
         values["runtime.peak_bytes"] = cp["peak_bytes"]
@@ -277,6 +297,15 @@ def analyze(doc, digest):
         manifest=bound(MANIFEST),
         roster=doc["roster"],
         phase0=doc["prior_preregistration"],
+        runner_commits=dict(builds),
+        tests={
+            name: bound(OUT / "tests" / filename)
+            for name, filename in (
+                ("dev_seal_119", "dev_pinned.xml"),
+                ("release_and_allowlist_123", "dev_mounts.xml"),
+                ("adapter_projector_masks_and_reporting_29", "report_regressions.xml"),
+            )
+        },
         actor=doc["actor_spec"],
         shared=doc["shared"],
         measures=doc["metrics"],
@@ -295,7 +324,10 @@ def analyze(doc, digest):
             **{k: v for k, v in receipt.items() if k != "attempts_detail"},
         },
         batch_resources=[
-            json.loads((OUT / f"batch_{i}_complete.json").read_bytes())
+            {
+                **json.loads((OUT / f"batch_{i}_resources.json").read_bytes()),
+                **json.loads((OUT / f"batch_{i}_complete.json").read_bytes()),
+            }
             for i in range(1, 5)
         ],
     )
