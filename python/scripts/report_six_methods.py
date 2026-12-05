@@ -331,7 +331,7 @@ def analyze(doc, digest):
             for name, filename in (
                 ("dev_seal_119", "dev_pinned.xml"),
                 ("release_and_allowlist_123", "dev_mounts.xml"),
-                ("adapter_projector_masks_and_reporting_29", "report_regressions.xml"),
+                ("adapter_projector_masks_and_reporting_30", "report_regressions.xml"),
             )
         },
         actor=doc["actor_spec"],

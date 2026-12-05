@@ -70,3 +70,16 @@ def test_trace_relative_paths_resumed_opens_and_completeness(tmp_path):
     trace.write_text("\n".join(lines[:-1]))
     with pytest.raises(ValueError, match="incomplete"):
         inspect_trace(trace, allowed, tmp_path, [])
+
+
+def test_relaunch_preserves_completed_stage(tmp_path, monkeypatch):
+    import json
+    import run_six_methods
+
+    monkeypatch.setattr(run_six_methods, "OUT", tmp_path)
+    jobs = tmp_path / "runs/example/001/jobs"
+    jobs.mkdir(parents=True)
+    (jobs / "kinematics.result.json").write_text(json.dumps({"status": "ok"}))
+    with pytest.raises(RuntimeError, match="already has a scientific receipt"):
+        run_six_methods.one("example", tmp_path, "digest")
+    assert sorted(p.name for p in jobs.parent.parent.iterdir()) == ["001"]
