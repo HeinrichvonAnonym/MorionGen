@@ -83,3 +83,57 @@ def test_relaunch_preserves_completed_stage(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="already has a scientific receipt"):
         run_six_methods.one("example", tmp_path, "digest")
     assert sorted(p.name for p in jobs.parent.parent.iterdir()) == ["001"]
+
+
+def test_verify_trace_exit_handles_bwrap_reaper_sigkill_race(tmp_path):
+    import run_six_methods
+
+    # Normal exit-0 tail
+    t_ok = tmp_path / "ok.trace"
+    t_ok.write_text(
+        '100 execve("/usr/bin/bwrap", ["bwrap"], 0x0) = 0\n'
+        "101 +++ killed by SIGKILL +++\n"
+        "102 +++ exited with 0 +++\n"
+        "100 +++ exited with 0 +++\n"
+    )
+    run_six_methods.verify_trace_exit(t_ok, require_zero=True)
+
+    # bwrap setup child SIGKILL flushed after root PID 100 exited 0 (motionlcm_0009 race)
+    t_race = tmp_path / "race.trace"
+    t_race.write_text(
+        '100 execve("/usr/bin/bwrap", ["bwrap"], 0x0) = 0\n'
+        "103 +++ exited with 0 +++\n"
+        "102 +++ exited with 0 +++\n"
+        "100 +++ exited with 0 +++\n"
+        "101 +++ killed by SIGKILL +++\n"
+    )
+    run_six_methods.verify_trace_exit(t_race, require_zero=True)
+
+    # Root PID killed by SIGKILL must still fail
+    t_root_kill = tmp_path / "root_kill.trace"
+    t_root_kill.write_text(
+        '100 execve("/usr/bin/bwrap", ["bwrap"], 0x0) = 0\n'
+        "100 +++ killed by SIGKILL +++\n"
+    )
+    with pytest.raises(RuntimeError, match="unsuccessful"):
+        run_six_methods.verify_trace_exit(t_root_kill, require_zero=True)
+
+    # Non-zero worker exit must still fail
+    t_nonzero = tmp_path / "nonzero.trace"
+    t_nonzero.write_text(
+        '100 execve("/usr/bin/bwrap", ["bwrap"], 0x0) = 0\n'
+        "103 +++ exited with 1 +++\n"
+        "100 +++ exited with 0 +++\n"
+    )
+    with pytest.raises(RuntimeError, match="unsuccessful"):
+        run_six_methods.verify_trace_exit(t_nonzero, require_zero=True)
+
+    # Non-SIGKILL signal (e.g. SIGSEGV) on child must still fail
+    t_segv = tmp_path / "segv.trace"
+    t_segv.write_text(
+        '100 execve("/usr/bin/bwrap", ["bwrap"], 0x0) = 0\n'
+        "100 +++ exited with 0 +++\n"
+        "101 +++ killed by SIGSEGV +++\n"
+    )
+    with pytest.raises(RuntimeError, match="unsuccessful"):
+        run_six_methods.verify_trace_exit(t_segv, require_zero=True)
