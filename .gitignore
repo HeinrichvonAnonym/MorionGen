@@ -5,6 +5,7 @@ outputs
 develop_rules.md
 report_rules.md
 .vscode
+.codex-ppt-build/
 
 # OpenSim runtime log
 /opensim.log
